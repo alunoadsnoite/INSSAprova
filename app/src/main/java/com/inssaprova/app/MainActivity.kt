@@ -50,6 +50,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var browsingDiscipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
     var reviewingErrors by rememberSaveable { mutableStateOf(false) }
+    var confirmRandomReplacement by rememberSaveable { mutableStateOf<String?>(null) }
     var setup by remember { mutableStateOf<SessionSource?>(null) }
 
     val bank = remember(questions) { questions.associateBy { it.id } }
@@ -173,6 +174,33 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         Text(if (activeSession.finished) "Ver última sessão" else "Retomar sessão")
                                     }
                                 }
+                                Button(enabled = questions.isNotEmpty(), onClick = {
+                                    when {
+                                        activeSession?.finished != false -> {
+                                            vm.startRandomQuestion(questions, activeSession)
+                                            tab = 1
+                                        }
+                                        activeSession.isRandomQuestion -> tab = 1
+                                        else -> confirmRandomReplacement = activeSession.runId
+                                    }
+                                }) { Text("Questão aleatória") }
+                                if (confirmRandomReplacement != null && activeSession?.runId == confirmRandomReplacement) {
+                                    AlertDialog(
+                                        onDismissRequest = { confirmRandomReplacement = null },
+                                        title = { Text("Substituir sessão em andamento?") },
+                                        text = { Text("O progresso da sessão atual será descartado. As tentativas já registradas ficam no histórico.") },
+                                        confirmButton = {
+                                            TextButton(onClick = {
+                                                confirmRandomReplacement = null
+                                                vm.startRandomQuestion(questions, activeSession, replace = true)
+                                                tab = 1
+                                            }) { Text("Sortear questão") }
+                                        },
+                                        dismissButton = {
+                                            TextButton(onClick = { confirmRandomReplacement = null }) { Text("Cancelar") }
+                                        },
+                                    )
+                                }
                                 OutlinedButton(enabled = examQuestions.isNotEmpty(), onClick = {
                                     setup = SessionSource("Simulado Certo ou Errado", examQuestions, exam = true)
                                 }) { Text("Novo simulado") }
@@ -205,7 +233,10 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         Text("Escolha uma matéria para iniciar uma sessão.")
                         TextButton(onClick = { tab = 0 }) { Text("Ir para o início") }
                     } else {
-                        SessionContent(activeSession, bank, remaining, vm, scroll) {
+                        SessionContent(
+                            activeSession, bank, remaining, vm, scroll,
+                            onNextRandom = { vm.startRandomQuestion(questions, activeSession) },
+                        ) {
                             browsingDiscipline = null
                             reviewingErrors = false
                             tab = 0

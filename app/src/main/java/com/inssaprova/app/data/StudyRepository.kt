@@ -26,10 +26,13 @@ class StudyRepository(private val context: Context) {
         dao.seed(list)
     }
 
-    suspend fun start(title: String, ids: List<Int>, minutes: Int?, correct: Int, wrong: Int, replace: Boolean) =
+    suspend fun start(title: String, ids: List<Int>, minutes: Int?, correct: Int, wrong: Int, replace: Boolean,
+        expectedRunId: String? = null,
+    ) =
         db.withTransaction {
             require(ids.isNotEmpty() && ids.size <= 40 && ids.distinct().size == ids.size)
             val previous = dao.loadSession()
+            if (expectedRunId != null && previous?.runId != expectedRunId) return@withTransaction
             if (previous != null && !previous.finished) {
                 if (isExpired(previous)) finish(previous)
                 else if (!replace) return@withTransaction
@@ -53,7 +56,10 @@ class StudyRepository(private val context: Context) {
         if (!current.isExam && (index == null || answers[position] != null)) return@withTransaction
         if (index != null && index !in 0 until JSONArray(question.optionsJson).length()) return@withTransaction
         answers[position] = index
-        dao.saveSession(current.copy(choices = JSONArray(answers).toString()))
+        dao.saveSession(current.copy(
+            choices = JSONArray(answers).toString(),
+            finished = current.isRandomQuestion,
+        ))
         if (!current.isExam && index != null) dao.addAttempts(listOf(question.attempt(index)))
     }
 

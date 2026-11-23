@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.inssaprova.app.data.Question
+import com.inssaprova.app.data.RANDOM_QUESTION_TITLE
 import com.inssaprova.app.data.StudyRepository
 import com.inssaprova.app.data.StudySession
 import kotlinx.coroutines.CancellationException
@@ -23,6 +24,17 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
     fun start(title: String, pool: List<Question>, size: Int, minutes: Int?, correct: Int, wrong: Int, replace: Boolean) =
         runOperation {
             repository.start(title, pool.shuffled().take(size).map { it.id }, minutes, correct, wrong, replace)
+        }
+
+    fun startRandomQuestion(pool: List<Question>, previous: StudySession?, replace: Boolean = false) =
+        runOperation {
+            val previousId = previous?.takeIf { it.isRandomQuestion }?.questionIds()?.singleOrNull()
+            val candidates = if (pool.size > 1) pool.filter { it.id != previousId } else pool
+            val question = candidates.randomOrNull() ?: return@runOperation
+            repository.start(
+                RANDOM_QUESTION_TITLE, listOf(question.id), null, 1, -1, replace,
+                expectedRunId = previous?.runId,
+            )
         }
 
     fun choose(s: StudySession, question: Question, index: Int?) =

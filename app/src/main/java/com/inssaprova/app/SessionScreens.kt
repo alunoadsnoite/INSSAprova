@@ -141,6 +141,7 @@ internal fun SessionContent(
     remainingMillis: Long?,
     vm: StudyViewModel,
     scroll: ScrollState,
+    onNextRandom: () -> Unit,
     onHome: () -> Unit,
 ) {
     val ids = remember(session.questionOrder) { session.questionIds() }
@@ -150,7 +151,7 @@ internal fun SessionContent(
     val position = if (session.finished && reviewPosition >= 0) reviewPosition else session.position
     val question = bank[ids[position]]
     LaunchedEffect(reviewPosition) { if (session.finished) scroll.scrollTo(0) }
-    if (session.finished && reviewPosition < 0) {
+    if (session.finished && reviewPosition < 0 && !session.isRandomQuestion) {
         val score = remember(session, bank) {
             ids.indices.count { answers[it] != null && answers[it] == bank[ids[it]]?.correctIndex }
         }
@@ -182,8 +183,9 @@ internal fun SessionContent(
             Text("Tempo restante: " + String.format(Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60))
             Text("${answers.count { it != null }} de ${ids.size} respondidas")
         }
-        Text("Questão ${position + 1} de ${ids.size} · ${disciplineFor(question.subject).label}",
-            style = MaterialTheme.typography.titleMedium)
+        val discipline = disciplineFor(question.subject).label
+        val heading = if (session.isRandomQuestion) discipline else "Questão ${position + 1} de ${ids.size} · $discipline"
+        Text(heading, style = MaterialTheme.typography.titleMedium)
         questionTopic(question.subject, question.source)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
         Spacer(Modifier.height(12.dp))
         Text(question.prompt)
@@ -207,6 +209,10 @@ internal fun SessionContent(
             if (question.source != "Autoral") Text(question.source, style = MaterialTheme.typography.bodySmall)
         }
         when {
+            session.isRandomQuestion -> if (answer != null) {
+                Button(onClick = onNextRandom) { Text("Sortear outra questão") }
+                TextButton(onClick = onHome) { Text("Voltar ao início") }
+            }
             session.finished -> {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(enabled = position > 0, onClick = { reviewPosition-- }) { Text("Anterior") }

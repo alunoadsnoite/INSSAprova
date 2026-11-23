@@ -4,6 +4,8 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import org.json.JSONArray
 
+internal const val RANDOM_QUESTION_TITLE = "Questão aleatória"
+
 @Entity(tableName = "study_session")
 data class StudySession(
     @PrimaryKey val slot: Int = 1,
@@ -17,6 +19,7 @@ data class StudySession(
     val wrongPoints: Int = -1,
     val finished: Boolean = false,
 ) {
+    internal val isRandomQuestion get() = title == RANDOM_QUESTION_TITLE
     val isExam get() = deadlineMillis != null
 
     fun questionIds() = JSONArray(questionOrder).let { json ->
