@@ -1,5 +1,6 @@
 package com.inssaprova.app
 
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -12,6 +13,17 @@ import org.junit.Test
 
 class NavigationTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun keepsTextSizeAfterActivityRecreation() {
+        compose.onNodeWithText("Configurações").performClick()
+        compose.onNodeWithText("Máximo (200%)").performScrollTo().performClick()
+        compose.onNodeWithText("Máximo (200%)").assertIsSelected()
+        compose.activityRule.scenario.recreate()
+        compose.onNodeWithText("Máximo (200%)").performScrollTo().assertIsSelected()
+        compose.onNodeWithText("Padrão (100%)").performScrollTo().performClick()
+        compose.onNodeWithText("Padrão (100%)").assertIsSelected()
+    }
 
     @Test
     fun opensResultsAndStudyHelp() {
