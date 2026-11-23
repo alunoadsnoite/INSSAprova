@@ -4,6 +4,8 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.datastore.preferences.core.edit
+import com.inssaprova.app.TextSize
+import com.inssaprova.app.textSizeKey
 import com.inssaprova.app.ThemeMode
 import com.inssaprova.app.themePreferences
 import com.inssaprova.app.themeModeKey
@@ -63,6 +65,15 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
         .map { ThemeMode.fromStored(it[themeModeKey]) }
         .catch { error -> if (error is IOException) emit(ThemeMode.SYSTEM) else throw error }
         .stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.SYSTEM)
+
+    internal val textSize = settings.data
+        .map { TextSize.fromStored(it[textSizeKey]) }
+        .catch { error -> if (error is IOException) emit(TextSize.STANDARD) else throw error }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, TextSize.STANDARD)
+
+    internal fun setTextSize(size: TextSize) = runOperation {
+        settings.edit { it[textSizeKey] = size.name }
+    }
 
     val session = repository.session.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     private val _status = MutableStateFlow<String?>(null)

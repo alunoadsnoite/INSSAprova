@@ -31,3 +31,7 @@ O GitHub Actions verifica o banco, compila os APKs de depuração e release e ex
 ## Créditos
 
 As fontes das questões aparecem no gabarito quando disponíveis. O contato do desenvolvedor está nas configurações do app.
+
+### Tamanho do texto
+
+Em **Configurações → Tamanho do texto**, escolha Padrão (100%), Grande (125%), Muito grande (150%) ou Máximo (200%). A mudança é imediata em todo o app e fica salva para a próxima abertura. A ampliação do Android continua sendo respeitada.

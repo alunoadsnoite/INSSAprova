@@ -49,6 +49,18 @@ internal enum class ThemeMode(val label: String) {
     }
 }
 
+internal enum class TextSize(val label: String, val scale: Float) {
+    STANDARD("Padrão (100%)", 1f),
+    LARGE("Grande (125%)", 1.25f),
+    EXTRA_LARGE("Muito grande (150%)", 1.5f),
+    MAXIMUM("Máximo (200%)", 2f);
+
+    companion object {
+        fun fromStored(value: String?): TextSize = entries.firstOrNull { it.name == value } ?: STANDARD
+    }
+}
+
+internal val textSizeKey = stringPreferencesKey("text_size")
 internal val themeModeKey = stringPreferencesKey("theme_mode")
 internal val Context.themePreferences by preferencesDataStore(
     name = "theme_settings",
@@ -58,7 +70,12 @@ internal val Context.themePreferences by preferencesDataStore(
 internal fun Context.appSettingsPreferences() = getSharedPreferences("app_settings", Context.MODE_PRIVATE)
 
 @Composable
-internal fun AppSettings(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Unit) {
+internal fun AppSettings(
+    themeMode: ThemeMode,
+    onThemeChange: (ThemeMode) -> Unit,
+    textSize: TextSize,
+    onTextSizeChange: (TextSize) -> Unit,
+) {
     val context = LocalContext.current
     val preferences = remember(context) {
         context.appSettingsPreferences()
@@ -108,6 +125,28 @@ internal fun AppSettings(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Uni
         }
     }
     Text("Automático acompanha o tema do Android.", style = MaterialTheme.typography.bodySmall)
+    Spacer(Modifier.height(16.dp))
+    HorizontalDivider()
+    Spacer(Modifier.height(16.dp))
+    Text("Tamanho do texto", style = MaterialTheme.typography.titleMedium)
+    Text("Aplicado em todo o app, além do tamanho de fonte definido no Android.",
+        style = MaterialTheme.typography.bodySmall)
+    Column(Modifier.selectableGroup()) {
+        TextSize.entries.forEach { size ->
+            Row(
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(
+                    selected = textSize == size,
+                    onClick = { onTextSizeChange(size) },
+                    role = Role.RadioButton,
+                ),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(selected = textSize == size, onClick = null)
+                Text(size.label)
+            }
+        }
+    }
+    Text("Prévia: estudar um pouco todos os dias ajuda na sua preparação.")
     Spacer(Modifier.height(16.dp))
     HorizontalDivider()
     Spacer(Modifier.height(16.dp))

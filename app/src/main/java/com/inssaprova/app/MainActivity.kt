@@ -16,6 +16,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalDensity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.inssaprova.app.ui.StudyViewModel
@@ -34,6 +36,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun StudyApp(vm: StudyViewModel = viewModel()) {
+    val textSize by vm.textSize.collectAsStateWithLifecycle()
     val themeMode by vm.themeMode.collectAsStateWithLifecycle()
     val darkTheme = when (themeMode) {
         ThemeMode.LIGHT -> false
@@ -98,182 +101,187 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     }
 
     val colors = if (darkTheme) darkColorScheme(primary = Color(0xFF80DDD9)) else lightColorScheme(primary = teal)
-    MaterialTheme(colorScheme = colors) {
-        Scaffold(
-            snackbarHost = { SnackbarHost(snackbarHost) },
-            topBar = {
-                Surface(color = if (darkTheme) MaterialTheme.colorScheme.surfaceContainer else teal) {
-                    Text("INSS Aprova · Estudos independentes", color = Color.White,
-                        modifier = Modifier.fillMaxWidth().padding(18.dp))
-                }
-            },
-            bottomBar = {
-                NavigationBar {
-                    listOf("Início" to "⌂", "Questões" to "?", "Resultados" to "%", "Configurações" to "⚙")
-                        .forEachIndexed { i, (name, symbol) ->
-                            NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Text(symbol) },
-                                label = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) })
-                        }
-                }
-            },
-        ) { pad ->
-            val scroll = key(tab, browsingDiscipline, reviewingErrors, searching, setup?.title, activeSession?.runId, activeSession?.position) {
-                rememberScrollState()
-            }
-            Column(Modifier.fillMaxSize().padding(pad).verticalScroll(scroll).padding(16.dp)) {
-                status?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                when (tab) {
-                    0 -> {
-                        val source = setup
-                        when {
-                            source != null -> SessionSetup(source, activeSession?.finished == false, { setup = null }) {
-                                    pool, size, minutes, correct, wrong, replace ->
-                                vm.start(source.title, pool, size, minutes, correct, wrong, replace, source.ordered, source.fullExam)
-                                setup = null
-                                tab = 1
-                            }
-                            searching -> QuestionSearch(questions, { searching = false }) {
-                                setup = SessionSource("Busca de questões", listOf(it))
-                            }
-                            reviewingErrors -> ErrorNotebook(questions, attempts, { reviewingErrors = false }) { setup = it }
-                            currentDiscipline != null -> {
-                                TextButton(onClick = { browsingDiscipline = null }) { Text("Voltar às matérias") }
-                                Text(currentDiscipline.label, style = MaterialTheme.typography.headlineSmall)
-                                Button(onClick = { setup = SessionSource(currentDiscipline.label, disciplineQuestions) }) {
-                                    Text("Praticar toda a matéria")
-                                }
-                                Text("Subitens", style = MaterialTheme.typography.titleMedium)
-                                advancedTopics.forEach { (title, pool) ->
-                                    val previous = previousPrevidenciarioTopics[title].orEmpty()
-                                    TextButton(onClick = {
-                                        setup = SessionSource(title, pool, previousQuestions = previous)
-                                    }) {
-                                        val label = "$title · ${pool.size + previous.size} questões"
-                                        Text(label)
-                                    }
-                                }
-                                previousPrevidenciarioTopics[generalTopic]?.let { pool ->
-                                    TextButton(onClick = { setup = SessionSource(generalTopic, pool) }) {
-                                        Text("$generalTopic · ${pool.size}")
-                                    }
-                                }
-                            }
-                            else -> {
-                                Text(stringResource(R.string.app_description), style = MaterialTheme.typography.headlineSmall)
-                                if (questions.isNotEmpty()) {
-                                    val total = NumberFormat.getIntegerInstance(Locale.forLanguageTag("pt-BR"))
-                                        .format(questions.size)
-                                    Text("$total questões offline", style = MaterialTheme.typography.titleMedium)
-                                }
-                                Text("Aplicativo independente. Sem vínculo com o INSS ou com o Governo Federal.")
-                                Spacer(Modifier.height(12.dp))
-                                if (activeSession != null) {
-                                    Button(onClick = { tab = 1 }) {
-                                        Text(if (activeSession.finished) "Ver última sessão" else "Retomar sessão")
-                                    }
-                                }
-                                Button(enabled = questions.isNotEmpty(), onClick = {
-                                    when {
-                                        activeSession?.finished != false -> {
-                                            vm.startRandomQuestion(questions, activeSession)
-                                            tab = 1
-                                        }
-                                        activeSession.isRandomQuestion -> tab = 1
-                                        else -> confirmRandomReplacement = activeSession.runId
-                                    }
-                                }) { Text("Questão aleatória") }
-                                if (confirmRandomReplacement != null && activeSession?.runId == confirmRandomReplacement) {
-                                    AlertDialog(
-                                        onDismissRequest = { confirmRandomReplacement = null },
-                                        title = { Text("Substituir sessão em andamento?") },
-                                        text = { Text("O progresso da sessão atual será descartado. As tentativas já registradas ficam no histórico.") },
-                                        confirmButton = {
-                                            TextButton(onClick = {
-                                                confirmRandomReplacement = null
-                                                vm.startRandomQuestion(questions, activeSession, replace = true)
-                                                tab = 1
-                                            }) { Text("Sortear questão") }
-                                        },
-                                        dismissButton = {
-                                            TextButton(onClick = { confirmRandomReplacement = null }) { Text("Cancelar") }
-                                        },
-                                    )
-                                }
-                                OutlinedButton(enabled = examQuestions.isNotEmpty(), onClick = {
-                                    setup = SessionSource("Simulado Certo ou Errado", examQuestions, exam = true)
-                                }) { Text("Novo simulado") }
-                                val basicCount = catalog.basicExamCount
-                                OutlinedButton(
-                                    enabled = basicCount >= com.inssaprova.app.data.BASIC_ITEMS &&
-                                        examQuestions.size - basicCount >= com.inssaprova.app.data.SPECIFIC_ITEMS,
-                                    onClick = {
-                                        setup = SessionSource("Simulado completo · Técnico do Seguro Social",
-                                            examQuestions, exam = true, fullExam = true)
-                                    },
-                                ) { Text("Simulado completo · 120 itens") }
-                                val reviewNow = System.currentTimeMillis()
-                                val due = schedule.count { (id, time) -> time <= reviewNow && id in bank }
-                                OutlinedButton(enabled = due > 0, onClick = {
-                                    val now = System.currentTimeMillis()
-                                    val pool = schedule.entries.asSequence()
-                                        .filter { it.value <= now }
-                                        .sortedBy { it.value }
-                                        .mapNotNull { bank[it.key] }
-                                        .toList()
-                                    setup = SessionSource("Revisão espaçada", pool, ordered = true)
-                                }) { Text("Revisar hoje · $due") }
-                                if (catalog.updatedQuestions.isNotEmpty()) {
-                                    OutlinedButton(onClick = {
-                                        setup = SessionSource("Atualizações previdenciárias", catalog.updatedQuestions)
-                                    }) { Text("Atualizações previdenciárias · ${catalog.updatedQuestions.size}") }
-                                }
-                                OutlinedButton(enabled = questions.isNotEmpty(), onClick = { searching = true }) {
-                                    Text("Buscar questões")
-                                }
-                                OutlinedButton(onClick = { reviewingErrors = true }) { Text("Caderno de erros") }
-                                if (recentCebraspeQuestions.isNotEmpty()) {
-                                    OutlinedButton(onClick = {
-                                        setup = SessionSource("Cebraspe · Curso de formação 2025–2026", recentCebraspeQuestions)
-                                    }) { Text("Cebraspe · Curso de formação 2025–2026") }
-                                }
-                                Spacer(Modifier.height(12.dp))
-                                Text("Matérias", style = MaterialTheme.typography.titleMedium)
-                                Discipline.entries.forEach { item ->
-                                    val pool = byDiscipline[item].orEmpty()
-                                    TextButton(enabled = pool.isNotEmpty(), onClick = {
-                                        browsingDiscipline = item
-                                    }) { Text("${item.label} · ${pool.size}") }
-                                }
-                                Button(enabled = questions.isNotEmpty(), onClick = {
-                                    setup = SessionSource("Todas as matérias", questions)
-                                }) { Text("Praticar todas as questões") }
-                                if (authorQuestions.isNotEmpty()) {
-                                    OutlinedButton(onClick = { setup = SessionSource("Questões autorais", authorQuestions) }) {
-                                        Text("Questões autorais · ${authorQuestions.size}")
-                                    }
-                                }
-                            }
-                        }
+    val systemDensity = LocalDensity.current
+    CompositionLocalProvider(
+        LocalDensity provides Density(systemDensity.density, systemDensity.fontScale * textSize.scale),
+    ) {
+        MaterialTheme(colorScheme = colors) {
+            Scaffold(
+                snackbarHost = { SnackbarHost(snackbarHost) },
+                topBar = {
+                    Surface(color = if (darkTheme) MaterialTheme.colorScheme.surfaceContainer else teal) {
+                        Text("INSS Aprova · Estudos independentes", color = Color.White,
+                            modifier = Modifier.fillMaxWidth().padding(18.dp))
                     }
-                    1 -> if (activeSession == null) {
-                        Text("Escolha uma matéria para iniciar uma sessão.")
-                        TextButton(onClick = { tab = 0 }) { Text("Ir para o início") }
-                    } else {
-                        SessionContent(
-                            activeSession, bank, remaining, vm, scroll,
-                            onNextRandom = { vm.startRandomQuestion(questions, activeSession) },
-                        ) {
-                            browsingDiscipline = null
-                            reviewingErrors = false
-                            searching = false
+                },
+                bottomBar = {
+                    NavigationBar {
+                        listOf("Início" to "⌂", "Questões" to "?", "Resultados" to "%", "Configurações" to "⚙")
+                            .forEachIndexed { i, (name, symbol) ->
+                                NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Text(symbol) },
+                                    label = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) })
+                            }
+                    }
+                },
+            ) { pad ->
+                val scroll = key(tab, browsingDiscipline, reviewingErrors, searching, setup?.title, activeSession?.runId, activeSession?.position) {
+                    rememberScrollState()
+                }
+                Column(Modifier.fillMaxSize().padding(pad).verticalScroll(scroll).padding(16.dp)) {
+                    status?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                    when (tab) {
+                        0 -> {
+                            val source = setup
+                            when {
+                                source != null -> SessionSetup(source, activeSession?.finished == false, { setup = null }) {
+                                        pool, size, minutes, correct, wrong, replace ->
+                                    vm.start(source.title, pool, size, minutes, correct, wrong, replace, source.ordered, source.fullExam)
+                                    setup = null
+                                    tab = 1
+                                }
+                                searching -> QuestionSearch(questions, { searching = false }) {
+                                    setup = SessionSource("Busca de questões", listOf(it))
+                                }
+                                reviewingErrors -> ErrorNotebook(questions, attempts, { reviewingErrors = false }) { setup = it }
+                                currentDiscipline != null -> {
+                                    TextButton(onClick = { browsingDiscipline = null }) { Text("Voltar às matérias") }
+                                    Text(currentDiscipline.label, style = MaterialTheme.typography.headlineSmall)
+                                    Button(onClick = { setup = SessionSource(currentDiscipline.label, disciplineQuestions) }) {
+                                        Text("Praticar toda a matéria")
+                                    }
+                                    Text("Subitens", style = MaterialTheme.typography.titleMedium)
+                                    advancedTopics.forEach { (title, pool) ->
+                                        val previous = previousPrevidenciarioTopics[title].orEmpty()
+                                        TextButton(onClick = {
+                                            setup = SessionSource(title, pool, previousQuestions = previous)
+                                        }) {
+                                            val label = "$title · ${pool.size + previous.size} questões"
+                                            Text(label)
+                                        }
+                                    }
+                                    previousPrevidenciarioTopics[generalTopic]?.let { pool ->
+                                        TextButton(onClick = { setup = SessionSource(generalTopic, pool) }) {
+                                            Text("$generalTopic · ${pool.size}")
+                                        }
+                                    }
+                                }
+                                else -> {
+                                    Text(stringResource(R.string.app_description), style = MaterialTheme.typography.headlineSmall)
+                                    if (questions.isNotEmpty()) {
+                                        val total = NumberFormat.getIntegerInstance(Locale.forLanguageTag("pt-BR"))
+                                            .format(questions.size)
+                                        Text("$total questões offline", style = MaterialTheme.typography.titleMedium)
+                                    }
+                                    Text("Aplicativo independente. Sem vínculo com o INSS ou com o Governo Federal.")
+                                    Spacer(Modifier.height(12.dp))
+                                    if (activeSession != null) {
+                                        Button(onClick = { tab = 1 }) {
+                                            Text(if (activeSession.finished) "Ver última sessão" else "Retomar sessão")
+                                        }
+                                    }
+                                    Button(enabled = questions.isNotEmpty(), onClick = {
+                                        when {
+                                            activeSession?.finished != false -> {
+                                                vm.startRandomQuestion(questions, activeSession)
+                                                tab = 1
+                                            }
+                                            activeSession.isRandomQuestion -> tab = 1
+                                            else -> confirmRandomReplacement = activeSession.runId
+                                        }
+                                    }) { Text("Questão aleatória") }
+                                    if (confirmRandomReplacement != null && activeSession?.runId == confirmRandomReplacement) {
+                                        AlertDialog(
+                                            onDismissRequest = { confirmRandomReplacement = null },
+                                            title = { Text("Substituir sessão em andamento?") },
+                                            text = { Text("O progresso da sessão atual será descartado. As tentativas já registradas ficam no histórico.") },
+                                            confirmButton = {
+                                                TextButton(onClick = {
+                                                    confirmRandomReplacement = null
+                                                    vm.startRandomQuestion(questions, activeSession, replace = true)
+                                                    tab = 1
+                                                }) { Text("Sortear questão") }
+                                            },
+                                            dismissButton = {
+                                                TextButton(onClick = { confirmRandomReplacement = null }) { Text("Cancelar") }
+                                            },
+                                        )
+                                    }
+                                    OutlinedButton(enabled = examQuestions.isNotEmpty(), onClick = {
+                                        setup = SessionSource("Simulado Certo ou Errado", examQuestions, exam = true)
+                                    }) { Text("Novo simulado") }
+                                    val basicCount = catalog.basicExamCount
+                                    OutlinedButton(
+                                        enabled = basicCount >= com.inssaprova.app.data.BASIC_ITEMS &&
+                                            examQuestions.size - basicCount >= com.inssaprova.app.data.SPECIFIC_ITEMS,
+                                        onClick = {
+                                            setup = SessionSource("Simulado completo · Técnico do Seguro Social",
+                                                examQuestions, exam = true, fullExam = true)
+                                        },
+                                    ) { Text("Simulado completo · 120 itens") }
+                                    val reviewNow = System.currentTimeMillis()
+                                    val due = schedule.count { (id, time) -> time <= reviewNow && id in bank }
+                                    OutlinedButton(enabled = due > 0, onClick = {
+                                        val now = System.currentTimeMillis()
+                                        val pool = schedule.entries.asSequence()
+                                            .filter { it.value <= now }
+                                            .sortedBy { it.value }
+                                            .mapNotNull { bank[it.key] }
+                                            .toList()
+                                        setup = SessionSource("Revisão espaçada", pool, ordered = true)
+                                    }) { Text("Revisar hoje · $due") }
+                                    if (catalog.updatedQuestions.isNotEmpty()) {
+                                        OutlinedButton(onClick = {
+                                            setup = SessionSource("Atualizações previdenciárias", catalog.updatedQuestions)
+                                        }) { Text("Atualizações previdenciárias · ${catalog.updatedQuestions.size}") }
+                                    }
+                                    OutlinedButton(enabled = questions.isNotEmpty(), onClick = { searching = true }) {
+                                        Text("Buscar questões")
+                                    }
+                                    OutlinedButton(onClick = { reviewingErrors = true }) { Text("Caderno de erros") }
+                                    if (recentCebraspeQuestions.isNotEmpty()) {
+                                        OutlinedButton(onClick = {
+                                            setup = SessionSource("Cebraspe · Curso de formação 2025–2026", recentCebraspeQuestions)
+                                        }) { Text("Cebraspe · Curso de formação 2025–2026") }
+                                    }
+                                    Spacer(Modifier.height(12.dp))
+                                    Text("Matérias", style = MaterialTheme.typography.titleMedium)
+                                    Discipline.entries.forEach { item ->
+                                        val pool = byDiscipline[item].orEmpty()
+                                        TextButton(enabled = pool.isNotEmpty(), onClick = {
+                                            browsingDiscipline = item
+                                        }) { Text("${item.label} · ${pool.size}") }
+                                    }
+                                    Button(enabled = questions.isNotEmpty(), onClick = {
+                                        setup = SessionSource("Todas as matérias", questions)
+                                    }) { Text("Praticar todas as questões") }
+                                    if (authorQuestions.isNotEmpty()) {
+                                        OutlinedButton(onClick = { setup = SessionSource("Questões autorais", authorQuestions) }) {
+                                            Text("Questões autorais · ${authorQuestions.size}")
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        1 -> if (activeSession == null) {
+                            Text("Escolha uma matéria para iniciar uma sessão.")
+                            TextButton(onClick = { tab = 0 }) { Text("Ir para o início") }
+                        } else {
+                            SessionContent(
+                                activeSession, bank, remaining, vm, scroll,
+                                onNextRandom = { vm.startRandomQuestion(questions, activeSession) },
+                            ) {
+                                browsingDiscipline = null
+                                reviewingErrors = false
+                                searching = false
+                                tab = 0
+                            }
+                        }
+                        2 -> Performance(questions, attempts, schedule) {
+                            setup = it
                             tab = 0
                         }
+                        3 -> AppSettings(themeMode, vm::setTheme, textSize, vm::setTextSize)
                     }
-                    2 -> Performance(questions, attempts, schedule) {
-                        setup = it
-                        tab = 0
-                    }
-                    3 -> AppSettings(themeMode, vm::setTheme)
                 }
             }
         }
