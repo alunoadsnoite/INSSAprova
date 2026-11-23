@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.inssaprova.app.ui.StudyViewModel
 import java.text.Collator
+import java.text.NumberFormat
 import java.util.Locale
 import kotlinx.coroutines.delay
 
@@ -47,19 +48,30 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val session by vm.session.collectAsState()
     val status by vm.status.collectAsState()
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    var browsingTopics by rememberSaveable { mutableStateOf(false) }
+    var browsingDiscipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
     var reviewingErrors by rememberSaveable { mutableStateOf(false) }
     var setup by remember { mutableStateOf<SessionSource?>(null) }
 
     val bank = remember(questions) { questions.associateBy { it.id } }
     val byDiscipline = remember(questions) { questions.groupBy { disciplineFor(it.subject) } }
-    val previdenciario = byDiscipline[Discipline.PREVIDENCIARIO].orEmpty()
-    val topics = remember(previdenciario) {
-        previdenciario.groupBy { previdenciarioTopic(it.subject) ?: generalTopic }
+    val currentDiscipline = browsingDiscipline
+    val disciplineQuestions = currentDiscipline?.let { byDiscipline[it] }.orEmpty()
+    val advancedTopics = remember(disciplineQuestions) {
+        disciplineQuestions.filter { advancedTopic(it.source) != null }
+            .groupBy { advancedTopic(it.source).orEmpty() }
             .toSortedMap(Collator.getInstance(Locale.forLanguageTag("pt-BR")))
+    }
+    val previousPrevidenciarioTopics = remember(currentDiscipline, disciplineQuestions) {
+        if (currentDiscipline == Discipline.PREVIDENCIARIO) {
+            disciplineQuestions.filter { advancedTopic(it.source) == null }
+                .groupBy { previdenciarioTopic(it.subject) ?: generalTopic }
+        } else emptyMap()
     }
     val authorQuestions = remember(questions) {
         questions.filter { it.source.startsWith("Banco autoral INSS Aprova · Nível difícil · ") }
+    }
+    val recentCebraspeQuestions = remember(questions) {
+        questions.filter { it.source.startsWith("CESPE/Cebraspe · INSS · Curso de Formação,") }
     }
     val examQuestions = remember(questions) {
         questions.filter { it.optionsJson == """["Certo","Errado"]""" }
@@ -81,11 +93,11 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
             }
         }
     }
-    BackHandler(tab == 0 && (setup != null || browsingTopics || reviewingErrors)) {
+    BackHandler(tab == 0 && (setup != null || browsingDiscipline != null || reviewingErrors)) {
         when {
             setup != null -> setup = null
             reviewingErrors -> reviewingErrors = false
-            else -> browsingTopics = false
+            else -> browsingDiscipline = null
         }
     }
 
@@ -108,7 +120,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                 }
             },
         ) { pad ->
-            val scroll = key(tab, browsingTopics, reviewingErrors, setup?.title, activeSession?.runId, activeSession?.position) {
+            val scroll = key(tab, browsingDiscipline, reviewingErrors, setup?.title, activeSession?.runId, activeSession?.position) {
                 rememberScrollState()
             }
             Column(Modifier.fillMaxSize().padding(pad).verticalScroll(scroll).padding(16.dp)) {
@@ -118,25 +130,42 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         val source = setup
                         when {
                             source != null -> SessionSetup(source, activeSession?.finished == false, { setup = null }) {
-                                    size, minutes, correct, wrong, replace ->
-                                vm.start(source.title, source.pool, size, minutes, correct, wrong, replace)
+                                    pool, size, minutes, correct, wrong, replace ->
+                                vm.start(source.title, pool, size, minutes, correct, wrong, replace)
                                 setup = null
                                 tab = 1
                             }
                             reviewingErrors -> ErrorNotebook(questions, attempts, { reviewingErrors = false }) { setup = it }
-                            browsingTopics -> {
-                                TextButton(onClick = { browsingTopics = false }) { Text("Voltar às matérias") }
-                                Text("Previdenciário", style = MaterialTheme.typography.headlineSmall)
-                                Button(onClick = { setup = SessionSource("Previdenciário", previdenciario) }) {
-                                    Text("Praticar todo o Previdenciário")
+                            currentDiscipline != null -> {
+                                TextButton(onClick = { browsingDiscipline = null }) { Text("Voltar às matérias") }
+                                Text(currentDiscipline.label, style = MaterialTheme.typography.headlineSmall)
+                                Button(onClick = { setup = SessionSource(currentDiscipline.label, disciplineQuestions) }) {
+                                    Text("Praticar toda a matéria")
                                 }
-                                Text("Temas", style = MaterialTheme.typography.titleMedium)
-                                topics.forEach { (title, pool) ->
-                                    TextButton(onClick = { setup = SessionSource(title, pool) }) { Text("$title · ${pool.size}") }
+                                Text("Subitens", style = MaterialTheme.typography.titleMedium)
+                                advancedTopics.forEach { (title, pool) ->
+                                    val previous = previousPrevidenciarioTopics[title].orEmpty()
+                                    TextButton(onClick = {
+                                        setup = SessionSource(title, pool, previousQuestions = previous)
+                                    }) {
+                                        val label = if (previous.isEmpty()) title
+                                            else "$title · ${pool.size + previous.size} questões"
+                                        Text(label)
+                                    }
+                                }
+                                previousPrevidenciarioTopics[generalTopic]?.let { pool ->
+                                    TextButton(onClick = { setup = SessionSource(generalTopic, pool) }) {
+                                        Text("$generalTopic · ${pool.size}")
+                                    }
                                 }
                             }
                             else -> {
                                 Text(stringResource(R.string.app_description), style = MaterialTheme.typography.headlineSmall)
+                                if (questions.isNotEmpty()) {
+                                    val total = NumberFormat.getIntegerInstance(Locale.forLanguageTag("pt-BR"))
+                                        .format(questions.size)
+                                    Text("$total questões offline", style = MaterialTheme.typography.titleMedium)
+                                }
                                 Text("Aplicativo independente. Sem vínculo com o INSS ou com o Governo Federal.")
                                 Spacer(Modifier.height(12.dp))
                                 if (activeSession != null) {
@@ -148,13 +177,17 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     setup = SessionSource("Simulado Certo ou Errado", examQuestions, exam = true)
                                 }) { Text("Novo simulado") }
                                 OutlinedButton(onClick = { reviewingErrors = true }) { Text("Caderno de erros") }
+                                if (recentCebraspeQuestions.isNotEmpty()) {
+                                    OutlinedButton(onClick = {
+                                        setup = SessionSource("Cebraspe · 2025 e 2026", recentCebraspeQuestions)
+                                    }) { Text("Questões Cebraspe · 2025 e 2026") }
+                                }
                                 Spacer(Modifier.height(12.dp))
                                 Text("Matérias", style = MaterialTheme.typography.titleMedium)
                                 Discipline.entries.forEach { item ->
                                     val pool = byDiscipline[item].orEmpty()
                                     TextButton(enabled = pool.isNotEmpty(), onClick = {
-                                        if (item == Discipline.PREVIDENCIARIO) browsingTopics = true
-                                        else setup = SessionSource(item.label, pool)
+                                        browsingDiscipline = item
                                     }) { Text("${item.label} · ${pool.size}") }
                                 }
                                 Button(enabled = questions.isNotEmpty(), onClick = {
@@ -173,7 +206,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         TextButton(onClick = { tab = 0 }) { Text("Ir para o início") }
                     } else {
                         SessionContent(activeSession, bank, remaining, vm, scroll) {
-                            browsingTopics = false
+                            browsingDiscipline = null
                             reviewingErrors = false
                             tab = 0
                         }

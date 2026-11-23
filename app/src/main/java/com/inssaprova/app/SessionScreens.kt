@@ -1,11 +1,16 @@
 package com.inssaprova.app
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import com.inssaprova.app.data.Attempt
 import com.inssaprova.app.data.Question
@@ -18,25 +23,40 @@ internal data class SessionSource(
     val title: String,
     val pool: List<Question>,
     val exam: Boolean = false,
+    val previousQuestions: List<Question> = emptyList(),
 )
 
 @Composable
 internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -> Unit,
-    onStart: (Int, Int?, Int, Int, Boolean) -> Unit,
+    onStart: (List<Question>, Int, Int?, Int, Int, Boolean) -> Unit,
 ) {
-    var count by rememberSaveable { mutableIntStateOf(20) }
+    val advancedNotebook = source.pool.isNotEmpty() && source.pool.all { advancedTopic(it.source) == source.title }
+    var advancedOnly by rememberSaveable { mutableStateOf(false) }
+    var count by rememberSaveable { mutableIntStateOf(if (advancedNotebook) 30 else 20) }
+    val pool = remember(source, advancedOnly) {
+        if (advancedOnly) source.pool else source.pool + source.previousQuestions
+    }
     var minutes by rememberSaveable { mutableIntStateOf(30) }
     var points by rememberSaveable { mutableIntStateOf(1) }
     var penalty by rememberSaveable { mutableIntStateOf(-1) }
     var confirm by rememberSaveable { mutableStateOf(false) }
-    val amount = count.coerceAtMost(source.pool.size)
+    val amount = count.coerceAtMost(pool.size)
 
     TextButton(onClick = onCancel) { Text("Voltar") }
     Text(source.title, style = MaterialTheme.typography.headlineSmall)
-    Text("${source.pool.size} questões disponíveis")
+    if (source.previousQuestions.isNotEmpty()) {
+        FilterChip(selected = advancedOnly, onClick = { advancedOnly = !advancedOnly },
+            label = { Text("Só Caderno avançado") })
+    }
+    Text("${pool.size} questões disponíveis")
     Spacer(Modifier.height(12.dp))
     Text("Questões por sessão")
-    NumberOptions(listOf(10, 20, 40), count, { it.toString() }) { count = it }
+    val sizes = when {
+        !advancedNotebook -> listOf(10, 20, 40)
+        pool.size <= 30 -> listOf(10, 20, 30)
+        else -> listOf(10, 20, 30, 40)
+    }
+    NumberOptions(sizes, if (count in sizes) count else amount, { it.toString() }) { count = it }
     if (source.exam) {
         Text("Tempo de prova")
         NumberOptions(listOf(15, 30, 60), minutes, { "$it min" }) { minutes = it }
@@ -50,7 +70,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
     }
     Spacer(Modifier.height(12.dp))
     Button(enabled = amount > 0, onClick = {
-        if (active) confirm = true else onStart(amount, minutes.takeIf { source.exam }, points, penalty, false)
+        if (active) confirm = true else onStart(pool, amount, minutes.takeIf { source.exam }, points, penalty, false)
     }) { Text("Iniciar com $amount questões") }
     if (confirm) {
         AlertDialog(
@@ -60,7 +80,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
             confirmButton = {
                 TextButton(onClick = {
                     confirm = false
-                    onStart(amount, minutes.takeIf { source.exam }, points, penalty, true)
+                    onStart(pool, amount, minutes.takeIf { source.exam }, points, penalty, true)
                 }) { Text("Substituir") }
             },
             dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
@@ -164,9 +184,7 @@ internal fun SessionContent(
         }
         Text("Questão ${position + 1} de ${ids.size} · ${disciplineFor(question.subject).label}",
             style = MaterialTheme.typography.titleMedium)
-        if (disciplineFor(question.subject) == Discipline.PREVIDENCIARIO) {
-            previdenciarioTopic(question.subject)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-        }
+        questionTopic(question.subject, question.source)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
         Spacer(Modifier.height(12.dp))
         Text(question.prompt)
         Spacer(Modifier.height(8.dp))
@@ -226,26 +244,90 @@ internal fun SessionContent(
 
 @Composable
 internal fun Performance(questions: List<Question>, attempts: List<Attempt>) {
-    val stats = remember(questions, attempts) {
+    val history = remember(questions, attempts) {
         val byId = questions.associate { it.id to disciplineFor(it.subject) }
         val totals = byId.values.groupingBy { it }.eachCount()
         val attemptsByDiscipline = attempts.groupBy { byId[it.questionId] }
         Discipline.entries.map { subject ->
             val scoped = attemptsByDiscipline[subject].orEmpty()
-            val correct = scoped.count { it.correct }
-            val distinct = scoped.asSequence().map { it.questionId }.distinct().count()
-            val total = totals[subject] ?: 0
-            val rate = if (scoped.isEmpty()) "—" else "${correct * 100L / scoped.size}%"
-            subject.label to "$correct acertos · ${scoped.size - correct} erros · $rate de acerto\n$distinct de $total questões diferentes respondidas"
+            PerformanceSummary(subject.label, scoped, totals[subject] ?: 0)
         }
+    }
+    val overall = remember(attempts, questions.size) {
+        PerformanceSummary("Todas as matérias", attempts, questions.size)
     }
     Text("Seu desempenho", style = MaterialTheme.typography.headlineSmall)
     Text("${attempts.size} respostas registradas")
-    stats.forEach { (name, summary) ->
-        Spacer(Modifier.height(12.dp))
-        HorizontalDivider()
+    Spacer(Modifier.height(12.dp))
+    PerformanceCard(overall)
+    Spacer(Modifier.height(16.dp))
+    Text("Por matéria", style = MaterialTheme.typography.titleLarge)
+    history.forEach { summary ->
         Spacer(Modifier.height(8.dp))
-        Text(name, style = MaterialTheme.typography.titleMedium)
-        Text(summary)
+        PerformanceCard(summary)
+    }
+}
+
+private class PerformanceSummary(val name: String, attempts: List<Attempt>, val totalQuestions: Int) {
+    val correct = attempts.count { it.correct }
+    val errors = attempts.size - correct
+    val answered = attempts.asSequence().map { it.questionId }.distinct().count()
+    val accuracy = if (attempts.isEmpty()) null else correct.toFloat() / attempts.size
+    val percent = if (attempts.isEmpty()) "—" else "${correct * 100L / attempts.size}%"
+}
+
+@Composable
+private fun PerformanceCard(summary: PerformanceSummary) {
+    val colors = MaterialTheme.colorScheme
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp)) {
+            Text(summary.name, style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(8.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Box(Modifier.size(88.dp), contentAlignment = Alignment.Center) {
+                    Canvas(Modifier.fillMaxSize()) {
+                        val stroke = 9.dp.toPx()
+                        val inset = Offset(stroke / 2, stroke / 2)
+                        val bounds = Size(size.width - stroke, size.height - stroke)
+                        drawArc(
+                            color = if (summary.accuracy == null) colors.outlineVariant else colors.error,
+                            startAngle = -90f,
+                            sweepAngle = 360f,
+                            useCenter = false,
+                            topLeft = inset,
+                            size = bounds,
+                            style = Stroke(stroke),
+                        )
+                        if (summary.correct > 0) {
+                            drawArc(
+                                color = colors.primary,
+                                startAngle = -90f,
+                                sweepAngle = 360f * requireNotNull(summary.accuracy),
+                                useCenter = false,
+                                topLeft = inset,
+                                size = bounds,
+                                style = Stroke(stroke),
+                            )
+                        }
+                    }
+                    Text(summary.percent, style = MaterialTheme.typography.titleSmall, maxLines = 1)
+                }
+                Column(Modifier.weight(1f)) {
+                    if (summary.accuracy == null) {
+                        Text("Sem respostas")
+                    } else {
+                        Text("${summary.correct} acertos", color = colors.primary)
+                        Text("${summary.errors} erros", color = colors.error)
+                    }
+                    Text(
+                        "${summary.answered} de ${summary.totalQuestions} questões diferentes respondidas",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
+        }
     }
 }

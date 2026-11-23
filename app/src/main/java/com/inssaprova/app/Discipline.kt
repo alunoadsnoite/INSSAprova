@@ -26,8 +26,22 @@ internal const val generalTopic = "Questões gerais"
 internal fun previdenciarioTopic(subject: String): String? = when (subject) {
     "Direito Previdenciário" -> null
     "Empregado" -> "Segurados obrigatórios e facultativos do RGPS"
-    "Benefícios Previdenciários Parte 2",
-    "Benefícios Previdenciários Questões Integradas parte 03",
+    "Benefícios Previdenciários Parte 2" -> "Benefícios do RGPS — Casos e requisitos"
+    "Benefícios Previdenciários Questões Integradas parte 03" -> "Benefícios do RGPS — Questões integradas"
     "Prestações Previdenciárias - Benefícios e Serviços (RGPS)" -> "Benefícios e serviços do RGPS"
+    "Organização e Princípios" -> "Organização e princípios da Seguridade Social"
     else -> subject
 }
+
+private const val advancedPrefix = "Caderno avançado INSS Aprova · "
+private const val supplementPrefix = "Complemento autoral INSS Aprova · "
+
+internal fun advancedTopic(source: String): String? = when {
+    source.startsWith(advancedPrefix) -> source.removePrefix(advancedPrefix)
+    source.startsWith(supplementPrefix) -> source.removePrefix(supplementPrefix)
+    else -> null
+}
+
+internal fun questionTopic(subject: String, source: String): String? =
+    advancedTopic(source) ?: previdenciarioTopic(subject)
+        .takeIf { disciplineFor(subject) == Discipline.PREVIDENCIARIO }
