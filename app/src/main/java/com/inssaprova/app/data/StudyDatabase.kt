@@ -5,16 +5,34 @@ import androidx.room.*
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
+import org.json.JSONArray
+
+enum class QuestionSource { AUTORAL, CEBRASPE, AVANCADO, COMPLEMENTO, IMPORTADO }
+
+class QuestionOptionsConverter {
+    @TypeConverter
+    fun decode(value: String): List<String> = JSONArray(value).let { json ->
+        List(json.length()) { json.getString(it) }
+    }
+
+    @TypeConverter
+    fun encode(value: List<String>): String = JSONArray(value).toString()
+}
+
+@Entity(tableName = "question_bank")
+data class QuestionBank(@PrimaryKey val slot: Int = 1, val version: Int)
 
 @Entity(tableName = "questions")
 data class Question(
     @PrimaryKey val id: Int,
     val subject: String,
     val prompt: String,
-    val optionsJson: String,
+    @ColumnInfo(name = "optionsJson") val options: List<String>,
     val correctIndex: Int,
     val explanation: String,
     val source: String = "Autoral",
+    @ColumnInfo(defaultValue = "'IMPORTADO'") val sourceType: QuestionSource = QuestionSource.IMPORTADO,
+    val topic: String? = null,
 )
 
 @Entity(tableName = "attempts", indices = [Index("questionId")])
@@ -33,12 +51,15 @@ interface StudyDao {
     @Query("SELECT * FROM attempts ORDER BY createdAt DESC, id DESC") fun attempts(): Flow<List<Attempt>>
     @Query("SELECT * FROM study_session WHERE slot = 1") fun session(): Flow<StudySession?>
     @Query("SELECT * FROM study_session WHERE slot = 1") suspend fun loadSession(): StudySession?
+    @Query("SELECT version FROM question_bank WHERE slot = 1") suspend fun bankVersion(): Int?
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveBankVersion(bank: QuestionBank)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun seed(questions: List<Question>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveSession(session: StudySession)
     @Insert suspend fun addAttempts(attempts: List<Attempt>)
 }
 
-@Database(entities = [Question::class, Attempt::class, StudySession::class], version = 2, exportSchema = false)
+@TypeConverters(QuestionOptionsConverter::class)
+@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 3, exportSchema = false)
 abstract class StudyDatabase : RoomDatabase() {
     abstract fun dao(): StudyDao
 
@@ -64,9 +85,17 @@ abstract class StudyDatabase : RoomDatabase() {
             }
         }
 
+        private val addBankMetadata = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE questions ADD COLUMN sourceType TEXT NOT NULL DEFAULT 'IMPORTADO'")
+                db.execSQL("ALTER TABLE questions ADD COLUMN topic TEXT")
+                db.execSQL("CREATE TABLE IF NOT EXISTS question_bank (slot INTEGER NOT NULL PRIMARY KEY, version INTEGER NOT NULL)")
+            }
+        }
+
         fun get(context: Context): StudyDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, StudyDatabase::class.java, "study.db")
-                .addMigrations(addSession)
+                .addMigrations(addSession, addBankMetadata)
                 .build()
                 .also { instance = it }
         }

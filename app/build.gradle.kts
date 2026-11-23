@@ -1,24 +1,67 @@
-plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose"); id("org.jetbrains.kotlin.kapt") }
-android {
- namespace = "com.inssaprova.app"
- compileSdk = 35
- defaultConfig { applicationId = "com.inssaprova.app"; minSdk = 26; targetSdk = 35; versionCode = 18; versionName = "0.2.7" }
- buildFeatures { compose = true }
- compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
- kotlinOptions { jvmTarget = "17" }
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
+
+android {
+    namespace = "com.inssaprova.app"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.inssaprova.app"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 19
+        versionName = "0.2.8"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = "17" }
+}
+
 dependencies {
- val bom = platform("androidx.compose:compose-bom:2024.12.01")
- implementation(bom); androidTestImplementation(bom)
- implementation("androidx.activity:activity-compose:1.9.3")
- implementation("androidx.compose.material3:material3")
- implementation("androidx.compose.material:material-icons-extended")
- implementation("androidx.compose.ui:ui-tooling-preview")
- debugImplementation("androidx.compose.ui:ui-tooling")
- implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
- implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
- implementation("androidx.room:room-runtime:2.6.1")
- implementation("androidx.room:room-ktx:2.6.1")
- kapt("androidx.room:room-compiler:2.6.1")
- implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    implementation(platform(libs.compose.bom))
+    androidTestImplementation(platform(libs.compose.bom))
+    implementation(libs.activity.compose)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.icons)
+    implementation(libs.compose.preview)
+    debugImplementation(libs.compose.tooling)
+    implementation(libs.lifecycle.viewmodel)
+    implementation(libs.lifecycle.runtime)
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
+    implementation(libs.coroutines)
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.runner)
+    androidTestImplementation(libs.compose.ui.test)
+}
+
+
+tasks.withType<Test>().configureEach {
+    providers.gradleProperty("robolectricSdkDirectory").orNull?.let { directory ->
+        systemProperty("robolectric.offline", "true")
+        systemProperty("robolectric.dependency.dir", directory)
+    }
 }

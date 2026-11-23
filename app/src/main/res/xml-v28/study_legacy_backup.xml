@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="study.db" requireFlags="deviceToDeviceTransfer" />
+    <include domain="database" path="study.db-wal" requireFlags="deviceToDeviceTransfer" />
+    <include domain="database" path="study.db-shm" requireFlags="deviceToDeviceTransfer" />
+    <include domain="sharedpref" path="app_settings.xml" requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>

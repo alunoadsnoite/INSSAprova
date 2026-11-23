@@ -1,0 +1,62 @@
+name: Android release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag da versão existente no GitHub
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Validate and build release
+        run: ./gradlew --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleRelease
+      - name: Sign release and publish on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          : "${KEYSTORE_BASE64:?Configure ANDROID_KEYSTORE_BASE64}"
+          : "${KEYSTORE_PASSWORD:?Configure ANDROID_KEYSTORE_PASSWORD}"
+          : "${KEY_ALIAS:?Configure ANDROID_KEY_ALIAS}"
+          : "${KEY_PASSWORD:?Configure ANDROID_KEY_PASSWORD}"
+          keystore="$(mktemp)"
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          tool_dir="$ANDROID_HOME/build-tools/35.0.0"
+          unsigned_apk=app/build/outputs/apk/release/app-release-unsigned.apk
+          version="$("$tool_dir/aapt" dump badging "$unsigned_apk" | sed -n "1s/.*versionName='\([^']*\)'.*/\1/p")"
+          test -n "$version"
+          test "$RELEASE_TAG" = "v$version"
+          apk="INSSAprova-$version-release.apk"
+          "$tool_dir/zipalign" -p -f 4 "$unsigned_apk" "$RUNNER_TEMP/aligned.apk"
+          "$tool_dir/apksigner" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out "$apk" "$RUNNER_TEMP/aligned.apk"
+          "$tool_dir/apksigner" verify "$apk"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$apk"
+          else
+            gh release create "$RELEASE_TAG" "$apk" --verify-tag --generate-notes
+          fi

@@ -1,6 +1,8 @@
 package com.inssaprova.app.data
 
 import android.content.Context
+import android.util.JsonReader
+import com.inssaprova.app.BuildConfig
 import androidx.room.withTransaction
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
@@ -15,15 +17,23 @@ class StudyRepository(private val context: Context) {
     val session = dao.session()
 
     suspend fun initialize() = withContext(Dispatchers.IO) {
-        val raw = context.assets.open("questions.json").bufferedReader().use { it.readText() }
-        val array = JSONArray(raw)
-        val list = (0 until array.length()).map { i ->
-            val item = array.getJSONObject(i)
-            Question(item.getInt("id"), item.getString("subject"), item.getString("prompt"),
-                item.getJSONArray("options").toString(), item.getInt("correctIndex"),
-                item.getString("explanation"), item.optString("source", "Autoral"))
+        db.withTransaction {
+            if (dao.bankVersion() == BuildConfig.VERSION_CODE) return@withTransaction
+            JsonReader(context.assets.open("questions.json").bufferedReader()).use { reader ->
+                reader.beginArray()
+                val batch = ArrayList<Question>(200)
+                while (reader.hasNext()) {
+                    batch.add(reader.readQuestion())
+                    if (batch.size == 200) {
+                        dao.seed(batch)
+                        batch.clear()
+                    }
+                }
+                reader.endArray()
+                if (batch.isNotEmpty()) dao.seed(batch)
+            }
+            dao.saveBankVersion(QuestionBank(version = BuildConfig.VERSION_CODE))
         }
-        dao.seed(list)
     }
 
     suspend fun start(title: String, ids: List<Int>, minutes: Int?, correct: Int, wrong: Int, replace: Boolean,
@@ -54,7 +64,7 @@ class StudyRepository(private val context: Context) {
         if (position != current.position || ids.getOrNull(position) != question.id) return@withTransaction
         val answers = current.answers().toMutableList()
         if (!current.isExam && (index == null || answers[position] != null)) return@withTransaction
-        if (index != null && index !in 0 until JSONArray(question.optionsJson).length()) return@withTransaction
+        if (index != null && index !in question.options.indices) return@withTransaction
         answers[position] = index
         dao.saveSession(current.copy(
             choices = JSONArray(answers).toString(),

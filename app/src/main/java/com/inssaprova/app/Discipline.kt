@@ -1,5 +1,11 @@
 package com.inssaprova.app
 
+import com.inssaprova.app.data.Question
+import com.inssaprova.app.data.QuestionSource
+
+internal val Question.advancedNotebookTopic: String?
+    get() = topic.takeIf { sourceType == QuestionSource.AVANCADO || sourceType == QuestionSource.COMPLEMENTO }
+
 internal enum class Discipline(val label: String) {
     PORTUGUES("Português"),
     PREVIDENCIARIO("Previdenciário"),

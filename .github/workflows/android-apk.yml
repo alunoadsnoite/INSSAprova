@@ -19,10 +19,10 @@ jobs:
         with:
           packages: 'platforms;android-35 build-tools;35.0.0'
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-      - name: Build debug APK
-        run: gradle --no-daemon :app:assembleDebug
+      - name: Audit the question bank
+        run: python3 tools/audit_questions.py
+      - name: Validate Android builds
+        run: ./gradlew --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:

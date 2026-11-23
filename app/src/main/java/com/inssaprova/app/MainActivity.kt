@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.inssaprova.app.data.QuestionSource
 import com.inssaprova.app.ui.StudyViewModel
 import com.inssaprova.app.ui.reviewSchedule
 import java.text.Collator
@@ -50,6 +51,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val status by vm.status.collectAsState()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var browsingDiscipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
+    var searching by rememberSaveable { mutableStateOf(false) }
     var reviewingErrors by rememberSaveable { mutableStateOf(false) }
     var confirmRandomReplacement by rememberSaveable { mutableStateOf<String?>(null) }
     var setup by remember { mutableStateOf<SessionSource?>(null) }
@@ -60,13 +62,13 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val currentDiscipline = browsingDiscipline
     val disciplineQuestions = currentDiscipline?.let { byDiscipline[it] }.orEmpty()
     val advancedTopics = remember(disciplineQuestions) {
-        disciplineQuestions.filter { advancedTopic(it.source) != null }
-            .groupBy { advancedTopic(it.source).orEmpty() }
+        disciplineQuestions.filter { it.advancedNotebookTopic != null }
+            .groupBy { it.advancedNotebookTopic.orEmpty() }
             .toSortedMap(Collator.getInstance(Locale.forLanguageTag("pt-BR")))
     }
     val previousPrevidenciarioTopics = remember(currentDiscipline, disciplineQuestions) {
         if (currentDiscipline == Discipline.PREVIDENCIARIO) {
-            disciplineQuestions.filter { advancedTopic(it.source) == null }
+            disciplineQuestions.filter { it.advancedNotebookTopic == null }
                 .groupBy { previdenciarioTopic(it.subject) ?: generalTopic }
         } else emptyMap()
     }
@@ -74,10 +76,10 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
         questions.filter { it.source.startsWith("Banco autoral INSS Aprova · Nível difícil · ") }
     }
     val recentCebraspeQuestions = remember(questions) {
-        questions.filter { it.source.startsWith("CESPE/Cebraspe · INSS · Curso de Formação,") }
+        questions.filter { it.sourceType == QuestionSource.CEBRASPE && it.source.contains("INSS · Curso de Formação,") }
     }
     val examQuestions = remember(questions) {
-        questions.filter { it.optionsJson == """["Certo","Errado"]""" }
+        questions.filter { it.options == listOf("Certo", "Errado") }
     }
 
     val activeSession = session
@@ -96,10 +98,11 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
             }
         }
     }
-    BackHandler(tab == 0 && (setup != null || browsingDiscipline != null || reviewingErrors)) {
+    BackHandler(tab == 0 && (setup != null || browsingDiscipline != null || reviewingErrors || searching)) {
         when {
             setup != null -> setup = null
             reviewingErrors -> reviewingErrors = false
+            searching -> searching = false
             else -> browsingDiscipline = null
         }
     }
@@ -123,7 +126,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                 }
             },
         ) { pad ->
-            val scroll = key(tab, browsingDiscipline, reviewingErrors, setup?.title, activeSession?.runId, activeSession?.position) {
+            val scroll = key(tab, browsingDiscipline, reviewingErrors, searching, setup?.title, activeSession?.runId, activeSession?.position) {
                 rememberScrollState()
             }
             Column(Modifier.fillMaxSize().padding(pad).verticalScroll(scroll).padding(16.dp)) {
@@ -137,6 +140,9 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 vm.start(source.title, pool, size, minutes, correct, wrong, replace, source.ordered)
                                 setup = null
                                 tab = 1
+                            }
+                            searching -> QuestionSearch(questions, { searching = false }) {
+                                setup = SessionSource("Busca de questões", listOf(it))
                             }
                             reviewingErrors -> ErrorNotebook(questions, attempts, { reviewingErrors = false }) { setup = it }
                             currentDiscipline != null -> {
@@ -217,6 +223,9 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         .toList()
                                     setup = SessionSource("Revisão espaçada", pool, ordered = true)
                                 }) { Text("Revisar hoje · $due") }
+                                OutlinedButton(enabled = questions.isNotEmpty(), onClick = { searching = true }) {
+                                    Text("Buscar questões")
+                                }
                                 OutlinedButton(onClick = { reviewingErrors = true }) { Text("Caderno de erros") }
                                 if (recentCebraspeQuestions.isNotEmpty()) {
                                     OutlinedButton(onClick = {
@@ -252,6 +261,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         ) {
                             browsingDiscipline = null
                             reviewingErrors = false
+                            searching = false
                             tab = 0
                         }
                     }

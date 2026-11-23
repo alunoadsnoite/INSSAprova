@@ -17,8 +17,9 @@ import com.inssaprova.app.data.Question
 import com.inssaprova.app.data.StudySession
 import com.inssaprova.app.ui.DAY_MILLIS
 import com.inssaprova.app.ui.StudyViewModel
+import java.text.Normalizer
 import java.util.Locale
-import org.json.JSONArray
+
 
 internal data class SessionSource(
     val title: String,
@@ -32,7 +33,7 @@ internal data class SessionSource(
 internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -> Unit,
     onStart: (List<Question>, Int, Int?, Int, Int, Boolean) -> Unit,
 ) {
-    val advancedNotebook = source.pool.isNotEmpty() && source.pool.all { advancedTopic(it.source) == source.title }
+    val advancedNotebook = source.pool.isNotEmpty() && source.pool.all { it.advancedNotebookTopic == source.title }
     var advancedOnly by rememberSaveable { mutableStateOf(false) }
     var count by rememberSaveable { mutableIntStateOf(if (advancedNotebook) 30 else 20) }
     val pool = remember(source, advancedOnly) {
@@ -52,13 +53,15 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
     }
     Text("${pool.size} questões disponíveis")
     Spacer(Modifier.height(12.dp))
-    Text("Questões por sessão")
-    val sizes = when {
-        !advancedNotebook -> listOf(10, 20, 40)
-        pool.size <= 30 -> listOf(10, 20, 30)
-        else -> listOf(10, 20, 30, 40)
+    if (pool.size > 1) {
+        Text("Questões por sessão")
+        val sizes = when {
+            !advancedNotebook -> listOf(10, 20, 40)
+            pool.size <= 30 -> listOf(10, 20, 30)
+            else -> listOf(10, 20, 30, 40)
+        }
+        NumberOptions(sizes, if (count in sizes) count else amount, { it.toString() }) { count = it }
     }
-    NumberOptions(sizes, if (count in sizes) count else amount, { it.toString() }) { count = it }
     if (source.exam) {
         Text("Tempo de prova")
         NumberOptions(listOf(15, 30, 60), minutes, { "$it min" }) { minutes = it }
@@ -68,12 +71,13 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
         NumberOptions(listOf(-2, -1, 0), penalty, { it.toString() }) { penalty = it }
         Text("Itens em branco valem 0. O gabarito aparece ao entregar ou quando o tempo acabar.")
     } else {
-        Text("As questões são embaralhadas. Você pode retomar a sessão depois.")
+        Text(if (source.ordered) "As questões seguem a ordem de prioridade da revisão."
+            else "As questões são embaralhadas. Você pode retomar a sessão depois.")
     }
     Spacer(Modifier.height(12.dp))
     Button(enabled = amount > 0, onClick = {
         if (active) confirm = true else onStart(pool, amount, minutes.takeIf { source.exam }, points, penalty, false)
-    }) { Text("Iniciar com $amount questões") }
+    }) { Text(if (amount == 1) "Resolver questão" else "Iniciar com $amount questões") }
     if (confirm) {
         AlertDialog(
             onDismissRequest = { confirm = false },
@@ -97,6 +101,45 @@ private fun NumberOptions(options: List<Int>, selected: Int, label: (Int) -> Str
             FilterChip(selected = selected == value, onClick = { choose(value) }, label = { Text(label(value)) })
         }
     }
+}
+
+private val combiningMarks = Regex("\\p{M}+")
+
+private fun String.searchable(): String =
+    Normalizer.normalize(this, Normalizer.Form.NFD).replace(combiningMarks, "").lowercase(Locale.ROOT)
+
+@Composable
+internal fun QuestionSearch(
+    questions: List<Question>, onBack: () -> Unit, onQuestion: (Question) -> Unit,
+) {
+    var query by rememberSaveable { mutableStateOf("") }
+    val index = remember(questions) {
+        questions.map { question ->
+            question to listOf(question.prompt, question.topic.orEmpty(), question.subject,
+                disciplineFor(question.subject).label, question.source).joinToString(" ").searchable()
+        }
+    }
+    val terms = remember(query) { query.searchable().split(Regex("\\s+")).filter { it.isNotBlank() } }
+    val results = remember(index, terms) {
+        if (terms.isEmpty()) emptyList() else index.filter { (_, text) -> terms.all { it in text } }
+    }
+    TextButton(onClick = onBack) { Text("Voltar") }
+    Text("Buscar questões", style = MaterialTheme.typography.headlineSmall)
+    OutlinedTextField(
+        value = query, onValueChange = { query = it }, singleLine = true,
+        label = { Text("Palavra-chave, matéria, subtema ou fonte") },
+        modifier = Modifier.fillMaxWidth(),
+    )
+    if (terms.isNotEmpty()) Text("${results.size} questões encontradas")
+    results.take(30).forEach { (question, _) ->
+        TextButton(onClick = { onQuestion(question) }) {
+            Column(Modifier.fillMaxWidth()) {
+                Text(question.topic ?: disciplineFor(question.subject).label, style = MaterialTheme.typography.labelMedium)
+                Text(question.prompt, maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            }
+        }
+    }
+    if (results.size > 30) Text("Exibindo 30 questões. Refine a busca para encontrar outras.")
 }
 
 @Composable
@@ -177,9 +220,7 @@ internal fun SessionContent(
         Text("Carregando a sessão…")
         return
     }
-    val options = remember(question.id) {
-        JSONArray(question.optionsJson).let { json -> List(json.length()) { json.getString(it) } }
-    }
+    val options = question.options
     val labels = if (options == listOf("Certo", "Errado")) options else options.mapIndexed { i, option -> "${'A' + i}. $option" }
     val answer = answers[position]
     val canAnswer = !session.finished && (session.isExam || answer == null) && remainingMillis != 0L
@@ -203,7 +244,7 @@ internal fun SessionContent(
         val discipline = disciplineFor(question.subject).label
         val heading = if (session.isRandomQuestion) discipline else "Questão ${position + 1} de ${ids.size} · $discipline"
         Text(heading, style = MaterialTheme.typography.titleMedium)
-        questionTopic(question.subject, question.source)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        question.topic?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
         Spacer(Modifier.height(12.dp))
         Text(question.prompt)
         Spacer(Modifier.height(8.dp))
@@ -293,7 +334,7 @@ internal fun Performance(questions: List<Question>, attempts: List<Attempt>) {
     }
     val topics = remember(expandedDiscipline, questionsByDiscipline, attemptsByQuestion) {
         questionsByDiscipline[expandedDiscipline].orEmpty()
-            .groupBy { questionTopic(it.subject, it.source) ?: generalTopic }
+            .groupBy { it.topic ?: generalTopic }
             .toSortedMap(java.text.Collator.getInstance(Locale.forLanguageTag("pt-BR")))
             .map { (name, pool) ->
                 PerformanceSummary(name, pool.flatMap { attemptsByQuestion[it.id].orEmpty() }, pool.size)
@@ -307,6 +348,26 @@ internal fun Performance(questions: List<Question>, attempts: List<Attempt>) {
     Spacer(Modifier.height(12.dp))
     PerformanceCard(overall)
     Spacer(Modifier.height(16.dp))
+    val mostMissed = remember(questions, attempts) {
+        val bank = questions.associateBy { it.id }
+        attempts.asSequence().filter { !it.correct }.groupingBy { it.questionId }.eachCount()
+            .entries.sortedWith(compareByDescending<Map.Entry<Int, Int>> { it.value }.thenBy { it.key })
+            .mapNotNull { (id, errors) -> bank[id]?.let { it to errors } }.take(5)
+    }
+    if (mostMissed.isNotEmpty()) {
+        var showMostMissed by rememberSaveable { mutableStateOf(false) }
+        TextButton(onClick = { showMostMissed = !showMostMissed }) {
+            Text(if (showMostMissed) "Ocultar questões mais erradas" else "Ver questões mais erradas")
+        }
+        if (showMostMissed) {
+            mostMissed.forEach { (question, errors) ->
+                Text("$errors ${if (errors == 1) "erro" else "erros"} · ${question.topic ?: disciplineFor(question.subject).label}",
+                    style = MaterialTheme.typography.labelMedium)
+                Text(question.prompt)
+                Spacer(Modifier.height(8.dp))
+            }
+        }
+    }
     Text("Por matéria", style = MaterialTheme.typography.titleLarge)
     history.forEach { (discipline, summary) ->
         Spacer(Modifier.height(8.dp))

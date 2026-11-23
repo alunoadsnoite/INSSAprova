@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -24,6 +25,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -56,7 +61,23 @@ internal fun AppSettings(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Uni
         preferences.getString("pix_key", "").orEmpty().ifBlank { defaultPix }
     }
 
+    var showHelp by rememberSaveable { mutableStateOf(false) }
     Text("Configurações", style = MaterialTheme.typography.headlineSmall)
+    TextButton(onClick = { showHelp = true }) { Text("Como estudar com o app") }
+    if (showHelp) {
+        AlertDialog(
+            onDismissRequest = { showHelp = false },
+            title = { Text("Como estudar com o app") },
+            text = {
+                Column {
+                    Text("Revisar hoje reúne as questões cujo intervalo de estudo já terminou. O intervalo aumenta quando você acerta e volta para um dia quando erra.")
+                    Spacer(Modifier.height(8.dp))
+                    Text("O Caderno de erros reúne questões que você errou e permite filtrar por matéria, erros pendentes ou pelos últimos sete dias.")
+                }
+            },
+            confirmButton = { TextButton(onClick = { showHelp = false }) { Text("Fechar") } },
+        )
+    }
     Spacer(Modifier.height(20.dp))
     Text("Aparência", style = MaterialTheme.typography.titleMedium)
     Column(Modifier.selectableGroup()) {

@@ -11,19 +11,34 @@ import com.inssaprova.app.data.StudySession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 internal const val DAY_MILLIS = 86_400_000L
 
+private data class ReviewState(
+    val repetitions: Int = 0,
+    val interval: Int = 1,
+    val ease: Double = 2.5,
+    val due: Long = 0,
+)
+
 internal fun reviewSchedule(attempts: List<Attempt>): Map<Int, Long> {
-    val intervals = mutableMapOf<Int, Int>()
-    val dueDates = mutableMapOf<Int, Long>()
+    val states = mutableMapOf<Int, ReviewState>()
     for (attempt in attempts.asReversed()) {
-        val previous = intervals[attempt.questionId] ?: 1
-        val days = if (attempt.correct) (previous * 2).coerceAtMost(365) else 1
-        intervals[attempt.questionId] = days
-        dueDates[attempt.questionId] = attempt.createdAt + days * DAY_MILLIS
+        val previous = states[attempt.questionId] ?: ReviewState()
+        // With binary feedback, map correct to SM-2 grade 5 and wrong to grade 2.
+        val grade = if (attempt.correct) 5 else 2
+        val gap = 5 - grade
+        val ease = (previous.ease + 0.1 - gap * (0.08 + gap * 0.02)).coerceAtLeast(1.3)
+        val repetitions = if (attempt.correct) previous.repetitions + 1 else 0
+        val days = when (repetitions) {
+            0, 1 -> 1
+            2 -> 6
+            else -> (previous.interval * previous.ease).roundToInt().coerceAtMost(365)
+        }
+        states[attempt.questionId] = ReviewState(repetitions, days, ease, attempt.createdAt + days * DAY_MILLIS)
     }
-    return dueDates
+    return states.mapValues { it.value.due }
 }
 
 class StudyViewModel(app: Application) : AndroidViewModel(app) {
