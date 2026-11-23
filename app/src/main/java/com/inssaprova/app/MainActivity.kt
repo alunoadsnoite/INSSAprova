@@ -148,8 +148,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     TextButton(onClick = {
                                         setup = SessionSource(title, pool, previousQuestions = previous)
                                     }) {
-                                        val label = if (previous.isEmpty()) title
-                                            else "$title · ${pool.size + previous.size} questões"
+                                        val label = "$title · ${pool.size + previous.size} questões"
                                         Text(label)
                                     }
                                 }
@@ -223,6 +222,11 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         .toList()
                                     setup = SessionSource("Revisão espaçada", pool, ordered = true)
                                 }) { Text("Revisar hoje · $due") }
+                                if (catalog.updatedQuestions.isNotEmpty()) {
+                                    OutlinedButton(onClick = {
+                                        setup = SessionSource("Atualizações previdenciárias", catalog.updatedQuestions)
+                                    }) { Text("Atualizações previdenciárias · ${catalog.updatedQuestions.size}") }
+                                }
                                 OutlinedButton(enabled = questions.isNotEmpty(), onClick = { searching = true }) {
                                     Text("Buscar questões")
                                 }

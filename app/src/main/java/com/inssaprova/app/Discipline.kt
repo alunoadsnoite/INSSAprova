@@ -39,6 +39,15 @@ internal fun previdenciarioTopic(subject: String): String? = when (subject) {
     else -> subject
 }
 
+internal const val TRAINING_PREFIX = "Treino autoral INSS Aprova · "
+
+internal fun trainingLevel(source: String): String? =
+    source.takeIf { it.startsWith(TRAINING_PREFIX) }?.removePrefix(TRAINING_PREFIX)
+        ?.substringBefore(" · ")?.takeIf { it == "Fácil" || it == "Médio" }
+
+private fun trainingTopic(source: String): String? =
+    trainingLevel(source)?.let { source.removePrefix("$TRAINING_PREFIX$it · ").takeIf { topic -> topic != source } }
+
 private const val advancedPrefix = "Caderno avançado INSS Aprova · "
 private const val supplementPrefix = "Complemento autoral INSS Aprova · "
 
@@ -49,5 +58,5 @@ internal fun advancedTopic(source: String): String? = when {
 }
 
 internal fun questionTopic(subject: String, source: String): String? =
-    advancedTopic(source) ?: previdenciarioTopic(subject)
+    trainingTopic(source) ?: advancedTopic(source) ?: previdenciarioTopic(subject)
         .takeIf { disciplineFor(subject) == Discipline.PREVIDENCIARIO }

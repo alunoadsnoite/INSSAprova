@@ -31,4 +31,28 @@ class AdvancedTopicTest {
         assertEquals(50, groups[Discipline.CONSTITUCIONAL to "Art. 5º — Direitos e garantias fundamentais"])
         assertEquals(50, groups[Discipline.PORTUGUES to "Crase e Regência"])
     }
+    @Test
+    fun newQuestionsCoverEveryExistingTopicAndOnlyPrevidenciarioAtMediumLevel() {
+        val asset = JSONArray(File("src/main/assets/questions.json").readText())
+        val rows = List(asset.length()) { asset.getJSONObject(it) }
+        assertEquals(11_000, rows.size)
+        assertEquals(rows.size, rows.map { it.getInt("id") }.toSet().size)
+        val originalTopics = rows.mapNotNull { row ->
+            advancedTopic(row.optString("source"))?.let { row.getString("subject") to it }
+        }.toSet()
+        val newItems = rows.filter { trainingLevel(it.optString("source")) != null }
+        assertEquals(1_000, newItems.size)
+        val levels = newItems.groupBy { trainingLevel(it.getString("source")) }
+        val easy = levels.getValue("Fácil").groupingBy { row ->
+            val subject = row.getString("subject")
+            subject to questionTopic(subject, row.getString("source"))
+        }.eachCount()
+        assertEquals(originalTopics, easy.keys)
+        assertEquals(setOf(10), easy.values.toSet())
+        val medium = levels.getValue("Médio")
+        assertEquals(350, medium.size)
+        assertTrue(medium.all { disciplineFor(it.getString("subject")) == Discipline.PREVIDENCIARIO })
+        assertEquals(7, medium.groupBy { it.getString("source") }.size)
+        assertTrue(newItems.all { it.getJSONArray("options").toString() == """["Certo","Errado"]""" })
+    }
 }

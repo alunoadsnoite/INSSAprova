@@ -24,7 +24,7 @@ class NavigationTest {
     @Test
     fun searchesWithoutAccentsAndOpensOneQuestion() {
         compose.waitUntil(45_000) {
-            compose.onAllNodesWithText("10.000 questões offline").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithText("11.000 questões offline").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText("Buscar questões").performScrollTo().performClick()
         compose.onNodeWithText("Palavra-chave, matéria, subtema ou fonte")

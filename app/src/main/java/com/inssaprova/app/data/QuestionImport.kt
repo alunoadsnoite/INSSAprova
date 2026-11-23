@@ -2,6 +2,7 @@ package com.inssaprova.app.data
 
 import android.util.JsonReader
 import com.inssaprova.app.questionTopic
+import com.inssaprova.app.TRAINING_PREFIX
 
 internal fun JsonReader.readQuestion(): Question {
     var id: Int? = null
@@ -37,7 +38,7 @@ internal fun JsonReader.readQuestion(): Question {
         source.startsWith("Caderno avançado INSS Aprova · ") -> QuestionSource.AVANCADO
         source.startsWith("Complemento autoral INSS Aprova · ") -> QuestionSource.COMPLEMENTO
         source.startsWith("CESPE/Cebraspe · ") -> QuestionSource.CEBRASPE
-        source == "Autoral" || source.startsWith("Banco autoral INSS Aprova · ") -> QuestionSource.AUTORAL
+        source == "Autoral" || source.startsWith("Banco autoral INSS Aprova · ") || source.startsWith(TRAINING_PREFIX) -> QuestionSource.AUTORAL
         else -> QuestionSource.IMPORTADO
     }
     return Question(requireNotNull(id), subjectName, requireNotNull(prompt), choices, correct,

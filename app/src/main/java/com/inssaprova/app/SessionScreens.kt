@@ -49,11 +49,18 @@ internal data class SessionSource(
 internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -> Unit,
     onStart: (List<Question>, Int, Int?, Int, Int, Boolean) -> Unit,
 ) {
-    val advancedNotebook = source.pool.isNotEmpty() && source.pool.all { it.advancedNotebookTopic == source.title }
+    val advancedPool = remember(source) { source.pool.filter { it.advancedNotebookTopic == source.title } }
+    val advancedNotebook = advancedPool.isNotEmpty()
+    val levelPools = remember(source) { source.pool.groupBy { trainingLevel(it.source) } }
+    var level by rememberSaveable { mutableStateOf<String?>(null) }
     var advancedOnly by rememberSaveable { mutableStateOf(false) }
     var count by rememberSaveable { mutableIntStateOf(if (advancedNotebook) 30 else 20) }
-    val pool = remember(source, advancedOnly) {
-        if (advancedOnly) source.pool else source.pool + source.previousQuestions
+    val pool = remember(source, advancedOnly, level) {
+        when {
+            advancedOnly -> advancedPool
+            level != null -> levelPools[level].orEmpty()
+            else -> source.pool + source.previousQuestions
+        }
     }
     var minutes by rememberSaveable { mutableIntStateOf(30) }
     var points by rememberSaveable { mutableIntStateOf(1) }
@@ -64,9 +71,20 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
 
     TextButton(onClick = onCancel) { Text("Voltar") }
     Text(source.title, style = MaterialTheme.typography.headlineSmall)
-    if (source.previousQuestions.isNotEmpty()) {
-        FilterChip(selected = advancedOnly, onClick = { advancedOnly = !advancedOnly },
+    if (advancedNotebook && (source.previousQuestions.isNotEmpty() || levelPools.keys.any { it != null })) {
+        FilterChip(selected = advancedOnly, onClick = { level = null; advancedOnly = !advancedOnly },
             label = { Text("Só Caderno avançado") })
+    }
+    if (!source.exam) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("Fácil", "Médio").filter { it in levelPools }.forEach { option ->
+                FilterChip(
+                    selected = level == option,
+                    onClick = { advancedOnly = false; level = if (level == option) null else option },
+                    label = { Text("$option · ${levelPools[option].orEmpty().size}") },
+                )
+            }
+        }
     }
     Text("${pool.size} questões disponíveis")
     Spacer(Modifier.height(12.dp))
@@ -354,6 +372,9 @@ internal fun SessionContent(
         val heading = if (session.isRandomQuestion) discipline else "Questão ${position + 1} de ${ids.size} · $discipline"
         Text(heading, style = MaterialTheme.typography.titleMedium)
         question.topic?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        if (!session.isExam || session.finished) {
+            trainingLevel(question.source)?.let { Text("Nível $it", style = MaterialTheme.typography.labelMedium) }
+        }
         Spacer(Modifier.height(12.dp))
         Text(question.prompt)
         Spacer(Modifier.height(8.dp))

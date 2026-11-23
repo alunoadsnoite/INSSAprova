@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+- Banco de 11.000 questões, com 650 novas fáceis em 65 subtemas e 350 de nível médio em sete subtemas de Previdenciário.
+- Filtros de dificuldade e acesso às atualizações previdenciárias.
 - Simulado de 120 itens no formato histórico do INSS, mapa de itens e resultado por bloco.
 - Próximo treino recomendado por subtema e indicadores de primeira tentativa e revisão.
 - Fonte e canal de reporte no gabarito, com conferência inicial de itens previdenciários.
