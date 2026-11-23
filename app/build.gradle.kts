@@ -13,8 +13,8 @@ android {
         applicationId = "com.inssaprova.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 19
-        versionName = "0.2.8"
+        versionCode = 20
+        versionName = "0.2.9"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -37,6 +37,8 @@ android {
     kotlinOptions { jvmTarget = "17" }
 }
 
+ksp { arg("room.schemaLocation", layout.projectDirectory.dir("schemas").asFile.absolutePath) }
+
 dependencies {
     implementation(platform(libs.compose.bom))
     androidTestImplementation(platform(libs.compose.bom))
@@ -47,6 +49,7 @@ dependencies {
     debugImplementation(libs.compose.tooling)
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.lifecycle.runtime)
+    implementation(libs.datastore.preferences)
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)

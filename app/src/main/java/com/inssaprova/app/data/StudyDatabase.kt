@@ -59,7 +59,7 @@ interface StudyDao {
 }
 
 @TypeConverters(QuestionOptionsConverter::class)
-@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 3, exportSchema = false)
+@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 3, exportSchema = true)
 abstract class StudyDatabase : RoomDatabase() {
     abstract fun dao(): StudyDao
 

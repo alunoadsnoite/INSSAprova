@@ -4,4 +4,5 @@
     <include domain="database" path="study.db-wal" requireFlags="deviceToDeviceTransfer" />
     <include domain="database" path="study.db-shm" requireFlags="deviceToDeviceTransfer" />
     <include domain="sharedpref" path="app_settings.xml" requireFlags="deviceToDeviceTransfer" />
+    <include domain="file" path="datastore/theme_settings.preferences_pb" requireFlags="deviceToDeviceTransfer" />
 </full-backup-content>

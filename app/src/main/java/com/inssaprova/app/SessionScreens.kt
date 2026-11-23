@@ -2,6 +2,8 @@ package com.inssaprova.app
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -17,6 +19,8 @@ import com.inssaprova.app.data.Question
 import com.inssaprova.app.data.StudySession
 import com.inssaprova.app.ui.DAY_MILLIS
 import com.inssaprova.app.ui.StudyViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.text.Normalizer
 import java.util.Locale
 
@@ -103,6 +107,15 @@ private fun NumberOptions(options: List<Int>, selected: Int, label: (Int) -> Str
     }
 }
 
+@Composable
+private fun <T> calculateInBackground(initial: T, vararg inputs: Any?, calculate: () -> T): State<T> {
+    val result = remember(*inputs) { mutableStateOf(initial) }
+    LaunchedEffect(*inputs) {
+        result.value = withContext(Dispatchers.Default) { calculate() }
+    }
+    return result
+}
+
 private val combiningMarks = Regex("\\p{M}+")
 
 private fun String.searchable(): String =
@@ -113,15 +126,24 @@ internal fun QuestionSearch(
     questions: List<Question>, onBack: () -> Unit, onQuestion: (Question) -> Unit,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
-    val index = remember(questions) {
+    var includeExplanations by rememberSaveable { mutableStateOf(false) }
+    val index by calculateInBackground(emptyList<Pair<Question, String>>(), questions) {
         questions.map { question ->
             question to listOf(question.prompt, question.topic.orEmpty(), question.subject,
                 disciplineFor(question.subject).label, question.source).joinToString(" ").searchable()
         }
     }
     val terms = remember(query) { query.searchable().split(Regex("\\s+")).filter { it.isNotBlank() } }
-    val results = remember(index, terms) {
-        if (terms.isEmpty()) emptyList() else index.filter { (_, text) -> terms.all { it in text } }
+    val searchExplanations = includeExplanations
+    val searchIndex = index
+    val results by calculateInBackground(emptyList<Question>(), searchIndex, terms, searchExplanations) {
+        if (terms.isEmpty()) emptyList() else searchIndex.mapNotNull { (question, text) ->
+            val matches = terms.all { it in text } ||
+                (searchExplanations && question.explanation.searchable().let { explanation ->
+                    terms.all { it in text || it in explanation }
+                })
+            question.takeIf { matches }
+        }
     }
     TextButton(onClick = onBack) { Text("Voltar") }
     Text("Buscar questões", style = MaterialTheme.typography.headlineSmall)
@@ -130,8 +152,13 @@ internal fun QuestionSearch(
         label = { Text("Palavra-chave, matéria, subtema ou fonte") },
         modifier = Modifier.fillMaxWidth(),
     )
+    FilterChip(
+        selected = includeExplanations,
+        onClick = { includeExplanations = !includeExplanations },
+        label = { Text("Buscar normas também nas explicações") },
+    )
     if (terms.isNotEmpty()) Text("${results.size} questões encontradas")
-    results.take(30).forEach { (question, _) ->
+    results.take(30).forEach { question ->
         TextButton(onClick = { onQuestion(question) }) {
             Column(Modifier.fillMaxWidth()) {
                 Text(question.topic ?: disciplineFor(question.subject).label, style = MaterialTheme.typography.labelMedium)
@@ -149,18 +176,25 @@ internal fun ErrorNotebook(
     var discipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
     var unresolvedOnly by rememberSaveable { mutableStateOf(true) }
     var recentOnly by rememberSaveable { mutableStateOf(false) }
-    val cutoff = System.currentTimeMillis() - 7 * DAY_MILLIS
     var expanded by remember { mutableStateOf(false) }
-    val latest = remember(attempts) { attempts.distinctBy { it.questionId }.associateBy { it.questionId } }
-    val errors = attempts.asSequence()
-        .filter { !it.correct && (!recentOnly || it.createdAt >= cutoff) }
-        .distinctBy { it.questionId }
-        .associateBy { it.questionId }
-    val matches = questions.filter {
-        it.id in errors && (!unresolvedOnly || latest[it.id]?.correct == false) &&
-            (discipline == null || disciplineFor(it.subject) == discipline)
+    var visibleLimit by rememberSaveable(discipline, unresolvedOnly, recentOnly) { mutableIntStateOf(20) }
+    var selected by rememberSaveable(discipline, unresolvedOnly, recentOnly) { mutableStateOf(intArrayOf()) }
+    val currentDiscipline = discipline
+    val pending = unresolvedOnly
+    val recent = recentOnly
+    val filtered by calculateInBackground(emptyList<Question>(), questions, attempts, currentDiscipline, pending, recent) {
+        val cutoff = System.currentTimeMillis() - 7 * DAY_MILLIS
+        val latest = attempts.distinctBy { it.questionId }.associateBy { it.questionId }
+        val errors = attempts.asSequence()
+            .filter { !it.correct && (!recent || it.createdAt >= cutoff) }
+            .distinctBy { it.questionId }
+            .associateBy { it.questionId }
+        val matches = questions.filter {
+            it.id in errors && (!pending || latest[it.id]?.correct == false) &&
+                (currentDiscipline == null || disciplineFor(it.subject) == currentDiscipline)
+        }
+        if (recent) matches.sortedByDescending { errors[it.id]?.createdAt } else matches
     }
-    val filtered = if (recentOnly) matches.sortedByDescending { errors[it.id]?.createdAt } else matches
 
     TextButton(onClick = onBack) { Text("Voltar") }
     Text("Caderno de erros", style = MaterialTheme.typography.headlineSmall)
@@ -180,8 +214,33 @@ internal fun ErrorNotebook(
     FilterChip(selected = recentOnly, onClick = { recentOnly = !recentOnly },
         label = { Text("Erros dos últimos 7 dias") })
     Text(if (filtered.isEmpty()) "Nenhuma questão errada neste filtro." else "${filtered.size} questões para revisar.")
-    Button(enabled = filtered.isNotEmpty(), onClick = { onPractice(SessionSource("Revisão de erros", filtered, ordered = recentOnly)) }) {
-        Text("Refazer questões")
+    val pool = if (selected.isEmpty()) filtered else filtered.filter { it.id in selected }
+    Button(enabled = pool.isNotEmpty(), onClick = {
+        onPractice(SessionSource("Revisão de erros", pool, ordered = recentOnly))
+    }) {
+        Text(if (selected.isEmpty()) "Refazer questões" else "Refazer selecionadas · ${pool.size}")
+    }
+    if (selected.isNotEmpty()) {
+        TextButton(onClick = { selected = intArrayOf() }) { Text("Limpar seleção") }
+    }
+    filtered.take(visibleLimit).forEach { question ->
+        val checked = question.id in selected
+        Row(
+            modifier = Modifier.fillMaxWidth().toggleable(
+                value = checked,
+                role = Role.Checkbox,
+                onValueChange = { selected = if (checked) selected.filterNot { it == question.id }.toIntArray()
+                    else selected + question.id },
+            ).padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Checkbox(checked = checked, onCheckedChange = null)
+            Spacer(Modifier.width(8.dp))
+            Text(question.prompt, maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+        }
+    }
+    if (filtered.size > visibleLimit) {
+        TextButton(onClick = { visibleLimit += 20 }) { Text("Mostrar mais questões") }
     }
 }
 
@@ -324,36 +383,20 @@ internal fun SessionContent(
 @Composable
 internal fun Performance(questions: List<Question>, attempts: List<Attempt>) {
     var expandedDiscipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
-    val questionsByDiscipline = remember(questions) { questions.groupBy { disciplineFor(it.subject) } }
-    val attemptsByQuestion = remember(attempts) { attempts.groupBy { it.questionId } }
-    val history = remember(questionsByDiscipline, attemptsByQuestion) {
-        Discipline.entries.associateWith { discipline ->
-            val pool = questionsByDiscipline[discipline].orEmpty()
-            PerformanceSummary(discipline.label, pool.flatMap { attemptsByQuestion[it.id].orEmpty() }, pool.size)
-        }
+    val results by calculateInBackground<PerformanceResults?>(null, questions, attempts) {
+        PerformanceResults(questions, attempts)
     }
-    val topics = remember(expandedDiscipline, questionsByDiscipline, attemptsByQuestion) {
-        questionsByDiscipline[expandedDiscipline].orEmpty()
-            .groupBy { it.topic ?: generalTopic }
-            .toSortedMap(java.text.Collator.getInstance(Locale.forLanguageTag("pt-BR")))
-            .map { (name, pool) ->
-                PerformanceSummary(name, pool.flatMap { attemptsByQuestion[it.id].orEmpty() }, pool.size)
-            }
-    }
-    val overall = remember(attempts, questions.size) {
-        PerformanceSummary("Todas as matérias", attempts, questions.size)
-    }
+    val data = results
     Text("Seu desempenho", style = MaterialTheme.typography.headlineSmall)
-    Text("${attempts.size} respostas registradas")
-    Spacer(Modifier.height(12.dp))
-    PerformanceCard(overall)
-    Spacer(Modifier.height(16.dp))
-    val mostMissed = remember(questions, attempts) {
-        val bank = questions.associateBy { it.id }
-        attempts.asSequence().filter { !it.correct }.groupingBy { it.questionId }.eachCount()
-            .entries.sortedWith(compareByDescending<Map.Entry<Int, Int>> { it.value }.thenBy { it.key })
-            .mapNotNull { (id, errors) -> bank[id]?.let { it to errors } }.take(5)
+    if (data == null) {
+        Text("Carregando desempenho…")
+        return
     }
+    Text("${data.attemptCount} respostas registradas")
+    Spacer(Modifier.height(12.dp))
+    PerformanceCard(data.overall)
+    Spacer(Modifier.height(16.dp))
+    val mostMissed = data.mostMissed
     if (mostMissed.isNotEmpty()) {
         var showMostMissed by rememberSaveable { mutableStateOf(false) }
         TextButton(onClick = { showMostMissed = !showMostMissed }) {
@@ -369,11 +412,11 @@ internal fun Performance(questions: List<Question>, attempts: List<Attempt>) {
         }
     }
     Text("Por matéria", style = MaterialTheme.typography.titleLarge)
-    history.forEach { (discipline, summary) ->
+    data.disciplines.forEach { (discipline, summary) ->
         Spacer(Modifier.height(8.dp))
         PerformanceCard(summary)
         val expanded = expandedDiscipline == discipline
-        if (questionsByDiscipline[discipline].orEmpty().isNotEmpty()) {
+        if (summary.totalQuestions > 0) {
             TextButton(onClick = { expandedDiscipline = if (expanded) null else discipline }) {
                 Text(if (expanded) "Ocultar subtemas de ${discipline.label}" else "Ver subtemas de ${discipline.label}")
             }
@@ -383,10 +426,31 @@ internal fun Performance(questions: List<Question>, attempts: List<Attempt>) {
                 modifier = Modifier.padding(start = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                topics.forEach { PerformanceCard(it) }
+                data.topics[discipline].orEmpty().forEach { PerformanceCard(it) }
             }
         }
     }
+}
+
+private class PerformanceResults(questions: List<Question>, attempts: List<Attempt>) {
+    private val bank = questions.associateBy { it.id }
+    private val byDiscipline = questions.groupBy { disciplineFor(it.subject) }
+    private val attemptsById = attempts.groupBy { it.questionId }
+    val attemptCount = attempts.size
+    val overall = PerformanceSummary("Todas as matérias", attempts, questions.size)
+    val disciplines = Discipline.entries.associateWith { summary(it.label, byDiscipline[it].orEmpty()) }
+    val topics = byDiscipline.mapValues { (_, pool) ->
+        pool.groupBy { it.topic ?: generalTopic }
+            .toSortedMap(java.text.Collator.getInstance(Locale.forLanguageTag("pt-BR")))
+            .map { (name, scoped) -> summary(name, scoped) }
+    }
+    val mostMissed = attempts.asSequence().filter { !it.correct }.groupingBy { it.questionId }.eachCount()
+        .entries.asSequence()
+        .sortedWith(compareByDescending<Map.Entry<Int, Int>> { it.value }.thenBy { it.key })
+        .mapNotNull { (id, errors) -> bank[id]?.let { it to errors } }.take(5).toList()
+
+    private fun summary(name: String, pool: List<Question>) =
+        PerformanceSummary(name, pool.flatMap { attemptsById[it.id].orEmpty() }, pool.size)
 }
 
 private class PerformanceSummary(val name: String, attempts: List<Attempt>, val totalQuestions: Int) {

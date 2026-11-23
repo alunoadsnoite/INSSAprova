@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 0.2.9
+
+- Catálogo, agendamento e estatísticas calculados em segundo plano.
+- Tema migrado para DataStore e schema do Room versionado.
+- Seleção de questões no Caderno de erros, busca também nas explicações e aviso de término do simulado.
+
 ## 0.2.8
 
 - Importação do banco em lotes e armazenamento de opções, tipo de fonte e subtema no Room.

@@ -13,15 +13,12 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.inssaprova.app.data.QuestionSource
 import com.inssaprova.app.ui.StudyViewModel
-import com.inssaprova.app.ui.reviewSchedule
-import java.text.Collator
 import java.text.NumberFormat
 import java.util.Locale
 import kotlinx.coroutines.delay
@@ -37,18 +34,18 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun StudyApp(vm: StudyViewModel = viewModel()) {
-    val context = LocalContext.current
-    val preferences = remember(context) { context.appSettingsPreferences() }
-    var themeMode by remember { mutableStateOf(ThemeMode.fromStored(preferences.getString("theme_mode", null))) }
+    val themeMode by vm.themeMode.collectAsStateWithLifecycle()
     val darkTheme = when (themeMode) {
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
-    val questions by vm.questions.collectAsState()
-    val attempts by vm.attempts.collectAsState()
-    val session by vm.session.collectAsState()
-    val status by vm.status.collectAsState()
+    val catalog by vm.catalog.collectAsStateWithLifecycle()
+    val questions = catalog.questions
+    val schedule by vm.schedule.collectAsStateWithLifecycle()
+    val attempts by vm.attempts.collectAsStateWithLifecycle()
+    val session by vm.session.collectAsStateWithLifecycle()
+    val status by vm.status.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var browsingDiscipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
     var searching by rememberSaveable { mutableStateOf(false) }
@@ -56,32 +53,24 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     var confirmRandomReplacement by rememberSaveable { mutableStateOf<String?>(null) }
     var setup by remember { mutableStateOf<SessionSource?>(null) }
 
-    val bank = remember(questions) { questions.associateBy { it.id } }
-    val schedule = remember(attempts) { reviewSchedule(attempts) }
-    val byDiscipline = remember(questions) { questions.groupBy { disciplineFor(it.subject) } }
+    val bank = catalog.byId
+    val byDiscipline = catalog.byDiscipline
     val currentDiscipline = browsingDiscipline
-    val disciplineQuestions = currentDiscipline?.let { byDiscipline[it] }.orEmpty()
-    val advancedTopics = remember(disciplineQuestions) {
-        disciplineQuestions.filter { it.advancedNotebookTopic != null }
-            .groupBy { it.advancedNotebookTopic.orEmpty() }
-            .toSortedMap(Collator.getInstance(Locale.forLanguageTag("pt-BR")))
-    }
-    val previousPrevidenciarioTopics = remember(currentDiscipline, disciplineQuestions) {
-        if (currentDiscipline == Discipline.PREVIDENCIARIO) {
-            disciplineQuestions.filter { it.advancedNotebookTopic == null }
-                .groupBy { previdenciarioTopic(it.subject) ?: generalTopic }
-        } else emptyMap()
-    }
-    val authorQuestions = remember(questions) {
-        questions.filter { it.source.startsWith("Banco autoral INSS Aprova · Nível difícil · ") }
-    }
-    val recentCebraspeQuestions = remember(questions) {
-        questions.filter { it.sourceType == QuestionSource.CEBRASPE && it.source.contains("INSS · Curso de Formação,") }
-    }
-    val examQuestions = remember(questions) {
-        questions.filter { it.options == listOf("Certo", "Errado") }
-    }
+    val disciplineQuestions = byDiscipline[currentDiscipline].orEmpty()
+    val advancedTopics = catalog.advancedTopics[currentDiscipline].orEmpty()
+    val previousPrevidenciarioTopics = catalog.previousPrevidenciarioTopics
+    val authorQuestions = catalog.authorQuestions
+    val recentCebraspeQuestions = catalog.recentCebraspeQuestions
+    val examQuestions = catalog.examQuestions
 
+    val snackbarHost = remember { SnackbarHostState() }
+    var expiredRunId by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(session?.runId, session?.finished, expiredRunId) {
+        if (expiredRunId != null && session?.runId == expiredRunId && session?.finished == true) {
+            snackbarHost.showSnackbar("Tempo esgotado. Simulado entregue.")
+            expiredRunId = null
+        }
+    }
     val activeSession = session
     val deadline = activeSession?.deadlineMillis?.takeUnless { activeSession.finished }
     var now by remember(deadline) { mutableLongStateOf(System.currentTimeMillis()) }
@@ -91,6 +80,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
             while (true) {
                 now = System.currentTimeMillis()
                 if (now >= deadline) {
+                    expiredRunId = activeSession.runId
                     vm.expire(activeSession)
                     break
                 }
@@ -110,6 +100,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val colors = if (darkTheme) darkColorScheme(primary = Color(0xFF80DDD9)) else lightColorScheme(primary = teal)
     MaterialTheme(colorScheme = colors) {
         Scaffold(
+            snackbarHost = { SnackbarHost(snackbarHost) },
             topBar = {
                 Surface(color = if (darkTheme) MaterialTheme.colorScheme.surfaceContainer else teal) {
                     Text("INSS Aprova · Estudos independentes", color = Color.White,
@@ -266,10 +257,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         }
                     }
                     2 -> Performance(questions, attempts)
-                    3 -> AppSettings(themeMode) { next ->
-                        themeMode = next
-                        preferences.edit().putString("theme_mode", next.name).apply()
-                    }
+                    3 -> AppSettings(themeMode, vm::setTheme)
                 }
             }
         }

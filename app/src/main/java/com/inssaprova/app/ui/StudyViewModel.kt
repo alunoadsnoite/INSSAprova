@@ -3,6 +3,12 @@ package com.inssaprova.app.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.datastore.preferences.core.edit
+import com.inssaprova.app.ThemeMode
+import com.inssaprova.app.themePreferences
+import com.inssaprova.app.themeModeKey
+import kotlinx.coroutines.Dispatchers
+import java.io.IOException
 import com.inssaprova.app.data.Attempt
 import com.inssaprova.app.data.Question
 import com.inssaprova.app.data.RANDOM_QUESTION_TITLE
@@ -43,13 +49,26 @@ internal fun reviewSchedule(attempts: List<Attempt>): Map<Int, Long> {
 
 class StudyViewModel(app: Application) : AndroidViewModel(app) {
     private val repository = StudyRepository(app)
-    val questions = repository.questions.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    internal val catalog = repository.questions.map(::QuestionCatalog).flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, QuestionCatalog(emptyList()))
     val attempts = repository.attempts.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    internal val schedule = attempts.map(::reviewSchedule).flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+    private val settings = app.themePreferences
+    internal val themeMode = settings.data
+        .map { ThemeMode.fromStored(it[themeModeKey]) }
+        .catch { error -> if (error is IOException) emit(ThemeMode.SYSTEM) else throw error }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.SYSTEM)
+
     val session = repository.session.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     private val _status = MutableStateFlow<String?>(null)
     val status = _status.asStateFlow()
 
     init { runOperation { repository.initialize() } }
+
+    internal fun setTheme(theme: ThemeMode) = runOperation {
+        settings.edit { it[themeModeKey] = theme.name }
+    }
 
     fun start(
         title: String, pool: List<Question>, size: Int, minutes: Int?, correct: Int, wrong: Int,

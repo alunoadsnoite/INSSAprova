@@ -7,6 +7,9 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.datastore.preferences.SharedPreferencesMigration
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -45,6 +48,12 @@ internal enum class ThemeMode(val label: String) {
         fun fromStored(value: String?): ThemeMode = entries.firstOrNull { it.name == value } ?: SYSTEM
     }
 }
+
+internal val themeModeKey = stringPreferencesKey("theme_mode")
+internal val Context.themePreferences by preferencesDataStore(
+    name = "theme_settings",
+    produceMigrations = { listOf(SharedPreferencesMigration(it, "app_settings", setOf(themeModeKey.name))) },
+)
 
 internal fun Context.appSettingsPreferences() = getSharedPreferences("app_settings", Context.MODE_PRIVATE)
 
