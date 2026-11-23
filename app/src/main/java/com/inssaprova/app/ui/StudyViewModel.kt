@@ -9,6 +9,10 @@ import com.inssaprova.app.themePreferences
 import com.inssaprova.app.themeModeKey
 import kotlinx.coroutines.Dispatchers
 import java.io.IOException
+import com.inssaprova.app.Discipline
+import com.inssaprova.app.disciplineFor
+import com.inssaprova.app.data.BASIC_ITEMS
+import com.inssaprova.app.data.SPECIFIC_ITEMS
 import com.inssaprova.app.data.Attempt
 import com.inssaprova.app.data.Question
 import com.inssaprova.app.data.RANDOM_QUESTION_TITLE
@@ -72,10 +76,24 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
 
     fun start(
         title: String, pool: List<Question>, size: Int, minutes: Int?, correct: Int, wrong: Int,
-        replace: Boolean, ordered: Boolean = false,
+        replace: Boolean, ordered: Boolean = false, fullExam: Boolean = false,
     ) = runOperation {
-        val selected = if (ordered) pool else pool.shuffled()
-        repository.start(title, selected.take(size).map { it.id }, minutes, correct, wrong, replace)
+        val selected = when {
+            fullExam -> {
+                val (specific, basic) = pool.partition { disciplineFor(it.subject) == Discipline.PREVIDENCIARIO }
+                val grouped = basic.groupBy { disciplineFor(it.subject) }
+                // Include each available basic discipline, then fill any remaining slots from the basic pool.
+                val quota = BASIC_ITEMS / grouped.size.coerceAtLeast(1)
+                val assigned = grouped.values.flatMap { it.shuffled().take(quota) }
+                val assignedIds = assigned.mapTo(hashSetOf()) { it.id }
+                val basics = assigned + basic.filterNot { it.id in assignedIds }
+                    .shuffled().take(BASIC_ITEMS - assigned.size)
+                basics.shuffled() + specific.shuffled().take(SPECIFIC_ITEMS)
+            }
+            ordered -> pool
+            else -> pool.shuffled()
+        }
+        repository.start(title, selected.take(size).map { it.id }, minutes, correct, wrong, replace, fullExam = fullExam)
     }
 
     fun startRandomQuestion(pool: List<Question>, previous: StudySession?, replace: Boolean = false) =
@@ -93,6 +111,9 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
         runOperation { repository.choose(s.runId, s.position, question, index) }
 
     fun move(s: StudySession, to: Int) = runOperation { repository.move(s.runId, s.position, to) }
+    fun setFlag(s: StudySession, marked: Boolean) =
+        runOperation { repository.setFlag(s.runId, s.position, marked) }
+
     fun complete(s: StudySession) = runOperation { repository.complete(s.runId) }
     fun expire(s: StudySession) = runOperation { repository.expire(s.runId) }
 

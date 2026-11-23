@@ -1,6 +1,14 @@
 package com.inssaprova.app
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
@@ -15,6 +23,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import com.inssaprova.app.data.Attempt
+import com.inssaprova.app.data.FULL_EXAM_ITEMS
+import com.inssaprova.app.data.FULL_EXAM_MINUTES
+import com.inssaprova.app.data.QuestionSource
 import com.inssaprova.app.data.Question
 import com.inssaprova.app.data.StudySession
 import com.inssaprova.app.ui.DAY_MILLIS
@@ -29,6 +40,7 @@ internal data class SessionSource(
     val title: String,
     val pool: List<Question>,
     val exam: Boolean = false,
+    val fullExam: Boolean = false,
     val ordered: Boolean = false,
     val previousQuestions: List<Question> = emptyList(),
 )
@@ -47,7 +59,8 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
     var points by rememberSaveable { mutableIntStateOf(1) }
     var penalty by rememberSaveable { mutableIntStateOf(-1) }
     var confirm by rememberSaveable { mutableStateOf(false) }
-    val amount = count.coerceAtMost(pool.size)
+    val amount = if (source.fullExam) FULL_EXAM_ITEMS else count.coerceAtMost(pool.size)
+    val duration = if (source.fullExam) FULL_EXAM_MINUTES else minutes.takeIf { source.exam }
 
     TextButton(onClick = onCancel) { Text("Voltar") }
     Text(source.title, style = MaterialTheme.typography.headlineSmall)
@@ -57,7 +70,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
     }
     Text("${pool.size} questões disponíveis")
     Spacer(Modifier.height(12.dp))
-    if (pool.size > 1) {
+    if (pool.size > 1 && !source.fullExam) {
         Text("Questões por sessão")
         val sizes = when {
             !advancedNotebook -> listOf(10, 20, 40)
@@ -66,7 +79,11 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
         }
         NumberOptions(sizes, if (count in sizes) count else amount, { it.toString() }) { count = it }
     }
-    if (source.exam) {
+    if (source.fullExam) {
+        Text("50 itens de conhecimentos básicos e 70 de específicos · 3h30")
+        Text("+1 por acerto, −1 por erro e zero em branco")
+        Text("Formato baseado no edital de 2022, com questões do banco atual.")
+    } else if (source.exam) {
         Text("Tempo de prova")
         NumberOptions(listOf(15, 30, 60), minutes, { "$it min" }) { minutes = it }
         Text("Pontos por acerto")
@@ -80,7 +97,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
     }
     Spacer(Modifier.height(12.dp))
     Button(enabled = amount > 0, onClick = {
-        if (active) confirm = true else onStart(pool, amount, minutes.takeIf { source.exam }, points, penalty, false)
+        if (active) confirm = true else onStart(pool, amount, duration, if (source.fullExam) 1 else points, if (source.fullExam) -1 else penalty, false)
     }) { Text(if (amount == 1) "Resolver questão" else "Iniciar com $amount questões") }
     if (confirm) {
         AlertDialog(
@@ -90,7 +107,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
             confirmButton = {
                 TextButton(onClick = {
                     confirm = false
-                    onStart(pool, amount, minutes.takeIf { source.exam }, points, penalty, true)
+                    onStart(pool, amount, duration, if (source.fullExam) 1 else points, if (source.fullExam) -1 else penalty, true)
                 }) { Text("Substituir") }
             },
             dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
@@ -256,11 +273,20 @@ internal fun SessionContent(
 ) {
     val ids = remember(session.questionOrder) { session.questionIds() }
     val answers = remember(session.choices) { session.answers() }
+    val flags = remember(session.flaggedPositions) { session.flags() }
+    var showMap by rememberSaveable(session.runId) { mutableStateOf(false) }
     var confirmFinish by rememberSaveable(session.runId) { mutableStateOf(false) }
     var reviewPosition by rememberSaveable(session.runId) { mutableIntStateOf(-1) }
     val position = if (session.finished && reviewPosition >= 0) reviewPosition else session.position
     val question = bank[ids[position]]
     LaunchedEffect(reviewPosition) { if (session.finished) scroll.scrollTo(0) }
+    if (showMap && session.isExam) {
+        val currentItem = if (session.finished) reviewPosition else position
+        ExamMap(answers, flags, currentItem, session.basicItems, onClose = { showMap = false }) { target ->
+            showMap = false
+            if (session.finished) reviewPosition = target else vm.move(session, target)
+        }
+    }
     if (session.finished && reviewPosition < 0 && !session.isRandomQuestion) {
         val score = remember(session, bank) {
             ids.indices.count { answers[it] != null && answers[it] == bank[ids[it]]?.correctIndex }
@@ -270,7 +296,22 @@ internal fun SessionContent(
         Text(if (session.isExam) "Resultado do simulado" else "Sessão concluída", style = MaterialTheme.typography.headlineSmall)
         Text(session.title)
         Text("Acertos: $score · Erros: $wrong · Em branco: $empty")
-        if (session.isExam) Text("Pontuação: ${score * session.correctPoints + wrong * session.wrongPoints}")
+        if (session.isExam) {
+            Text("Nota líquida: ${score * session.correctPoints + wrong * session.wrongPoints}")
+            if (session.basicItems > 0) {
+                for ((label, block) in listOf(
+                    "Conhecimentos básicos" to (0 until session.basicItems),
+                    "Conhecimentos específicos" to (session.basicItems until ids.size),
+                )) {
+                    val unanswered = block.count { answers[it] == null }
+                    val correct = block.count { answers[it] != null && answers[it] == bank[ids[it]]?.correctIndex }
+                    val errors = block.count() - correct - unanswered
+                    Text("$label · ${correct - errors} pontos líquidos")
+                    Text("$correct acertos · $errors erros · $unanswered em branco")
+                }
+            }
+            TextButton(onClick = { showMap = true }) { Text("Mapa de itens") }
+        }
         Button(onClick = { reviewPosition = 0 }) { Text("Revisar gabarito") }
         TextButton(onClick = onHome) { Text("Voltar às matérias") }
         return
@@ -291,7 +332,10 @@ internal fun SessionContent(
         Text(session.title, style = MaterialTheme.typography.titleMedium)
         if (remainingMillis != null && !session.finished) {
             val seconds = (remainingMillis + 999) / 1000
-            Text("Tempo restante: " + String.format(Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60))
+            val clock = if (seconds >= 3600)
+                String.format(Locale.ROOT, "%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60)
+            else String.format(Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60)
+            Text("Tempo restante · $clock")
         }
         if (!session.finished && !session.isRandomQuestion) {
             Text("$answeredCount de ${ids.size} respondidas")
@@ -299,6 +343,12 @@ internal fun SessionContent(
                 progress = { answeredCount.toFloat() / ids.size },
                 modifier = Modifier.fillMaxWidth(),
             )
+        }
+        if (session.isExam) {
+            if (session.basicItems > 0) {
+                Text(if (position < session.basicItems) "Conhecimentos básicos" else "Conhecimentos específicos")
+            }
+            TextButton(onClick = { showMap = true }) { Text("Mapa de itens") }
         }
         val discipline = disciplineFor(question.subject).label
         val heading = if (session.isRandomQuestion) discipline else "Questão ${position + 1} de ${ids.size} · $discipline"
@@ -328,7 +378,7 @@ internal fun SessionContent(
                 }
                 if (explanationExpanded) Text(question.explanation)
             }
-            if (question.source != "Autoral") Text(question.source, style = MaterialTheme.typography.bodySmall)
+            QuestionEditorialInfo(question)
         }
         when {
             session.isRandomQuestion -> if (answer != null) {
@@ -343,6 +393,10 @@ internal fun SessionContent(
                 TextButton(onClick = { reviewPosition = -1 }) { Text("Voltar ao resumo") }
             }
             session.isExam -> {
+                val marked = position in flags
+                TextButton(enabled = canAnswer, onClick = { vm.setFlag(session, !marked) }) {
+                    Text(if (marked) "Remover marcação" else "Marcar para voltar")
+                }
                 TextButton(enabled = answer != null && canAnswer, onClick = { vm.choose(session, question, null) }) {
                     Text("Deixar em branco")
                 }
@@ -381,10 +435,82 @@ internal fun SessionContent(
 }
 
 @Composable
-internal fun Performance(questions: List<Question>, attempts: List<Attempt>) {
+private fun ExamMap(
+    answers: List<Int?>, flags: Set<Int>, current: Int, basicItems: Int,
+    onClose: () -> Unit, onSelect: (Int) -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text("Mapa de itens") },
+        text = {
+            Column(Modifier.heightIn(max = 330.dp).verticalScroll(rememberScrollState())) {
+                Text("✓ Respondida · — Em branco · ★ Marcada")
+                val blocks = if (basicItems == 0) listOf("" to answers.indices)
+                    else listOf("Básicos" to (0 until basicItems), "Específicos" to (basicItems until answers.size))
+                for ((label, block) in blocks) {
+                    if (label.isNotEmpty()) Text(label, style = MaterialTheme.typography.titleSmall)
+                    for (row in block.chunked(3)) {
+                        Row(Modifier.fillMaxWidth()) {
+                            for (index in row) {
+                                val status = if (answers[index] == null) "—" else "✓"
+                                TextButton(
+                                    modifier = Modifier.weight(1f),
+                                    enabled = index != current,
+                                    onClick = { onSelect(index) },
+                                ) {
+                                    Text("${index + 1} $status${if (index in flags) "★" else ""}")
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onClose) { Text("Fechar") } },
+    )
+}
+
+@Composable
+private fun QuestionEditorialInfo(question: Question) {
+    val origin = when (question.sourceType) {
+        QuestionSource.CEBRASPE -> "Item de banca"
+        QuestionSource.IMPORTADO -> "Material importado"
+        else -> "Questão autoral"
+    }
+    Text("Origem · $origin", style = MaterialTheme.typography.labelMedium)
+    Text(question.source, style = MaterialTheme.typography.bodySmall)
+    editorialReview(question.id)?.let { review ->
+        Text(review.decisivePoint, style = MaterialTheme.typography.bodySmall)
+        Text("Referência · ${review.reference}", style = MaterialTheme.typography.bodySmall)
+        Text("Conferida em ${review.checkedOn}", style = MaterialTheme.typography.bodySmall)
+    }
+    val context = LocalContext.current
+    val email = stringResource(R.string.developer_email)
+    TextButton(onClick = {
+        val subject = Uri.encode("INSSAprova · Revisão da questão #${question.id}")
+        val body = Uri.encode(
+            "Questão #${question.id}\nFonte: ${question.source}\n\nDescreva o problema e, se possível, informe a referência:",
+        )
+        val message = Uri.parse("mailto:$email?subject=$subject&body=$body")
+        try {
+            context.startActivity(Intent(Intent.ACTION_SENDTO, message))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(context, "Envie a questão #${question.id} para $email", Toast.LENGTH_LONG).show()
+        }
+    }) { Text("Reportar problema") }
+}
+
+@Composable
+internal fun Performance(
+    questions: List<Question>, attempts: List<Attempt>, schedule: Map<Int, Long>,
+    onPractice: (SessionSource) -> Unit,
+) {
     var expandedDiscipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
     val results by calculateInBackground<PerformanceResults?>(null, questions, attempts) {
         PerformanceResults(questions, attempts)
+    }
+    val training by calculateInBackground<TrainingRecommendation?>(null, questions, attempts, schedule) {
+        recommendTraining(questions, attempts, schedule, System.currentTimeMillis())
     }
     val data = results
     Text("Seu desempenho", style = MaterialTheme.typography.headlineSmall)
@@ -395,6 +521,23 @@ internal fun Performance(questions: List<Question>, attempts: List<Attempt>) {
     Text("${data.attemptCount} respostas registradas")
     Spacer(Modifier.height(12.dp))
     PerformanceCard(data.overall)
+    val next = training
+    if (next != null) {
+        Spacer(Modifier.height(12.dp))
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp)) {
+                Text("Seu próximo treino", style = MaterialTheme.typography.titleMedium)
+                Text("${next.discipline.label} · ${next.topic}")
+                if (next.recentFirstAttempts >= 5) {
+                    Text("${next.recentErrors} erros em ${next.recentFirstAttempts} primeiras tentativas recentes")
+                }
+                if (next.due > 0) Text("${next.due} questões com revisão vencida")
+                Button(onClick = { onPractice(SessionSource(next.topic, next.pool, ordered = true)) }) {
+                    Text("Treinar subtema")
+                }
+            }
+        }
+    }
     Spacer(Modifier.height(16.dp))
     val mostMissed = data.mostMissed
     if (mostMissed.isNotEmpty()) {
@@ -456,7 +599,11 @@ private class PerformanceResults(questions: List<Question>, attempts: List<Attem
 private class PerformanceSummary(val name: String, attempts: List<Attempt>, val totalQuestions: Int) {
     val correct = attempts.count { it.correct }
     val errors = attempts.size - correct
-    val answered = attempts.asSequence().map { it.questionId }.distinct().count()
+    private val first = attempts.asReversed().distinctBy { it.questionId }
+    val answered = first.size
+    val firstCorrect = first.count { it.correct }
+    val reviewCount = attempts.size - answered
+    val reviewCorrect = correct - firstCorrect
     val accuracy = if (attempts.isEmpty()) null else correct.toFloat() / attempts.size
     val percent = if (attempts.isEmpty()) "—" else "${correct * 100L / attempts.size}%"
 }
@@ -506,6 +653,12 @@ private fun PerformanceCard(summary: PerformanceSummary) {
                     } else {
                         Text("${summary.correct} acertos", color = colors.primary)
                         Text("${summary.errors} erros", color = colors.error)
+                        Text("Primeira tentativa · ${summary.firstCorrect * 100L / summary.answered}% (${summary.answered} itens)",
+                            style = MaterialTheme.typography.bodySmall)
+                        if (summary.reviewCount > 0) {
+                            Text("Revisões · ${summary.reviewCorrect * 100L / summary.reviewCount}% (${summary.reviewCount} respostas)",
+                                style = MaterialTheme.typography.bodySmall)
+                        }
                     }
                     Text(
                         "${summary.answered} de ${summary.totalQuestions} questões diferentes respondidas",

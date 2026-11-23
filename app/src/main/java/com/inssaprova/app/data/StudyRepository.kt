@@ -38,9 +38,15 @@ class StudyRepository(private val context: Context) {
 
     suspend fun start(title: String, ids: List<Int>, minutes: Int?, correct: Int, wrong: Int, replace: Boolean,
         expectedRunId: String? = null,
+        fullExam: Boolean = false,
     ) =
         db.withTransaction {
-            require(ids.isNotEmpty() && ids.size <= 40 && ids.distinct().size == ids.size)
+            require(ids.distinct().size == ids.size)
+            if (fullExam) {
+                require(ids.size == FULL_EXAM_ITEMS && minutes == FULL_EXAM_MINUTES && correct == 1 && wrong == -1)
+            } else {
+                require(ids.size in 1..40)
+            }
             val previous = dao.loadSession()
             if (expectedRunId != null && previous?.runId != expectedRunId) return@withTransaction
             if (previous != null && !previous.finished) {
@@ -54,6 +60,7 @@ class StudyRepository(private val context: Context) {
                     choices = JSONArray(List(ids.size) { null }).toString(),
                     deadlineMillis = minutes?.let { System.currentTimeMillis() + it * 60_000L },
                     correctPoints = correct, wrongPoints = wrong,
+                    basicItems = if (fullExam) BASIC_ITEMS else 0,
                 )
             )
         }
@@ -83,6 +90,14 @@ class StudyRepository(private val context: Context) {
             if (!canGoBack && !canGoForward) return@withTransaction
         }
         dao.saveSession(current.copy(position = to))
+    }
+
+    suspend fun setFlag(runId: String, position: Int, marked: Boolean) = db.withTransaction {
+        val current = active(runId) ?: return@withTransaction
+        if (!current.isExam || position !in current.questionIds().indices) return@withTransaction
+        val flags = current.flags()
+        if (marked) flags.add(position) else flags.remove(position)
+        dao.saveSession(current.copy(flaggedPositions = JSONArray(flags.toList()).toString()))
     }
 
     suspend fun complete(runId: String) = db.withTransaction {

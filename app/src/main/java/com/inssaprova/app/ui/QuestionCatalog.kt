@@ -27,4 +27,5 @@ internal class QuestionCatalog(val questions: List<Question>) {
         it.sourceType == QuestionSource.CEBRASPE && it.source.contains("INSS · Curso de Formação,")
     }
     val examQuestions = questions.filter { it.options == listOf("Certo", "Errado") }
+    val basicExamCount = examQuestions.count { disciplineFor(it.subject) != Discipline.PREVIDENCIARIO }
 }

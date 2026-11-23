@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 0.3.0
+
+- Simulado de 120 itens no formato histórico do INSS, mapa de itens e resultado por bloco.
+- Próximo treino recomendado por subtema e indicadores de primeira tentativa e revisão.
+- Fonte e canal de reporte no gabarito, com conferência inicial de itens previdenciários.
+
 ## 0.2.9
 
 - Catálogo, agendamento e estatísticas calculados em segundo plano.

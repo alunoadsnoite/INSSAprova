@@ -90,5 +90,23 @@ class SessionTest {
         assertFalse(next.finished)
         repo.start(RANDOM_QUESTION_TITLE, listOf(1), null, 1, -1, true, expectedRunId = random.runId)
         assertEquals(next.runId, storage.loadSession()!!.runId)
+
+        val fullIds = (1..FULL_EXAM_ITEMS).toList()
+        storage.seed(fullIds.drop(2).map { first.copy(id = it) })
+        repo.start("Simulado completo", fullIds, FULL_EXAM_MINUTES, 1, -1, true, fullExam = true)
+        val full = storage.loadSession()!!
+        assertEquals(BASIC_ITEMS, full.basicItems)
+        assertEquals(fullIds, full.questionIds())
+        repo.setFlag(full.runId, 119, true)
+        repo.move(full.runId, 0, 119)
+        val resumed = StudyRepository(context).session.first()!!
+        assertEquals(119, resumed.position)
+        assertEquals(setOf(119), resumed.flags())
+        repo.setFlag(full.runId, 119, false)
+        repo.choose(full.runId, 119, first.copy(id = 120), 0)
+        repo.complete(full.runId)
+        assertTrue(storage.loadSession()!!.finished)
+        assertTrue(storage.loadSession()!!.flags().isEmpty())
+        assertEquals(6, repo.attempts.first().size)
     }
 }

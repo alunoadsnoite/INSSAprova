@@ -59,7 +59,7 @@ interface StudyDao {
 }
 
 @TypeConverters(QuestionOptionsConverter::class)
-@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 3, exportSchema = true)
+@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 4, exportSchema = true)
 abstract class StudyDatabase : RoomDatabase() {
     abstract fun dao(): StudyDao
 
@@ -93,9 +93,16 @@ abstract class StudyDatabase : RoomDatabase() {
             }
         }
 
+        private val addExamDetails = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE study_session ADD COLUMN basicItems INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE study_session ADD COLUMN flaggedPositions TEXT NOT NULL DEFAULT '[]'")
+            }
+        }
+
         fun get(context: Context): StudyDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, StudyDatabase::class.java, "study.db")
-                .addMigrations(addSession, addBankMetadata)
+                .addMigrations(addSession, addBankMetadata, addExamDetails)
                 .build()
                 .also { instance = it }
         }

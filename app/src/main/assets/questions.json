@@ -66124,7 +66124,7 @@
       "Errado"
     ],
     "correctIndex": 1,
-    "explanation": "O empregado é segurado obrigatório; não há opção para afastar a filiação. Lei 8.213/1991, art. 11, I. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "O empregado é segurado obrigatório; não há opção para afastar a filiação. Lei 8.213/1991, art. 11, I.",
     "source": "Simulado previdenciário curto 01 · Fundamentos · item 10",
     "id": 5482
   },
@@ -66364,7 +66364,7 @@
       "Errado"
     ],
     "correctIndex": 1,
-    "explanation": "A propriedade isolada não substitui o efetivo exercício da atividade nas condições legais. Lei 8.213/1991, art. 11, VII e § 1º. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "A propriedade isolada não substitui o efetivo exercício da atividade nas condições legais. Lei 8.213/1991, art. 11, VII e § 1º.",
     "source": "Simulado previdenciário curto 02 · Fixação · item 10",
     "id": 5502
   },
@@ -66604,7 +66604,7 @@
       "Errado"
     ],
     "correctIndex": 0,
-    "explanation": "Doze contribuições constituem a regra geral para o benefício. Lei 8.213/1991, art. 25, I, e art. 26, II. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "Doze contribuições constituem a regra geral para o benefício. Lei 8.213/1991, art. 25, I, e art. 26, II.",
     "source": "Simulado previdenciário curto 03 · Distinções legais · item 10",
     "id": 5522
   },
@@ -66742,7 +66742,7 @@
   },
   {
     "subject": "Direito Previdenciário",
-    "prompt": "No caso da empregada do item anterior, o benefício previdenciário comum é devido necessariamente desde o primeiro dia de incapacidade.",
+    "prompt": "Uma segurada empregada ficou incapacitada para o trabalho por doença comum durante vinte dias consecutivos. Nessa situação, o auxílio por incapacidade temporária é devido pelo INSS necessariamente desde o primeiro dia de incapacidade.",
     "options": [
       "Certo",
       "Errado"
@@ -66844,7 +66844,7 @@
       "Errado"
     ],
     "correctIndex": 1,
-    "explanation": "O tratamento cirúrgico é facultativo. Lei 8.213/1991, art. 101, III. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "O tratamento cirúrgico é facultativo. Lei 8.213/1991, art. 101, III.",
     "source": "Simulado previdenciário curto 04 · Aplicação inicial · item 10",
     "id": 5542
   },
@@ -67066,7 +67066,7 @@
   },
   {
     "subject": "Direito Previdenciário",
-    "prompt": "Na hipótese de reingresso do item anterior, uma única contribuição permite aproveitar todo o histórico para qualquer benefício por incapacidade comum.",
+    "prompt": "Um segurado perdeu a qualidade de segurado, voltou a se filiar ao RGPS e recolheu uma contribuição. Para o auxílio por incapacidade temporária por doença comum, sem hipótese de dispensa de carência, essa contribuição já permite aproveitar as contribuições anteriores à perda da qualidade.",
     "options": [
       "Certo",
       "Errado"
@@ -67084,7 +67084,7 @@
       "Errado"
     ],
     "correctIndex": 1,
-    "explanation": "Para fatos geradores sujeitos à regra atual, exige-se regime fechado. Lei 8.213/1991, art. 80, caput. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "Para fatos geradores sujeitos à regra atual, exige-se regime fechado. Lei 8.213/1991, art. 80, caput.",
     "source": "Simulado previdenciário curto 05 · Aplicação intermediária · item 10",
     "id": 5562
   },
@@ -67324,7 +67324,7 @@
       "Errado"
     ],
     "correctIndex": 1,
-    "explanation": "Exige-se início de prova material contemporânea; há ressalva de força maior ou caso fortuito. Lei 8.213/1991, art. 55, § 3º. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "Exige-se início de prova material contemporânea; há ressalva de força maior ou caso fortuito. Lei 8.213/1991, art. 55, § 3º.",
     "source": "Simulado previdenciário curto 06 · Integração · item 10",
     "id": 5582
   },
@@ -67564,7 +67564,7 @@
       "Errado"
     ],
     "correctIndex": 1,
-    "explanation": "Para mulher, a regra exige quinze anos de contribuição e 62 anos de idade. EC 103/2019, art. 19, caput. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "Para mulher, a regra exige quinze anos de contribuição e 62 anos de idade. EC 103/2019, art. 19, caput.",
     "source": "Simulado previdenciário curto 07 · Avançado I · item 10",
     "id": 5602
   },
@@ -67804,7 +67804,7 @@
       "Errado"
     ],
     "correctIndex": 1,
-    "explanation": "As parcelas são calculadas cumulativamente por faixas de valor. EC 103/2019, art. 24, § 2º. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "As parcelas são calculadas cumulativamente por faixas de valor. EC 103/2019, art. 24, § 2º.",
     "source": "Simulado previdenciário curto 08 · Avançado II · item 10",
     "id": 5622
   },
@@ -68044,7 +68044,7 @@
       "Errado"
     ],
     "correctIndex": 0,
-    "explanation": "Há vedação expressa à contagem em dobro ou em outras condições especiais no art. 96, I. Lei 8.213/1991, art. 96, I. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "Há vedação expressa à contagem em dobro ou em outras condições especiais no art. 96, I. Lei 8.213/1991, art. 96, I.",
     "source": "Simulado previdenciário curto 09 · Especialista · item 10",
     "id": 5642
   },
@@ -68284,7 +68284,7 @@
       "Errado"
     ],
     "correctIndex": 1,
-    "explanation": "O tempo comum pode integrar a pontuação, mas não substitui o mínimo de exposição exigido. EC 103/2019, art. 21, III. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "O tempo comum pode integrar a pontuação, mas não substitui o mínimo de exposição exigido. EC 103/2019, art. 21, III.",
     "source": "Simulado previdenciário curto 10 · Desafio final · item 10",
     "id": 5662
   },
@@ -68524,7 +68524,7 @@
       "Errado"
     ],
     "correctIndex": 1,
-    "explanation": "A descentralização deve ocorrer com direção única em cada esfera. CF, art. 198, I. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "A descentralização deve ocorrer com direção única em cada esfera. CF, art. 198, I.",
     "source": "Simulado previdenciário curto 11 · Seguridade constitucional · item 10",
     "id": 5682
   },
@@ -68764,7 +68764,7 @@
       "Errado"
     ],
     "correctIndex": 0,
-    "explanation": "A exceção permite aprendizagem a partir de quatorze anos. CF, art. 7º, XXXIII; IN 128/2022, art. 5º, IV. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "A exceção permite aprendizagem a partir de quatorze anos. CF, art. 7º, XXXIII; IN 128/2022, art. 5º, IV.",
     "source": "Simulado previdenciário curto 12 · Filiação e organização assistencial · item 10",
     "id": 5702
   },
@@ -69004,7 +69004,7 @@
       "Errado"
     ],
     "correctIndex": 0,
-    "explanation": "A análise não se resume à existência isolada de diagnóstico médico. Lei 8.742/1993, art. 20, § 2º. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "A análise não se resume à existência isolada de diagnóstico médico. Lei 8.742/1993, art. 20, § 2º.",
     "source": "Simulado previdenciário curto 13 · BPC e critérios de elegibilidade · item 10",
     "id": 5722
   },
@@ -69244,7 +69244,7 @@
       "Errado"
     ],
     "correctIndex": 1,
-    "explanation": "Essa acumulação é expressamente vedada. Lei 8.742/1993, art. 26-C, I. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "Essa acumulação é expressamente vedada. Lei 8.742/1993, art. 26-C, I.",
     "source": "Simulado previdenciário curto 14 · Auxílio-inclusão e trabalho · item 10",
     "id": 5742
   },
@@ -69484,7 +69484,7 @@
       "Errado"
     ],
     "correctIndex": 1,
-    "explanation": "O teto do salário de contribuição do segurado considera o conjunto das remunerações abrangidas. Lei 8.212/1991, art. 28, I e § 5º. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "O teto do salário de contribuição do segurado considera o conjunto das remunerações abrangidas. Lei 8.212/1991, art. 28, I e § 5º.",
     "source": "Simulado previdenciário curto 15 · Custeio em detalhe · item 10",
     "id": 5762
   },
@@ -69724,7 +69724,7 @@
       "Errado"
     ],
     "correctIndex": 0,
-    "explanation": "O prazo legal é o dia vinte, com o ajuste previsto para falta de expediente bancário. Lei 8.212/1991, art. 30, I, b, e § 2º, II. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "O prazo legal é o dia vinte, com o ajuste previsto para falta de expediente bancário. Lei 8.212/1991, art. 30, I, b, e § 2º, II.",
     "source": "Simulado previdenciário curto 16 · Arrecadação e obrigações · item 10",
     "id": 5782
   },
@@ -69964,7 +69964,7 @@
       "Errado"
     ],
     "correctIndex": 0,
-    "explanation": "A lei prevê essa proteção, ressalvados falecimento do filho ou abandono. Lei 8.213/1991, art. 71-B. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "A lei prevê essa proteção, ressalvados falecimento do filho ou abandono. Lei 8.213/1991, art. 71-B.",
     "source": "Simulado previdenciário curto 17 · Maternidade e deficiência · item 10",
     "id": 5802
   },
@@ -70204,7 +70204,7 @@
       "Errado"
     ],
     "correctIndex": 0,
-    "explanation": "É a cautela prevista para exclusão dessas informações. IN 128/2022, art. 12, § 2º, redação da IN 164/2024. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "É a cautela prevista para exclusão dessas informações. IN 128/2022, art. 12, § 2º, redação da IN 164/2024.",
     "source": "Simulado previdenciário curto 18 · IN 128 e processo recursal · item 10",
     "id": 5822
   },
@@ -70444,7 +70444,7 @@
       "Errado"
     ],
     "correctIndex": 1,
-    "explanation": "O dispositivo parte do fato gerador e ressalva dolo, fraude ou simulação. CTN, art. 150, § 4º. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "O dispositivo parte do fato gerador e ressalva dolo, fraude ou simulação. CTN, art. 150, § 4º.",
     "source": "Simulado previdenciário curto 19 · Crimes e limites temporais · item 10",
     "id": 5842
   },
@@ -70684,7 +70684,7 @@
       "Errado"
     ],
     "correctIndex": 1,
-    "explanation": "Onze por cento de R$ 10.000,00 são R$ 1.100,00. Lei 8.212/1991, art. 31. Acertos: ____ Erros: ____ Em branco: ____ Saldo (A - E): ____",
+    "explanation": "Onze por cento de R$ 10.000,00 são R$ 1.100,00. Lei 8.212/1991, art. 31.",
     "source": "Simulado previdenciário curto 20 · Desafio de integração · item 10",
     "id": 5862
   },

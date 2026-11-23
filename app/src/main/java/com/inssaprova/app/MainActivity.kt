@@ -128,7 +128,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         when {
                             source != null -> SessionSetup(source, activeSession?.finished == false, { setup = null }) {
                                     pool, size, minutes, correct, wrong, replace ->
-                                vm.start(source.title, pool, size, minutes, correct, wrong, replace, source.ordered)
+                                vm.start(source.title, pool, size, minutes, correct, wrong, replace, source.ordered, source.fullExam)
                                 setup = null
                                 tab = 1
                             }
@@ -203,6 +203,15 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 OutlinedButton(enabled = examQuestions.isNotEmpty(), onClick = {
                                     setup = SessionSource("Simulado Certo ou Errado", examQuestions, exam = true)
                                 }) { Text("Novo simulado") }
+                                val basicCount = catalog.basicExamCount
+                                OutlinedButton(
+                                    enabled = basicCount >= com.inssaprova.app.data.BASIC_ITEMS &&
+                                        examQuestions.size - basicCount >= com.inssaprova.app.data.SPECIFIC_ITEMS,
+                                    onClick = {
+                                        setup = SessionSource("Simulado completo · Técnico do Seguro Social",
+                                            examQuestions, exam = true, fullExam = true)
+                                    },
+                                ) { Text("Simulado completo · 120 itens") }
                                 val reviewNow = System.currentTimeMillis()
                                 val due = schedule.count { (id, time) -> time <= reviewNow && id in bank }
                                 OutlinedButton(enabled = due > 0, onClick = {
@@ -220,8 +229,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 OutlinedButton(onClick = { reviewingErrors = true }) { Text("Caderno de erros") }
                                 if (recentCebraspeQuestions.isNotEmpty()) {
                                     OutlinedButton(onClick = {
-                                        setup = SessionSource("Cebraspe · 2025 e 2026", recentCebraspeQuestions)
-                                    }) { Text("Questões Cebraspe · 2025 e 2026") }
+                                        setup = SessionSource("Cebraspe · Curso de formação 2025–2026", recentCebraspeQuestions)
+                                    }) { Text("Cebraspe · Curso de formação 2025–2026") }
                                 }
                                 Spacer(Modifier.height(12.dp))
                                 Text("Matérias", style = MaterialTheme.typography.titleMedium)
@@ -256,7 +265,10 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             tab = 0
                         }
                     }
-                    2 -> Performance(questions, attempts)
+                    2 -> Performance(questions, attempts, schedule) {
+                        setup = it
+                        tab = 0
+                    }
                     3 -> AppSettings(themeMode, vm::setTheme)
                 }
             }
