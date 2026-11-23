@@ -66,7 +66,12 @@ class StudyRepository(private val context: Context) {
     suspend fun move(runId: String, from: Int, to: Int) = db.withTransaction {
         val current = active(runId) ?: return@withTransaction
         if (current.position != from || to !in current.questionIds().indices) return@withTransaction
-        if (!current.isExam && (current.answers()[from] == null || to != from + 1)) return@withTransaction
+        if (!current.isExam) {
+            val answers = current.answers()
+            val canGoBack = to == from - 1 && answers[to] != null
+            val canGoForward = to == from + 1 && answers[from] != null
+            if (!canGoBack && !canGoForward) return@withTransaction
+        }
         dao.saveSession(current.copy(position = to))
     }
 

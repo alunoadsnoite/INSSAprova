@@ -3,6 +3,7 @@ package com.inssaprova.app.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.inssaprova.app.data.Attempt
 import com.inssaprova.app.data.Question
 import com.inssaprova.app.data.RANDOM_QUESTION_TITLE
 import com.inssaprova.app.data.StudyRepository
@@ -10,6 +11,20 @@ import com.inssaprova.app.data.StudySession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+
+internal const val DAY_MILLIS = 86_400_000L
+
+internal fun reviewSchedule(attempts: List<Attempt>): Map<Int, Long> {
+    val intervals = mutableMapOf<Int, Int>()
+    val dueDates = mutableMapOf<Int, Long>()
+    for (attempt in attempts.asReversed()) {
+        val previous = intervals[attempt.questionId] ?: 1
+        val days = if (attempt.correct) (previous * 2).coerceAtMost(365) else 1
+        intervals[attempt.questionId] = days
+        dueDates[attempt.questionId] = attempt.createdAt + days * DAY_MILLIS
+    }
+    return dueDates
+}
 
 class StudyViewModel(app: Application) : AndroidViewModel(app) {
     private val repository = StudyRepository(app)
@@ -21,10 +36,13 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
 
     init { runOperation { repository.initialize() } }
 
-    fun start(title: String, pool: List<Question>, size: Int, minutes: Int?, correct: Int, wrong: Int, replace: Boolean) =
-        runOperation {
-            repository.start(title, pool.shuffled().take(size).map { it.id }, minutes, correct, wrong, replace)
-        }
+    fun start(
+        title: String, pool: List<Question>, size: Int, minutes: Int?, correct: Int, wrong: Int,
+        replace: Boolean, ordered: Boolean = false,
+    ) = runOperation {
+        val selected = if (ordered) pool else pool.shuffled()
+        repository.start(title, selected.take(size).map { it.id }, minutes, correct, wrong, replace)
+    }
 
     fun startRandomQuestion(pool: List<Question>, previous: StudySession?, replace: Boolean = false) =
         runOperation {

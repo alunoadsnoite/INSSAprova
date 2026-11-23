@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.inssaprova.app.data.Attempt
 import com.inssaprova.app.data.Question
 import com.inssaprova.app.data.StudySession
+import com.inssaprova.app.ui.DAY_MILLIS
 import com.inssaprova.app.ui.StudyViewModel
 import java.util.Locale
 import org.json.JSONArray
@@ -23,6 +24,7 @@ internal data class SessionSource(
     val title: String,
     val pool: List<Question>,
     val exam: Boolean = false,
+    val ordered: Boolean = false,
     val previousQuestions: List<Question> = emptyList(),
 )
 
@@ -103,15 +105,19 @@ internal fun ErrorNotebook(
 ) {
     var discipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
     var unresolvedOnly by rememberSaveable { mutableStateOf(true) }
+    var recentOnly by rememberSaveable { mutableStateOf(false) }
+    val cutoff = System.currentTimeMillis() - 7 * DAY_MILLIS
     var expanded by remember { mutableStateOf(false) }
     val latest = remember(attempts) { attempts.distinctBy { it.questionId }.associateBy { it.questionId } }
-    val errors = remember(attempts) { attempts.asSequence().filter { !it.correct }.map { it.questionId }.toSet() }
-    val filtered = remember(questions, discipline, unresolvedOnly, latest, errors) {
-        questions.filter {
-            it.id in errors && (!unresolvedOnly || latest[it.id]?.correct == false) &&
-                (discipline == null || disciplineFor(it.subject) == discipline)
-        }
+    val errors = attempts.asSequence()
+        .filter { !it.correct && (!recentOnly || it.createdAt >= cutoff) }
+        .distinctBy { it.questionId }
+        .associateBy { it.questionId }
+    val matches = questions.filter {
+        it.id in errors && (!unresolvedOnly || latest[it.id]?.correct == false) &&
+            (discipline == null || disciplineFor(it.subject) == discipline)
     }
+    val filtered = if (recentOnly) matches.sortedByDescending { errors[it.id]?.createdAt } else matches
 
     TextButton(onClick = onBack) { Text("Voltar") }
     Text("Caderno de erros", style = MaterialTheme.typography.headlineSmall)
@@ -128,8 +134,10 @@ internal fun ErrorNotebook(
     }
     FilterChip(selected = unresolvedOnly, onClick = { unresolvedOnly = !unresolvedOnly },
         label = { Text("Somente erros ainda pendentes") })
+    FilterChip(selected = recentOnly, onClick = { recentOnly = !recentOnly },
+        label = { Text("Erros dos últimos 7 dias") })
     Text(if (filtered.isEmpty()) "Nenhuma questão errada neste filtro." else "${filtered.size} questões para revisar.")
-    Button(enabled = filtered.isNotEmpty(), onClick = { onPractice(SessionSource("Revisão de erros", filtered)) }) {
+    Button(enabled = filtered.isNotEmpty(), onClick = { onPractice(SessionSource("Revisão de erros", filtered, ordered = recentOnly)) }) {
         Text("Refazer questões")
     }
 }
@@ -176,12 +184,21 @@ internal fun SessionContent(
     val answer = answers[position]
     val canAnswer = !session.finished && (session.isExam || answer == null) && remainingMillis != 0L
 
+    val answeredCount = answers.count { it != null }
+    var explanationExpanded by rememberSaveable(session.runId, position) { mutableStateOf(false) }
+
     key(position, session.finished) {
         Text(session.title, style = MaterialTheme.typography.titleMedium)
         if (remainingMillis != null && !session.finished) {
             val seconds = (remainingMillis + 999) / 1000
             Text("Tempo restante: " + String.format(Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60))
-            Text("${answers.count { it != null }} de ${ids.size} respondidas")
+        }
+        if (!session.finished && !session.isRandomQuestion) {
+            Text("$answeredCount de ${ids.size} respondidas")
+            LinearProgressIndicator(
+                progress = { answeredCount.toFloat() / ids.size },
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
         val discipline = disciplineFor(question.subject).label
         val heading = if (session.isRandomQuestion) discipline else "Questão ${position + 1} de ${ids.size} · $discipline"
@@ -205,7 +222,12 @@ internal fun SessionContent(
                 else -> "Resposta incorreta"
             }, style = MaterialTheme.typography.titleMedium)
             Text("Gabarito: ${labels[question.correctIndex]}")
-            Text(question.explanation)
+            if (question.explanation.isNotBlank()) {
+                TextButton(onClick = { explanationExpanded = !explanationExpanded }) {
+                    Text(if (explanationExpanded) "Ocultar explicação" else "Mostrar explicação")
+                }
+                if (explanationExpanded) Text(question.explanation)
+            }
             if (question.source != "Autoral") Text(question.source, style = MaterialTheme.typography.bodySmall)
         }
         when {
@@ -230,10 +252,20 @@ internal fun SessionContent(
                 }
                 TextButton(enabled = canAnswer, onClick = { confirmFinish = true }) { Text("Entregar simulado") }
             }
-            answer != null -> {
-                Button(onClick = {
-                    if (position == ids.lastIndex) vm.complete(session) else vm.move(session, position + 1)
-                }) { Text(if (position == ids.lastIndex) "Concluir sessão" else "Próxima questão") }
+            else -> {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(enabled = position > 0, onClick = { vm.move(session, position - 1) }) {
+                        Text("Anterior")
+                    }
+                    if (position < ids.lastIndex) {
+                        Button(enabled = answer != null, onClick = { vm.move(session, position + 1) }) {
+                            Text("Próxima")
+                        }
+                    }
+                }
+                if (answeredCount == ids.size) {
+                    Button(onClick = { vm.complete(session) }) { Text("Concluir sessão") }
+                }
             }
         }
     }
@@ -250,14 +282,22 @@ internal fun SessionContent(
 
 @Composable
 internal fun Performance(questions: List<Question>, attempts: List<Attempt>) {
-    val history = remember(questions, attempts) {
-        val byId = questions.associate { it.id to disciplineFor(it.subject) }
-        val totals = byId.values.groupingBy { it }.eachCount()
-        val attemptsByDiscipline = attempts.groupBy { byId[it.questionId] }
-        Discipline.entries.map { subject ->
-            val scoped = attemptsByDiscipline[subject].orEmpty()
-            PerformanceSummary(subject.label, scoped, totals[subject] ?: 0)
+    var expandedDiscipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
+    val questionsByDiscipline = remember(questions) { questions.groupBy { disciplineFor(it.subject) } }
+    val attemptsByQuestion = remember(attempts) { attempts.groupBy { it.questionId } }
+    val history = remember(questionsByDiscipline, attemptsByQuestion) {
+        Discipline.entries.associateWith { discipline ->
+            val pool = questionsByDiscipline[discipline].orEmpty()
+            PerformanceSummary(discipline.label, pool.flatMap { attemptsByQuestion[it.id].orEmpty() }, pool.size)
         }
+    }
+    val topics = remember(expandedDiscipline, questionsByDiscipline, attemptsByQuestion) {
+        questionsByDiscipline[expandedDiscipline].orEmpty()
+            .groupBy { questionTopic(it.subject, it.source) ?: generalTopic }
+            .toSortedMap(java.text.Collator.getInstance(Locale.forLanguageTag("pt-BR")))
+            .map { (name, pool) ->
+                PerformanceSummary(name, pool.flatMap { attemptsByQuestion[it.id].orEmpty() }, pool.size)
+            }
     }
     val overall = remember(attempts, questions.size) {
         PerformanceSummary("Todas as matérias", attempts, questions.size)
@@ -268,9 +308,23 @@ internal fun Performance(questions: List<Question>, attempts: List<Attempt>) {
     PerformanceCard(overall)
     Spacer(Modifier.height(16.dp))
     Text("Por matéria", style = MaterialTheme.typography.titleLarge)
-    history.forEach { summary ->
+    history.forEach { (discipline, summary) ->
         Spacer(Modifier.height(8.dp))
         PerformanceCard(summary)
+        val expanded = expandedDiscipline == discipline
+        if (questionsByDiscipline[discipline].orEmpty().isNotEmpty()) {
+            TextButton(onClick = { expandedDiscipline = if (expanded) null else discipline }) {
+                Text(if (expanded) "Ocultar subtemas de ${discipline.label}" else "Ver subtemas de ${discipline.label}")
+            }
+        }
+        if (expanded) {
+            Column(
+                modifier = Modifier.padding(start = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                topics.forEach { PerformanceCard(it) }
+            }
+        }
     }
 }
 

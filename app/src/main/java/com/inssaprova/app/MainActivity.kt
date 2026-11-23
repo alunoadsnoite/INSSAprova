@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.inssaprova.app.ui.StudyViewModel
+import com.inssaprova.app.ui.reviewSchedule
 import java.text.Collator
 import java.text.NumberFormat
 import java.util.Locale
@@ -54,6 +55,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     var setup by remember { mutableStateOf<SessionSource?>(null) }
 
     val bank = remember(questions) { questions.associateBy { it.id } }
+    val schedule = remember(attempts) { reviewSchedule(attempts) }
     val byDiscipline = remember(questions) { questions.groupBy { disciplineFor(it.subject) } }
     val currentDiscipline = browsingDiscipline
     val disciplineQuestions = currentDiscipline?.let { byDiscipline[it] }.orEmpty()
@@ -132,7 +134,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         when {
                             source != null -> SessionSetup(source, activeSession?.finished == false, { setup = null }) {
                                     pool, size, minutes, correct, wrong, replace ->
-                                vm.start(source.title, pool, size, minutes, correct, wrong, replace)
+                                vm.start(source.title, pool, size, minutes, correct, wrong, replace, source.ordered)
                                 setup = null
                                 tab = 1
                             }
@@ -204,6 +206,17 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 OutlinedButton(enabled = examQuestions.isNotEmpty(), onClick = {
                                     setup = SessionSource("Simulado Certo ou Errado", examQuestions, exam = true)
                                 }) { Text("Novo simulado") }
+                                val reviewNow = System.currentTimeMillis()
+                                val due = schedule.count { (id, time) -> time <= reviewNow && id in bank }
+                                OutlinedButton(enabled = due > 0, onClick = {
+                                    val now = System.currentTimeMillis()
+                                    val pool = schedule.entries.asSequence()
+                                        .filter { it.value <= now }
+                                        .sortedBy { it.value }
+                                        .mapNotNull { bank[it.key] }
+                                        .toList()
+                                    setup = SessionSource("Revisão espaçada", pool, ordered = true)
+                                }) { Text("Revisar hoje · $due") }
                                 OutlinedButton(onClick = { reviewingErrors = true }) { Text("Caderno de erros") }
                                 if (recentCebraspeQuestions.isNotEmpty()) {
                                     OutlinedButton(onClick = {
