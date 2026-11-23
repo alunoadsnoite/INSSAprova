@@ -1,20 +1,104 @@
 package com.inssaprova.app.data
+
 import android.content.Context
-import org.json.JSONArray
+import androidx.room.withTransaction
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
+
 class StudyRepository(private val context: Context) {
- private val dao = StudyDatabase.get(context).dao()
- val questions = dao.questions()
- val attempts = dao.attempts()
- suspend fun initialize() = withContext(Dispatchers.IO) {
-  val raw = context.assets.open("questions.json").bufferedReader().use { it.readText() }
-  val array = JSONArray(raw)
-  val list = (0 until array.length()).map { i ->
-   val item = array.getJSONObject(i)
-   Question(item.getInt("id"), item.getString("subject"), item.getString("prompt"), item.getJSONArray("options").toString(), item.getInt("correctIndex"), item.getString("explanation"))
-  }
-  dao.seed(list)
- }
- suspend fun answer(q: Question, selected: Int) = dao.addAttempt(Attempt(questionId = q.id, selectedIndex = selected, correct = selected == q.correctIndex))
+    private val db = StudyDatabase.get(context)
+    private val dao = db.dao()
+    val questions = dao.questions()
+    val attempts = dao.attempts()
+    val session = dao.session()
+
+    suspend fun initialize() = withContext(Dispatchers.IO) {
+        val raw = context.assets.open("questions.json").bufferedReader().use { it.readText() }
+        val array = JSONArray(raw)
+        val list = (0 until array.length()).map { i ->
+            val item = array.getJSONObject(i)
+            Question(item.getInt("id"), item.getString("subject"), item.getString("prompt"),
+                item.getJSONArray("options").toString(), item.getInt("correctIndex"),
+                item.getString("explanation"), item.optString("source", "Autoral"))
+        }
+        dao.seed(list)
+    }
+
+    suspend fun start(title: String, ids: List<Int>, minutes: Int?, correct: Int, wrong: Int, replace: Boolean) =
+        db.withTransaction {
+            require(ids.isNotEmpty() && ids.size <= 40 && ids.distinct().size == ids.size)
+            val previous = dao.loadSession()
+            if (previous != null && !previous.finished) {
+                if (isExpired(previous)) finish(previous)
+                else if (!replace) return@withTransaction
+            }
+            dao.saveSession(
+                StudySession(
+                    runId = UUID.randomUUID().toString(), title = title,
+                    questionOrder = JSONArray(ids).toString(),
+                    choices = JSONArray(List(ids.size) { null }).toString(),
+                    deadlineMillis = minutes?.let { System.currentTimeMillis() + it * 60_000L },
+                    correctPoints = correct, wrongPoints = wrong,
+                )
+            )
+        }
+
+    suspend fun choose(runId: String, position: Int, question: Question, index: Int?) = db.withTransaction {
+        val current = active(runId) ?: return@withTransaction
+        val ids = current.questionIds()
+        if (position != current.position || ids.getOrNull(position) != question.id) return@withTransaction
+        val answers = current.answers().toMutableList()
+        if (!current.isExam && (index == null || answers[position] != null)) return@withTransaction
+        if (index != null && index !in 0 until JSONArray(question.optionsJson).length()) return@withTransaction
+        answers[position] = index
+        dao.saveSession(current.copy(choices = JSONArray(answers).toString()))
+        if (!current.isExam && index != null) dao.addAttempts(listOf(question.attempt(index)))
+    }
+
+    suspend fun move(runId: String, from: Int, to: Int) = db.withTransaction {
+        val current = active(runId) ?: return@withTransaction
+        if (current.position != from || to !in current.questionIds().indices) return@withTransaction
+        if (!current.isExam && (current.answers()[from] == null || to != from + 1)) return@withTransaction
+        dao.saveSession(current.copy(position = to))
+    }
+
+    suspend fun complete(runId: String) = db.withTransaction {
+        val current = active(runId) ?: return@withTransaction
+        if (!current.isExam && current.answers().any { it == null }) return@withTransaction
+        finish(current)
+    }
+
+    suspend fun expire(runId: String) = db.withTransaction {
+        val current = dao.loadSession() ?: return@withTransaction
+        if (current.runId == runId && !current.finished && isExpired(current)) finish(current)
+    }
+
+    private suspend fun active(runId: String): StudySession? {
+        val current = dao.loadSession() ?: return null
+        if (current.runId != runId || current.finished) return null
+        if (isExpired(current)) {
+            finish(current)
+            return null
+        }
+        return current
+    }
+
+    private suspend fun finish(current: StudySession) {
+        if (current.isExam) {
+            val ids = current.questionIds()
+            val byId = dao.findQuestions(ids).associateBy { it.id }
+            dao.addAttempts(current.answers().mapIndexedNotNull { i, index ->
+                index?.let { byId.getValue(ids[i]).attempt(it) }
+            })
+        }
+        dao.saveSession(current.copy(finished = true))
+    }
+
+    private fun isExpired(session: StudySession) =
+        session.deadlineMillis?.let { System.currentTimeMillis() >= it } ?: false
+
+    private fun Question.attempt(index: Int) =
+        Attempt(questionId = id, selectedIndex = index, correct = index == correctIndex)
 }

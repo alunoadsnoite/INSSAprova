@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_description">App de Estudos para o Inss</string>
+    <string name="developer_email" translatable="false">valdenor.sa@proton.me</string>
+    <string name="donation_pix" translatable="false">81063e93-0c1b-4ddb-8a16-b9be68a75d4e</string>
+</resources>
