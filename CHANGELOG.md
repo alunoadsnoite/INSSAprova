@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## Em desenvolvimento
+
+- Ajuste do tamanho de texto em Configurações: 100%, 125%, 150% e 200%, com prévia e preferência persistida. Mantém a ampliação definida no Android.
+
 ## 0.3.0
 
 - Banco de 11.000 questões, com 650 novas fáceis em 65 subtemas e 350 de nível médio em sete subtemas de Previdenciário.
