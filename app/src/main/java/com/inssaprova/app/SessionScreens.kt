@@ -71,6 +71,9 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
 
     TextButton(onClick = onCancel) { Text("Voltar") }
     Text(source.title, style = MaterialTheme.typography.headlineSmall)
+    if (source.title == "Questões comentadas · Cebraspe") {
+        Text("Provas de 2022 a 2025. Gabaritos e comentários conforme a compilação.")
+    }
     if (advancedNotebook && (source.previousQuestions.isNotEmpty() || levelPools.keys.any { it != null })) {
         FilterChip(selected = advancedOnly, onClick = { level = null; advancedOnly = !advancedOnly },
             label = { Text("Só Caderno avançado") })

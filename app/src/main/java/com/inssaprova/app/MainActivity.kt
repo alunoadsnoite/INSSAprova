@@ -222,6 +222,14 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         .toList()
                                     setup = SessionSource("Revisão espaçada", pool, ordered = true)
                                 }) { Text("Revisar hoje · $due") }
+                                if (catalog.commentedCebraspeQuestions.isNotEmpty()) {
+                                    OutlinedButton(onClick = {
+                                        setup = SessionSource("Questões comentadas · Cebraspe",
+                                            catalog.commentedCebraspeQuestions)
+                                    }) {
+                                        Text("Questões comentadas · Cebraspe · ${catalog.commentedCebraspeQuestions.size}")
+                                    }
+                                }
                                 if (catalog.updatedQuestions.isNotEmpty()) {
                                     OutlinedButton(onClick = {
                                         setup = SessionSource("Atualizações previdenciárias", catalog.updatedQuestions)

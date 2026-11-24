@@ -4,3 +4,6 @@
 local.properties
 *.jks
 *.keystore
+
+# Banco com material licenciado para uso pessoal
+/app/src/personal/assets/questions.json
