@@ -79,7 +79,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     LaunchedEffect(totalExperience) {
         val previous = previousExperience
         previousExperience = totalExperience
-        if (previous != null && previous > 0 && totalExperience > previous) {
+        if (previous != null && totalExperience > previous && session != null && session!!.answers().any { it != null }) {
             val gain = totalExperience - previous
             val level = 1 + totalExperience / 500
             rewardMessage = if (level > 1 + previous / 500)
@@ -142,6 +142,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 if (effectsMode == "full" && message.contains("Novo nível")) {
                                     val scale by animateFloatAsState(targetValue = alpha.value, animationSpec = tween(350), label = "Level celebration")
+                                    CelebrationConfetti()
                                     Text("Nova etapa conquistada!", modifier = Modifier.graphicsLayer { scaleX = 0.9f + scale * 0.1f; scaleY = 0.9f + scale * 0.1f }, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
                                     LinearProgressIndicator(progress = { scale }, modifier = Modifier.fillMaxWidth())
                                 }
@@ -324,7 +325,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                     }
                     2 -> {
                         ExperiencePanel(attempts, effectsEnabled)
-                        AchievementPanel(attempts)
+                        AchievementPanel(attempts, effectsMode == "full")
                         Spacer(Modifier.height(16.dp))
                         Performance(questions, attempts, schedule) {
                             setup = it
@@ -429,7 +430,7 @@ private fun studyRank(xp: Int): String = when {
 }
 
 @Composable
-private fun AchievementPanel(attempts: List<com.inssaprova.app.data.Attempt>) {
+private fun AchievementPanel(attempts: List<com.inssaprova.app.data.Attempt>, celebrate: Boolean) {
     val achievements = remember(attempts) {
         val ordered = attempts.sortedWith(compareBy<com.inssaprova.app.data.Attempt> { it.createdAt }.thenBy { it.id })
         val groups = ordered.groupBy { it.questionId }
@@ -459,9 +460,25 @@ private fun AchievementPanel(attempts: List<com.inssaprova.app.data.Attempt>) {
             Text("Minhas conquistas", style = MaterialTheme.typography.titleLarge)
             Text("${achievements.count { it.third }} de ${achievements.size} desbloqueadas")
             achievements.forEach { (title, description, unlocked) ->
-                Text("$title · ${if (unlocked) "Conquistada" else "A desbloquear"}", style = MaterialTheme.typography.titleMedium)
+                val opacity = remember(title, unlocked, celebrate) { androidx.compose.animation.core.Animatable(if (unlocked && celebrate) 0f else 1f) }
+                LaunchedEffect(unlocked, celebrate) { if (unlocked && celebrate) opacity.animateTo(1f, tween(450)) }
+                Text("${if (unlocked) "★ " else ""}$title · ${if (unlocked) "Conquistada" else "A desbloquear"}", modifier = Modifier.graphicsLayer { alpha = opacity.value }, style = MaterialTheme.typography.titleMedium)
                 Text(description, style = MaterialTheme.typography.bodySmall)
             }
+        }
+    }
+}
+
+@Composable
+private fun CelebrationConfetti() {
+    val progress = remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(Unit) { progress.animateTo(1f, tween(850)) }
+    val colors = listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary, MaterialTheme.colorScheme.secondary)
+    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(36.dp)) {
+        repeat(18) { i ->
+            val x = size.width * (i + 0.5f) / 18f
+            val y = size.height * ((i * 7 % 19) / 19f) * progress.value
+            drawCircle(colors[i % colors.size].copy(alpha = 1f - progress.value * 0.65f), radius = 3.dp.toPx(), center = androidx.compose.ui.geometry.Offset(x, y))
         }
     }
 }
