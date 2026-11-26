@@ -73,6 +73,17 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
 
     val snackbarHost = remember { SnackbarHostState() }
     val totalExperience = remember(attempts) { studyExperience(attempts) }
+    val sessionPrefs = remember(context) { context.getSharedPreferences("study_session_xp", android.content.Context.MODE_PRIVATE) }
+    val sessionRun = session?.runId
+    var sessionBaseline by remember(sessionRun) { mutableStateOf<Int?>(sessionRun?.let { if (sessionPrefs.getString("run", null) == it) sessionPrefs.getInt("baseline", 0) else null }) }
+    LaunchedEffect(sessionRun, attempts, session?.choices) {
+        val current = session ?: return@LaunchedEffect
+        if (sessionBaseline == null && !current.finished && current.answers().all { it == null }) {
+            sessionBaseline = totalExperience
+            sessionPrefs.edit().putString("run", current.runId).putInt("baseline", totalExperience).apply()
+        }
+    }
+
     var previousExperience by remember { mutableStateOf<Int?>(null) }
     var rewardMessage by remember { mutableStateOf<String?>(null) }
     var rewardVersion by remember { mutableIntStateOf(0) }
@@ -313,6 +324,9 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         Text("Escolha uma matéria para iniciar uma sessão.")
                         TextButton(onClick = { tab = 0 }) { Text("Ir para o início") }
                     } else {
+                        if (activeSession.finished && sessionBaseline != null) {
+                            Text("XP conquistado nesta sessão: +${(totalExperience - sessionBaseline!!).coerceAtLeast(0)} XP", style = MaterialTheme.typography.titleMedium)
+                        }
                         SessionContent(
                             activeSession, bank, remaining, vm, scroll,
                             onNextRandom = { vm.startRandomQuestion(questions, activeSession) },
