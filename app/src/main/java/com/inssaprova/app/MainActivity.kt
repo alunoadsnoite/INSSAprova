@@ -87,6 +87,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     var previousExperience by remember { mutableStateOf<Int?>(null) }
     var rewardMessage by remember { mutableStateOf<String?>(null) }
     var rewardVersion by remember { mutableIntStateOf(0) }
+    var showEffectsPreview by remember { mutableStateOf(false) }
     LaunchedEffect(totalExperience) {
         val previous = previousExperience
         previousExperience = totalExperience
@@ -141,6 +142,24 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
 
     val colors = if (darkTheme) darkColorScheme(primary = Color(0xFF80DDD9)) else lightColorScheme(primary = teal)
     MaterialTheme(colorScheme = colors) {
+        if (showEffectsPreview) {
+            AlertDialog(
+                onDismissRequest = { showEffectsPreview = false },
+                title = { Text("Prévia dos efeitos visuais") },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text("Demonstração: não altera seu XP nem seu histórico.")
+                        if (effectsMode == "full") CelebrationConfetti()
+                        var started by remember { mutableStateOf(false) }
+                        LaunchedEffect(Unit) { started = true }
+                        val animated by animateFloatAsState(if (started) 1f else 0f, animationSpec = if (effectsEnabled) tween(900) else snap(), label = "Preview level")
+                        Text(if (effectsMode == "full") "★ Novo nível · Conquista desbloqueada" else "Novo nível · +10 XP (exemplo)")
+                        LinearProgressIndicator(progress = { animated }, modifier = Modifier.fillMaxWidth())
+                    }
+                },
+                confirmButton = { TextButton(onClick = { showEffectsPreview = false }) { Text("Fechar") } }
+            )
+        }
         Scaffold(
             snackbarHost = {
                 Column {
@@ -366,6 +385,9 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     Text(description, style = MaterialTheme.typography.bodySmall)
                                 }
                             }
+                        }
+                        OutlinedButton(onClick = { showEffectsPreview = true }, modifier = Modifier.fillMaxWidth()) {
+                            Text("Testar efeitos visuais")
                         }
                     }
                 }
