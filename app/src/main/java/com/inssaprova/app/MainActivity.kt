@@ -273,6 +273,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                     }
                     2 -> {
                         ExperiencePanel(attempts)
+                        AchievementPanel(attempts)
                         Spacer(Modifier.height(16.dp))
                         Performance(questions, attempts, schedule) {
                             setup = it
@@ -306,7 +307,7 @@ private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, o
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Sua missão de estudo", style = MaterialTheme.typography.titleLarge)
-            Text("$xp XP · Nível ${1 + xp / 500}")
+            Text("$xp XP · Nível ${1 + xp / 500} · ${studyRank(xp)}")
             Text("Estudou em $activeDays dos últimos 7 dias")
             Text("Meta diária: ${daily.size} de $goal questões diferentes")
             LinearProgressIndicator(progress = { (daily.size.toFloat() / goal).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
@@ -337,10 +338,57 @@ private fun ExperiencePanel(attempts: List<com.inssaprova.app.data.Attempt>) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Minha evolução", style = MaterialTheme.typography.titleLarge)
             Text("$xp XP acumulados", style = MaterialTheme.typography.headlineSmall)
-            Text("Nível $level", style = MaterialTheme.typography.titleMedium)
+            Text("Nível $level · ${studyRank(xp)}", style = MaterialTheme.typography.titleMedium)
             Text("Progresso para o nível ${level + 1}: ${progress * 100 / 500}%")
             LinearProgressIndicator(progress = { progress / 500f }, modifier = Modifier.fillMaxWidth())
             Text("Faltam ${500 - progress} XP para o próximo nível.")
+        }
+    }
+}
+
+private fun studyRank(xp: Int): String = when {
+    xp >= 10000 -> "Mestre dos estudos"
+    xp >= 5000 -> "Veterano"
+    xp >= 3000 -> "Especialista"
+    xp >= 1500 -> "Dedicado"
+    xp >= 500 -> "Estudante"
+    else -> "Iniciante"
+}
+
+@Composable
+private fun AchievementPanel(attempts: List<com.inssaprova.app.data.Attempt>) {
+    val achievements = remember(attempts) {
+        val ordered = attempts.sortedWith(compareBy<com.inssaprova.app.data.Attempt> { it.createdAt }.thenBy { it.id })
+        val groups = ordered.groupBy { it.questionId }
+        val date = java.text.SimpleDateFormat("yyyy-MM-dd", Locale.ROOT)
+        val days = ordered.map { date.format(java.util.Date(it.createdAt)) }.distinct().size
+        var streak = 0
+        var best = 0
+        val seen = mutableSetOf<Int>()
+        ordered.forEach { attempt ->
+            if (!attempt.correct) streak = 0
+            else if (seen.add(attempt.questionId)) { streak++; best = maxOf(best, streak) }
+        }
+        val recovered = groups.values.count { history ->
+            history.indexOfFirst { !it.correct }.let { index -> index >= 0 && history.drop(index + 1).any { it.correct } }
+        }
+        listOf(
+            Triple("Primeiro passo", "Responder uma questão", groups.isNotEmpty()),
+            Triple("Constância", "Estudar em 7 dias diferentes", days >= 7),
+            Triple("Centenário", "Responder 100 questões diferentes", groups.size >= 100),
+            Triple("Precisão", "Acertar 10 questões diferentes sem erro", best >= 10),
+            Triple("Superação", "Corrigir erros em 50 questões diferentes", recovered >= 50)
+        )
+    }
+    Spacer(Modifier.height(12.dp))
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Minhas conquistas", style = MaterialTheme.typography.titleLarge)
+            Text("${achievements.count { it.third }} de ${achievements.size} desbloqueadas")
+            achievements.forEach { (title, description, unlocked) ->
+                Text("$title · ${if (unlocked) "Conquistada" else "A desbloquear"}", style = MaterialTheme.typography.titleMedium)
+                Text(description, style = MaterialTheme.typography.bodySmall)
+            }
         }
     }
 }
