@@ -1,6 +1,9 @@
 package com.inssaprova.app
 
 import android.os.Bundle
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.snap
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -34,6 +37,9 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun StudyApp(vm: StudyViewModel = viewModel()) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val effectsPrefs = remember(context) { context.getSharedPreferences("study_effects", android.content.Context.MODE_PRIVATE) }
+    var effectsEnabled by remember { mutableStateOf(effectsPrefs.getBoolean("animations", true)) }
     val themeMode by vm.themeMode.collectAsStateWithLifecycle()
     val darkTheme = when (themeMode) {
         ThemeMode.LIGHT -> false
@@ -272,7 +278,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         }
                     }
                     2 -> {
-                        ExperiencePanel(attempts)
+                        ExperiencePanel(attempts, effectsEnabled)
                         AchievementPanel(attempts)
                         Spacer(Modifier.height(16.dp))
                         Performance(questions, attempts, schedule) {
@@ -280,7 +286,18 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             tab = 0
                         }
                     }
-                    3 -> AppSettings(themeMode, vm::setTheme)
+                    3 -> {
+                        AppSettings(themeMode, vm::setTheme)
+                        Spacer(Modifier.height(16.dp))
+                        Text("Efeitos da gamificação", style = MaterialTheme.typography.titleMedium)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                            Text("Animações de progresso", modifier = Modifier.weight(1f))
+                            Switch(checked = effectsEnabled, onCheckedChange = { enabled ->
+                                effectsEnabled = enabled
+                                effectsPrefs.edit().putBoolean("animations", enabled).apply()
+                            })
+                        }
+                    }
                 }
             }
         }
@@ -330,17 +347,18 @@ private fun studyExperience(attempts: List<com.inssaprova.app.data.Attempt>): In
     attempts.groupBy { it.questionId }.values.sumOf { 5 + if (it.any { a -> a.correct }) 5 else 0 }
 
 @Composable
-private fun ExperiencePanel(attempts: List<com.inssaprova.app.data.Attempt>) {
+private fun ExperiencePanel(attempts: List<com.inssaprova.app.data.Attempt>, effectsEnabled: Boolean) {
     val xp = remember(attempts) { studyExperience(attempts) }
     val level = 1 + xp / 500
     val progress = xp % 500
+    val animatedProgress by animateFloatAsState(targetValue = progress / 500f, animationSpec = if (effectsEnabled) tween(450) else snap(), label = "XP progress")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Minha evolução", style = MaterialTheme.typography.titleLarge)
             Text("$xp XP acumulados", style = MaterialTheme.typography.headlineSmall)
             Text("Nível $level · ${studyRank(xp)}", style = MaterialTheme.typography.titleMedium)
             Text("Progresso para o nível ${level + 1}: ${progress * 100 / 500}%")
-            LinearProgressIndicator(progress = { progress / 500f }, modifier = Modifier.fillMaxWidth())
+            LinearProgressIndicator(progress = { animatedProgress }, modifier = Modifier.fillMaxWidth())
             Text("Faltam ${500 - progress} XP para o próximo nível.")
         }
     }
