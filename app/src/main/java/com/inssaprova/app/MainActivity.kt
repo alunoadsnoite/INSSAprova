@@ -139,7 +139,14 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             if (effectsEnabled) alpha.animateTo(1f, tween(350)) else alpha.snapTo(1f)
                         }
                         Card(Modifier.fillMaxWidth().padding(12.dp).graphicsLayer { this.alpha = alpha.value }) {
-                            Text(message, Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                if (effectsMode == "full" && message.contains("Novo nível")) {
+                                    val scale by animateFloatAsState(targetValue = alpha.value, animationSpec = tween(350), label = "Level celebration")
+                                    Text("Nova etapa conquistada!", modifier = Modifier.graphicsLayer { scaleX = 0.9f + scale * 0.1f; scaleY = 0.9f + scale * 0.1f }, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+                                    LinearProgressIndicator(progress = { scale }, modifier = Modifier.fillMaxWidth())
+                                }
+                                Text(message, style = MaterialTheme.typography.titleMedium)
+                            }
                         }
                     }
                     SnackbarHost(snackbarHost)
@@ -331,7 +338,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         listOf(
                             Triple("focus", "Foco profundo", "Sem animações ou avisos imediatos de XP."),
                             Triple("balanced", "Equilibrado", "Animações curtas e recompensas discretas."),
-                            Triple("full", "Completo", "Recompensas e celebrações de nível; efeitos adicionais em desenvolvimento.")
+                            Triple("full", "Completo", "Recompensas e celebrações de nível com destaque visual ampliado.")
                         ).forEach { (mode, title, description) ->
                             Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                                 RadioButton(selected = effectsMode == mode, onClick = {
