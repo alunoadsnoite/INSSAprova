@@ -16,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -70,6 +71,29 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val examQuestions = catalog.examQuestions
 
     val snackbarHost = remember { SnackbarHostState() }
+    val totalExperience = remember(attempts) { studyExperience(attempts) }
+    var previousExperience by remember { mutableStateOf<Int?>(null) }
+    var rewardMessage by remember { mutableStateOf<String?>(null) }
+    var rewardVersion by remember { mutableIntStateOf(0) }
+    LaunchedEffect(totalExperience) {
+        val previous = previousExperience
+        previousExperience = totalExperience
+        if (previous != null && previous > 0 && totalExperience > previous) {
+            val gain = totalExperience - previous
+            val level = 1 + totalExperience / 500
+            rewardMessage = if (level > 1 + previous / 500)
+                "+$gain XP · Novo nível $level · ${studyRank(totalExperience)}"
+            else "+$gain XP"
+            rewardVersion++
+        }
+    }
+    LaunchedEffect(rewardVersion) {
+        if (rewardMessage != null) {
+            delay(2200)
+            rewardMessage = null
+        }
+    }
+
     var expiredRunId by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(session?.runId, session?.finished, expiredRunId) {
         if (expiredRunId != null && session?.runId == expiredRunId && session?.finished == true) {
@@ -106,7 +130,20 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val colors = if (darkTheme) darkColorScheme(primary = Color(0xFF80DDD9)) else lightColorScheme(primary = teal)
     MaterialTheme(colorScheme = colors) {
         Scaffold(
-            snackbarHost = { SnackbarHost(snackbarHost) },
+            snackbarHost = {
+                Column {
+                    rewardMessage?.let { message ->
+                        val alpha = remember(rewardVersion) { androidx.compose.animation.core.Animatable(if (effectsEnabled) 0f else 1f) }
+                        LaunchedEffect(rewardVersion, effectsEnabled) {
+                            if (effectsEnabled) alpha.animateTo(1f, tween(350)) else alpha.snapTo(1f)
+                        }
+                        Card(Modifier.fillMaxWidth().padding(12.dp).graphicsLayer { this.alpha = alpha.value }) {
+                            Text(message, Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
+                        }
+                    }
+                    SnackbarHost(snackbarHost)
+                }
+            },
             topBar = {
                 Surface(color = if (darkTheme) MaterialTheme.colorScheme.surfaceContainer else teal) {
                     Text("INSS Aprova · Estudos independentes", color = Color.White,
