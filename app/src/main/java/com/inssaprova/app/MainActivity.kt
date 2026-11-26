@@ -40,7 +40,8 @@ class MainActivity : ComponentActivity() {
 fun StudyApp(vm: StudyViewModel = viewModel()) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val effectsPrefs = remember(context) { context.getSharedPreferences("study_effects", android.content.Context.MODE_PRIVATE) }
-    var effectsEnabled by remember { mutableStateOf(effectsPrefs.getBoolean("animations", true)) }
+    var effectsMode by remember { mutableStateOf(effectsPrefs.getString("mode", null)?.takeIf { it in listOf("focus", "balanced", "full") } ?: if (effectsPrefs.getBoolean("animations", true)) "balanced" else "focus") }
+    val effectsEnabled = effectsMode != "focus"
     val themeMode by vm.themeMode.collectAsStateWithLifecycle()
     val darkTheme = when (themeMode) {
         ThemeMode.LIGHT -> false
@@ -132,7 +133,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
         Scaffold(
             snackbarHost = {
                 Column {
-                    rewardMessage?.let { message ->
+                    rewardMessage?.takeIf { effectsMode != "focus" && (activeSession?.isExam != true || activeSession.finished) }?.let { message ->
                         val alpha = remember(rewardVersion) { androidx.compose.animation.core.Animatable(if (effectsEnabled) 0f else 1f) }
                         LaunchedEffect(rewardVersion, effectsEnabled) {
                             if (effectsEnabled) alpha.animateTo(1f, tween(350)) else alpha.snapTo(1f)
@@ -327,12 +328,22 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         AppSettings(themeMode, vm::setTheme)
                         Spacer(Modifier.height(16.dp))
                         Text("Efeitos da gamificação", style = MaterialTheme.typography.titleMedium)
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                            Text("Animações de progresso", modifier = Modifier.weight(1f))
-                            Switch(checked = effectsEnabled, onCheckedChange = { enabled ->
-                                effectsEnabled = enabled
-                                effectsPrefs.edit().putBoolean("animations", enabled).apply()
-                            })
+                        listOf(
+                            Triple("focus", "Foco profundo", "Sem animações ou avisos imediatos de XP."),
+                            Triple("balanced", "Equilibrado", "Animações curtas e recompensas discretas."),
+                            Triple("full", "Completo", "Recompensas e celebrações de nível; efeitos adicionais em desenvolvimento.")
+                        ).forEach { (mode, title, description) ->
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                                RadioButton(selected = effectsMode == mode, onClick = {
+                                    effectsMode = mode
+                                    rewardMessage = null
+                                    effectsPrefs.edit().putString("mode", mode).apply()
+                                })
+                                Column(Modifier.weight(1f)) {
+                                    Text(title)
+                                    Text(description, style = MaterialTheme.typography.bodySmall)
+                                }
+                            }
                         }
                     }
                 }
