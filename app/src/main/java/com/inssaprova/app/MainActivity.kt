@@ -271,9 +271,13 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             tab = 0
                         }
                     }
-                    2 -> Performance(questions, attempts, schedule) {
-                        setup = it
-                        tab = 0
+                    2 -> {
+                        ExperiencePanel(attempts)
+                        Spacer(Modifier.height(16.dp))
+                        Performance(questions, attempts, schedule) {
+                            setup = it
+                            tab = 0
+                        }
                     }
                     3 -> AppSettings(themeMode, vm::setTheme)
                 }
@@ -293,7 +297,7 @@ private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, o
     fun day(time: Long): String = java.text.SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).apply { timeZone = zone }.format(java.util.Date(time))
     val today = day(now)
     val daily = remember(attempts, today) { attempts.filter { day(it.createdAt) == today }.distinctBy { it.questionId } }
-    val xp = remember(attempts) { attempts.groupBy { it.questionId }.values.sumOf { 5 + if (it.any { a -> a.correct }) 5 else 0 } }
+    val xp = remember(attempts) { studyExperience(attempts) }
     val studiedDays = remember(attempts, today) { attempts.map { day(it.createdAt) }.toSet() }
     val weekDays = (0..6).map { offset ->
         java.util.Calendar.getInstance(zone).apply { timeInMillis = now; add(java.util.Calendar.DAY_OF_YEAR, -offset) }.let { day(it.timeInMillis) }
@@ -317,6 +321,26 @@ private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, o
             Button(onClick = onPractice) { Text("Praticar questões") }
             OutlinedButton(onClick = onReview) { Text("Revisar meus erros") }
             Text("XP por questão inédita e primeiro acerto. Dias de descanso não retiram pontos.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+private fun studyExperience(attempts: List<com.inssaprova.app.data.Attempt>): Int =
+    attempts.groupBy { it.questionId }.values.sumOf { 5 + if (it.any { a -> a.correct }) 5 else 0 }
+
+@Composable
+private fun ExperiencePanel(attempts: List<com.inssaprova.app.data.Attempt>) {
+    val xp = remember(attempts) { studyExperience(attempts) }
+    val level = 1 + xp / 500
+    val progress = xp % 500
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Minha evolução", style = MaterialTheme.typography.titleLarge)
+            Text("$xp XP acumulados", style = MaterialTheme.typography.headlineSmall)
+            Text("Nível $level", style = MaterialTheme.typography.titleMedium)
+            Text("Progresso para o nível ${level + 1}: ${progress * 100 / 500}%")
+            LinearProgressIndicator(progress = { progress / 500f }, modifier = Modifier.fillMaxWidth())
+            Text("Faltam ${500 - progress} XP para o próximo nível.")
         }
     }
 }
