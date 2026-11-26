@@ -167,6 +167,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                                 Text("Aplicativo independente. Sem vínculo com o INSS ou com o Governo Federal.")
                                 Spacer(Modifier.height(12.dp))
+                                StudyMissionPanel(attempts, onPractice = { setup = SessionSource("Missão diária", questions) }, onReview = { reviewingErrors = true })
+                                Spacer(Modifier.height(12.dp))
                                 if (activeSession != null) {
                                     Button(onClick = { tab = 1 }) {
                                         Text(if (activeSession.finished) "Ver última sessão" else "Retomar sessão")
@@ -276,6 +278,45 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                     3 -> AppSettings(themeMode, vm::setTheme)
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, onPractice: () -> Unit, onReview: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember(context) { context.getSharedPreferences("study_missions", android.content.Context.MODE_PRIVATE) }
+    var goal by remember { mutableIntStateOf(prefs.getInt("daily_goal", 10).coerceIn(5, 20)) }
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) { while (true) { now = System.currentTimeMillis(); delay(30000) } }
+    val zone = java.util.TimeZone.getDefault()
+    fun day(time: Long): String = java.text.SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).apply { timeZone = zone }.format(java.util.Date(time))
+    val today = day(now)
+    val daily = remember(attempts, today) { attempts.filter { day(it.createdAt) == today }.distinctBy { it.questionId } }
+    val xp = remember(attempts) { attempts.groupBy { it.questionId }.values.sumOf { 5 + if (it.any { a -> a.correct }) 5 else 0 } }
+    val studiedDays = remember(attempts, today) { attempts.map { day(it.createdAt) }.toSet() }
+    val weekDays = (0..6).map { offset ->
+        java.util.Calendar.getInstance(zone).apply { timeInMillis = now; add(java.util.Calendar.DAY_OF_YEAR, -offset) }.let { day(it.timeInMillis) }
+    }
+    val activeDays = weekDays.count { it in studiedDays }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Sua missão de estudo", style = MaterialTheme.typography.titleLarge)
+            Text("$xp XP · Nível ${1 + xp / 500}")
+            Text("Estudou em $activeDays dos últimos 7 dias")
+            Text("Meta diária: ${daily.size} de $goal questões diferentes")
+            LinearProgressIndicator(progress = { (daily.size.toFloat() / goal).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(5, 10, 20).forEach { size ->
+                    FilterChip(selected = goal == size, onClick = { goal = size; prefs.edit().putInt("daily_goal", size).apply() }, label = { Text("$size") })
+                }
+            }
+            Text(if (daily.size >= goal) "Missão diária concluída! Bom trabalho." else "Faltam ${goal - daily.size} questões para sua meta.")
+            Text("Missão semanal: estudar em 5 dias · $activeDays/5")
+            LinearProgressIndicator(progress = { (activeDays / 5f).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+            Button(onClick = onPractice) { Text("Praticar questões") }
+            OutlinedButton(onClick = onReview) { Text("Revisar meus erros") }
+            Text("XP por questão inédita e primeiro acerto. Dias de descanso não retiram pontos.", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
