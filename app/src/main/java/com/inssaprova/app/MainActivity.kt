@@ -413,25 +413,46 @@ private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, o
         java.util.Calendar.getInstance(zone).apply { timeInMillis = now; add(java.util.Calendar.DAY_OF_YEAR, -offset) }.let { day(it.timeInMillis) }
     }
     val activeDays = weekDays.count { it in studiedDays }
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Sua missão de estudo", style = MaterialTheme.typography.titleLarge)
-            Text("$xp XP · Nível ${1 + xp / 500} · ${studyRank(xp)}")
-            Text("Estudou em $activeDays dos últimos 7 dias")
-            Text("Meta diária: ${daily.size} de $goal questões diferentes")
-            LinearProgressIndicator(progress = { (daily.size.toFloat() / goal).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(5, 10, 20).forEach { size ->
-                    FilterChip(selected = goal == size, onClick = { goal = size; prefs.edit().putInt("daily_goal", size).apply() }, label = { Text("$size") })
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = teal, contentColor = Color.White)
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Nível ${1 + xp / 500}", style = MaterialTheme.typography.labelLarge)
+                Text(studyRank(xp), style = MaterialTheme.typography.headlineSmall)
+                Text("$xp XP acumulados")
+                LinearProgressIndicator(progress = { (xp % 500) / 500f }, modifier = Modifier.fillMaxWidth(), color = Color(0xFFFCD36B), trackColor = Color.White.copy(alpha = 0.25f))
+                Text("${xp % 500}/500 XP · Próximo nível: ${2 + xp / 500}")
+            }
+        }
+        Text("Suas missões", style = MaterialTheme.typography.titleLarge)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Card(Modifier.weight(1f)) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Meta diária", style = MaterialTheme.typography.titleSmall)
+                    Text("${daily.size}/$goal", style = MaterialTheme.typography.headlineSmall)
+                    LinearProgressIndicator(progress = { (daily.size.toFloat() / goal).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                    Text(if (daily.size >= goal) "Concluída" else "Faltam ${goal - daily.size}", style = MaterialTheme.typography.bodySmall)
                 }
             }
-            Text(if (daily.size >= goal) "Missão diária concluída! Bom trabalho." else "Faltam ${goal - daily.size} questões para sua meta.")
-            Text("Missão semanal: estudar em 5 dias · $activeDays/5")
-            LinearProgressIndicator(progress = { (activeDays / 5f).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-            Button(onClick = onPractice) { Text("Praticar questões") }
-            OutlinedButton(onClick = onReview) { Text("Revisar meus erros") }
-            Text("XP por questão inédita e primeiro acerto. Dias de descanso não retiram pontos.", style = MaterialTheme.typography.bodySmall)
+            Card(Modifier.weight(1f)) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Meta semanal", style = MaterialTheme.typography.titleSmall)
+                    Text("$activeDays/5 dias", style = MaterialTheme.typography.headlineSmall)
+                    LinearProgressIndicator(progress = { (activeDays / 5f).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                    Text(if (activeDays >= 5) "Concluída" else "Faltam ${5 - activeDays} dias", style = MaterialTheme.typography.bodySmall)
+                }
+            }
         }
+        Text("Questões por dia", style = MaterialTheme.typography.labelLarge)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(5, 10, 20).forEach { size ->
+                FilterChip(selected = goal == size, onClick = { goal = size; prefs.edit().putInt("daily_goal", size).apply() }, label = { Text("$size") })
+            }
+        }
+        Button(onClick = onPractice, modifier = Modifier.fillMaxWidth()) { Text("Praticar questões") }
+        OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth()) { Text("Revisar meus erros") }
     }
 }
 
