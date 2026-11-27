@@ -276,6 +276,18 @@ internal fun ErrorNotebook(
         Text("Tópicos prioritários", style = MaterialTheme.typography.titleMedium)
         ranking.forEach { Text("${it.key}: ${it.value} questões ativas") }
     }
+    val mission = remember(attempts) { errorMissionProgress(attempts, System.currentTimeMillis()) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("Missões de recuperação", style = MaterialTheme.typography.titleMedium)
+            Text("Revisar 10 questões distintas hoje: ${mission.reviewedToday}/10")
+            LinearProgressIndicator(progress = { (mission.reviewedToday / 10f).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+            Text("Superar 5 questões críticas: ${mission.criticalRecovered}/5")
+            LinearProgressIndicator(progress = { (mission.criticalRecovered / 5f).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+            Text("XP de recuperação conquistado: ${mission.recoveryXp}")
+            Text("Cada questão concede o bônus de recuperação uma única vez.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
     val now = System.currentTimeMillis()
     val due = remember(questions, records, schedule, now) {
         questions.filter { it.id in records && (schedule[it.id] ?: Long.MAX_VALUE) <= now }
