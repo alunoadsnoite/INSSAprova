@@ -126,6 +126,8 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
             .put("dailyGoal", app.getSharedPreferences("study_missions", 0).getInt("daily_goal", 10))
             .put("examDate", app.getSharedPreferences("study_planning", 0).getLong("exam_date", 0L))
             .put("pomodoroDuration", app.getSharedPreferences("study_pomodoro", 0).getInt("duration", 25))
+        preferences.put("appFont", app.getSharedPreferences("study_fonts", 0).getInt("app", 100))
+        preferences.put("questionFont", app.getSharedPreferences("study_fonts", 0).getInt("question", 100))
         root.put("preferences", preferences)
         val raw = root.toString()
         val resolver = getApplication<Application>().contentResolver
@@ -158,6 +160,8 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
         require(p.getInt("dailyGoal") in listOf(5, 10, 20))
         require(p.getLong("examDate") in 0L..100_000L)
         require(p.getInt("pomodoroDuration") in 5..60)
+        require(p.optInt("appFont", 100) in 85..150)
+        require(p.optInt("questionFont", 100) in 85..180)
         return p
     }
 
@@ -167,6 +171,10 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
         val app = getApplication<Application>()
         app.getSharedPreferences("study_session_xp", 0).edit().clear().apply()
         if (p != null) {
+            val fonts = app.getSharedPreferences("study_fonts", 0).edit()
+            if (p.has("appFont")) fonts.putInt("app", p.getInt("appFont"))
+            if (p.has("questionFont")) fonts.putInt("question", p.getInt("questionFont"))
+            fonts.apply()
             settings.edit { it[themeModeKey] = p.getString("theme") }
             app.getSharedPreferences("study_effects", 0).edit().putString("mode", p.getString("effects")).apply()
             app.getSharedPreferences("study_missions", 0).edit().putInt("daily_goal", p.getInt("dailyGoal")).apply()
