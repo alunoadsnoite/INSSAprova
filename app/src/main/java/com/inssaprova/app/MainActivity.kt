@@ -362,40 +362,17 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                             }
                             else -> {
-                                Text(stringResource(R.string.app_description), style = MaterialTheme.typography.headlineSmall)
-                                if (questions.isNotEmpty()) {
-                                    val total = NumberFormat.getIntegerInstance(Locale.forLanguageTag("pt-BR"))
-                                        .format(questions.size)
-                                    Text("$total questões offline", style = MaterialTheme.typography.titleMedium)
-                                }
-                                Text("Aplicativo independente. Sem vínculo com o INSS ou com o Governo Federal.")
-                                Spacer(Modifier.height(12.dp))
-                                if (questions.isNotEmpty()) {
-                                    val dayQuestion = questions[Math.floorMod(java.time.LocalDate.now().toEpochDay(), questions.size.toLong()).toInt()]
-                                    Card(Modifier.fillMaxWidth()) {
-                                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            Text("Questão do dia", style = MaterialTheme.typography.titleMedium)
-                                            Text(if (attempts.any { it.questionId == dayQuestion.id && java.time.Instant.ofEpochMilli(it.createdAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate() == java.time.LocalDate.now() }) "Respondida hoje" else "Uma nova oportunidade de praticar.")
-                                            Button(onClick = { setup = SessionSource("Questão do dia", listOf(dayQuestion)) }, modifier = Modifier.fillMaxWidth()) { Text("Responder") }
-                                        }
-                                    }
-                                    Spacer(Modifier.height(12.dp))
-                                }
-                                if (competitiveStart > 0L) {
-                                    CompetitivePanel(attempts, competitiveStart,
-                                        onPractice = { setup = SessionSource("Desafio competitivo", questions) },
-                                        onReview = { tab = 3 })
-                                    Spacer(Modifier.height(12.dp))
-                                }
-                                StudyPlanningCard(attempts)
-                                Spacer(Modifier.height(12.dp))
+                                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                val hour = java.time.LocalTime.now().hour
+                                Text(when (hour) { in 5..11 -> "Bom dia!"; in 12..17 -> "Boa tarde!"; else -> "Boa noite!" }, style = MaterialTheme.typography.headlineSmall)
+                                Text("Um passo de cada vez rumo à aprovação.", style = MaterialTheme.typography.bodyMedium)
                                 StudyMissionPanel(attempts, bank, dailyGoal, onPractice = { setup = SessionSource("Missão diária", questions) }, onReview = { tab = 3 })
-                                Spacer(Modifier.height(12.dp))
                                 if (activeSession != null) {
                                     Button(onClick = { tab = 1 }, modifier = Modifier.fillMaxWidth()) {
-                                        Text(if (activeSession.finished) "Ver última sessão" else "Retomar sessão")
+                                        Text(if (activeSession.finished) "Ver última sessão" else "Continuar estudando")
                                     }
                                 }
+
                                 if (confirmRandomReplacement != null && activeSession?.runId == confirmRandomReplacement) {
                                     AlertDialog(
                                         onDismissRequest = { confirmRandomReplacement = null },
@@ -415,6 +392,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                                 val reviewNow = System.currentTimeMillis()
                                 val due = schedule.count { (id, time) -> time <= reviewNow && id in bank }
+
                                 Discipline.entries.firstOrNull { it.label.lowercase(Locale.ROOT).contains("previdenci") }?.let { mainDiscipline ->
                                     Card(onClick = { browsingDiscipline = mainDiscipline }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
                                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -425,6 +403,58 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         }
                                     }
                                 }
+
+                                Text("Central de estudos", style = MaterialTheme.typography.titleMedium)
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    HomeShortcut("Questões", "book", Modifier.weight(1f), questions.isNotEmpty()) { setup = SessionSource("Todas as matérias", questions) }
+                                    HomeShortcut("Caderno de erros", "error", Modifier.weight(1f)) { tab = 3 }
+                                }
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    HomeShortcut("Legislação", "scale", Modifier.weight(1f)) { tab = 4 }
+                                    HomeShortcut("Desempenho", "chart", Modifier.weight(1f)) { tab = 2 }
+                                }
+                                HomeExpandable("Matérias") {
+                                Discipline.entries.forEach { item ->
+                                    val pool = byDiscipline[item].orEmpty()
+                                    Card(onClick = { browsingDiscipline = item }, enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                                        Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                            StudyLineIcon(when {
+                                                item.label.contains("Previd", true) || item.label.contains("Direito", true) -> "scale"
+                                                item.label.contains("Inform", true) -> "computer"
+                                                item.label.contains("Lógico", true) -> "chart"
+                                                else -> "book"
+                                            }, MaterialTheme.colorScheme.primary)
+                                            Column(Modifier.weight(1f)) {
+                                                Text(item.label, style = MaterialTheme.typography.titleSmall)
+                                                Text("${pool.size} questões", style = MaterialTheme.typography.bodySmall)
+                                            }
+                                            StudyLineIcon("chevron", MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                    }
+                                }
+
+                                }
+
+                                HomeExpandable("Mais ferramentas") {
+                                if (questions.isNotEmpty()) {
+                                    val dayQuestion = questions[Math.floorMod(java.time.LocalDate.now().toEpochDay(), questions.size.toLong()).toInt()]
+                                    Card(Modifier.fillMaxWidth()) {
+                                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            Text("Questão do dia", style = MaterialTheme.typography.titleMedium)
+                                            Text(if (attempts.any { it.questionId == dayQuestion.id && java.time.Instant.ofEpochMilli(it.createdAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate() == java.time.LocalDate.now() }) "Respondida hoje" else "Uma nova oportunidade de praticar.")
+                                            Button(onClick = { setup = SessionSource("Questão do dia", listOf(dayQuestion)) }, modifier = Modifier.fillMaxWidth()) { Text("Responder") }
+                                        }
+                                    }
+                                    Spacer(Modifier.height(12.dp))
+                                }
+                                if (competitiveStart > 0L) {
+                                    CompetitivePanel(attempts, competitiveStart,
+                                        onPractice = { setup = SessionSource("Desafio competitivo", questions) },
+                                        onReview = { tab = 3 })
+                                    Spacer(Modifier.height(12.dp))
+                                }
+                                StudyPlanningCard(attempts)
+                                Spacer(Modifier.height(12.dp))
                                 Text("Atalhos", style = MaterialTheme.typography.titleMedium)
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -474,25 +504,6 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     }) { Text("Cebraspe · Curso de formação 2025–2026") }
                                 }
                                 Spacer(Modifier.height(12.dp))
-                                Text("Matérias", style = MaterialTheme.typography.titleMedium)
-                                Discipline.entries.forEach { item ->
-                                    val pool = byDiscipline[item].orEmpty()
-                                    Card(onClick = { browsingDiscipline = item }, enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                                        Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                            StudyLineIcon(when {
-                                                item.label.contains("Previd", true) || item.label.contains("Direito", true) -> "scale"
-                                                item.label.contains("Inform", true) -> "computer"
-                                                item.label.contains("Lógico", true) -> "chart"
-                                                else -> "book"
-                                            }, MaterialTheme.colorScheme.primary)
-                                            Column(Modifier.weight(1f)) {
-                                                Text(item.label, style = MaterialTheme.typography.titleSmall)
-                                                Text("${pool.size} questões", style = MaterialTheme.typography.bodySmall)
-                                            }
-                                            StudyLineIcon("chevron", MaterialTheme.colorScheme.onSurfaceVariant)
-                                        }
-                                    }
-                                }
                                 Button(enabled = questions.isNotEmpty(), onClick = {
                                     setup = SessionSource("Todas as matérias", questions)
                                 }) { Text("Praticar todas as questões") }
@@ -500,6 +511,10 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     OutlinedButton(onClick = { setup = SessionSource("Questões autorais", authorQuestions) }) {
                                         Text("Questões autorais · ${authorQuestions.size}")
                                     }
+                                }
+                                }
+
+                                Text("Estudos independentes · Sem vínculo com o INSS ou Governo Federal.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
                         }
@@ -664,46 +679,25 @@ private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, b
         java.util.Calendar.getInstance(zone).apply { timeInMillis = now; add(java.util.Calendar.DAY_OF_YEAR, -offset) }.let { day(it.timeInMillis) }
     }
     val activeDays = weekDays.count { it in studiedDays }
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = teal, contentColor = Color.White)
-        ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Nível ${1 + xp / 500}", style = MaterialTheme.typography.labelLarge)
-                Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(studyRank(xp), modifier = Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
-                    RankEmblem(studyRanks.indexOfLast { xp >= it.first })
-                }
-                Text("$xp XP acumulados")
-                LinearProgressIndicator(progress = { (xp % 500) / 500f }, modifier = Modifier.fillMaxWidth(), color = Color(0xFFFCD36B), trackColor = Color.White.copy(alpha = 0.25f))
-                Text("${xp % 500}/500 XP · Próximo nível: ${2 + xp / 500}")
-                val nextRank = studyRanks.firstOrNull { it.first > xp }
-                Text(nextRank?.let { "Próxima patente: ${it.second} · faltam ${it.first - xp} XP" }
-                    ?: "Patente máxima conquistada", style = MaterialTheme.typography.bodyMedium)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Nível ${1 + xp / 500} · ${studyRank(xp)}", style = MaterialTheme.typography.titleMedium)
+                Text("$xp XP acumulados · ${xp % 500}/500 XP", style = MaterialTheme.typography.bodySmall)
+                LinearProgressIndicator(progress = { (xp % 500) / 500f }, modifier = Modifier.fillMaxWidth())
+                HorizontalDivider()
+                Text("Meta diária · ${daily.size}/$goal questões", style = MaterialTheme.typography.titleSmall)
+                LinearProgressIndicator(progress = { (daily.size.toFloat() / goal).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                Text(if (daily.size >= goal) "Meta concluída" else "Faltam ${goal - daily.size} questões", style = MaterialTheme.typography.bodySmall)
             }
         }
-        Text("Suas missões", style = MaterialTheme.typography.titleLarge)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Card(Modifier.weight(1f)) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Meta diária", style = MaterialTheme.typography.titleSmall)
-                    Text("${daily.size}/$goal", style = MaterialTheme.typography.headlineSmall)
-                    LinearProgressIndicator(progress = { (daily.size.toFloat() / goal).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-                    Text(if (daily.size >= goal) "Concluída" else "Faltam ${goal - daily.size}", style = MaterialTheme.typography.bodySmall)
-                }
-            }
-            Card(Modifier.weight(1f)) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Meta semanal", style = MaterialTheme.typography.titleSmall)
-                    Text("$activeDays/5 dias", style = MaterialTheme.typography.headlineSmall)
-                    LinearProgressIndicator(progress = { (activeDays / 5f).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-                    Text(if (activeDays >= 5) "Concluída" else "Faltam ${5 - activeDays} dias", style = MaterialTheme.typography.bodySmall)
-                }
-            }
+        HomeExpandable("Missões diárias · ${listOf(daily.size >= goal, activeDays >= 5).count { it }}/2") {
+            Text("Meta semanal · $activeDays/5 dias")
+            LinearProgressIndicator(progress = { (activeDays / 5f).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+            Text(studyRanks.firstOrNull { it.first > xp }?.let { "Próxima patente: ${it.second} · faltam ${it.first - xp} XP" } ?: "Patente máxima conquistada")
+            Button(onClick = onPractice, modifier = Modifier.fillMaxWidth()) { Text("Praticar questões") }
+            OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth()) { Text("Revisar meus erros") }
         }
-        Button(onClick = onPractice, modifier = Modifier.fillMaxWidth()) { Text("Praticar questões") }
-        OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth()) { Text("Revisar meus erros") }
     }
 }
 
@@ -892,14 +886,28 @@ private fun HistoryBackupControls(vm: StudyViewModel) {
 }
 
 @Composable
+private fun HomeExpandable(title: String, content: @Composable () -> Unit) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    Column {
+        TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
+            Text(title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            Text(if (expanded) "−" else "+")
+        }
+        if (expanded) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+        HorizontalDivider()
+    }
+}
+
+@Composable
 private fun HomeShortcut(label: String, symbol: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
-    Card(onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 96.dp),
+    Card(onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 72.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
         Column(Modifier.fillMaxWidth().padding(12.dp),
             horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            androidx.compose.foundation.Canvas(Modifier.size(28.dp)) {
-                val ink = teal
+            val iconColor = MaterialTheme.colorScheme.primary
+            androidx.compose.foundation.Canvas(Modifier.size(24.dp)) {
+                val ink = iconColor
                 val w = size.width
                 val h = size.height
                 val stroke = 2.dp.toPx()
