@@ -380,6 +380,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         ExperiencePanel(attempts, effectsEnabled)
                         AchievementPanel(attempts, effectsMode == "full")
                         Spacer(Modifier.height(16.dp))
+                        ProductivityCalendar(attempts)
+                        Spacer(Modifier.height(16.dp))
                         AdaptiveDiagnosis(byDiscipline, attempts) { source ->
                             setup = source
                             tab = 0
@@ -797,6 +799,55 @@ private fun AdaptiveDiagnosis(
                     onPractice(SessionSource("Estudo adaptativo · ${priority.first.label}", pool))
                 }) { Text("Praticar questões com erro") }
             } else Text("Continue estudando para receber recomendações com dados suficientes.")
+        }
+    }
+}
+
+@Composable
+private fun ProductivityCalendar(attempts: List<com.inssaprova.app.data.Attempt>) {
+    val zone = java.util.TimeZone.getDefault()
+    val format = remember { java.text.SimpleDateFormat("yyyy-MM-dd", Locale.ROOT) }
+    format.timeZone = zone
+    val now = System.currentTimeMillis()
+    val today = format.format(java.util.Date(now))
+    val grouped = remember(attempts, today) { attempts.groupBy { format.format(java.util.Date(it.createdAt)) } }
+    val days = remember(today) {
+        (27 downTo 0).map { offset ->
+            java.util.Calendar.getInstance(zone).apply { timeInMillis = now; add(java.util.Calendar.DAY_OF_YEAR, -offset) }.let { format.format(it.time) }
+        }
+    }
+    var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Calendário de produtividade", style = MaterialTheme.typography.titleLarge)
+            Text("Últimos 28 dias · ${days.count { grouped[it].orEmpty().isNotEmpty() }} dias estudados")
+            days.chunked(7).forEach { week ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    week.forEach { day ->
+                        val count = grouped[day].orEmpty().size
+                        val tint = if (count == 0) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.primary.copy(alpha = when { count >= 20 -> 1f; count >= 10 -> .75f; else -> .4f })
+                        Surface(onClick = { selected = day }, modifier = Modifier.weight(1f).heightIn(min = 48.dp), shape = androidx.compose.foundation.shape.RoundedCornerShape(6.dp), color = tint, contentColor = if(count >= 10) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface) {
+                            Box(contentAlignment = androidx.compose.ui.Alignment.Center) { Text(day.takeLast(2), style = MaterialTheme.typography.labelMedium) }
+                        }
+                    }
+                }
+            }
+            Text("Toque em um dia para ver suas tentativas.", style = MaterialTheme.typography.bodySmall)
+            selected?.let { day ->
+                val entries = grouped[day].orEmpty()
+                Text("${day.takeLast(2)}/${day.substring(5,7)} · ${entries.size} tentativas · ${entries.count { it.correct }} acertos")
+            }
+            HorizontalDivider()
+            Text("Evolução semanal", style = MaterialTheme.typography.titleMedium)
+            days.chunked(7).forEach { week ->
+                val entries = week.flatMap { grouped[it].orEmpty() }
+                val rate = if (entries.isEmpty()) 0f else entries.count { it.correct }.toFloat()/entries.size
+                Text("${week.first().takeLast(2)}/${week.first().substring(5,7)} – ${week.last().takeLast(2)}/${week.last().substring(5,7)} · ${entries.size} tentativas")
+                if(entries.isNotEmpty()) {
+                    LinearProgressIndicator(progress = { rate }, modifier = Modifier.fillMaxWidth())
+                    Text("${(rate*100).toInt()}% de acertos", style = MaterialTheme.typography.bodySmall)
+                } else Text("Sem atividade", style = MaterialTheme.typography.bodySmall)
+            }
         }
     }
 }
