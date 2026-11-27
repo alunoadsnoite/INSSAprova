@@ -59,19 +59,7 @@ internal fun Context.appSettingsPreferences() = getSharedPreferences("app_settin
 
 @Composable
 internal fun AppSettings(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Unit) {
-    val context = LocalContext.current
-    val preferences = remember(context) {
-        context.appSettingsPreferences()
-    }
-    val developerName = remember(preferences) { preferences.getString("developer_name", "").orEmpty() }
-    val developerEmail = stringResource(R.string.developer_email)
-    val defaultPix = stringResource(R.string.donation_pix)
-    val pixKey = remember(preferences, defaultPix) {
-        preferences.getString("pix_key", "").orEmpty().ifBlank { defaultPix }
-    }
-
     var showHelp by rememberSaveable { mutableStateOf(false) }
-    Text("Configurações", style = MaterialTheme.typography.headlineSmall)
     TextButton(onClick = { showHelp = true }) { Text("Como estudar com o app") }
     if (showHelp) {
         AlertDialog(
@@ -112,11 +100,23 @@ internal fun AppSettings(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Uni
         }
     }
     Text("Automático acompanha o tema do Android.", style = MaterialTheme.typography.bodySmall)
-    Spacer(Modifier.height(16.dp))
-    HorizontalDivider()
-    Spacer(Modifier.height(16.dp))
+}
+
+@Composable
+internal fun DeveloperSupportSettings() {
+    val context = LocalContext.current
+    val preferences = remember(context) {
+        context.appSettingsPreferences()
+    }
+    val developerName = remember(preferences) { preferences.getString("developer_name", "").orEmpty() }
+    val developerEmail = stringResource(R.string.developer_email)
+    val defaultPix = stringResource(R.string.donation_pix)
+    val pixKey = remember(preferences, defaultPix) {
+        preferences.getString("pix_key", "").orEmpty().ifBlank { defaultPix }
+    }
+
     Text("Desenvolvedor", style = MaterialTheme.typography.titleMedium)
-    if (developerName.isNotBlank()) Text(developerName)
+    Text(developerName.ifBlank { "Valdenor" })
     TextButton(onClick = {
         try {
             context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", developerEmail, null)))
@@ -128,7 +128,33 @@ internal fun AppSettings(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Uni
     Spacer(Modifier.height(16.dp))
     HorizontalDivider()
     Spacer(Modifier.height(16.dp))
-    Text("Apoie o INSS Aprova", style = MaterialTheme.typography.titleMedium)
+    Text("Apoie o desenvolvimento", style = MaterialTheme.typography.titleMedium)
+
+    Text("Contribua voluntariamente para a manutenção e evolução do INSSAprova.")
+
+    OutlinedButton(
+        modifier = Modifier.fillMaxWidth(),
+        onClick = {
+            try {
+                context.startActivity(
+                    Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse("https://github.com/sponsors/alunoadsnoite")
+                    )
+                )
+            } catch (_: ActivityNotFoundException) {
+                Toast.makeText(
+                    context,
+                    "Não foi possível abrir o navegador.",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+    ) {
+        Text("Apoiar via GitHub Sponsors")
+    }
+
+    Spacer(Modifier.height(8.dp))
     if (pixKey.isBlank()) {
         Text("Chave Pix a definir")
     } else {
@@ -142,4 +168,10 @@ internal fun AppSettings(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Uni
             }
         }) { Text("Copiar chave Pix") }
     }
+
+    Spacer(Modifier.height(8.dp))
+    Text(
+        "As contribuições são voluntárias e não condicionam o acesso às funcionalidades.",
+        style = MaterialTheme.typography.bodySmall
+    )
 }
