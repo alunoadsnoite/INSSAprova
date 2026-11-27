@@ -118,7 +118,16 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
     fun expire(s: StudySession) = runOperation { repository.expire(s.runId) }
 
     internal suspend fun exportHistory(uri: android.net.Uri) = kotlinx.coroutines.withContext(Dispatchers.IO) {
-        val raw = repository.exportHistory()
+        val app = getApplication<Application>()
+        val root = org.json.JSONObject(repository.exportHistory())
+        val preferences = org.json.JSONObject()
+            .put("theme", ThemeMode.fromStored(settings.data.first()[themeModeKey]).name)
+            .put("effects", app.getSharedPreferences("study_effects", 0).getString("mode", "balanced"))
+            .put("dailyGoal", app.getSharedPreferences("study_missions", 0).getInt("daily_goal", 10))
+            .put("examDate", app.getSharedPreferences("study_planning", 0).getLong("exam_date", 0L))
+            .put("pomodoroDuration", app.getSharedPreferences("study_pomodoro", 0).getInt("duration", 25))
+        root.put("preferences", preferences)
+        val raw = root.toString()
         val resolver = getApplication<Application>().contentResolver
         requireNotNull(resolver.openOutputStream(uri, "wt")).bufferedWriter(Charsets.UTF_8).use { it.write(raw) }
     }
@@ -136,10 +145,35 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
             }
             result.toString()
         }
+        validatedPreferences(raw)
         raw to repository.validateHistory(raw)
     }
 
-    internal suspend fun restoreHistory(raw: String) = repository.restoreHistory(raw)
+    private fun validatedPreferences(raw: String): org.json.JSONObject? {
+        val root = org.json.JSONObject(raw)
+        if (!root.has("preferences")) return null
+        val p = root.getJSONObject("preferences")
+        require(ThemeMode.entries.any { it.name == p.getString("theme") })
+        require(p.getString("effects") in listOf("focus", "balanced", "full"))
+        require(p.getInt("dailyGoal") in listOf(5, 10, 20))
+        require(p.getLong("examDate") in 0L..100_000L)
+        require(p.getInt("pomodoroDuration") in 5..60)
+        return p
+    }
+
+    internal suspend fun restoreHistory(raw: String) = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val p = validatedPreferences(raw)
+        repository.restoreHistory(raw)
+        val app = getApplication<Application>()
+        app.getSharedPreferences("study_session_xp", 0).edit().clear().apply()
+        if (p != null) {
+            settings.edit { it[themeModeKey] = p.getString("theme") }
+            app.getSharedPreferences("study_effects", 0).edit().putString("mode", p.getString("effects")).apply()
+            app.getSharedPreferences("study_missions", 0).edit().putInt("daily_goal", p.getInt("dailyGoal")).apply()
+            app.getSharedPreferences("study_planning", 0).edit().putLong("exam_date", p.getLong("examDate")).apply()
+            app.getSharedPreferences("study_pomodoro", 0).edit().putInt("duration", p.getInt("pomodoroDuration")).putLong("remaining", p.getInt("pomodoroDuration") * 60L).putLong("deadline", 0L).apply()
+        }
+    }
 
     private fun runOperation(action: suspend () -> Unit) {
         viewModelScope.launch {
