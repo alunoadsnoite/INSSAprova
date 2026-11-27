@@ -186,7 +186,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
             topBar = {
                 Surface(color = if (darkTheme) MaterialTheme.colorScheme.surfaceContainer else teal) {
                     Text("INSS Aprova · Estudos independentes", color = Color.White,
-                        modifier = Modifier.fillMaxWidth().padding(18.dp))
+                        modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(18.dp))
                 }
             },
             bottomBar = {
@@ -256,16 +256,6 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         Text(if (activeSession.finished) "Ver última sessão" else "Retomar sessão")
                                     }
                                 }
-                                Button(enabled = questions.isNotEmpty(), onClick = {
-                                    when {
-                                        activeSession?.finished != false -> {
-                                            vm.startRandomQuestion(questions, activeSession)
-                                            tab = 1
-                                        }
-                                        activeSession.isRandomQuestion -> tab = 1
-                                        else -> confirmRandomReplacement = activeSession.runId
-                                    }
-                                }) { Text("Questão aleatória") }
                                 if (confirmRandomReplacement != null && activeSession?.runId == confirmRandomReplacement) {
                                     AlertDialog(
                                         onDismissRequest = { confirmRandomReplacement = null },
@@ -283,9 +273,37 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         },
                                     )
                                 }
-                                OutlinedButton(enabled = examQuestions.isNotEmpty(), onClick = {
-                                    setup = SessionSource("Simulado Certo ou Errado", examQuestions, exam = true)
-                                }) { Text("Novo simulado") }
+                                val reviewNow = System.currentTimeMillis()
+                                val due = schedule.count { (id, time) -> time <= reviewNow && id in bank }
+                                Text("Atalhos", style = MaterialTheme.typography.titleMedium)
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        OutlinedButton(modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = { setup = SessionSource("Todas as matérias", questions) }) { Text("Praticar questões") }
+                                        OutlinedButton(modifier = Modifier.weight(1f), enabled = examQuestions.isNotEmpty(), onClick = { setup = SessionSource("Simulado Certo ou Errado", examQuestions, exam = true) }) { Text("Novo simulado") }
+                                    }
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        OutlinedButton(modifier = Modifier.weight(1f), enabled = due > 0, onClick = {
+                                            val now = System.currentTimeMillis()
+                                            val pool = schedule.entries.filter { it.value <= now }.sortedBy { it.value }.mapNotNull { bank[it.key] }
+                                            setup = SessionSource("Revisão espaçada", pool, ordered = true)
+                                        }) { Text("Revisar hoje · $due") }
+                                        OutlinedButton(modifier = Modifier.weight(1f), onClick = { reviewingErrors = true }) { Text("Caderno de erros") }
+                                    }
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                OutlinedButton(modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = {
+                                    when {
+                                        activeSession?.finished != false -> {
+                                            vm.startRandomQuestion(questions, activeSession)
+                                            tab = 1
+                                        }
+                                        activeSession.isRandomQuestion -> tab = 1
+                                        else -> confirmRandomReplacement = activeSession.runId
+                                    }
+                                }) { Text("Questão aleatória") }
+
+                                        OutlinedButton(modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = { searching = true }) { Text("Buscar questões") }
+                                    }
+                                }
                                 val basicCount = catalog.basicExamCount
                                 OutlinedButton(
                                     enabled = basicCount >= com.inssaprova.app.data.BASIC_ITEMS &&
@@ -295,26 +313,11 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                             examQuestions, exam = true, fullExam = true)
                                     },
                                 ) { Text("Simulado completo · 120 itens") }
-                                val reviewNow = System.currentTimeMillis()
-                                val due = schedule.count { (id, time) -> time <= reviewNow && id in bank }
-                                OutlinedButton(enabled = due > 0, onClick = {
-                                    val now = System.currentTimeMillis()
-                                    val pool = schedule.entries.asSequence()
-                                        .filter { it.value <= now }
-                                        .sortedBy { it.value }
-                                        .mapNotNull { bank[it.key] }
-                                        .toList()
-                                    setup = SessionSource("Revisão espaçada", pool, ordered = true)
-                                }) { Text("Revisar hoje · $due") }
                                 if (catalog.updatedQuestions.isNotEmpty()) {
                                     OutlinedButton(onClick = {
                                         setup = SessionSource("Atualizações previdenciárias", catalog.updatedQuestions)
                                     }) { Text("Atualizações previdenciárias · ${catalog.updatedQuestions.size}") }
                                 }
-                                OutlinedButton(enabled = questions.isNotEmpty(), onClick = { searching = true }) {
-                                    Text("Buscar questões")
-                                }
-                                OutlinedButton(onClick = { reviewingErrors = true }) { Text("Caderno de erros") }
                                 if (recentCebraspeQuestions.isNotEmpty()) {
                                     OutlinedButton(onClick = {
                                         setup = SessionSource("Cebraspe · Curso de formação 2025–2026", recentCebraspeQuestions)
@@ -324,9 +327,19 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 Text("Matérias", style = MaterialTheme.typography.titleMedium)
                                 Discipline.entries.forEach { item ->
                                     val pool = byDiscipline[item].orEmpty()
-                                    TextButton(enabled = pool.isNotEmpty(), onClick = {
+                                    OutlinedButton(modifier = Modifier.fillMaxWidth(), enabled = pool.isNotEmpty(), onClick = {
                                         browsingDiscipline = item
-                                    }) { Text("${item.label} · ${pool.size}") }
+                                    }) {
+                                        Text(when {
+                                            item.label.contains("Portugu", true) -> "Aa"
+                                            item.label.contains("Previd", true) -> "§"
+                                            item.label.contains("Inform", true) -> "⌘"
+                                            item.label.contains("Lógico", true) -> "∑"
+                                            else -> "▤"
+                                        }, modifier = Modifier.padding(end = 12.dp))
+                                        Text(item.label, modifier = Modifier.weight(1f))
+                                        Text(pool.size.toString())
+                                    }
                                 }
                                 Button(enabled = questions.isNotEmpty(), onClick = {
                                     setup = SessionSource("Todas as matérias", questions)
