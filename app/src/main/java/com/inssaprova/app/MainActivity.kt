@@ -380,6 +380,11 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         ExperiencePanel(attempts, effectsEnabled)
                         AchievementPanel(attempts, effectsMode == "full")
                         Spacer(Modifier.height(16.dp))
+                        AdaptiveDiagnosis(byDiscipline, attempts) { source ->
+                            setup = source
+                            tab = 0
+                        }
+                        Spacer(Modifier.height(16.dp))
                         Performance(questions, attempts, schedule) {
                             setup = it
                             tab = 0
@@ -743,6 +748,55 @@ private fun StudyLineIcon(symbol: String, ink: Color) {
             "chevron" -> { line(.35f,.2f,.65f,.5f); line(.65f,.5f,.35f,.8f) }
             "scale" -> { line(.5f,.1f,.5f,.9f); line(.15f,.25f,.85f,.25f); line(.15f,.25f,.05f,.65f); line(.15f,.25f,.3f,.65f); line(.05f,.65f,.3f,.65f); line(.85f,.25f,.7f,.65f); line(.85f,.25f,.95f,.65f); line(.7f,.65f,.95f,.65f); line(.25f,.9f,.75f,.9f) }
             else -> { drawRect(ink, androidx.compose.ui.geometry.Offset(w*.12f,h*.12f), androidx.compose.ui.geometry.Size(w*.76f,h*.65f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); if(symbol=="computer") { line(.5f,.77f,.5f,.92f); line(.3f,.92f,.7f,.92f) } else { line(.5f,.12f,.5f,.77f); line(.22f,.35f,.4f,.35f); line(.6f,.35f,.78f,.35f) } }
+        }
+    }
+}
+
+@Composable
+private fun AdaptiveDiagnosis(
+    disciplines: Map<Discipline, List<com.inssaprova.app.data.Question>>,
+    attempts: List<com.inssaprova.app.data.Attempt>,
+    onPractice: (SessionSource) -> Unit
+) {
+    var period by rememberSaveable { mutableIntStateOf(30) }
+    val recent = remember(attempts, period) {
+        val cutoff = System.currentTimeMillis() - period * 86_400_000L
+        attempts.filter { period == 0 || it.createdAt >= cutoff }
+            .groupBy { it.questionId }.mapValues { (_, history) -> history.maxWithOrNull(compareBy<com.inssaprova.app.data.Attempt> { it.createdAt }.thenBy { it.id })!! }
+    }
+    val stats = remember(disciplines, recent) {
+        Discipline.entries.map { discipline ->
+            val pool = disciplines[discipline].orEmpty()
+            val answered = pool.mapNotNull { recent[it.id] }
+            Triple(discipline, answered.size, answered.count { it.correct })
+        }.sortedWith(compareBy<Triple<Discipline, Int, Int>> { if (it.second >= 10) it.third.toFloat()/it.second else 2f }.thenByDescending { it.second })
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Diagnóstico de desempenho", style = MaterialTheme.typography.titleLarge)
+            Text("Última resposta de cada questão no período. Prioridades exigem pelo menos 10 questões diferentes.", style = MaterialTheme.typography.bodySmall)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(7 to "7 dias", 30 to "30 dias", 0 to "Tudo").forEach { (days, label) ->
+                    FilterChip(selected = period == days, onClick = { period = days }, label = { Text(label) })
+                }
+            }
+            stats.forEach { (discipline, count, correct) ->
+                Text(discipline.label, style = MaterialTheme.typography.titleSmall)
+                if (count == 0) Text("Ainda sem dados", style = MaterialTheme.typography.bodySmall)
+                else {
+                    val rate = correct.toFloat()/count
+                    LinearProgressIndicator(progress = { rate }, modifier = Modifier.fillMaxWidth())
+                    Text("${(rate*100).toInt()}% · $correct/$count questões" + if (count < 10) " · Amostra pequena" else "", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            val priority = stats.firstOrNull { it.second >= 10 && it.third < it.second }
+            if (priority != null) {
+                val pool = disciplines[priority.first].orEmpty().filter { recent[it.id]?.correct == false }
+                Text("Prioridade sugerida: ${priority.first.label}", style = MaterialTheme.typography.titleMedium)
+                Button(enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth(), onClick = {
+                    onPractice(SessionSource("Estudo adaptativo · ${priority.first.label}", pool))
+                }) { Text("Praticar questões com erro") }
+            } else Text("Continue estudando para receber recomendações com dados suficientes.")
         }
     }
 }
