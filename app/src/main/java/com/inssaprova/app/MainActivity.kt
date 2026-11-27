@@ -42,6 +42,10 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun StudyApp(vm: StudyViewModel = viewModel()) {
     val context = androidx.compose.ui.platform.LocalContext.current
+    val fontPrefs = remember(context) { context.getSharedPreferences("study_fonts", 0) }
+    var appFont by remember { mutableIntStateOf(fontPrefs.getInt("app", 100).coerceIn(85, 150)) }
+    var questionFont by remember { mutableIntStateOf(fontPrefs.getInt("question", 100).coerceIn(85, 180)) }
+    val systemDensity = androidx.compose.ui.platform.LocalDensity.current
     val effectsPrefs = remember(context) { context.getSharedPreferences("study_effects", android.content.Context.MODE_PRIVATE) }
     var effectsMode by remember { mutableStateOf(effectsPrefs.getString("mode", null)?.takeIf { it in listOf("focus", "balanced", "full") } ?: if (effectsPrefs.getBoolean("animations", true)) "balanced" else "focus") }
     val effectsEnabled = effectsMode != "focus"
@@ -148,6 +152,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     }
 
     val colors = if (darkTheme) darkColorScheme(primary = Color(0xFF80DDD9)) else lightColorScheme(primary = teal)
+    CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(systemDensity.density, systemDensity.fontScale * appFont / 100f)) {
     MaterialTheme(colorScheme = colors) {
         if (showEffectsPreview) {
             AlertDialog(
@@ -388,6 +393,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         if (activeSession.finished && sessionBaseline != null) {
                             Text("XP conquistado nesta sessão: +${(totalExperience - sessionBaseline!!).coerceAtLeast(0)} XP", style = MaterialTheme.typography.titleMedium)
                         }
+                        CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(systemDensity.density, systemDensity.fontScale * questionFont / 100f)) {
                         SessionContent(
                             activeSession, bank, remaining, vm, scroll,
                             onNextRandom = { vm.startRandomQuestion(questions, activeSession) },
@@ -396,6 +402,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             reviewingErrors = false
                             searching = false
                             tab = 0
+                        }
                         }
                     }
                     2 -> {
@@ -416,7 +423,22 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                     }
                     3 -> {
                         Text("Configurações", style = MaterialTheme.typography.headlineSmall)
-                        SettingsGroup("Aparência") { AppSettings(themeMode, vm::setTheme) }
+                        SettingsGroup("Aparência e acessibilidade") {
+                            AppSettings(themeMode, vm::setTheme)
+                            HorizontalDivider()
+                            Text("Fonte do aplicativo: $appFont%")
+                            Slider(value = appFont.toFloat(), onValueChange = { appFont = (it / 5).toInt() * 5; fontPrefs.edit().putInt("app", appFont).apply() }, valueRange = 85f..150f, steps = 12)
+                            Text("Minha evolução · Nível 5")
+                            Text("Fonte das questões: $questionFont%")
+                            Slider(value = questionFont.toFloat(), onValueChange = { questionFont = (it / 5).toInt() * 5; fontPrefs.edit().putInt("question", questionFont).apply() }, valueRange = 85f..180f, steps = 18)
+                            CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(systemDensity.density, systemDensity.fontScale * questionFont / 100f)) {
+                                Column {
+                                    Text("Questão de exemplo: A Previdência Social possui caráter contributivo.")
+                                    Text("Certo / Errado")
+                                }
+                            }
+                            OutlinedButton(onClick = { appFont = 100; questionFont = 100; fontPrefs.edit().putInt("app", 100).putInt("question", 100).apply() }) { Text("Restaurar tamanho padrão") }
+                        }
                         Spacer(Modifier.height(12.dp))
                         SettingsGroup("Gamificação") {
                         GamificationGuide(totalExperience)
@@ -489,6 +511,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
             }
         }
     }
+}
+
 }
 
 @Composable
