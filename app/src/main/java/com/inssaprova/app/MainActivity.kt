@@ -238,15 +238,15 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     Text("Praticar toda a matéria")
                                 }
                                 if (currentDiscipline.label.lowercase(Locale.ROOT).contains("portugu")) {
-                                    PortugueseTopics(disciplineQuestions) { title, pool -> setup = SessionSource(title, pool) }
+                                    GroupedStudyTopics(disciplineQuestions) { title, pool -> setup = SessionSource(title, pool) }
                                 } else if (currentDiscipline.label.lowercase(Locale.ROOT).contains("administrativo")) {
-                                    PortugueseTopics(disciplineQuestions, administrativeTopicGroups, "Administrativo") { title, pool -> setup = SessionSource(title, pool) }
+                                    GroupedStudyTopics(disciplineQuestions, administrativeTopicGroups, "Administrativo") { title, pool -> setup = SessionSource(title, pool) }
                                 } else if (currentDiscipline.label.lowercase(Locale.ROOT).contains("constitucional")) {
-                                    PortugueseTopics(disciplineQuestions, constitutionalTopicGroups, "Constitucional") { title, pool -> setup = SessionSource(title, pool) }
+                                    GroupedStudyTopics(disciplineQuestions, constitutionalTopicGroups, "Constitucional") { title, pool -> setup = SessionSource(title, pool) }
                                 } else if (currentDiscipline.label.lowercase(Locale.ROOT).let { it.contains("informática") || it.contains("informatica") }) {
-                                    PortugueseTopics(disciplineQuestions, computingTopicGroups, "Informática") { title, pool -> setup = SessionSource(title, pool) }
+                                    GroupedStudyTopics(disciplineQuestions, computingTopicGroups, "Informática") { title, pool -> setup = SessionSource(title, pool) }
                                 } else if (currentDiscipline.label.lowercase(Locale.ROOT).let { it.contains("raciocínio") || it.contains("raciocinio") || it == "rlm" }) {
-                                    PortugueseTopics(disciplineQuestions, logicTopicGroups, "RLM") { title, pool -> setup = SessionSource(title, pool) }
+                                    GroupedStudyTopics(disciplineQuestions, logicTopicGroups, "RLM") { title, pool -> setup = SessionSource(title, pool) }
                                 } else {
                                 Text("Subitens", style = MaterialTheme.typography.titleMedium)
                                 advancedTopics.forEach { (title, pool) ->
@@ -827,6 +827,14 @@ private fun StudyLineIcon(symbol: String, ink: Color) {
             "home" -> { line(.1f,.45f,.5f,.1f); line(.5f,.1f,.9f,.45f); line(.2f,.4f,.2f,.9f); line(.8f,.4f,.8f,.9f); line(.2f,.9f,.8f,.9f); line(.45f,.9f,.45f,.6f); line(.55f,.9f,.55f,.6f) }
             "chart" -> { line(.15f,.9f,.9f,.9f); line(.3f,.8f,.3f,.5f); line(.55f,.8f,.55f,.3f); line(.8f,.8f,.8f,.1f) }
             "settings" -> { drawCircle(ink,w*.32f,style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); drawCircle(ink,w*.12f,style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); repeat(8) { i -> val a=i*Math.PI/4; line(.5f+.32f*kotlin.math.cos(a).toFloat(),.5f+.32f*kotlin.math.sin(a).toFloat(),.5f+.46f*kotlin.math.cos(a).toFloat(),.5f+.46f*kotlin.math.sin(a).toFloat()) } }
+            "shield" -> { line(.5f,.08f,.88f,.22f); line(.88f,.22f,.8f,.65f); line(.8f,.65f,.5f,.92f); line(.5f,.92f,.2f,.65f); line(.2f,.65f,.12f,.22f); line(.12f,.22f,.5f,.08f); line(.32f,.48f,.46f,.62f); line(.46f,.62f,.7f,.34f) }
+            "network" -> { line(.5f,.2f,.2f,.75f); line(.5f,.2f,.8f,.75f); line(.2f,.75f,.8f,.75f); listOf(.5f to .2f,.2f to .75f,.8f to .75f).forEach { (x,y) -> drawCircle(ink,w*.09f,androidx.compose.ui.geometry.Offset(w*x,h*y)) } }
+            "cloud" -> { drawCircle(ink,w*.23f,androidx.compose.ui.geometry.Offset(w*.38f,h*.48f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); drawCircle(ink,w*.25f,androidx.compose.ui.geometry.Offset(w*.65f,h*.43f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.18f,.72f,.85f,.72f) }
+            "mail" -> { drawRect(ink,androidx.compose.ui.geometry.Offset(w*.1f,h*.22f),androidx.compose.ui.geometry.Size(w*.8f,h*.56f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.1f,.22f,.5f,.55f); line(.5f,.55f,.9f,.22f) }
+            "table" -> { drawRect(ink,androidx.compose.ui.geometry.Offset(w*.1f,h*.1f),androidx.compose.ui.geometry.Size(w*.8f,h*.8f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.1f,.37f,.9f,.37f); line(.1f,.63f,.9f,.63f); line(.5f,.1f,.5f,.9f) }
+            "swap" -> { line(.12f,.3f,.88f,.3f); line(.88f,.3f,.68f,.1f); line(.88f,.3f,.68f,.5f); line(.88f,.7f,.12f,.7f); line(.12f,.7f,.32f,.5f); line(.12f,.7f,.32f,.9f) }
+            "percent" -> { line(.2f,.8f,.8f,.2f); drawCircle(ink,w*.12f,androidx.compose.ui.geometry.Offset(w*.25f,h*.25f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); drawCircle(ink,w*.12f,androidx.compose.ui.geometry.Offset(w*.75f,h*.75f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)) }
+            "calculator" -> { drawRect(ink,androidx.compose.ui.geometry.Offset(w*.2f,h*.08f),androidx.compose.ui.geometry.Size(w*.6f,h*.84f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.2f,.35f,.8f,.35f); for(y in listOf(.5f,.68f,.82f)) for(x in listOf(.35f,.65f)) drawCircle(ink,w*.035f,androidx.compose.ui.geometry.Offset(w*x,h*y)) }
             "chevron" -> { line(.35f,.2f,.65f,.5f); line(.65f,.5f,.35f,.8f) }
             "scale" -> { line(.5f,.1f,.5f,.9f); line(.15f,.25f,.85f,.25f); line(.15f,.25f,.05f,.65f); line(.15f,.25f,.3f,.65f); line(.05f,.65f,.3f,.65f); line(.85f,.25f,.7f,.65f); line(.85f,.25f,.95f,.65f); line(.7f,.65f,.95f,.65f); line(.25f,.9f,.75f,.9f) }
             else -> { drawRect(ink, androidx.compose.ui.geometry.Offset(w*.12f,h*.12f), androidx.compose.ui.geometry.Size(w*.76f,h*.65f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); if(symbol=="computer") { line(.5f,.77f,.5f,.92f); line(.3f,.92f,.7f,.92f) } else { line(.5f,.12f,.5f,.77f); line(.22f,.35f,.4f,.35f); line(.6f,.35f,.78f,.35f) } }
@@ -1162,7 +1170,7 @@ private val portugueseTopicGroups = listOf(
 )
 
 @Composable
-private fun PortugueseTopics(questions: List<com.inssaprova.app.data.Question>, topicGroups: List<Pair<String, List<Pair<String, List<String>>>>> = portugueseTopicGroups, subjectLabel: String = "Português", onSelect: (String, List<com.inssaprova.app.data.Question>) -> Unit) {
+private fun GroupedStudyTopics(questions: List<com.inssaprova.app.data.Question>, topicGroups: List<Pair<String, List<Pair<String, List<String>>>>> = portugueseTopicGroups, subjectLabel: String = "Português", onSelect: (String, List<com.inssaprova.app.data.Question>) -> Unit) {
     val groups = remember(questions, topicGroups) {
         topicGroups.flatMap { it.second }.associate { (title, terms) ->
             title to questions.filter { q ->
@@ -1185,7 +1193,19 @@ private fun PortugueseTopics(questions: List<com.inssaprova.app.data.Question>, 
             val pool = groups[title].orEmpty()
             Card(onClick = { onSelect(title, pool) }, enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 Row(Modifier.padding(14.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    StudyLineIcon("book", MaterialTheme.colorScheme.primary)
+                    StudyLineIcon(when {
+                        subjectLabel == "Administrativo" || subjectLabel == "Constitucional" -> "scale"
+                        title.startsWith("Segurança") -> "shield"
+                        title.startsWith("Redes") || title.startsWith("Lógica de argumentação") -> "network"
+                        title.startsWith("Computação") -> "cloud"
+                        title.startsWith("Sistemas") -> "computer"
+                        title.startsWith("Correio") -> "mail"
+                        title.startsWith("Editores") || title.startsWith("Estruturas lógicas") -> "table"
+                        title.startsWith("Equivalências") -> "swap"
+                        title.startsWith("Porcentagem") -> "percent"
+                        title.startsWith("Análise combinatória") -> "calculator"
+                        else -> "book"
+                    }, MaterialTheme.colorScheme.primary)
                     Column(Modifier.weight(1f)) {
                         Text(title, style = MaterialTheme.typography.titleSmall)
                         Text("${pool.size} questões", style = MaterialTheme.typography.bodySmall)
