@@ -211,6 +211,10 @@ internal fun QuestionSearch(
 internal fun ErrorNotebook(
     questions: List<Question>, attempts: List<Attempt>, schedule: Map<Int, Long>, onBack: () -> Unit, onPractice: (SessionSource) -> Unit,
 ) {
+    val context = LocalContext.current
+    val personal = remember(context) { context.getSharedPreferences("error_notebook_personal", android.content.Context.MODE_PRIVATE) }
+    var personalVersion by remember { mutableIntStateOf(0) }
+    var favoritesOnly by rememberSaveable { mutableStateOf(false) }
     var discipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
     var stateFilter by rememberSaveable { mutableStateOf("Ativas") }
     var topicFilter by rememberSaveable { mutableStateOf("") }
@@ -224,12 +228,12 @@ internal fun ErrorNotebook(
     } }
     var recentOnly by rememberSaveable { mutableStateOf(false) }
     var expanded by remember { mutableStateOf(false) }
-    var visibleLimit by rememberSaveable(discipline, stateFilter, topicFilter, difficultyFilter, recentOnly) { mutableIntStateOf(20) }
-    var selected by rememberSaveable(discipline, stateFilter, topicFilter, difficultyFilter, recentOnly) { mutableStateOf(intArrayOf()) }
+    var visibleLimit by rememberSaveable(discipline, stateFilter, topicFilter, difficultyFilter, recentOnly, favoritesOnly) { mutableIntStateOf(20) }
+    var selected by rememberSaveable(discipline, stateFilter, topicFilter, difficultyFilter, recentOnly, favoritesOnly) { mutableStateOf(intArrayOf()) }
     val currentDiscipline = discipline
     val state = stateFilter
     val recent = recentOnly
-    val filtered by calculateInBackground(emptyList<Question>(), questions, attempts, currentDiscipline, state, topicFilter, difficultyFilter, recent) {
+    val filtered by calculateInBackground(emptyList<Question>(), questions, attempts, currentDiscipline, state, topicFilter, difficultyFilter, recent, favoritesOnly, personalVersion) {
         val cutoff = System.currentTimeMillis() - 7 * DAY_MILLIS
         val latest = attempts.distinctBy { it.questionId }.associateBy { it.questionId }
         val errors = attempts.asSequence()
@@ -237,7 +241,7 @@ internal fun ErrorNotebook(
             .distinctBy { it.questionId }
             .associateBy { it.questionId }
         val matches = questions.filter {
-            it.id in errors && (state == "Todas" || (state == "Ativas" && records[it.id] != "Superada") || records[it.id] == state) &&
+            it.id in errors && (!favoritesOnly || personal.getBoolean("favorite_${it.id}", false)) && (state == "Todas" || (state == "Ativas" && records[it.id] != "Superada") || records[it.id] == state) &&
                 (topicFilter.isEmpty() || it.topic == topicFilter) &&
                 (difficultyFilter == "Todas" || (if (it.source.contains(" · Fácil · ")) "Fácil" else if (it.source.contains(" · Médio · ")) "Médio" else if (it.sourceType == QuestionSource.AVANCADO) "Avançada" else "Não classificada") == difficultyFilter) &&
                 (currentDiscipline == null || disciplineFor(it.subject) == currentDiscipline)
@@ -258,6 +262,19 @@ internal fun ErrorNotebook(
                 }
             }
         }
+    }
+    val recovered = knownRecords.values.count { it == "Superada" }
+    val recoveryRate = recovered.toFloat() / knownRecords.size.coerceAtLeast(1)
+    Text("Recuperação: ${(recoveryRate * 100).toInt()}%")
+    LinearProgressIndicator(progress = { recoveryRate }, modifier = Modifier.fillMaxWidth())
+    val ranking = remember(questions, records) {
+        questions.filter { it.id in records && records[it.id] != "Superada" }
+            .groupingBy { disciplineFor(it.subject).label + " · " + (it.topic ?: "Sem tópico") }
+            .eachCount().entries.sortedByDescending { it.value }.take(5)
+    }
+    if (ranking.isNotEmpty()) {
+        Text("Tópicos prioritários", style = MaterialTheme.typography.titleMedium)
+        ranking.forEach { Text("${it.key}: ${it.value} questões ativas") }
     }
     val now = System.currentTimeMillis()
     val due = remember(questions, records, schedule, now) {
@@ -366,6 +383,7 @@ internal fun ErrorNotebook(
             }
         }
     }
+    FilterChip(selected = favoritesOnly, onClick = { favoritesOnly = !favoritesOnly }, label = { Text("Somente favoritas") })
     FilterChip(selected = recentOnly, onClick = { recentOnly = !recentOnly },
         label = { Text("Erros dos últimos 7 dias") })
     Text(if (filtered.isEmpty()) "Nenhuma questão errada neste filtro." else "${filtered.size} questões para revisar.")
@@ -382,15 +400,29 @@ internal fun ErrorNotebook(
     val history = historyId
     if (history != null) {
         val rows = attempts.filter { it.questionId == history }
+        var note by rememberSaveable(history) { mutableStateOf(personal.getString("note_$history", "").orEmpty()) }
+        var reason by rememberSaveable(history) { mutableStateOf(personal.getString("reason_$history", "").orEmpty()) }
+        val reasons = listOf("Não conhecia o conteúdo", "Interpretei incorretamente", "Falta de atenção", "Confundi conceitos", "Respondi por chute")
+        var reasonMenu by remember { mutableStateOf(false) }
         AlertDialog(onDismissRequest = { historyId = null }, title = { Text("Histórico de tentativas") }, text = {
             Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
                 Text("${rows.size} tentativas · ${rows.count { it.correct }} acertos · ${rows.count { !it.correct }} erros")
                 schedule[history]?.let { Text("Próxima revisão: " + java.text.DateFormat.getDateInstance().format(java.util.Date(it))) }
+                Text("Motivo do erro (opcional)")
+                Box {
+                    OutlinedButton(onClick = { reasonMenu = true }) { Text(reason.ifEmpty { "Selecionar motivo" }) }
+                    DropdownMenu(expanded = reasonMenu, onDismissRequest = { reasonMenu = false }) {
+                        (listOf("") + reasons).forEach { item ->
+                            DropdownMenuItem(text = { Text(item.ifEmpty { "Sem motivo" }) }, onClick = { reason = item; reasonMenu = false })
+                        }
+                    }
+                }
+                OutlinedTextField(value = note, onValueChange = { note = it }, label = { Text("Anotação pessoal") }, modifier = Modifier.fillMaxWidth())
                 rows.forEach { attempt ->
                     Text((if (attempt.correct) "Acerto" else "Erro") + " · " + java.text.DateFormat.getDateTimeInstance().format(java.util.Date(attempt.createdAt)))
                 }
             }
-        }, confirmButton = { TextButton(onClick = { historyId = null }) { Text("Fechar") } })
+        }, confirmButton = { TextButton(onClick = { personal.edit().putString("note_$history", note).putString("reason_$history", reason).apply(); personalVersion++; historyId = null }) { Text("Salvar") } }, dismissButton = { TextButton(onClick = { historyId = null }) { Text("Cancelar") } })
     }
     if (selected.isNotEmpty()) {
         TextButton(onClick = { selected = intArrayOf() }) { Text("Limpar seleção") }
@@ -412,7 +444,11 @@ internal fun ErrorNotebook(
                 Text(records[question.id].orEmpty(), style = MaterialTheme.typography.labelMedium)
                 Text(question.topic ?: disciplineFor(question.subject).label, style = MaterialTheme.typography.labelSmall)
                 Text(question.prompt, maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                TextButton(onClick = { historyId = question.id }) { Text("Histórico") }
+                TextButton(onClick = { historyId = question.id }) { Text("Histórico e anotações") }
+                val favorite = remember(question.id, personalVersion) { personal.getBoolean("favorite_${question.id}", false) }
+                TextButton(onClick = { personal.edit().putBoolean("favorite_${question.id}", !favorite).apply(); personalVersion++ }) {
+                    Text(if (favorite) "Remover dos favoritos" else "Favoritar")
+                }
             }
         }
     }
