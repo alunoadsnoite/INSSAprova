@@ -283,19 +283,19 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 Text("Atalhos", style = MaterialTheme.typography.titleMedium)
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        OutlinedButton(modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = { setup = SessionSource("Todas as matérias", questions) }) { Text("Praticar questões") }
-                                        OutlinedButton(modifier = Modifier.weight(1f), enabled = examQuestions.isNotEmpty(), onClick = { setup = SessionSource("Simulado Certo ou Errado", examQuestions, exam = true) }) { Text("Novo simulado") }
+                                        HomeShortcut(label = "Praticar questões", symbol = "book", modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = { setup = SessionSource("Todas as matérias", questions) })
+                                        HomeShortcut(label = "Novo simulado", symbol = "clipboard", modifier = Modifier.weight(1f), enabled = examQuestions.isNotEmpty(), onClick = { setup = SessionSource("Simulado Certo ou Errado", examQuestions, exam = true) })
                                     }
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        OutlinedButton(modifier = Modifier.weight(1f), enabled = due > 0, onClick = {
+                                        HomeShortcut(label = "Revisar hoje · $due", symbol = "refresh", modifier = Modifier.weight(1f), enabled = due > 0, onClick = {
                                             val now = System.currentTimeMillis()
                                             val pool = schedule.entries.filter { it.value <= now }.sortedBy { it.value }.mapNotNull { bank[it.key] }
                                             setup = SessionSource("Revisão espaçada", pool, ordered = true)
-                                        }) { Text("Revisar hoje · $due") }
-                                        OutlinedButton(modifier = Modifier.weight(1f), onClick = { reviewingErrors = true }) { Text("Caderno de erros") }
+                                        })
+                                        HomeShortcut(label = "Caderno de erros", symbol = "error", modifier = Modifier.weight(1f), onClick = { reviewingErrors = true })
                                     }
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                OutlinedButton(modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = {
+                                HomeShortcut(label = "Questão aleatória", symbol = "shuffle", modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = {
                                     when {
                                         activeSession?.finished != false -> {
                                             vm.startRandomQuestion(questions, activeSession)
@@ -304,9 +304,9 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         activeSession.isRandomQuestion -> tab = 1
                                         else -> confirmRandomReplacement = activeSession.runId
                                     }
-                                }) { Text("Questão aleatória") }
+                                })
 
-                                        OutlinedButton(modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = { searching = true }) { Text("Buscar questões") }
+                                        HomeShortcut(label = "Buscar questões", symbol = "search", modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = { searching = true })
                                     }
                                 }
                                 val basicCount = catalog.basicExamCount
@@ -641,5 +641,31 @@ private fun HistoryBackupControls(vm: StudyViewModel) {
                 }) { Text("Restaurar") }
             }
         )
+    }
+}
+
+@Composable
+private fun HomeShortcut(label: String, symbol: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
+    Card(onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 96.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+        Column(Modifier.fillMaxWidth().padding(12.dp),
+            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.foundation.Canvas(Modifier.size(28.dp)) {
+                val ink = teal
+                val w = size.width
+                val h = size.height
+                val stroke = 2.dp.toPx()
+                fun line(x: Float, y: Float, xx: Float, yy: Float) =
+                    drawLine(ink, androidx.compose.ui.geometry.Offset(w*x,h*y), androidx.compose.ui.geometry.Offset(w*xx,h*yy), stroke)
+                when (symbol) {
+                    "search" -> { drawCircle(ink, w*.29f, androidx.compose.ui.geometry.Offset(w*.4f,h*.4f), style = androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.61f,.61f,.9f,.9f) }
+                    "refresh" -> { drawArc(ink, 35f, 290f, false, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.1f,.1f,.1f,.42f); line(.1f,.42f,.42f,.42f) }
+                    "shuffle" -> { line(.1f,.2f,.9f,.8f); line(.1f,.8f,.9f,.2f); line(.65f,.2f,.9f,.2f); line(.9f,.2f,.9f,.45f); line(.65f,.8f,.9f,.8f); line(.9f,.8f,.9f,.55f) }
+                    else -> { drawRect(ink, androidx.compose.ui.geometry.Offset(w*.15f,h*.1f), androidx.compose.ui.geometry.Size(w*.7f,h*.8f), style = androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.3f,.35f,.7f,.35f); line(.3f,.55f,.7f,.55f); if(symbol=="book") line(.5f,.1f,.5f,.9f) }
+                }
+            }
+            Text(label, style = MaterialTheme.typography.labelLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        }
     }
 }
