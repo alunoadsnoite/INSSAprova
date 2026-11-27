@@ -215,7 +215,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         when {
                             source != null -> SessionSetup(source, activeSession?.finished == false, { setup = null }) {
                                     pool, size, minutes, correct, wrong, replace ->
-                                vm.start(source.title, pool, size, minutes, correct, wrong, replace, source.ordered, source.fullExam)
+                                val cebraspe = source.title.startsWith("Modo Cebraspe")
+                                vm.start(source.title, pool, size, minutes, if (cebraspe) 1 else correct, if (cebraspe) -1 else wrong, replace, source.ordered, source.fullExam)
                                 setup = null
                                 tab = 1
                             }
@@ -297,7 +298,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         HomeShortcut(label = "Praticar questões", symbol = "book", modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = { setup = SessionSource("Todas as matérias", questions) })
-                                        HomeShortcut(label = "Novo simulado", symbol = "clipboard", modifier = Modifier.weight(1f), enabled = examQuestions.isNotEmpty(), onClick = { setup = SessionSource("Simulado Certo ou Errado", examQuestions, exam = true) })
+                                        HomeShortcut(label = "Modo Cebraspe", symbol = "clipboard", modifier = Modifier.weight(1f), enabled = examQuestions.isNotEmpty(), onClick = { setup = SessionSource("Modo Cebraspe · Certo ou Errado", examQuestions, exam = true) })
                                     }
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         HomeShortcut(label = "Revisar hoje · $due", symbol = "refresh", modifier = Modifier.weight(1f), enabled = due > 0, onClick = {
