@@ -56,6 +56,9 @@ interface StudyDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun seed(questions: List<Question>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveSession(session: StudySession)
     @Insert suspend fun addAttempts(attempts: List<Attempt>)
+    @Query("SELECT * FROM attempts ORDER BY id") suspend fun backupAttempts(): List<Attempt>
+    @Query("DELETE FROM attempts") suspend fun clearAttempts()
+    @Query("DELETE FROM study_session") suspend fun clearSession()
 }
 
 @TypeConverters(QuestionOptionsConverter::class)
