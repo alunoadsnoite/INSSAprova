@@ -582,7 +582,7 @@ internal fun SessionContent(
         Spacer(Modifier.height(12.dp))
         Text(question.prompt)
         Spacer(Modifier.height(8.dp))
-        labels.forEachIndexed { index, label ->
+        val answerButton: @Composable (Int, String, Modifier) -> Unit = { index, label, modifier ->
             val click = {
                 vm.choose(
                     session, question, index,
@@ -590,9 +590,22 @@ internal fun SessionContent(
                 )
             }
             if (answer == index) {
-                Button(enabled = canAnswer, onClick = click, modifier = Modifier.fillMaxWidth()) { Text("Marcada: $label") }
+                Button(enabled = canAnswer, onClick = click, modifier = modifier.heightIn(min = 48.dp)) { Text("Marcada: $label") }
             } else {
-                OutlinedButton(enabled = canAnswer, onClick = click, modifier = Modifier.fillMaxWidth()) { Text(label) }
+                OutlinedButton(enabled = canAnswer, onClick = click, modifier = modifier.heightIn(min = 48.dp)) { Text(label) }
+            }
+        }
+        if (options == listOf("Certo", "Errado")) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                labels.forEachIndexed { index, label ->
+                    answerButton(index, label, Modifier.weight(1f))
+                }
+            }
+        } else {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                labels.forEachIndexed { index, label ->
+                    answerButton(index, label, Modifier.fillMaxWidth())
+                }
             }
         }
         if (session.finished || (!session.isExam && answer != null)) {
