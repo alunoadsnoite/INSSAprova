@@ -42,6 +42,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val effectsPrefs = remember(context) { context.getSharedPreferences("study_effects", android.content.Context.MODE_PRIVATE) }
     var effectsMode by remember { mutableStateOf(effectsPrefs.getString("mode", null)?.takeIf { it in listOf("focus", "balanced", "full") } ?: if (effectsPrefs.getBoolean("animations", true)) "balanced" else "focus") }
     val effectsEnabled = effectsMode != "focus"
+    val missionPrefs = remember(context) { context.getSharedPreferences("study_missions", android.content.Context.MODE_PRIVATE) }
+    var dailyGoal by remember { mutableIntStateOf(missionPrefs.getInt("daily_goal", 10).takeIf { it in listOf(5, 10, 20) } ?: 10) }
     val themeMode by vm.themeMode.collectAsStateWithLifecycle()
     val darkTheme = when (themeMode) {
         ThemeMode.LIGHT -> false
@@ -249,7 +251,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                                 Text("Aplicativo independente. Sem vínculo com o INSS ou com o Governo Federal.")
                                 Spacer(Modifier.height(12.dp))
-                                StudyMissionPanel(attempts, onPractice = { setup = SessionSource("Missão diária", questions) }, onReview = { reviewingErrors = true })
+                                StudyMissionPanel(attempts, dailyGoal, onPractice = { setup = SessionSource("Missão diária", questions) }, onReview = { reviewingErrors = true })
                                 Spacer(Modifier.height(12.dp))
                                 if (activeSession != null) {
                                     Button(onClick = { tab = 1 }) {
@@ -379,8 +381,10 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         }
                     }
                     3 -> {
-                        AppSettings(themeMode, vm::setTheme)
-                        Spacer(Modifier.height(16.dp))
+                        Text("Configurações", style = MaterialTheme.typography.headlineSmall)
+                        SettingsGroup("Aparência") { AppSettings(themeMode, vm::setTheme) }
+                        Spacer(Modifier.height(12.dp))
+                        SettingsGroup("Gamificação") {
                         Text("Efeitos da gamificação", style = MaterialTheme.typography.titleMedium)
                         listOf(
                             Triple("focus", "Foco profundo", "Sem animações ou avisos imediatos de XP."),
@@ -402,6 +406,22 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         OutlinedButton(onClick = { showEffectsPreview = true }, modifier = Modifier.fillMaxWidth()) {
                             Text("Testar efeitos visuais")
                         }
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        SettingsGroup("Metas de estudo") {
+                            Text("Questões por dia")
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                listOf(5, 10, 20).forEach { size ->
+                                    FilterChip(selected = dailyGoal == size, onClick = { dailyGoal = size; missionPrefs.edit().putInt("daily_goal", size).apply() }, label = { Text("$size") })
+                                }
+                            }
+                            Text("Meta semanal: estudar em 5 dos últimos 7 dias.")
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        SettingsGroup("Sobre") {
+                            Text("INSS Aprova")
+                            Text("Aplicativo independente, sem vínculo com o INSS ou com o Governo Federal.")
+                        }
                     }
                 }
             }
@@ -410,10 +430,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
 }
 
 @Composable
-private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, onPractice: () -> Unit, onReview: () -> Unit) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val prefs = remember(context) { context.getSharedPreferences("study_missions", android.content.Context.MODE_PRIVATE) }
-    var goal by remember { mutableIntStateOf(prefs.getInt("daily_goal", 10).coerceIn(5, 20)) }
+private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, goal: Int, onPractice: () -> Unit, onReview: () -> Unit) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) { while (true) { now = System.currentTimeMillis(); delay(30000) } }
     val zone = java.util.TimeZone.getDefault()
@@ -456,12 +473,6 @@ private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, o
                     LinearProgressIndicator(progress = { (activeDays / 5f).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
                     Text(if (activeDays >= 5) "Concluída" else "Faltam ${5 - activeDays} dias", style = MaterialTheme.typography.bodySmall)
                 }
-            }
-        }
-        Text("Questões por dia", style = MaterialTheme.typography.labelLarge)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(5, 10, 20).forEach { size ->
-                FilterChip(selected = goal == size, onClick = { goal = size; prefs.edit().putInt("daily_goal", size).apply() }, label = { Text("$size") })
             }
         }
         Button(onClick = onPractice, modifier = Modifier.fillMaxWidth()) { Text("Praticar questões") }
@@ -549,6 +560,16 @@ private fun CelebrationConfetti() {
             val x = size.width * (i + 0.5f) / 18f
             val y = size.height * ((i * 7 % 19) / 19f) * progress.value
             drawCircle(colors[i % colors.size].copy(alpha = 1f - progress.value * 0.65f), radius = 3.dp.toPx(), center = androidx.compose.ui.geometry.Offset(x, y))
+        }
+    }
+}
+
+@Composable
+private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> Unit) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.titleLarge)
+            content()
         }
     }
 }
