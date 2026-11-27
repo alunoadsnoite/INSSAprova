@@ -343,11 +343,27 @@ internal fun SessionContent(
     val answer = answers[position]
     val canAnswer = !session.finished && (session.isExam || answer == null) && remainingMillis != 0L
 
+    var elapsed by rememberSaveable(session.runId, position) { mutableLongStateOf(0L) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(session.runId, position, canAnswer, session.isExam, lifecycle) {
+        if (canAnswer && !session.isExam) {
+            var previous = android.os.SystemClock.elapsedRealtime()
+            while (true) {
+                kotlinx.coroutines.delay(250)
+                val now = android.os.SystemClock.elapsedRealtime()
+                if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+                    elapsed += (now - previous).coerceIn(0L, 500L)
+                }
+                previous = now
+            }
+        }
+    }
     val answeredCount = answers.count { it != null }
     var explanationExpanded by rememberSaveable(session.runId, position) { mutableStateOf(false) }
 
     key(position, session.finished) {
         Text(session.title, style = MaterialTheme.typography.titleMedium)
+        if (canAnswer && !session.isExam) Text("Tempo da questão · ${elapsed / 60000}m ${elapsed / 1000 % 60}s")
         if (remainingMillis != null && !session.finished) {
             val seconds = (remainingMillis + 999) / 1000
             val clock = if (seconds >= 3600)
@@ -379,7 +395,7 @@ internal fun SessionContent(
         Text(question.prompt)
         Spacer(Modifier.height(8.dp))
         labels.forEachIndexed { index, label ->
-            val click = { vm.choose(session, question, index) }
+            val click = { vm.choose(session, question, index, if (session.isExam) null else elapsed) }
             if (answer == index) {
                 Button(enabled = canAnswer, onClick = click, modifier = Modifier.fillMaxWidth()) { Text("Marcada: $label") }
             } else {
