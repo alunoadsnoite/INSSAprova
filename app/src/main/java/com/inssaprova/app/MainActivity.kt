@@ -243,6 +243,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     PortugueseTopics(disciplineQuestions, administrativeTopicGroups, "Administrativo") { title, pool -> setup = SessionSource(title, pool) }
                                 } else if (currentDiscipline.label.lowercase(Locale.ROOT).contains("constitucional")) {
                                     PortugueseTopics(disciplineQuestions, constitutionalTopicGroups, "Constitucional") { title, pool -> setup = SessionSource(title, pool) }
+                                } else if (currentDiscipline.label.lowercase(Locale.ROOT).let { it.contains("informática") || it.contains("informatica") }) {
+                                    PortugueseTopics(disciplineQuestions, computingTopicGroups, "Informática") { title, pool -> setup = SessionSource(title, pool) }
                                 } else {
                                 Text("Subitens", style = MaterialTheme.typography.titleMedium)
                                 advancedTopics.forEach { (title, pool) ->
@@ -1230,5 +1232,21 @@ private val constitutionalTopicGroups = listOf(
     ),
     "Ordem social" to listOf(
         "Seguridade Social · Arts. 194 a 204" to listOf("seguridade", "ordem social", "previdência", "assistência social", "saúde", "art. 194", "art. 195", "art. 196", "art. 197", "art. 198", "art. 199", "art. 200", "art. 201", "art. 202", "art. 203", "art. 204")
+    )
+)
+
+
+private val computingTopicGroups = listOf(
+    "Segurança e conectividade" to listOf(
+        "Segurança da informação" to listOf("segurança", "malware", "vírus", "virus", "worm", "trojan", "ransomware", "spyware", "phishing", "antivírus", "antivirus", "firewall", "antispam", "backup", "assinatura digital", "certificado digital", "criptografia"),
+        "Redes, Internet e Intranet" to listOf("rede", "internet", "intranet", "extranet", "protocolo", "http", "ftp", "smtp", "pop3", "imap", "dns", "tcp/ip", "navegador", "chrome", "firefox", "edge", "busca", "pesquisa"),
+        "Computação na nuvem" to listOf("nuvem", "cloud", "saas", "paas", "iaas", "google drive", "onedrive")
+    ),
+    "Sistemas e produtividade" to listOf(
+        "Sistemas operacionais · Windows 10/11" to listOf("sistema operacional", "sistemas operacionais", "windows", "arquivos e pastas", "explorador de arquivos", "painel de controle", "atalhos de teclado"),
+        "Editores de texto e planilhas" to listOf("editor de texto", "editores de texto", "planilha", "word", "writer", "excel", "calc", "libreoffice", "office", "mala direta", "controle de alterações", "fórmula", "funções", "procv", "procx", "cont.se", "referências relativas", "referências absolutas", "gráficos")
+    ),
+    "Comunicação digital" to listOf(
+        "Correio eletrônico" to listOf("correio eletrônico", "e-mail", "email", "webmail", "outlook", "thunderbird", "cco", "anexo", "smtp", "pop3", "imap", "phishing")
     )
 )
