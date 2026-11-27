@@ -209,7 +209,7 @@ internal fun QuestionSearch(
 
 @Composable
 internal fun ErrorNotebook(
-    questions: List<Question>, attempts: List<Attempt>, onBack: () -> Unit, onPractice: (SessionSource) -> Unit,
+    questions: List<Question>, attempts: List<Attempt>, schedule: Map<Int, Long>, onBack: () -> Unit, onPractice: (SessionSource) -> Unit,
 ) {
     var discipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
     var stateFilter by rememberSaveable { mutableStateOf("Ativas") }
@@ -257,6 +257,18 @@ internal fun ErrorNotebook(
                     Text("$status: ${knownRecords.values.count { it == status }}")
                 }
             }
+        }
+    }
+    val now = System.currentTimeMillis()
+    val due = remember(questions, records, schedule, now) {
+        questions.filter { it.id in records && (schedule[it.id] ?: Long.MAX_VALUE) <= now }
+            .sortedWith(compareBy<Question> { if (records[it.id] == "Crítica") 0 else 1 }.thenBy { schedule[it.id] ?: Long.MAX_VALUE })
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp)) {
+            Text("Revisão de hoje", style = MaterialTheme.typography.titleMedium)
+            Text("${due.size} questões com revisão vencida ou prevista")
+            Button(enabled = due.isNotEmpty(), onClick = { onPractice(SessionSource("Revisão de hoje", due, ordered = true)) }) { Text("Iniciar revisão") }
         }
     }
     val summary = remember(questions, attempts) {
@@ -363,6 +375,23 @@ internal fun ErrorNotebook(
     }) {
         Text(if (selected.isEmpty()) "Refazer questões" else "Refazer selecionadas · ${pool.size}")
     }
+    OutlinedButton(enabled = pool.isNotEmpty(), onClick = {
+        onPractice(SessionSource("Simulado de erros", pool, exam = true))
+    }) { Text("Simulado de erros") }
+    var historyId by rememberSaveable { mutableStateOf<Int?>(null) }
+    val history = historyId
+    if (history != null) {
+        val rows = attempts.filter { it.questionId == history }
+        AlertDialog(onDismissRequest = { historyId = null }, title = { Text("Histórico de tentativas") }, text = {
+            Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
+                Text("${rows.size} tentativas · ${rows.count { it.correct }} acertos · ${rows.count { !it.correct }} erros")
+                schedule[history]?.let { Text("Próxima revisão: " + java.text.DateFormat.getDateInstance().format(java.util.Date(it))) }
+                rows.forEach { attempt ->
+                    Text((if (attempt.correct) "Acerto" else "Erro") + " · " + java.text.DateFormat.getDateTimeInstance().format(java.util.Date(attempt.createdAt)))
+                }
+            }
+        }, confirmButton = { TextButton(onClick = { historyId = null }) { Text("Fechar") } })
+    }
     if (selected.isNotEmpty()) {
         TextButton(onClick = { selected = intArrayOf() }) { Text("Limpar seleção") }
     }
@@ -383,6 +412,7 @@ internal fun ErrorNotebook(
                 Text(records[question.id].orEmpty(), style = MaterialTheme.typography.labelMedium)
                 Text(question.topic ?: disciplineFor(question.subject).label, style = MaterialTheme.typography.labelSmall)
                 Text(question.prompt, maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                TextButton(onClick = { historyId = question.id }) { Text("Histórico") }
             }
         }
     }

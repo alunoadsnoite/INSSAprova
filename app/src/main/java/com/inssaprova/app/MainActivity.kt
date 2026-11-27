@@ -162,7 +162,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             searching -> QuestionSearch(questions, { searching = false }) {
                                 setup = SessionSource("Busca de questões", listOf(it))
                             }
-                            reviewingErrors -> ErrorNotebook(questions, attempts, { reviewingErrors = false }) { setup = it }
+                            reviewingErrors -> ErrorNotebook(questions, attempts, schedule, { reviewingErrors = false }) { setup = it }
                             currentDiscipline != null -> {
                                 TextButton(onClick = { browsingDiscipline = null }) { Text("Voltar às matérias") }
                                 Text(currentDiscipline.label, style = MaterialTheme.typography.headlineSmall)
@@ -316,7 +316,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
         }
         AppSettings(themeMode, vm::setTheme)
     }
-    4 -> ErrorNotebook(questions, attempts, { tab = 0 }) {
+    4 -> ErrorNotebook(questions, attempts, schedule, { tab = 0 }) {
         setup = it
         tab = 0
     }
