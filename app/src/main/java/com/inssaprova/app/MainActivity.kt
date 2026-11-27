@@ -424,6 +424,18 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         }
                         }
                         Spacer(Modifier.height(12.dp))
+                        SettingsGroup("Produtividade") {
+                            PomodoroPanel()
+                            HorizontalDivider()
+                            Text("Modo concentração")
+                            Text("Desativa celebrações e avisos de XP.", style = MaterialTheme.typography.bodySmall)
+                            Switch(checked = effectsMode == "focus", onCheckedChange = { enabled ->
+                                effectsMode = if (enabled) "focus" else "balanced"
+                                rewardMessage = null
+                                effectsPrefs.edit().putString("mode", effectsMode).apply()
+                            })
+                        }
+                        Spacer(Modifier.height(12.dp))
                         SettingsGroup("Metas de estudo") {
                             Text("Questões por dia")
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -895,4 +907,43 @@ private fun StudyPlanningCard(attempts: List<com.inssaprova.app.data.Attempt>) {
             }
         }
     }
+}
+
+@Composable
+private fun PomodoroPanel() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember(context) { context.getSharedPreferences("study_pomodoro", android.content.Context.MODE_PRIVATE) }
+    var duration by remember { mutableIntStateOf(prefs.getInt("duration", 25).coerceIn(5, 60)) }
+    var remaining by remember { mutableLongStateOf(prefs.getLong("remaining", duration * 60L).coerceAtLeast(0)) }
+    var deadline by remember { mutableLongStateOf(prefs.getLong("deadline", 0L)) }
+    fun save() { prefs.edit().putInt("duration", duration).putLong("remaining", remaining).putLong("deadline", deadline).apply() }
+    LaunchedEffect(deadline) {
+        while (deadline > 0L) {
+            remaining = ((deadline - System.currentTimeMillis() + 999L) / 1000L).coerceAtLeast(0)
+            if (remaining == 0L) { deadline = 0L; save(); break }
+            delay(250)
+        }
+    }
+    Text("Pomodoro", style = MaterialTheme.typography.titleMedium)
+    Text("Cronômetro de estudo local. A contagem continua ao sair desta tela.", style = MaterialTheme.typography.bodySmall)
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        listOf(5, 25, 50).forEach { minutes ->
+            FilterChip(selected = duration == minutes, enabled = deadline == 0L, onClick = { duration = minutes; remaining = minutes * 60L; save() }, label = { Text("$minutes min") })
+        }
+    }
+    Text(String.format(Locale.ROOT, "%02d:%02d", remaining / 60, remaining % 60), style = MaterialTheme.typography.headlineLarge)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(onClick = {
+            if (deadline > 0L) {
+                remaining = ((deadline - System.currentTimeMillis() + 999L) / 1000L).coerceAtLeast(0)
+                deadline = 0L
+            } else {
+                if (remaining == 0L) remaining = duration * 60L
+                deadline = System.currentTimeMillis() + remaining * 1000L
+            }
+            save()
+        }) { Text(if (deadline > 0L) "Pausar" else "Iniciar") }
+        OutlinedButton(onClick = { deadline = 0L; remaining = duration * 60L; save() }) { Text("Reiniciar") }
+    }
+    if (remaining == 0L) Text("Sessão concluída. Faça uma pausa.")
 }
