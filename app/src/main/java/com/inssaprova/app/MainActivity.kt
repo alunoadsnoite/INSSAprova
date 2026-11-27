@@ -438,6 +438,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         ExperiencePanel(attempts, effectsEnabled)
                         AchievementPanel(attempts, effectsMode == "full")
                         Spacer(Modifier.height(16.dp))
+                        StudyTimePanel(attempts)
+                        Spacer(Modifier.height(16.dp))
                         ProductivityCalendar(attempts)
                         Spacer(Modifier.height(16.dp))
                         AdaptiveDiagnosis(byDiscipline, attempts) { source ->
@@ -1348,3 +1350,25 @@ private val ethicsTopicGroups = listOf(
         "Sistema de Gestão da Ética · Decreto 6.029/2007" to listOf("gestão da ética", "6.029", "6029", "comissão de ética pública", "sistema de ética")
     )
 )
+
+
+@Composable
+private fun StudyTimePanel(attempts: List<com.inssaprova.app.data.Attempt>) {
+    var days by rememberSaveable { mutableIntStateOf(7) }
+    val cutoff = System.currentTimeMillis() - days * 86_400_000L
+    val durations = attempts.filter { days == 0 || it.createdAt >= cutoff }.mapNotNull { it.durationMillis }
+    val total = durations.sum()
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Tempo de estudo", style = MaterialTheme.typography.titleLarge)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(7 to "7 dias", 30 to "30 dias", 0 to "Tudo").forEach { (value, label) ->
+                    FilterChip(selected = days == value, onClick = { days = value }, label = { Text(label) })
+                }
+            }
+            Text("Tempo registrado: ${total / 3600000}h ${total / 60000 % 60}min")
+            Text(if (durations.isEmpty()) "Tempo médio: sem dados" else "Tempo médio por questão: ${total / durations.size / 1000}s")
+            Text("${durations.size} respostas cronometradas. Inclui apenas questões de treino respondidas após a atualização.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
