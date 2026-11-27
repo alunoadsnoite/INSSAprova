@@ -254,6 +254,17 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                                 Text("Aplicativo independente. Sem vínculo com o INSS ou com o Governo Federal.")
                                 Spacer(Modifier.height(12.dp))
+                                if (questions.isNotEmpty()) {
+                                    val dayQuestion = questions[Math.floorMod(java.time.LocalDate.now().toEpochDay(), questions.size.toLong()).toInt()]
+                                    Card(Modifier.fillMaxWidth()) {
+                                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            Text("Questão do dia", style = MaterialTheme.typography.titleMedium)
+                                            Text(if (attempts.any { it.questionId == dayQuestion.id && java.time.Instant.ofEpochMilli(it.createdAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate() == java.time.LocalDate.now() }) "Respondida hoje" else "Uma nova oportunidade de praticar.")
+                                            Button(onClick = { setup = SessionSource("Questão do dia", listOf(dayQuestion)) }, modifier = Modifier.fillMaxWidth()) { Text("Responder") }
+                                        }
+                                    }
+                                    Spacer(Modifier.height(12.dp))
+                                }
                                 StudyPlanningCard(attempts)
                                 Spacer(Modifier.height(12.dp))
                                 StudyMissionPanel(attempts, dailyGoal, onPractice = { setup = SessionSource("Missão diária", questions) }, onReview = { reviewingErrors = true })
