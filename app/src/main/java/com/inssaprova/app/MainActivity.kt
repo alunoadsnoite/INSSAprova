@@ -922,6 +922,16 @@ private fun ProductivityCalendar(attempts: List<com.inssaprova.app.data.Attempt>
             }
             HorizontalDivider()
             Text("Evolução semanal", style = MaterialTheme.typography.titleMedium)
+            val currentWeek = days.takeLast(7).flatMap { grouped[it].orEmpty() }
+            val previousWeek = days.dropLast(7).takeLast(7).flatMap { grouped[it].orEmpty() }
+            if (currentWeek.isNotEmpty() && previousWeek.isNotEmpty()) {
+                val currentRate = currentWeek.count { it.correct } * 100.0 / currentWeek.size
+                val previousRate = previousWeek.count { it.correct } * 100.0 / previousWeek.size
+                Text(String.format(Locale.ROOT, "Precisão: %+.1f pontos percentuais frente aos 7 dias anteriores", currentRate - previousRate))
+                Text("Volume: ${currentWeek.size} contra ${previousWeek.size} tentativas")
+                if (currentWeek.size < 10 || previousWeek.size < 10) Text("Amostra pequena: interprete a comparação com cautela.", style = MaterialTheme.typography.bodySmall)
+            } else Text("Estude nos dois períodos para comparar sua evolução.", style = MaterialTheme.typography.bodySmall)
+
             days.chunked(7).forEach { week ->
                 val entries = week.flatMap { grouped[it].orEmpty() }
                 val rate = if (entries.isEmpty()) 0f else entries.count { it.correct }.toFloat()/entries.size
