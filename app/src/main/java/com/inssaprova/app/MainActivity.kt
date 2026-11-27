@@ -254,10 +254,12 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                                 Text("Aplicativo independente. Sem vínculo com o INSS ou com o Governo Federal.")
                                 Spacer(Modifier.height(12.dp))
+                                StudyPlanningCard(attempts)
+                                Spacer(Modifier.height(12.dp))
                                 StudyMissionPanel(attempts, dailyGoal, onPractice = { setup = SessionSource("Missão diária", questions) }, onReview = { reviewingErrors = true })
                                 Spacer(Modifier.height(12.dp))
                                 if (activeSession != null) {
-                                    Button(onClick = { tab = 1 }) {
+                                    Button(onClick = { tab = 1 }, modifier = Modifier.fillMaxWidth()) {
                                         Text(if (activeSession.finished) "Ver última sessão" else "Retomar sessão")
                                     }
                                 }
@@ -847,6 +849,49 @@ private fun ProductivityCalendar(attempts: List<com.inssaprova.app.data.Attempt>
                     LinearProgressIndicator(progress = { rate }, modifier = Modifier.fillMaxWidth())
                     Text("${(rate*100).toInt()}% de acertos", style = MaterialTheme.typography.bodySmall)
                 } else Text("Sem atividade", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+}
+
+@Composable
+private fun StudyPlanningCard(attempts: List<com.inssaprova.app.data.Attempt>) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember(context) { context.getSharedPreferences("study_planning", android.content.Context.MODE_PRIVATE) }
+    var examDate by remember { mutableLongStateOf(prefs.getLong("exam_date", 0L)) }
+    val today = java.time.LocalDate.now()
+    val studied = remember(attempts) { attempts.map { java.time.Instant.ofEpochMilli(it.createdAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate() }.distinct().sorted() }
+    var current = 0
+    var cursor = if (today in studied) today else today.minusDays(1)
+    val dates = studied.toHashSet()
+    while (cursor in dates) { current++; cursor = cursor.minusDays(1) }
+    var best = 0
+    var run = 0
+    var previous: java.time.LocalDate? = null
+    studied.forEach { date ->
+        run = if (previous?.plusDays(1) == date) run + 1 else 1
+        best = maxOf(best, run)
+        previous = date
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Planejamento", style = MaterialTheme.typography.titleMedium)
+            Text("Sequência atual: $current dias · Recorde: $best dias")
+            if (examDate != 0L) {
+                val date = java.time.LocalDate.ofEpochDay(examDate)
+                val remaining = java.time.temporal.ChronoUnit.DAYS.between(today, date)
+                Text(when { remaining > 0 -> "$remaining dias até a prova"; remaining == 0L -> "Hoje é o dia da prova"; else -> "Data da prova já passou" }, style = MaterialTheme.typography.headlineSmall)
+                Text(date.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+            } else Text("Defina a data da sua prova.")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = {
+                    val initial = if (examDate == 0L) today else java.time.LocalDate.ofEpochDay(examDate)
+                    android.app.DatePickerDialog(context, { _, year, month, day ->
+                        examDate = java.time.LocalDate.of(year, month + 1, day).toEpochDay()
+                        prefs.edit().putLong("exam_date", examDate).apply()
+                    }, initial.year, initial.monthValue - 1, initial.dayOfMonth).show()
+                }) { Text("Definir prova") }
+                if (examDate != 0L) TextButton(onClick = { examDate = 0L; prefs.edit().remove("exam_date").apply() }) { Text("Limpar") }
             }
         }
     }
