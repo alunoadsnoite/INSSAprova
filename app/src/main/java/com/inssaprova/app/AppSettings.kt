@@ -88,6 +88,10 @@ internal fun AppSettings(themeMode: ThemeMode, onThemeChange: (ThemeMode) -> Uni
         )
     }
     Spacer(Modifier.height(20.dp))
+    StudyReminderSettings()
+    Spacer(Modifier.height(16.dp))
+    HorizontalDivider()
+    Spacer(Modifier.height(16.dp))
     Text("Aparência", style = MaterialTheme.typography.titleMedium)
     Column(Modifier.selectableGroup()) {
         ThemeMode.entries.forEach { mode ->

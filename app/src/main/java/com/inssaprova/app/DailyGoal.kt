@@ -80,5 +80,17 @@ internal fun DailyGoalSettings(
 
 @Composable
 internal fun LegislationScreen() {
-    com.inssaprova.app.legislation.LegislationLibrary()
+    Text(
+        "Legislação",
+        style = MaterialTheme.typography.headlineSmall
+    )
+    Text("Biblioteca de legislação previdenciária")
+    Spacer(Modifier.height(12.dp))
+    Text("Constituição Federal — Seguridade Social")
+    Text("Lei nº 8.212/1991")
+    Text("Lei nº 8.213/1991")
+    Text("Decreto nº 3.048/1999")
+    Text("Emenda Constitucional nº 103/2019")
+    Spacer(Modifier.height(12.dp))
+    Text("Conteúdo integral a incorporar na biblioteca offline.")
 }

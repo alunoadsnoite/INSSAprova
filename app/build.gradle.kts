@@ -13,15 +13,9 @@ android {
         applicationId = "com.inssaprova.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 25
-        versionName = "2.2-beta"
+        versionCode = 27
+        versionName = "2.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    if (providers.gradleProperty("includePersonalQuestions").orNull == "true") {
-        val personalAssets = layout.projectDirectory.dir("src/personal/assets")
-        check(personalAssets.file("questions.json").asFile.isFile) { "Banco pessoal ausente." }
-        sourceSets.getByName("debug").assets.srcDir(personalAssets)
     }
 
     buildFeatures {
