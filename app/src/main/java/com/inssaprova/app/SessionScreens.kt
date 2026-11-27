@@ -236,6 +236,64 @@ internal fun ErrorNotebook(
 
     TextButton(onClick = onBack) { Text("Voltar") }
     Text("Caderno de erros", style = MaterialTheme.typography.headlineSmall)
+
+    val summary = remember(questions, attempts) {
+        val latest = attempts.distinctBy { it.questionId }
+            .associateBy { it.questionId }
+        val wrongIds = attempts.filter { !it.correct }
+            .map { it.questionId }.toSet()
+
+        questions.filter { it.id in wrongIds }
+            .groupBy { disciplineFor(it.subject) }
+            .mapValues { (_, pool) ->
+                val pendingCount = pool.count {
+                    latest[it.id]?.correct == false
+                }
+                pendingCount to (pool.size - pendingCount)
+            }
+    }
+
+    Text("Erros por matéria",
+        style = MaterialTheme.typography.titleMedium)
+
+    val orderedDisciplines = listOf(Discipline.PREVIDENCIARIO) +
+        Discipline.entries.filter {
+            it != Discipline.PREVIDENCIARIO
+        }
+
+    orderedDisciplines.forEach { item ->
+        val (pendingCount, recoveredCount) =
+            summary[item] ?: (0 to 0)
+
+        Card(
+            onClick = { discipline = item },
+            modifier = Modifier.fillMaxWidth()
+                .padding(vertical = 4.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = if (discipline == item)
+                    MaterialTheme.colorScheme.primaryContainer
+                else MaterialTheme.colorScheme.surfaceVariant
+            )
+        ) {
+            Column(Modifier.padding(12.dp)) {
+                Text(item.label,
+                    style = MaterialTheme.typography.titleMedium)
+                Text("$pendingCount pendentes · $recoveredCount recuperadas")
+
+                LinearProgressIndicator(
+                    progress = {
+                        recoveredCount.toFloat() /
+                            (pendingCount + recoveredCount)
+                                .coerceAtLeast(1)
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                        .padding(top = 8.dp)
+                )
+            }
+        }
+    }
+
+    Spacer(Modifier.height(16.dp))
     Box {
         OutlinedButton(onClick = { expanded = true }) { Text(discipline?.label ?: "Todas as matérias") }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {

@@ -1,6 +1,8 @@
 package com.inssaprova.app
 
 import android.os.Bundle
+import androidx.compose.ui.platform.LocalContext
+import java.util.Calendar
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -44,6 +46,24 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val questions = catalog.questions
     val schedule by vm.schedule.collectAsStateWithLifecycle()
     val attempts by vm.attempts.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val preferences = remember(context) {
+        context.appSettingsPreferences()
+    }
+    var dailyGoal by remember {
+        mutableIntStateOf(
+            preferences.getInt("daily_goal", 30).coerceAtLeast(1)
+        )
+    }
+    val todayStart = Calendar.getInstance().apply {
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+    }.timeInMillis
+    val answeredToday = attempts.count {
+        it.createdAt >= todayStart
+    }
     val session by vm.session.collectAsStateWithLifecycle()
     val status by vm.status.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
@@ -109,7 +129,14 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
             },
             bottomBar = {
                 NavigationBar {
-                    listOf("Início" to "⌂", "Questões" to "?", "Resultados" to "%", "Configurações" to "⚙")
+                    listOf(
+        "Início" to "⌂",
+        "Questões" to "?",
+        "Resultados" to "%",
+        "Config." to "⚙",
+        "Erros" to "!",
+        "Leis" to "§"
+    )
                         .forEachIndexed { i, (name, symbol) ->
                             NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Text(symbol) },
                                 label = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) })
@@ -160,6 +187,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             }
                             else -> {
                                 Text(stringResource(R.string.app_description), style = MaterialTheme.typography.headlineSmall)
+                                DailyGoalCard(answeredToday, dailyGoal)
                                 if (questions.isNotEmpty()) {
                                     val total = NumberFormat.getIntegerInstance(Locale.forLanguageTag("pt-BR"))
                                         .format(questions.size)
@@ -238,7 +266,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 OutlinedButton(enabled = questions.isNotEmpty(), onClick = { searching = true }) {
                                     Text("Buscar questões")
                                 }
-                                OutlinedButton(onClick = { reviewingErrors = true }) { Text("Caderno de erros") }
+                                OutlinedButton(onClick = { tab = 4 }) { Text("Caderno de erros") }
                                 if (recentCebraspeQuestions.isNotEmpty()) {
                                     OutlinedButton(onClick = {
                                         setup = SessionSource("Cebraspe · Curso de formação 2025–2026", recentCebraspeQuestions)
@@ -281,7 +309,18 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         setup = it
                         tab = 0
                     }
-                    3 -> AppSettings(themeMode, vm::setTheme)
+                    3 -> {
+        DailyGoalSettings(dailyGoal) { goal ->
+            dailyGoal = goal
+            preferences.edit().putInt("daily_goal", goal).apply()
+        }
+        AppSettings(themeMode, vm::setTheme)
+    }
+    4 -> ErrorNotebook(questions, attempts, { tab = 0 }) {
+        setup = it
+        tab = 0
+    }
+    5 -> LegislationScreen()
                 }
             }
         }
