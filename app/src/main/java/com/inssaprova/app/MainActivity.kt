@@ -388,6 +388,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         SettingsGroup("Aparência") { AppSettings(themeMode, vm::setTheme) }
                         Spacer(Modifier.height(12.dp))
                         SettingsGroup("Gamificação") {
+                        GamificationGuide(totalExperience)
+                        HorizontalDivider()
                         Text("Efeitos da gamificação", style = MaterialTheme.typography.titleMedium)
                         listOf(
                             Triple("focus", "Foco profundo", "Sem animações ou avisos imediatos de XP."),
@@ -461,6 +463,9 @@ private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, g
                 Text("$xp XP acumulados")
                 LinearProgressIndicator(progress = { (xp % 500) / 500f }, modifier = Modifier.fillMaxWidth(), color = Color(0xFFFCD36B), trackColor = Color.White.copy(alpha = 0.25f))
                 Text("${xp % 500}/500 XP · Próximo nível: ${2 + xp / 500}")
+                val nextRank = studyRanks.firstOrNull { it.first > xp }
+                Text(nextRank?.let { "Próxima patente: ${it.second} · faltam ${it.first - xp} XP" }
+                    ?: "Patente máxima conquistada", style = MaterialTheme.typography.bodyMedium)
             }
         }
         Text("Suas missões", style = MaterialTheme.typography.titleLarge)
@@ -508,13 +513,32 @@ private fun ExperiencePanel(attempts: List<com.inssaprova.app.data.Attempt>, eff
     }
 }
 
-private fun studyRank(xp: Int): String = when {
-    xp >= 10000 -> "Mestre dos estudos"
-    xp >= 5000 -> "Veterano"
-    xp >= 3000 -> "Especialista"
-    xp >= 1500 -> "Dedicado"
-    xp >= 500 -> "Estudante"
-    else -> "Iniciante"
+private val studyRanks = listOf(0 to "Iniciante", 500 to "Estudante", 1500 to "Dedicado", 3000 to "Especialista", 5000 to "Veterano", 10000 to "Mestre dos estudos")
+
+private fun studyRank(xp: Int): String = studyRanks.lastOrNull { xp >= it.first }?.second ?: "Iniciante"
+
+@Composable
+private fun GamificationGuide(xp: Int) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    OutlinedButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
+        Text(if (expanded) "Ocultar guia de gamificação" else "Como funciona a gamificação?")
+    }
+    if (expanded) {
+        Text("Ganhe experiência estudando. Cada questão inédita respondida vale 5 XP; o primeiro acerto nela acrescenta 5 XP. Repetições não geram XP ilimitado. Não há perda de XP por erro.")
+        Text("A cada 500 XP você sobe um nível. As patentes são marcos de experiência.")
+        Text("Sua patente: ${studyRank(xp)}", style = MaterialTheme.typography.titleMedium)
+        studyRanks.forEach { (threshold, rank) ->
+            val reached = xp >= threshold
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(if (reached) "✓" else "○", color = MaterialTheme.colorScheme.primary)
+                Column(Modifier.weight(1f)) {
+                    Text(rank, style = MaterialTheme.typography.titleSmall)
+                    Text("Nível ${1 + threshold / 500} · $threshold XP · " + if (rank == studyRank(xp)) "Atual" else if (reached) "Conquistada" else "Faltam ${threshold - xp} XP", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+        Text("Os perfis de efeitos alteram apenas as animações e avisos, não a pontuação.")
+    }
 }
 
 @Composable
