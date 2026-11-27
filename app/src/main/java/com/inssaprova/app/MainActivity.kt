@@ -245,6 +245,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     PortugueseTopics(disciplineQuestions, constitutionalTopicGroups, "Constitucional") { title, pool -> setup = SessionSource(title, pool) }
                                 } else if (currentDiscipline.label.lowercase(Locale.ROOT).let { it.contains("informática") || it.contains("informatica") }) {
                                     PortugueseTopics(disciplineQuestions, computingTopicGroups, "Informática") { title, pool -> setup = SessionSource(title, pool) }
+                                } else if (currentDiscipline.label.lowercase(Locale.ROOT).let { it.contains("raciocínio") || it.contains("raciocinio") || it == "rlm" }) {
+                                    PortugueseTopics(disciplineQuestions, logicTopicGroups, "RLM") { title, pool -> setup = SessionSource(title, pool) }
                                 } else {
                                 Text("Subitens", style = MaterialTheme.typography.titleMedium)
                                 advancedTopics.forEach { (title, pool) ->
@@ -1248,5 +1250,18 @@ private val computingTopicGroups = listOf(
     ),
     "Comunicação digital" to listOf(
         "Correio eletrônico" to listOf("correio eletrônico", "e-mail", "email", "webmail", "outlook", "thunderbird", "cco", "anexo", "smtp", "pop3", "imap", "phishing")
+    )
+)
+
+
+private val logicTopicGroups = listOf(
+    "Lógica proposicional e argumentação" to listOf(
+        "Estruturas lógicas e tabela-verdade" to listOf("estrutura lógica", "proposi", "tabela-verdade", "tabela verdade", "conectivo", "tautologia", "contradição", "contingência", "valoração", "bicondicional", "disjunção exclusiva"),
+        "Equivalências e negações lógicas" to listOf("equivalência", "negação", "negações", "de morgan", "contrapositiva", "condicional", "disjuntiva", "mané"),
+        "Lógica de argumentação e diagramas lógicos" to listOf("argumenta", "argumento", "quantificador", "quantifica", "diagrama lógico", "silogismo", "validade", "lógica de predicados")
+    ),
+    "Matemática aplicada" to listOf(
+        "Porcentagem e operações com conjuntos" to listOf("porcentagem", "percentual", "percentagem", "desconto", "aumento", "conjunto", "união", "intersec", "interseç", "venn", "gráfico", "tabelas"),
+        "Análise combinatória e probabilidade" to listOf("combinatória", "contagem", "arranjo", "combinação", "permutação", "probabilidade", "casos favoráveis", "espaço amostral")
     )
 )
