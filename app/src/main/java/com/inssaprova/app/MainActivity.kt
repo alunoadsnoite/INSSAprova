@@ -882,6 +882,31 @@ private fun AdaptiveDiagnosis(
                     Text("${(rate*100).toInt()}% · $correct/$count questões" + if (count < 10) " · Amostra pequena" else "", style = MaterialTheme.typography.bodySmall)
                 }
             }
+            HorizontalDivider()
+            Text("Recomendações avançadas", style = MaterialTheme.typography.titleMedium)
+            val now = System.currentTimeMillis()
+            val eligible = disciplines.filterKeys { selectedDiscipline == null || it.name == selectedDiscipline }
+            val topicPriority = eligible.values.flatten()
+                .filter { !it.topic.isNullOrBlank() && (selectedTopic == null || it.topic?.trim() == selectedTopic) }
+                .groupBy { it.subject to it.topic!!.trim() }
+                .values.map { pool -> pool to pool.mapNotNull { recent[it.id] } }
+                .filter { (_, history) -> history.size >= 10 && history.count { !it.correct } >= 3 }
+                .minByOrNull { (_, history) -> history.count { it.correct }.toDouble() / history.size }
+            topicPriority?.let { (pool, history) ->
+                val errors = pool.filter { recent[it.id]?.correct == false }.take(10)
+                Text("Revisar ${pool.first().topic}: ${history.count { !it.correct }} erros em ${history.size} questões.")
+                OutlinedButton(onClick = { onPractice(SessionSource("Revisão por assunto", errors)) }, enabled = errors.isNotEmpty()) { Text("Revisar assunto") }
+            }
+            eligible.forEach { (discipline, pool) ->
+                val ids = pool.map { it.id }.toSet()
+                val last = attempts.filter { it.questionId in ids }.maxOfOrNull { it.createdAt }
+                if (last != null && now - last >= 7 * 86_400_000L) {
+                    Text("Retomar ${discipline.label}: pelo menos 7 dias sem praticar.")
+                }
+            }
+            filtered.filter { it.second >= 20 && it.third.toDouble() / it.second >= .85 }.forEach {
+                Text("Bom desempenho em ${it.first.label}. Mantenha revisões periódicas.")
+            }
             val priority = filtered.firstOrNull { it.second >= 10 && it.third < it.second }
             if (priority != null) {
                 val pool = disciplines[priority.first].orEmpty().filter { recent[it.id]?.correct == false && (selectedTopic == null || it.topic?.trim() == selectedTopic) }
