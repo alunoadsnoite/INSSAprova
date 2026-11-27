@@ -36,6 +36,53 @@ class StudyRepository(private val context: Context) {
         }
     }
 
+    private fun parseHistory(raw: String): List<Attempt> {
+        require(raw.length <= 32_000_000)
+        val root = org.json.JSONObject(raw)
+        require(root.getString("format") == "INSSAprova-history")
+        require(root.getInt("version") == 1)
+        val entries = root.getJSONArray("attempts")
+        require(entries.length() <= 200_000)
+        val ids = hashSetOf<Long>()
+        return List(entries.length()) { index ->
+            val item = entries.getJSONObject(index)
+            Attempt(
+                id = item.getLong("id"),
+                questionId = item.getInt("questionId"),
+                selectedIndex = item.getInt("selectedIndex"),
+                correct = item.getBoolean("correct"),
+                createdAt = item.getLong("createdAt"),
+            ).also {
+                require(it.id > 0 && ids.add(it.id))
+                require(it.questionId > 0 && it.selectedIndex >= 0 && it.createdAt > 0)
+            }
+        }
+    }
+
+    suspend fun validateHistory(raw: String): Int = withContext(Dispatchers.IO) {
+        val attempts = parseHistory(raw)
+        db.withTransaction {
+            val questions = attempts.map { it.questionId }.distinct().chunked(500)
+                .flatMap { dao.findQuestions(it) }.associateBy { it.id }
+            attempts.forEach { attempt ->
+                val question = requireNotNull(questions[attempt.questionId])
+                require(attempt.selectedIndex in question.options.indices)
+            }
+        }
+        attempts.size
+    }
+
+    suspend fun restoreHistory(raw: String) = withContext(Dispatchers.IO) {
+        val attempts = parseHistory(raw)
+        db.withTransaction {
+            validateHistory(raw)
+            require(dao.loadSession()?.finished != false) { "Finalize a sessão atual antes de restaurar." }
+            dao.clearAttempts()
+            dao.clearSession()
+            attempts.chunked(500).forEach { dao.addAttempts(it) }
+        }
+    }
+
     suspend fun initialize() = withContext(Dispatchers.IO) {
         db.withTransaction {
             if (dao.bankVersion() == BuildConfig.VERSION_CODE) return@withTransaction
