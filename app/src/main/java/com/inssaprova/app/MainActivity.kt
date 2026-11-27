@@ -78,6 +78,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
 
     val snackbarHost = remember { SnackbarHostState() }
     val totalExperience = remember(attempts) { studyExperience(attempts) }
+    val competitivePrefs = remember(context) { context.getSharedPreferences("study_competitive", 0) }
+    var competitiveStart by remember { mutableLongStateOf(competitivePrefs.getLong("start", 0L)) }
     val sessionPrefs = remember(context) { context.getSharedPreferences("study_session_xp", android.content.Context.MODE_PRIVATE) }
     val sessionRun = session?.runId
     var sessionBaseline by remember(sessionRun) { mutableStateOf<Int?>(sessionRun?.let { if (sessionPrefs.getString("run", null) == it) sessionPrefs.getInt("baseline", 0) else null }) }
@@ -266,6 +268,12 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     }
                                     Spacer(Modifier.height(12.dp))
                                 }
+                                if (competitiveStart > 0L) {
+                                    CompetitivePanel(attempts, competitiveStart,
+                                        onPractice = { setup = SessionSource("Desafio competitivo", questions) },
+                                        onReview = { reviewingErrors = true })
+                                    Spacer(Modifier.height(12.dp))
+                                }
                                 StudyPlanningCard(attempts)
                                 Spacer(Modifier.height(12.dp))
                                 StudyMissionPanel(attempts, dailyGoal, onPractice = { setup = SessionSource("Missão diária", questions) }, onReview = { reviewingErrors = true })
@@ -412,6 +420,14 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         Spacer(Modifier.height(12.dp))
                         SettingsGroup("Gamificação") {
                         GamificationGuide(totalExperience)
+                        HorizontalDivider()
+                        Text("Modo competitivo", style = MaterialTheme.typography.titleMedium)
+                        Text("Desafio opcional: +10 pontos por primeiro acerto, -5 por primeiro erro e cinco vidas. O XP normal não muda.")
+                        Switch(checked = competitiveStart > 0L, onCheckedChange = { enabled ->
+                            competitiveStart = if (enabled) System.currentTimeMillis() else 0L
+                            competitivePrefs.edit().putLong("start", competitiveStart).apply()
+                        })
+                        Text("Desativar encerra o desafio atual. Uma nova ativação começa outro desafio.", style = MaterialTheme.typography.bodySmall)
                         HorizontalDivider()
                         Text("Efeitos da gamificação", style = MaterialTheme.typography.titleMedium)
                         listOf(
@@ -999,4 +1015,38 @@ private fun StudyReminderPanel() {
         }
     }
     Text("Horário aproximado: o Android pode atrasar notificações para economizar bateria.", style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+private fun CompetitivePanel(
+    attempts: List<com.inssaprova.app.data.Attempt>,
+    start: Long,
+    onPractice: () -> Unit,
+    onReview: () -> Unit,
+) {
+    val score = remember(attempts, start) {
+        var points = 0
+        var lives = 5
+        val seen = mutableSetOf<Int>()
+        val missed = mutableSetOf<Int>()
+        attempts.filter { it.createdAt >= start }.sortedWith(compareBy({ it.createdAt }, { it.id })).forEach { a ->
+            if (seen.add(a.questionId)) {
+                if (a.correct) points += 10
+                else { points -= 5; lives = (lives - 1).coerceAtLeast(0); missed.add(a.questionId) }
+            } else if (a.correct && missed.remove(a.questionId)) {
+                lives = (lives + 1).coerceAtMost(5)
+            }
+        }
+        points to lives
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Modo competitivo", style = MaterialTheme.typography.titleLarge)
+            Text("${score.first} pontos · ${score.second}/5 vidas")
+            LinearProgressIndicator(progress = { score.second / 5f }, modifier = Modifier.fillMaxWidth())
+            Text(if (score.second == 0) "Recupere vidas revisando questões erradas. O estudo normal continua disponível." else "Corrija questões erradas para recuperar vidas.")
+            Button(onClick = onPractice, enabled = score.second > 0, modifier = Modifier.fillMaxWidth()) { Text("Praticar desafio") }
+            OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth()) { Text("Revisar erros") }
+        }
+    }
 }
