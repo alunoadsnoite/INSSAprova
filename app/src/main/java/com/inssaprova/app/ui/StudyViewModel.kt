@@ -117,6 +117,30 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
     fun complete(s: StudySession) = runOperation { repository.complete(s.runId) }
     fun expire(s: StudySession) = runOperation { repository.expire(s.runId) }
 
+    internal suspend fun exportHistory(uri: android.net.Uri) = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val raw = repository.exportHistory()
+        val resolver = getApplication<Application>().contentResolver
+        requireNotNull(resolver.openOutputStream(uri, "wt")).bufferedWriter(Charsets.UTF_8).use { it.write(raw) }
+    }
+
+    internal suspend fun readHistory(uri: android.net.Uri): Pair<String, Int> = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val resolver = getApplication<Application>().contentResolver
+        val raw = requireNotNull(resolver.openInputStream(uri)).bufferedReader(Charsets.UTF_8).use { reader ->
+            val result = StringBuilder()
+            val buffer = CharArray(8192)
+            while (true) {
+                val count = reader.read(buffer)
+                if (count < 0) break
+                require(result.length + count <= 32_000_000)
+                result.append(buffer, 0, count)
+            }
+            result.toString()
+        }
+        raw to repository.validateHistory(raw)
+    }
+
+    internal suspend fun restoreHistory(raw: String) = repository.restoreHistory(raw)
+
     private fun runOperation(action: suspend () -> Unit) {
         viewModelScope.launch {
             try {
