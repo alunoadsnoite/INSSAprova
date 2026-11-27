@@ -247,6 +247,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     GroupedStudyTopics(disciplineQuestions, computingTopicGroups, "Informática") { title, pool -> setup = SessionSource(title, pool) }
                                 } else if (currentDiscipline.label.lowercase(Locale.ROOT).let { it.contains("raciocínio") || it.contains("raciocinio") || it == "rlm" }) {
                                     GroupedStudyTopics(disciplineQuestions, logicTopicGroups, "RLM") { title, pool -> setup = SessionSource(title, pool) }
+                                } else if (currentDiscipline.label.lowercase(Locale.ROOT).let { it.contains("ética") || it.contains("etica") }) {
+                                    GroupedStudyTopics(disciplineQuestions, ethicsTopicGroups, "Ética") { title, pool -> setup = SessionSource(title, pool) }
                                 } else if (currentDiscipline.label.lowercase(Locale.ROOT).contains("previdenci")) {
                                     GroupedStudyTopics(disciplineQuestions, previdenciarioTopicGroups, "Previdenciário") { title, pool ->
                                         val previousIds = previousPrevidenciarioTopics.values.flatten().map { it.id }.toSet()
@@ -1330,5 +1332,19 @@ private val previdenciarioTopicGroups = listOf(
     ),
     "Assistência Social" to listOf(
         "LOAS e Benefício de Prestação Continuada (BPC)" to listOf("loas", "bpc", "prestação continuada", "assistência social", "8.742")
+    )
+)
+
+
+private val ethicsTopicGroups = listOf(
+    "Fundamentos e conduta" to listOf(
+        "Ética e moral" to listOf("ética e moral", "etica e moral", "valores", "cidadania", "conduta ética", "princípios éticos"),
+        "Código de Ética · Decreto 1.171/1994" to listOf("código de ética", "codigo de etica", "1.171", "1171", "deontológ"),
+        "Deveres do servidor" to listOf("deveres", "probidade", "zelo", "cortesia", "responsabilidade", "eficiência"),
+        "Vedações ao servidor" to listOf("vedações", "vedação", "proibições", "favorecimento", "uso indevido", "condutas proibidas")
+    ),
+    "Gestão e fiscalização da ética" to listOf(
+        "Comissões de Ética" to listOf("comissão de ética", "comissões de ética", "censura", "processo ético"),
+        "Sistema de Gestão da Ética · Decreto 6.029/2007" to listOf("gestão da ética", "6.029", "6029", "comissão de ética pública", "sistema de ética")
     )
 )
