@@ -107,8 +107,8 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
             )
         }
 
-    fun choose(s: StudySession, question: Question, index: Int?) =
-        runOperation { repository.choose(s.runId, s.position, question, index) }
+    fun choose(s: StudySession, question: Question, index: Int?, durationMillis: Long? = null) =
+        runOperation { repository.choose(s.runId, s.position, question, index, durationMillis) }
 
     fun move(s: StudySession, to: Int) = runOperation { repository.move(s.runId, s.position, to) }
     fun setFlag(s: StudySession, marked: Boolean) =
