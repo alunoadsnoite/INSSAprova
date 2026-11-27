@@ -26,6 +26,9 @@ import com.inssaprova.app.ui.StudyViewModel
 import java.text.NumberFormat
 import java.util.Locale
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 
 private val teal = Color(0xFF006D77)
 
@@ -418,6 +421,10 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             Text("Meta semanal: estudar em 5 dos últimos 7 dias.")
                         }
                         Spacer(Modifier.height(12.dp))
+                        SettingsGroup("Segurança dos dados") {
+                            HistoryBackupControls(vm)
+                        }
+                        Spacer(Modifier.height(12.dp))
                         SettingsGroup("Sobre") {
                             Text("INSS Aprova")
                             Text("Aplicativo independente, sem vínculo com o INSS ou com o Governo Federal.")
@@ -571,5 +578,68 @@ private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> 
             Text(title, style = MaterialTheme.typography.titleLarge)
             content()
         }
+    }
+}
+
+@Composable
+private fun HistoryBackupControls(vm: StudyViewModel) {
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
+    var pending by remember { mutableStateOf<Pair<String, Int>?>(null) }
+    val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) {
+            busy = true
+            scope.launch {
+                try {
+                    vm.exportHistory(uri)
+                    message = "Histórico exportado."
+                } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                catch (_: Exception) { message = "Não foi possível exportar o histórico." }
+                finally { busy = false }
+            }
+        }
+    }
+    val importFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            busy = true
+            scope.launch {
+                try { pending = vm.readHistory(uri) }
+                catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                catch (_: Exception) { message = "Arquivo inválido ou incompatível. Nenhum dado alterado." }
+                finally { busy = false }
+            }
+        }
+    }
+    Text("Backup offline das tentativas. XP, conquistas e revisões são recalculados. Preferências e sessões não são exportadas nesta versão.")
+    OutlinedButton(enabled = !busy && pending == null, modifier = Modifier.fillMaxWidth(), onClick = {
+        export.launch("INSSAprova-historico-${System.currentTimeMillis()}.json")
+    }) { Text("Exportar backup") }
+    OutlinedButton(enabled = !busy && pending == null, modifier = Modifier.fillMaxWidth(), onClick = {
+        importFile.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+    }) { Text("Restaurar backup") }
+    if (busy) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+    message?.let { Text(it) }
+    pending?.let { backup ->
+        AlertDialog(
+            onDismissRequest = { pending = null },
+            title = { Text("Restaurar histórico?") },
+            text = { Text("O arquivo contém ${backup.second} tentativas. O histórico atual e a última sessão serão substituídos. Exporte um backup atual antes de continuar. Finalize qualquer sessão em andamento.") },
+            dismissButton = { TextButton(onClick = { pending = null }) { Text("Cancelar") } },
+            confirmButton = {
+                TextButton(onClick = {
+                    pending = null
+                    busy = true
+                    scope.launch {
+                        try {
+                            vm.restoreHistory(backup.first)
+                            message = "Histórico restaurado."
+                        } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                        catch (_: Exception) { message = "Restauração não concluída. Finalize a sessão atual e verifique o arquivo." }
+                        finally { busy = false }
+                    }
+                }) { Text("Restaurar") }
+            }
+        )
     }
 }
