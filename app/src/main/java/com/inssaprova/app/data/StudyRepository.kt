@@ -16,6 +16,26 @@ class StudyRepository(private val context: Context) {
     val attempts = dao.attempts()
     val session = dao.session()
 
+    suspend fun exportHistory(): String = withContext(Dispatchers.IO) {
+        db.withTransaction {
+            val entries = JSONArray()
+            dao.backupAttempts().forEach { attempt ->
+                entries.put(org.json.JSONObject()
+                    .put("id", attempt.id)
+                    .put("questionId", attempt.questionId)
+                    .put("selectedIndex", attempt.selectedIndex)
+                    .put("correct", attempt.correct)
+                    .put("createdAt", attempt.createdAt))
+            }
+            org.json.JSONObject()
+                .put("format", "INSSAprova-history")
+                .put("version", 1)
+                .put("exportedAt", System.currentTimeMillis())
+                .put("attempts", entries)
+                .toString()
+        }
+    }
+
     suspend fun initialize() = withContext(Dispatchers.IO) {
         db.withTransaction {
             if (dao.bankVersion() == BuildConfig.VERSION_CODE) return@withTransaction
