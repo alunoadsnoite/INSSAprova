@@ -241,6 +241,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     PortugueseTopics(disciplineQuestions) { title, pool -> setup = SessionSource(title, pool) }
                                 } else if (currentDiscipline.label.lowercase(Locale.ROOT).contains("administrativo")) {
                                     PortugueseTopics(disciplineQuestions, administrativeTopicGroups, "Administrativo") { title, pool -> setup = SessionSource(title, pool) }
+                                } else if (currentDiscipline.label.lowercase(Locale.ROOT).contains("constitucional")) {
+                                    PortugueseTopics(disciplineQuestions, constitutionalTopicGroups, "Constitucional") { title, pool -> setup = SessionSource(title, pool) }
                                 } else {
                                 Text("Subitens", style = MaterialTheme.typography.titleMedium)
                                 advancedTopics.forEach { (title, pool) ->
@@ -1211,5 +1213,22 @@ private val administrativeTopicGroups = listOf(
     "Responsabilidade e fiscalização" to listOf(
         "Responsabilidade civil do Estado" to listOf("responsabilidade civil", "responsabilidade do estado", "risco administrativo", "regresso", "excludente"),
         "Controle e improbidade administrativa" to listOf("controle", "improbidade", "8.429", "8429", "14.230", "14230")
+    )
+)
+
+
+private val constitutionalTopicGroups = listOf(
+    "Direitos fundamentais" to listOf(
+        "Direitos e deveres individuais e coletivos · Art. 5º" to listOf("direitos individuais", "direitos e deveres individuais", "direitos fundamentais", "art. 5", "artigo 5", "domicílio", "sigilo", "liberdade", "propriedade", "habeas corpus", "habeas data", "mandado de segurança", "mandado de injunção", "ação popular", "extradição", "remédios constitucionais"),
+        "Direitos sociais · Arts. 6º a 11" to listOf("direitos sociais", "trabalhadores", "sindical", "greve", "art. 6", "art. 7", "art. 8", "art. 9"),
+        "Nacionalidade · Arts. 12 e 13" to listOf("nacionalidade", "brasileiro nato", "naturaliza", "art. 12", "art. 13"),
+        "Direitos políticos · Arts. 14 a 16" to listOf("direitos políticos", "alistamento", "elegibilidade", "inelegibilidade", "art. 14", "art. 15", "art. 16")
+    ),
+    "Estado e Administração" to listOf(
+        "Organização político-administrativa · Arts. 18 a 31" to listOf("organização político", "organização do estado", "repartição de competências", "competências constitucionais", "federalismo", "entes federativos", "art. 18", "art. 21", "art. 22", "art. 23", "art. 24", "art. 30"),
+        "Administração Pública · Arts. 37 a 41" to listOf("administração pública", "servidor público", "cargos públicos", "acumulação", "teto constitucional", "estabilidade", "improbidade", "art. 37", "art. 38", "art. 39", "art. 40", "art. 41")
+    ),
+    "Ordem social" to listOf(
+        "Seguridade Social · Arts. 194 a 204" to listOf("seguridade", "ordem social", "previdência", "assistência social", "saúde", "art. 194", "art. 195", "art. 196", "art. 197", "art. 198", "art. 199", "art. 200", "art. 201", "art. 202", "art. 203", "art. 204")
     )
 )
