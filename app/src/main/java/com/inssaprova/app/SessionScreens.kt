@@ -212,15 +212,24 @@ internal fun ErrorNotebook(
     questions: List<Question>, attempts: List<Attempt>, onBack: () -> Unit, onPractice: (SessionSource) -> Unit,
 ) {
     var discipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
-    var unresolvedOnly by rememberSaveable { mutableStateOf(true) }
+    var stateFilter by rememberSaveable { mutableStateOf("Ativas") }
+    var topicFilter by rememberSaveable { mutableStateOf("") }
+    var difficultyFilter by rememberSaveable { mutableStateOf("Todas") }
+    var topicMenu by remember { mutableStateOf(false) }
+    var difficultyMenu by remember { mutableStateOf(false) }
+    var stateMenu by remember { mutableStateOf(false) }
+    val records = remember(attempts) { attempts.groupBy { it.questionId }.filterValues { rows -> rows.any { !it.correct } }.mapValues { (_, rows) ->
+        val streak = rows.takeWhile { it.correct == rows.first().correct }.size
+        when { !rows.first().correct && streak >= 3 -> "Crítica"; !rows.first().correct -> "Pendente"; streak >= 3 -> "Superada"; else -> "Em recuperação" }
+    } }
     var recentOnly by rememberSaveable { mutableStateOf(false) }
     var expanded by remember { mutableStateOf(false) }
-    var visibleLimit by rememberSaveable(discipline, unresolvedOnly, recentOnly) { mutableIntStateOf(20) }
-    var selected by rememberSaveable(discipline, unresolvedOnly, recentOnly) { mutableStateOf(intArrayOf()) }
+    var visibleLimit by rememberSaveable(discipline, stateFilter, topicFilter, difficultyFilter, recentOnly) { mutableIntStateOf(20) }
+    var selected by rememberSaveable(discipline, stateFilter, topicFilter, difficultyFilter, recentOnly) { mutableStateOf(intArrayOf()) }
     val currentDiscipline = discipline
-    val pending = unresolvedOnly
+    val state = stateFilter
     val recent = recentOnly
-    val filtered by calculateInBackground(emptyList<Question>(), questions, attempts, currentDiscipline, pending, recent) {
+    val filtered by calculateInBackground(emptyList<Question>(), questions, attempts, currentDiscipline, state, topicFilter, difficultyFilter, recent) {
         val cutoff = System.currentTimeMillis() - 7 * DAY_MILLIS
         val latest = attempts.distinctBy { it.questionId }.associateBy { it.questionId }
         val errors = attempts.asSequence()
@@ -228,15 +237,28 @@ internal fun ErrorNotebook(
             .distinctBy { it.questionId }
             .associateBy { it.questionId }
         val matches = questions.filter {
-            it.id in errors && (!pending || latest[it.id]?.correct == false) &&
+            it.id in errors && (state == "Todas" || (state == "Ativas" && records[it.id] != "Superada") || records[it.id] == state) &&
+                (topicFilter.isEmpty() || it.topic == topicFilter) &&
+                (difficultyFilter == "Todas" || (if (it.source.contains(" · Fácil · ")) "Fácil" else if (it.source.contains(" · Médio · ")) "Médio" else if (it.sourceType == QuestionSource.AVANCADO) "Avançada" else "Não classificada") == difficultyFilter) &&
                 (currentDiscipline == null || disciplineFor(it.subject) == currentDiscipline)
         }
-        if (recent) matches.sortedByDescending { errors[it.id]?.createdAt } else matches
+        matches.sortedWith(compareBy<Question> { when (records[it.id]) { "Crítica" -> 0; "Pendente" -> 1; "Em recuperação" -> 2; else -> 3 } }.thenByDescending { errors[it.id]?.createdAt ?: 0L })
     }
 
     TextButton(onClick = onBack) { Text("Voltar") }
     Text("Caderno de erros", style = MaterialTheme.typography.headlineSmall)
 
+    val knownRecords = remember(questions, records) { val ids = questions.map { it.id }.toHashSet(); records.filterKeys { it in ids } }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp)) {
+            Text("Painel de recuperação", style = MaterialTheme.typography.titleMedium)
+            listOf("Pendente", "Crítica", "Em recuperação", "Superada").forEach { status ->
+                TextButton(onClick = { stateFilter = status; discipline = null; topicFilter = ""; difficultyFilter = "Todas"; recentOnly = false }) {
+                    Text("$status: ${knownRecords.values.count { it == status }}")
+                }
+            }
+        }
+    }
     val summary = remember(questions, attempts) {
         val latest = attempts.distinctBy { it.questionId }
             .associateBy { it.questionId }
@@ -247,7 +269,7 @@ internal fun ErrorNotebook(
             .groupBy { disciplineFor(it.subject) }
             .mapValues { (_, pool) ->
                 val pendingCount = pool.count {
-                    latest[it.id]?.correct == false
+                    records[it.id] != "Superada"
                 }
                 pendingCount to (pool.size - pendingCount)
             }
@@ -266,7 +288,7 @@ internal fun ErrorNotebook(
             summary[item] ?: (0 to 0)
 
         Card(
-            onClick = { discipline = item },
+            onClick = { discipline = item; topicFilter = "" },
             modifier = Modifier.fillMaxWidth()
                 .padding(vertical = 4.dp),
             colors = CardDefaults.cardColors(
@@ -299,14 +321,39 @@ internal fun ErrorNotebook(
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             (listOf(null) + Discipline.entries).forEach { item ->
                 DropdownMenuItem(text = { Text(item?.label ?: "Todas as matérias") }, onClick = {
-                    discipline = item
+                    discipline = item; topicFilter = ""
                     expanded = false
                 })
             }
         }
     }
-    FilterChip(selected = unresolvedOnly, onClick = { unresolvedOnly = !unresolvedOnly },
-        label = { Text("Somente erros ainda pendentes") })
+    Box {
+        OutlinedButton(onClick = { stateMenu = true }) { Text("Estado: $stateFilter") }
+        DropdownMenu(expanded = stateMenu, onDismissRequest = { stateMenu = false }) {
+            listOf("Ativas", "Todas", "Pendente", "Crítica", "Em recuperação", "Superada").forEach { item ->
+                DropdownMenuItem(text = { Text(item) }, onClick = { stateFilter = item; stateMenu = false })
+            }
+        }
+    }
+    val topics = remember(questions, records, discipline) {
+        questions.filter { it.id in records && (discipline == null || disciplineFor(it.subject) == discipline) }.mapNotNull { it.topic }.distinct().sorted()
+    }
+    Box {
+        OutlinedButton(onClick = { topicMenu = true }) { Text(topicFilter.ifEmpty { "Todos os tópicos" }) }
+        DropdownMenu(expanded = topicMenu, onDismissRequest = { topicMenu = false }) {
+            (listOf("") + topics).forEach { item ->
+                DropdownMenuItem(text = { Text(item.ifEmpty { "Todos os tópicos" }) }, onClick = { topicFilter = item; topicMenu = false })
+            }
+        }
+    }
+    Box {
+        OutlinedButton(onClick = { difficultyMenu = true }) { Text("Dificuldade: $difficultyFilter") }
+        DropdownMenu(expanded = difficultyMenu, onDismissRequest = { difficultyMenu = false }) {
+            listOf("Todas", "Fácil", "Médio", "Avançada", "Não classificada").forEach { item ->
+                DropdownMenuItem(text = { Text(item) }, onClick = { difficultyFilter = item; difficultyMenu = false })
+            }
+        }
+    }
     FilterChip(selected = recentOnly, onClick = { recentOnly = !recentOnly },
         label = { Text("Erros dos últimos 7 dias") })
     Text(if (filtered.isEmpty()) "Nenhuma questão errada neste filtro." else "${filtered.size} questões para revisar.")
@@ -332,7 +379,11 @@ internal fun ErrorNotebook(
         ) {
             Checkbox(checked = checked, onCheckedChange = null)
             Spacer(Modifier.width(8.dp))
-            Text(question.prompt, maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            Column(Modifier.weight(1f)) {
+                Text(records[question.id].orEmpty(), style = MaterialTheme.typography.labelMedium)
+                Text(question.topic ?: disciplineFor(question.subject).label, style = MaterialTheme.typography.labelSmall)
+                Text(question.prompt, maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            }
         }
     }
     if (filtered.size > visibleLimit) {
