@@ -459,7 +459,10 @@ private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, g
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Nível ${1 + xp / 500}", style = MaterialTheme.typography.labelLarge)
-                Text(studyRank(xp), style = MaterialTheme.typography.headlineSmall)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(studyRank(xp), modifier = Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
+                    RankEmblem(studyRanks.indexOfLast { xp >= it.first })
+                }
                 Text("$xp XP acumulados")
                 LinearProgressIndicator(progress = { (xp % 500) / 500f }, modifier = Modifier.fillMaxWidth(), color = Color(0xFFFCD36B), trackColor = Color.White.copy(alpha = 0.25f))
                 Text("${xp % 500}/500 XP · Próximo nível: ${2 + xp / 500}")
@@ -530,7 +533,7 @@ private fun GamificationGuide(xp: Int) {
         studyRanks.forEach { (threshold, rank) ->
             val reached = xp >= threshold
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(if (reached) "✓" else "○", color = MaterialTheme.colorScheme.primary)
+                RankEmblem(studyRanks.indexOf(threshold to rank))
                 Column(Modifier.weight(1f)) {
                     Text(rank, style = MaterialTheme.typography.titleSmall)
                     Text("Nível ${1 + threshold / 500} · $threshold XP · " + if (rank == studyRank(xp)) "Atual" else if (reached) "Conquistada" else "Faltam ${threshold - xp} XP", style = MaterialTheme.typography.bodySmall)
@@ -690,6 +693,36 @@ private fun HomeShortcut(label: String, symbol: String, modifier: Modifier = Mod
                 }
             }
             Text(label, style = MaterialTheme.typography.labelLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        }
+    }
+}
+
+@Composable
+private fun RankEmblem(index: Int) {
+    val colors = listOf(0xFFA87548, 0xFF168C83, 0xFF4785BD, 0xFF9163B9, 0xFFD18B35, 0xFFD4A017)
+    val rank = index.coerceIn(0, 5)
+    val ink = Color(colors[rank])
+    Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp), color = ink.copy(alpha = 0.18f)) {
+        androidx.compose.foundation.Canvas(Modifier.size(44.dp).padding(8.dp)) {
+            val w = size.width
+            val h = size.height
+            val path = androidx.compose.ui.graphics.Path().apply {
+                if (rank == 5) {
+                    moveTo(w*.08f,h*.22f); lineTo(w*.32f,h*.45f); lineTo(w*.5f,h*.08f)
+                    lineTo(w*.68f,h*.45f); lineTo(w*.92f,h*.22f); lineTo(w*.8f,h*.83f); lineTo(w*.2f,h*.83f)
+                } else {
+                    moveTo(w*.5f,h*.05f); lineTo(w*.92f,h*.2f); lineTo(w*.84f,h*.65f)
+                    lineTo(w*.5f,h*.95f); lineTo(w*.16f,h*.65f); lineTo(w*.08f,h*.2f)
+                }
+                close()
+            }
+            drawPath(path, ink, style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
+            if (rank < 5) {
+                repeat(rank + 1) { i ->
+                    drawCircle(ink, w*.045f, androidx.compose.ui.geometry.Offset(w*(.25f + .5f*(i+1)/(rank+2)), h*.43f))
+                }
+                drawLine(ink, androidx.compose.ui.geometry.Offset(w*.32f,h*.58f), androidx.compose.ui.geometry.Offset(w*.68f,h*.58f), 2.dp.toPx())
+            }
         }
     }
 }
