@@ -237,6 +237,9 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 Button(onClick = { setup = SessionSource(currentDiscipline.label, disciplineQuestions) }) {
                                     Text("Praticar toda a matéria")
                                 }
+                                if (currentDiscipline.label.lowercase(Locale.ROOT).contains("portugu")) {
+                                    PortugueseTopics(disciplineQuestions) { title, pool -> setup = SessionSource(title, pool) }
+                                } else {
                                 Text("Subitens", style = MaterialTheme.typography.titleMedium)
                                 advancedTopics.forEach { (title, pool) ->
                                     val previous = previousPrevidenciarioTopics[title].orEmpty()
@@ -251,6 +254,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     TextButton(onClick = { setup = SessionSource(generalTopic, pool) }) {
                                         Text("$generalTopic · ${pool.size}")
                                     }
+                                }
                                 }
                             }
                             else -> {
@@ -1129,6 +1133,64 @@ private fun CompetitivePanel(
             Text(if (score.second == 0) "Recupere vidas revisando questões erradas. O estudo normal continua disponível." else "Corrija questões erradas para recuperar vidas.")
             Button(onClick = onPractice, enabled = score.second > 0, modifier = Modifier.fillMaxWidth()) { Text("Praticar desafio") }
             OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth()) { Text("Revisar erros") }
+        }
+    }
+}
+
+
+private val portugueseTopicGroups = listOf(
+    "Texto e sentido" to listOf(
+        "Compreensão e interpretação de textos" to listOf("interpreta", "compreens", "inferên", "pressupost", "subentendid", "ideia central"),
+        "Coesão e coerência" to listOf("coesão", "coerência", "conectiv", "anáfora", "catáfora", "referencia"),
+        "Semântica e tipologia textual" to listOf("semânt", "tipologia", "sinôn", "parôn", "denota", "conota", "gênero textual")
+    ),
+    "Gramática e reescrita" to listOf(
+        "Pontuação" to listOf("pontua", "vírgula", "travessão", "dois-pontos"),
+        "Reescrita de frases" to listOf("reescrit", "reescr", "voz verbal", "vozes verbais", "equivalência"),
+        "Concordância verbal e nominal" to listOf("concordância"),
+        "Regência verbal e nominal e crase" to listOf("regência", "crase"),
+        "Sintaxe e classes de palavras" to listOf("sintax", "oração", "orações", "classe", "pronome", "advérbio", "verbo", "período")
+    )
+)
+
+@Composable
+private fun PortugueseTopics(questions: List<com.inssaprova.app.data.Question>, onSelect: (String, List<com.inssaprova.app.data.Question>) -> Unit) {
+    val groups = remember(questions) {
+        portugueseTopicGroups.flatMap { it.second }.associate { (title, terms) ->
+            title to questions.filter { q ->
+                val topic = q.topic.orEmpty().lowercase(Locale.ROOT)
+                terms.any { topic.contains(it) }
+            }
+        }
+    }
+    val classified = groups.values.flatten().map { it.id }.toSet()
+    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+        Column(Modifier.padding(16.dp)) {
+            Text("Estude por assunto", style = MaterialTheme.typography.titleLarge)
+            Text("Escolha o conteúdo que deseja praticar.")
+        }
+    }
+    portugueseTopicGroups.forEach { (section, topics) ->
+        Spacer(Modifier.height(12.dp))
+        Text(section, style = MaterialTheme.typography.titleMedium)
+        topics.forEach { (title, _) ->
+            val pool = groups[title].orEmpty()
+            Card(onClick = { onSelect(title, pool) }, enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                Row(Modifier.padding(14.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    StudyLineIcon("book", MaterialTheme.colorScheme.primary)
+                    Column(Modifier.weight(1f)) {
+                        Text(title, style = MaterialTheme.typography.titleSmall)
+                        Text("${pool.size} questões", style = MaterialTheme.typography.bodySmall)
+                    }
+                    Text("›")
+                }
+            }
+        }
+    }
+    val other = questions.filter { it.id !in classified }
+    if (other.isNotEmpty()) {
+        OutlinedButton(onClick = { onSelect("Português · Outros assuntos", other) }, modifier = Modifier.fillMaxWidth()) {
+            Text("Outros assuntos · ${other.size} questões")
         }
     }
 }
