@@ -196,9 +196,9 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
             },
             bottomBar = {
                 NavigationBar {
-                    listOf("Início" to "⌂", "Questões" to "?", "Resultados" to "%", "Configurações" to "⚙")
+                    listOf("Início" to "home", "Questões" to "book", "Resultados" to "chart", "Configurações" to "settings")
                         .forEachIndexed { i, (name, symbol) ->
-                            NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Text(symbol) },
+                            NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { StudyLineIcon(symbol, if (tab == i) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant) },
                                 label = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) })
                         }
                 }
@@ -332,18 +332,20 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 Text("Matérias", style = MaterialTheme.typography.titleMedium)
                                 Discipline.entries.forEach { item ->
                                     val pool = byDiscipline[item].orEmpty()
-                                    OutlinedButton(modifier = Modifier.fillMaxWidth(), enabled = pool.isNotEmpty(), onClick = {
-                                        browsingDiscipline = item
-                                    }) {
-                                        Text(when {
-                                            item.label.contains("Portugu", true) -> "Aa"
-                                            item.label.contains("Previd", true) -> "§"
-                                            item.label.contains("Inform", true) -> "⌘"
-                                            item.label.contains("Lógico", true) -> "∑"
-                                            else -> "▤"
-                                        }, modifier = Modifier.padding(end = 12.dp))
-                                        Text(item.label, modifier = Modifier.weight(1f))
-                                        Text(pool.size.toString())
+                                    Card(onClick = { browsingDiscipline = item }, enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                                        Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                            StudyLineIcon(when {
+                                                item.label.contains("Previd", true) || item.label.contains("Direito", true) -> "scale"
+                                                item.label.contains("Inform", true) -> "computer"
+                                                item.label.contains("Lógico", true) -> "chart"
+                                                else -> "book"
+                                            }, MaterialTheme.colorScheme.primary)
+                                            Column(Modifier.weight(1f)) {
+                                                Text(item.label, style = MaterialTheme.typography.titleSmall)
+                                                Text("${pool.size} questões", style = MaterialTheme.typography.bodySmall)
+                                            }
+                                            StudyLineIcon("chevron", MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
                                     }
                                 }
                                 Button(enabled = questions.isNotEmpty(), onClick = {
@@ -723,6 +725,24 @@ private fun RankEmblem(index: Int) {
                 }
                 drawLine(ink, androidx.compose.ui.geometry.Offset(w*.32f,h*.58f), androidx.compose.ui.geometry.Offset(w*.68f,h*.58f), 2.dp.toPx())
             }
+        }
+    }
+}
+
+@Composable
+private fun StudyLineIcon(symbol: String, ink: Color) {
+    androidx.compose.foundation.Canvas(Modifier.size(24.dp)) {
+        val w = size.width
+        val h = size.height
+        val stroke = 2.dp.toPx()
+        fun line(x: Float,y: Float,xx: Float,yy: Float) = drawLine(ink, androidx.compose.ui.geometry.Offset(w*x,h*y), androidx.compose.ui.geometry.Offset(w*xx,h*yy),stroke)
+        when(symbol) {
+            "home" -> { line(.1f,.45f,.5f,.1f); line(.5f,.1f,.9f,.45f); line(.2f,.4f,.2f,.9f); line(.8f,.4f,.8f,.9f); line(.2f,.9f,.8f,.9f); line(.45f,.9f,.45f,.6f); line(.55f,.9f,.55f,.6f) }
+            "chart" -> { line(.15f,.9f,.9f,.9f); line(.3f,.8f,.3f,.5f); line(.55f,.8f,.55f,.3f); line(.8f,.8f,.8f,.1f) }
+            "settings" -> { drawCircle(ink,w*.32f,style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); drawCircle(ink,w*.12f,style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); repeat(8) { i -> val a=i*Math.PI/4; line(.5f+.32f*kotlin.math.cos(a).toFloat(),.5f+.32f*kotlin.math.sin(a).toFloat(),.5f+.46f*kotlin.math.cos(a).toFloat(),.5f+.46f*kotlin.math.sin(a).toFloat()) } }
+            "chevron" -> { line(.35f,.2f,.65f,.5f); line(.65f,.5f,.35f,.8f) }
+            "scale" -> { line(.5f,.1f,.5f,.9f); line(.15f,.25f,.85f,.25f); line(.15f,.25f,.05f,.65f); line(.15f,.25f,.3f,.65f); line(.05f,.65f,.3f,.65f); line(.85f,.25f,.7f,.65f); line(.85f,.25f,.95f,.65f); line(.7f,.65f,.95f,.65f); line(.25f,.9f,.75f,.9f) }
+            else -> { drawRect(ink, androidx.compose.ui.geometry.Offset(w*.12f,h*.12f), androidx.compose.ui.geometry.Size(w*.76f,h*.65f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); if(symbol=="computer") { line(.5f,.77f,.5f,.92f); line(.3f,.92f,.7f,.92f) } else { line(.5f,.12f,.5f,.77f); line(.22f,.35f,.4f,.35f); line(.6f,.35f,.78f,.35f) } }
         }
     }
 }
