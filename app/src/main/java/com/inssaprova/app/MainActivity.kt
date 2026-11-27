@@ -239,6 +239,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                                 if (currentDiscipline.label.lowercase(Locale.ROOT).contains("portugu")) {
                                     PortugueseTopics(disciplineQuestions) { title, pool -> setup = SessionSource(title, pool) }
+                                } else if (currentDiscipline.label.lowercase(Locale.ROOT).contains("administrativo")) {
+                                    PortugueseTopics(disciplineQuestions, administrativeTopicGroups, "Administrativo") { title, pool -> setup = SessionSource(title, pool) }
                                 } else {
                                 Text("Subitens", style = MaterialTheme.typography.titleMedium)
                                 advancedTopics.forEach { (title, pool) ->
@@ -1154,9 +1156,9 @@ private val portugueseTopicGroups = listOf(
 )
 
 @Composable
-private fun PortugueseTopics(questions: List<com.inssaprova.app.data.Question>, onSelect: (String, List<com.inssaprova.app.data.Question>) -> Unit) {
-    val groups = remember(questions) {
-        portugueseTopicGroups.flatMap { it.second }.associate { (title, terms) ->
+private fun PortugueseTopics(questions: List<com.inssaprova.app.data.Question>, topicGroups: List<Pair<String, List<Pair<String, List<String>>>>> = portugueseTopicGroups, subjectLabel: String = "Português", onSelect: (String, List<com.inssaprova.app.data.Question>) -> Unit) {
+    val groups = remember(questions, topicGroups) {
+        topicGroups.flatMap { it.second }.associate { (title, terms) ->
             title to questions.filter { q ->
                 val topic = q.topic.orEmpty().lowercase(Locale.ROOT)
                 terms.any { topic.contains(it) }
@@ -1170,7 +1172,7 @@ private fun PortugueseTopics(questions: List<com.inssaprova.app.data.Question>, 
             Text("Escolha o conteúdo que deseja praticar.")
         }
     }
-    portugueseTopicGroups.forEach { (section, topics) ->
+    topicGroups.forEach { (section, topics) ->
         Spacer(Modifier.height(12.dp))
         Text(section, style = MaterialTheme.typography.titleMedium)
         topics.forEach { (title, _) ->
@@ -1189,8 +1191,25 @@ private fun PortugueseTopics(questions: List<com.inssaprova.app.data.Question>, 
     }
     val other = questions.filter { it.id !in classified }
     if (other.isNotEmpty()) {
-        OutlinedButton(onClick = { onSelect("Português · Outros assuntos", other) }, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(onClick = { onSelect("$subjectLabel · Outros assuntos", other) }, modifier = Modifier.fillMaxWidth()) {
             Text("Outros assuntos · ${other.size} questões")
         }
     }
 }
+
+
+private val administrativeTopicGroups = listOf(
+    "Estrutura e fundamentos" to listOf(
+        "Organização da Administração Pública" to listOf("organização", "administração direta", "administração indireta", "autarquia", "fundação", "fundações", "empresa pública", "economia mista", "desconcentra", "descentraliza"),
+        "Princípios da Administração Pública" to listOf("princípio", "princípios", "limpe", "legalidade", "impessoalidade", "moralidade", "publicidade", "eficiência", "supremacia", "indisponibilidade", "autotutela", "razoabilidade", "proporcionalidade")
+    ),
+    "Atuação administrativa" to listOf(
+        "Atos administrativos" to listOf("ato administrativo", "atos administrativos", "convalida", "revogação", "anulação", "autoexecutoriedade", "imperatividade", "tipicidade", "presunção de legitimidade"),
+        "Poderes administrativos" to listOf("poder", "discricion", "hierárquico", "disciplinar", "regulamentar", "polícia", "abuso", "desvio de finalidade"),
+        "Agentes públicos e Lei nº 8.112/1990" to listOf("agente", "servidor", "8.112", "8112", "provimento", "vacância", "vantagens", "regime disciplinar", "penalidade", "processo administrativo disciplinar", "deveres", "proibições")
+    ),
+    "Responsabilidade e fiscalização" to listOf(
+        "Responsabilidade civil do Estado" to listOf("responsabilidade civil", "responsabilidade do estado", "risco administrativo", "regresso", "excludente"),
+        "Controle e improbidade administrativa" to listOf("controle", "improbidade", "8.429", "8429", "14.230", "14230")
+    )
+)
