@@ -829,6 +829,8 @@ private fun AdaptiveDiagnosis(
     onPractice: (SessionSource) -> Unit
 ) {
     var period by rememberSaveable { mutableIntStateOf(30) }
+    var selectedDiscipline by rememberSaveable { mutableStateOf<String?>(null) }
+    var expanded by remember { mutableStateOf(false) }
     val recent = remember(attempts, period) {
         val cutoff = System.currentTimeMillis() - period * 86_400_000L
         attempts.filter { period == 0 || it.createdAt >= cutoff }
@@ -850,7 +852,20 @@ private fun AdaptiveDiagnosis(
                     FilterChip(selected = period == days, onClick = { period = days }, label = { Text(label) })
                 }
             }
-            stats.forEach { (discipline, count, correct) ->
+            OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
+                Text(Discipline.entries.firstOrNull { it.name == selectedDiscipline }?.label ?: "Todas as disciplinas")
+            }
+            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                DropdownMenuItem(text = { Text("Todas as disciplinas") }, onClick = { selectedDiscipline = null; expanded = false })
+                Discipline.entries.forEach { discipline ->
+                    DropdownMenuItem(text = { Text(discipline.label) }, onClick = { selectedDiscipline = discipline.name; expanded = false })
+                }
+            }
+            val filtered = stats.filter { selectedDiscipline == null || it.first.name == selectedDiscipline }
+            val answeredTotal = filtered.sumOf { it.second }
+            val correctTotal = filtered.sumOf { it.third }
+            Text(if (answeredTotal == 0) "Sem respostas no filtro" else "Acertos: ${correctTotal * 100 / answeredTotal}% · $correctTotal/$answeredTotal questões", style = MaterialTheme.typography.titleMedium)
+            filtered.forEach { (discipline, count, correct) ->
                 Text(discipline.label, style = MaterialTheme.typography.titleSmall)
                 if (count == 0) Text("Ainda sem dados", style = MaterialTheme.typography.bodySmall)
                 else {
@@ -859,7 +874,7 @@ private fun AdaptiveDiagnosis(
                     Text("${(rate*100).toInt()}% · $correct/$count questões" + if (count < 10) " · Amostra pequena" else "", style = MaterialTheme.typography.bodySmall)
                 }
             }
-            val priority = stats.firstOrNull { it.second >= 10 && it.third < it.second }
+            val priority = filtered.firstOrNull { it.second >= 10 && it.third < it.second }
             if (priority != null) {
                 val pool = disciplines[priority.first].orEmpty().filter { recent[it.id]?.correct == false }
                 Text("Prioridade sugerida: ${priority.first.label}", style = MaterialTheme.typography.titleMedium)
