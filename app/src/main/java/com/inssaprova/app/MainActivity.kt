@@ -439,6 +439,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         SettingsGroup("Produtividade") {
                             PomodoroPanel()
                             HorizontalDivider()
+                            StudyReminderPanel()
+                            HorizontalDivider()
                             Text("Modo concentração")
                             Text("Desativa celebrações e avisos de XP.", style = MaterialTheme.typography.bodySmall)
                             Switch(checked = effectsMode == "focus", onCheckedChange = { enabled ->
@@ -958,4 +960,43 @@ private fun PomodoroPanel() {
         OutlinedButton(onClick = { deadline = 0L; remaining = duration * 60L; save() }) { Text("Reiniciar") }
     }
     if (remaining == 0L) Text("Sessão concluída. Faça uma pausa.")
+}
+
+@Composable
+private fun StudyReminderPanel() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember(context) { StudyReminder.prefs(context) }
+    var enabled by remember { mutableStateOf(prefs.getBoolean("enabled", false)) }
+    var hour by remember { mutableIntStateOf(prefs.getInt("hour", 19)) }
+    var minute by remember { mutableIntStateOf(prefs.getInt("minute", 0)) }
+    var days by remember { mutableIntStateOf(prefs.getInt("days", 127)) }
+    fun save() {
+        prefs.edit().putBoolean("enabled", enabled).putInt("hour", hour).putInt("minute", minute).putInt("days", days).apply()
+        StudyReminder.schedule(context)
+    }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        enabled = granted
+        save()
+    }
+    Text("Lembretes de estudo", style = MaterialTheme.typography.titleMedium)
+    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+        Text("Ativar lembretes", modifier = Modifier.weight(1f))
+        Switch(checked = enabled, onCheckedChange = {
+            if (it && android.os.Build.VERSION.SDK_INT >= 33 && context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                permission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            } else { enabled = it; save() }
+        })
+    }
+    OutlinedButton(onClick = {
+        android.app.TimePickerDialog(context, { _, h, m -> hour = h; minute = m; save() }, hour, minute, true).show()
+    }) { Text(String.format(Locale.ROOT, "Horário: %02d:%02d", hour, minute)) }
+    listOf(listOf("Seg", "Ter", "Qua", "Qui"), listOf("Sex", "Sáb", "Dom")).forEachIndexed { row, labels ->
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            labels.forEachIndexed { index, label ->
+                val bit = 1 shl (row * 4 + index)
+                FilterChip(selected = days and bit != 0, onClick = { days = days xor bit; save() }, label = { Text(label) })
+            }
+        }
+    }
+    Text("Horário aproximado: o Android pode atrasar notificações para economizar bateria.", style = MaterialTheme.typography.bodySmall)
 }
