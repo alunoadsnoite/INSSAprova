@@ -390,6 +390,18 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 StudyPlanningCard(attempts)
                                 Spacer(Modifier.height(12.dp))
                                 StudyMissionPanel(attempts, bank, dailyGoal, onPractice = { setup = SessionSource("Missão diária", questions) }, onReview = { tab = 3 })
+
+                                Spacer(Modifier.height(8.dp))
+
+                                AdaptiveStudyPlanCard(
+                                    questions,
+                                    attempts,
+                                    schedule,
+                                    dailyGoal
+                                ) { source ->
+                                    setup = source
+                                }
+
                                 Spacer(Modifier.height(12.dp))
                                 if (activeSession != null) {
                                     Button(onClick = { tab = 1 }, modifier = Modifier.fillMaxWidth()) {
@@ -528,7 +540,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         ExperiencePanel(attempts, bank, effectsEnabled)
                         AchievementPanel(attempts, effectsMode == "full")
                         Spacer(Modifier.height(16.dp))
-                        StudyTimePanel(attempts)
+                        StudyTimePanel(attempts, bank)
                         Spacer(Modifier.height(16.dp))
                         ProductivityCalendar(attempts)
                         Spacer(Modifier.height(16.dp))
@@ -1034,6 +1046,114 @@ private fun AdaptiveDiagnosis(
                 }
             }
             HorizontalDivider()
+
+            Text("Diagnóstico por assunto",
+                style = MaterialTheme.typography.titleMedium)
+
+            Text(
+                "Desempenho na primeira tentativa de cada questão.",
+                style = MaterialTheme.typography.bodySmall
+            )
+
+            val topicStats = remember(
+                disciplines, attempts, period,
+                selectedDiscipline, selectedTopic
+            ) {
+                val cutoff = if (period == 0) 0L
+                    else System.currentTimeMillis() - period * 86_400_000L
+
+                val pool = disciplines.filterKeys {
+                    selectedDiscipline == null ||
+                        it.name == selectedDiscipline
+                }.values.flatten().filter {
+                    selectedTopic == null ||
+                        it.topic?.trim() == selectedTopic
+                }
+
+                diagnoseTopics(pool, attempts, cutoff)
+            }
+
+            var showAllTopics by rememberSaveable {
+                mutableStateOf(false)
+            }
+
+            Text(
+                "${topicStats.count { it.answered > 0 }} de " +
+                    "${topicStats.size} grupos estudados"
+            )
+
+            val visibleTopics = if (showAllTopics)
+                topicStats else topicStats.take(8)
+
+            visibleTopics.forEach { item ->
+                HorizontalDivider()
+
+                Text(
+                    item.topic,
+                    style = MaterialTheme.typography.titleSmall
+                )
+
+                Text(
+                    item.discipline.label,
+                    style = MaterialTheme.typography.bodySmall
+                )
+
+                val accuracy = item.accuracy
+
+                if (accuracy != null) {
+                    val tint = when (item.status) {
+                        "Crítico" -> Color(0xFFD32F2F)
+                        "Precisa melhorar" -> Color(0xFFB8860B)
+                        "Excelente" -> Color(0xFF2E7D32)
+                        else -> MaterialTheme.colorScheme.primary
+                    }
+
+                    LinearProgressIndicator(
+                        progress = { accuracy / 100f },
+                        modifier = Modifier.fillMaxWidth(),
+                        color = tint
+                    )
+
+                    Text("$accuracy% de acertos · ${item.status}")
+                } else {
+                    Text(item.status)
+                }
+
+                Text(
+                    "${item.answered}/${item.total} questões · " +
+                        "${item.coverage}% de cobertura",
+                    style = MaterialTheme.typography.bodySmall
+                )
+
+                val practicePool = disciplines[item.discipline]
+                    .orEmpty().filter {
+                        (it.topic?.trim()?.takeIf { t ->
+                            t.isNotEmpty()
+                        } ?: "Assunto não classificado") == item.topic
+                    }
+
+                OutlinedButton(
+                    enabled = practicePool.isNotEmpty(),
+                    onClick = {
+                        onPractice(
+                            SessionSource(item.topic, practicePool)
+                        )
+                    }
+                ) {
+                    Text("Praticar assunto")
+                }
+            }
+
+            if (topicStats.size > 8) {
+                TextButton(onClick = {
+                    showAllTopics = !showAllTopics
+                }) {
+                    Text(if (showAllTopics) "Mostrar menos"
+                        else "Mostrar todos os assuntos")
+                }
+            }
+
+            HorizontalDivider()
             Text("Recomendações avançadas", style = MaterialTheme.typography.titleMedium)
             val now = System.currentTimeMillis()
             val eligible = disciplines.filterKeys { selectedDiscipline == null || it.name == selectedDiscipline }
@@ -1445,7 +1565,10 @@ private val ethicsTopicGroups = listOf(
 
 
 @Composable
-private fun StudyTimePanel(attempts: List<com.inssaprova.app.data.Attempt>) {
+private fun StudyTimePanel(
+    attempts: List<com.inssaprova.app.data.Attempt>,
+    bank: Map<Int, com.inssaprova.app.data.Question>
+) {
     var days by rememberSaveable { mutableIntStateOf(7) }
     val cutoff = System.currentTimeMillis() - days * 86_400_000L
     val durations = attempts.filter { days == 0 || it.createdAt >= cutoff }.mapNotNull { it.durationMillis }
@@ -1460,6 +1583,53 @@ private fun StudyTimePanel(attempts: List<com.inssaprova.app.data.Attempt>) {
             }
             Text("Tempo registrado: ${total / 3600000}h ${total / 60000 % 60}min")
             Text(if (durations.isEmpty()) "Tempo médio: sem dados" else "Tempo médio por questão: ${total / durations.size / 1000}s")
+
+            HorizontalDivider()
+
+            Text(
+                "Tempo médio por disciplina",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            val byDiscipline = remember(attempts, bank, days) {
+                attempts.filter {
+                    (days == 0 || it.createdAt >= cutoff) &&
+                        (it.durationMillis ?: 0L) > 0L
+                }.mapNotNull { attempt ->
+                    bank[attempt.questionId]?.let { question ->
+                        disciplineFor(question.subject) to
+                            requireNotNull(attempt.durationMillis)
+                    }
+                }.groupBy({ it.first }, { it.second })
+            }
+
+            Discipline.entries.forEach { discipline ->
+                val times = byDiscipline[discipline].orEmpty()
+                val seconds = if (times.isEmpty()) 0L
+                    else times.sum() / times.size / 1000L
+
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        discipline.label,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Text(
+                        if (times.isEmpty()) "Sem dados"
+                        else "${seconds / 60}m ${seconds % 60}s"
+                    )
+                }
+
+                if (times.isNotEmpty()) {
+                    Text(
+                        "${times.size} respostas cronometradas",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            }
+
             Text("${durations.size} respostas cronometradas. Inclui apenas questões de treino respondidas após a atualização.", style = MaterialTheme.typography.bodySmall)
         }
     }

@@ -33,6 +33,10 @@ data class Question(
     val source: String = "Autoral",
     @ColumnInfo(defaultValue = "'IMPORTADO'") val sourceType: QuestionSource = QuestionSource.IMPORTADO,
     val topic: String? = null,
+    val discipline: String? = null,
+    val subtopic: String? = null,
+    val difficulty: String? = null,
+    val legalReference: String? = null,
 )
 
 @Entity(tableName = "attempts", indices = [Index("questionId")])
@@ -63,7 +67,7 @@ interface StudyDao {
 }
 
 @TypeConverters(QuestionOptionsConverter::class)
-@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 5, exportSchema = true)
+@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 6, exportSchema = true)
 abstract class StudyDatabase : RoomDatabase() {
     abstract fun dao(): StudyDao
 
@@ -110,9 +114,18 @@ abstract class StudyDatabase : RoomDatabase() {
             }
         }
 
+        private val addQuestionMetadata = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE questions ADD COLUMN discipline TEXT")
+                db.execSQL("ALTER TABLE questions ADD COLUMN subtopic TEXT")
+                db.execSQL("ALTER TABLE questions ADD COLUMN difficulty TEXT")
+                db.execSQL("ALTER TABLE questions ADD COLUMN legalReference TEXT")
+            }
+        }
+
         fun get(context: Context): StudyDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, StudyDatabase::class.java, "study.db")
-                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration)
+                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration, addQuestionMetadata)
                 .build()
                 .also { instance = it }
         }

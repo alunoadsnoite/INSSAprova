@@ -12,6 +12,11 @@ internal fun JsonReader.readQuestion(): Question {
     var correctIndex: Int? = null
     var explanation: String? = null
     var source = "Autoral"
+    var discipline: String? = null
+    var topic: String? = null
+    var subtopic: String? = null
+    var difficulty: String? = null
+    var legalReference: String? = null
     beginObject()
     while (hasNext()) {
         when (nextName()) {
@@ -26,6 +31,11 @@ internal fun JsonReader.readQuestion(): Question {
             "correctIndex" -> correctIndex = nextInt()
             "explanation" -> explanation = nextString()
             "source" -> source = nextString()
+            "discipline" -> discipline = readOptionalString()
+            "topic" -> topic = readOptionalString()
+            "subtopic" -> subtopic = readOptionalString()
+            "difficulty" -> difficulty = readOptionalString()
+            "legalReference" -> legalReference = readOptionalString()
             else -> skipValue()
         }
     }
@@ -42,5 +52,19 @@ internal fun JsonReader.readQuestion(): Question {
         else -> QuestionSource.IMPORTADO
     }
     return Question(requireNotNull(id), subjectName, requireNotNull(prompt), choices, correct,
-        requireNotNull(explanation), source, sourceType, questionTopic(subjectName, source))
+        requireNotNull(explanation), source, sourceType,
+        topic = topic ?: questionTopic(subjectName, source),
+        discipline = discipline,
+        subtopic = subtopic,
+        difficulty = difficulty,
+        legalReference = legalReference)
+}
+
+
+private fun JsonReader.readOptionalString(): String? {
+    if (peek() == android.util.JsonToken.NULL) {
+        nextNull()
+        return null
+    }
+    return nextString().trim().takeIf { it.isNotEmpty() }
 }

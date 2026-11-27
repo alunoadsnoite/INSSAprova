@@ -51,22 +51,42 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
 ) {
     val advancedPool = remember(source) { source.pool.filter { it.advancedNotebookTopic == source.title } }
     val advancedNotebook = advancedPool.isNotEmpty()
-    val levelPools = remember(source) { source.pool.groupBy { trainingLevel(it.source) } }
-    var level by rememberSaveable { mutableStateOf<String?>(null) }
+    val levelPools = remember(source) { (source.pool + source.previousQuestions).distinctBy { it.id }.groupBy { questionDifficulty(it) } }
+    var level by rememberSaveable(source.title) { mutableStateOf<String?>(null) }
+    var examDiscipline by rememberSaveable(source.title) {
+        mutableStateOf<Discipline?>(null)
+    }
+    var disciplineMenu by remember { mutableStateOf(false) }
     var advancedOnly by rememberSaveable { mutableStateOf(false) }
     var count by rememberSaveable { mutableIntStateOf(if (advancedNotebook) 30 else 20) }
-    val pool = remember(source, advancedOnly, level) {
+    val basePool = remember(source, advancedOnly, level) {
         when {
             advancedOnly -> advancedPool
+            level == "Misto" -> (source.pool + source.previousQuestions)
+                .distinctBy { it.id }
+                .filter { questionDifficulty(it) != null }
             level != null -> levelPools[level].orEmpty()
             else -> source.pool + source.previousQuestions
         }
     }
+    val pool = remember(basePool, examDiscipline, source.fullExam) {
+        basePool.filter {
+            source.fullExam || examDiscipline == null ||
+                disciplineFor(it.subject) == examDiscipline
+        }
+    }
+
+    val selectedPool = remember(pool, level, count) {
+        if (level == "Misto" && source.exam && !source.fullExam)
+            balancedExamPool(pool, count)
+        else pool
+    }
+
     var minutes by rememberSaveable { mutableIntStateOf(30) }
     var points by rememberSaveable { mutableIntStateOf(1) }
     var penalty by rememberSaveable { mutableIntStateOf(-1) }
     var confirm by rememberSaveable { mutableStateOf(false) }
-    val amount = if (source.fullExam) FULL_EXAM_ITEMS else count.coerceAtMost(pool.size)
+    val amount = if (source.fullExam) FULL_EXAM_ITEMS else count.coerceAtMost(selectedPool.size)
     val duration = if (source.fullExam) FULL_EXAM_MINUTES else minutes.takeIf { source.exam }
 
     TextButton(onClick = onCancel) { Text("Voltar") }
@@ -78,7 +98,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
         FilterChip(selected = advancedOnly, onClick = { level = null; advancedOnly = !advancedOnly },
             label = { Text("Só Caderno avançado") })
     }
-    if (!source.exam) {
+    if (!source.exam && !source.ordered) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("Fácil", "Médio").filter { it in levelPools }.forEach { option ->
                 FilterChip(
@@ -89,16 +109,86 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
             }
         }
     }
+    if (source.exam && !source.fullExam) {
+        Text("Disciplina", style = MaterialTheme.typography.titleMedium)
+
+        Box {
+            OutlinedButton(onClick = { disciplineMenu = true }) {
+                Text(examDiscipline?.label ?: "Todas as disciplinas")
+            }
+
+            DropdownMenu(
+                expanded = disciplineMenu,
+                onDismissRequest = { disciplineMenu = false }
+            ) {
+                DropdownMenuItem(
+                    text = { Text("Todas as disciplinas") },
+                    onClick = {
+                        examDiscipline = null
+                        disciplineMenu = false
+                    }
+                )
+
+                Discipline.entries.forEach { discipline ->
+                    DropdownMenuItem(
+                        text = { Text(discipline.label) },
+                        onClick = {
+                            examDiscipline = discipline
+                            disciplineMenu = false
+                        }
+                    )
+                }
+            }
+        }
+
+        Text("Dificuldade", style = MaterialTheme.typography.titleMedium)
+
+        listOf("Todos", "Fácil", "Médio", "Difícil", "Misto")
+            .chunked(2).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { option ->
+                        FilterChip(
+                            selected = if (option == "Todos")
+                                level == null else level == option,
+                            onClick = {
+                                level = option.takeUnless { it == "Todos" }
+                            },
+                            label = { Text(option) }
+                        )
+                    }
+                }
+            }
+
+        if (level == "Misto") {
+            Text(
+                "40% fáceis, 40% médias e 20% difíceis. " +
+                "A quantidade pode ser reduzida se faltarem questões.",
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+    }
+
     Text("${pool.size} questões disponíveis")
+
+    if (level == "Misto" && selectedPool.size < count) {
+        Text(
+            "Apenas ${selectedPool.size} questões selecionadas " +
+            "para a distribuição solicitada.",
+            color = MaterialTheme.colorScheme.error
+        )
+    }
     Spacer(Modifier.height(12.dp))
     if (pool.size > 1 && !source.fullExam) {
         Text("Questões por sessão")
         val sizes = when {
+            source.exam -> listOf(10, 20, 30, 60, 120)
             !advancedNotebook -> listOf(10, 20, 40)
             pool.size <= 30 -> listOf(10, 20, 30)
             else -> listOf(10, 20, 30, 40)
         }
-        NumberOptions(sizes, if (count in sizes) count else amount, { it.toString() }) { count = it }
+        sizes.chunked(3).forEach { row ->
+            NumberOptions(row, count, { it.toString() }) { count = it }
+        }
     }
     if (source.fullExam) {
         Text("50 itens de conhecimentos básicos e 70 de específicos · 3h30")
@@ -106,7 +196,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
         Text("Formato baseado no edital de 2022, com questões do banco atual.")
     } else if (source.exam) {
         Text("Tempo de prova")
-        NumberOptions(listOf(15, 30, 60), minutes, { "$it min" }) { minutes = it }
+        NumberOptions(listOf(15, 30, 60, 120), minutes, { "$it min" }) { minutes = it }
         Text("Pontos por acerto")
         NumberOptions(listOf(1, 2), points, { "+$it" }) { points = it }
         Text("Pontos por erro")
@@ -118,7 +208,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
     }
     Spacer(Modifier.height(12.dp))
     Button(enabled = amount > 0, onClick = {
-        if (active) confirm = true else onStart(pool, amount, duration, if (source.fullExam) 1 else points, if (source.fullExam) -1 else penalty, false)
+        if (active) confirm = true else onStart(selectedPool, amount, duration, if (source.fullExam) 1 else points, if (source.fullExam) -1 else penalty, false)
     }) { Text(if (amount == 1) "Resolver questão" else "Iniciar com $amount questões") }
     if (confirm) {
         AlertDialog(
@@ -128,7 +218,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
             confirmButton = {
                 TextButton(onClick = {
                     confirm = false
-                    onStart(pool, amount, duration, if (source.fullExam) 1 else points, if (source.fullExam) -1 else penalty, true)
+                    onStart(selectedPool, amount, duration, if (source.fullExam) 1 else points, if (source.fullExam) -1 else penalty, true)
                 }) { Text("Substituir") }
             },
             dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
@@ -758,12 +848,28 @@ internal fun Performance(
             Column(Modifier.padding(16.dp)) {
                 Text("Seu próximo treino", style = MaterialTheme.typography.titleMedium)
                 Text("${next.discipline.label} · ${next.topic}")
+                Text(
+                    next.reason,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                if (next.discipline == Discipline.PREVIDENCIARIO) {
+                    Text(
+                        "Disciplina prioritária · 2× XP",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+                Text(
+                    "${next.pool.size} questões disponíveis",
+                    style = MaterialTheme.typography.bodySmall
+                )
+
                 if (next.recentFirstAttempts >= 5) {
                     Text("${next.recentErrors} erros em ${next.recentFirstAttempts} primeiras tentativas recentes")
                 }
                 if (next.due > 0) Text("${next.due} questões com revisão vencida")
                 Button(onClick = { onPractice(SessionSource(next.topic, next.pool, ordered = true)) }) {
-                    Text("Treinar subtema")
+                    Text("Iniciar treino recomendado")
                 }
             }
         }
