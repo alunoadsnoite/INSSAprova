@@ -654,7 +654,7 @@ private fun HistoryBackupControls(vm: StudyViewModel) {
             scope.launch {
                 try {
                     vm.exportHistory(uri)
-                    message = "Histórico exportado."
+                    message = "Backup exportado."
                 } catch (e: kotlinx.coroutines.CancellationException) { throw e }
                 catch (_: Exception) { message = "Não foi possível exportar o histórico." }
                 finally { busy = false }
@@ -672,7 +672,7 @@ private fun HistoryBackupControls(vm: StudyViewModel) {
             }
         }
     }
-    Text("Backup offline das tentativas. XP, conquistas e revisões são recalculados. Preferências e sessões não são exportadas nesta versão.")
+    Text("Backup offline do histórico, tema, gamificação, meta diária, data da prova e duração do Pomodoro. XP, conquistas e revisões são recalculados. Sessões não são exportadas.")
     OutlinedButton(enabled = !busy && pending == null, modifier = Modifier.fillMaxWidth(), onClick = {
         export.launch("INSSAprova-historico-${System.currentTimeMillis()}.json")
     }) { Text("Exportar backup") }
@@ -685,7 +685,7 @@ private fun HistoryBackupControls(vm: StudyViewModel) {
         AlertDialog(
             onDismissRequest = { pending = null },
             title = { Text("Restaurar histórico?") },
-            text = { Text("O arquivo contém ${backup.second} tentativas. O histórico atual e a última sessão serão substituídos. Exporte um backup atual antes de continuar. Finalize qualquer sessão em andamento.") },
+            text = { Text("O arquivo contém ${backup.second} tentativas. O histórico atual e a última sessão serão substituídos. As preferências presentes no arquivo também serão restauradas. Exporte um backup atual antes de continuar. Finalize qualquer sessão em andamento.") },
             dismissButton = { TextButton(onClick = { pending = null }) { Text("Cancelar") } },
             confirmButton = {
                 TextButton(onClick = {
@@ -694,9 +694,9 @@ private fun HistoryBackupControls(vm: StudyViewModel) {
                     scope.launch {
                         try {
                             vm.restoreHistory(backup.first)
-                            message = "Histórico restaurado."
+                            message = "Backup restaurado. Feche e reabra o aplicativo para atualizar todas as preferências."
                         } catch (e: kotlinx.coroutines.CancellationException) { throw e }
-                        catch (_: Exception) { message = "Restauração não concluída. Finalize a sessão atual e verifique o arquivo." }
+                        catch (_: Exception) { message = "Restauração não concluída integralmente. Confira o histórico e as preferências antes de tentar novamente." }
                         finally { busy = false }
                     }
                 }) { Text("Restaurar") }
