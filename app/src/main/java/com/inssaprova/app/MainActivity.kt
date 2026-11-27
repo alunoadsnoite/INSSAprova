@@ -831,14 +831,17 @@ private fun AdaptiveDiagnosis(
     var period by rememberSaveable { mutableIntStateOf(30) }
     var selectedDiscipline by rememberSaveable { mutableStateOf<String?>(null) }
     var expanded by remember { mutableStateOf(false) }
+    var selectedTopic by rememberSaveable { mutableStateOf<String?>(null) }
+    var topicExpanded by remember { mutableStateOf(false) }
+    val topics = disciplines.filterKeys { selectedDiscipline == null || it.name == selectedDiscipline }.values.flatten().mapNotNull { it.topic?.trim()?.takeIf { topic -> topic.isNotEmpty() } }.distinct().sorted()
     val recent = remember(attempts, period) {
         val cutoff = System.currentTimeMillis() - period * 86_400_000L
         attempts.filter { period == 0 || it.createdAt >= cutoff }
             .groupBy { it.questionId }.mapValues { (_, history) -> history.maxWithOrNull(compareBy<com.inssaprova.app.data.Attempt> { it.createdAt }.thenBy { it.id })!! }
     }
-    val stats = remember(disciplines, recent) {
+    val stats = remember(disciplines, recent, selectedTopic) {
         Discipline.entries.map { discipline ->
-            val pool = disciplines[discipline].orEmpty()
+            val pool = disciplines[discipline].orEmpty().filter { selectedTopic == null || it.topic?.trim() == selectedTopic }
             val answered = pool.mapNotNull { recent[it.id] }
             Triple(discipline, answered.size, answered.count { it.correct })
         }.sortedWith(compareBy<Triple<Discipline, Int, Int>> { if (it.second >= 10) it.third.toFloat()/it.second else 2f }.thenByDescending { it.second })
@@ -856,10 +859,15 @@ private fun AdaptiveDiagnosis(
                 Text(Discipline.entries.firstOrNull { it.name == selectedDiscipline }?.label ?: "Todas as disciplinas")
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                DropdownMenuItem(text = { Text("Todas as disciplinas") }, onClick = { selectedDiscipline = null; expanded = false })
+                DropdownMenuItem(text = { Text("Todas as disciplinas") }, onClick = { selectedDiscipline = null; selectedTopic = null; expanded = false })
                 Discipline.entries.forEach { discipline ->
-                    DropdownMenuItem(text = { Text(discipline.label) }, onClick = { selectedDiscipline = discipline.name; expanded = false })
+                    DropdownMenuItem(text = { Text(discipline.label) }, onClick = { selectedDiscipline = discipline.name; selectedTopic = null; expanded = false })
                 }
+            }
+            OutlinedButton(onClick = { topicExpanded = true }, modifier = Modifier.fillMaxWidth()) { Text(selectedTopic ?: "Todos os assuntos") }
+            DropdownMenu(expanded = topicExpanded, onDismissRequest = { topicExpanded = false }) {
+                DropdownMenuItem(text = { Text("Todos os assuntos") }, onClick = { selectedTopic = null; topicExpanded = false })
+                topics.forEach { topic -> DropdownMenuItem(text = { Text(topic) }, onClick = { selectedTopic = topic; topicExpanded = false }) }
             }
             val filtered = stats.filter { selectedDiscipline == null || it.first.name == selectedDiscipline }
             val answeredTotal = filtered.sumOf { it.second }
@@ -876,7 +884,7 @@ private fun AdaptiveDiagnosis(
             }
             val priority = filtered.firstOrNull { it.second >= 10 && it.third < it.second }
             if (priority != null) {
-                val pool = disciplines[priority.first].orEmpty().filter { recent[it.id]?.correct == false }
+                val pool = disciplines[priority.first].orEmpty().filter { recent[it.id]?.correct == false && (selectedTopic == null || it.topic?.trim() == selectedTopic) }
                 Text("Prioridade sugerida: ${priority.first.label}", style = MaterialTheme.typography.titleMedium)
                 Button(enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth(), onClick = {
                     onPractice(SessionSource("Estudo adaptativo · ${priority.first.label}", pool))
