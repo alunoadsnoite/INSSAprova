@@ -1,8 +1,9 @@
 package com.inssaprova.app
 
 import android.os.Bundle
-import androidx.compose.ui.platform.LocalContext
-import java.util.Calendar
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.snap
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -15,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -24,6 +26,9 @@ import com.inssaprova.app.ui.StudyViewModel
 import java.text.NumberFormat
 import java.util.Locale
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 
 private val teal = Color(0xFF006D77)
 
@@ -36,6 +41,16 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun StudyApp(vm: StudyViewModel = viewModel()) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val fontPrefs = remember(context) { context.getSharedPreferences("study_fonts", 0) }
+    var appFont by remember { mutableIntStateOf(fontPrefs.getInt("app", 100).coerceIn(85, 150)) }
+    var questionFont by remember { mutableIntStateOf(fontPrefs.getInt("question", 100).coerceIn(85, 180)) }
+    val systemDensity = androidx.compose.ui.platform.LocalDensity.current
+    val effectsPrefs = remember(context) { context.getSharedPreferences("study_effects", android.content.Context.MODE_PRIVATE) }
+    var effectsMode by remember { mutableStateOf(effectsPrefs.getString("mode", null)?.takeIf { it in listOf("focus", "balanced", "full") } ?: if (effectsPrefs.getBoolean("animations", true)) "balanced" else "focus") }
+    val effectsEnabled = effectsMode != "focus"
+    val missionPrefs = remember(context) { context.getSharedPreferences("study_missions", android.content.Context.MODE_PRIVATE) }
+    var dailyGoal by remember { mutableIntStateOf(missionPrefs.getInt("daily_goal", context.appSettingsPreferences().getInt("daily_goal", 30)).coerceAtLeast(1)) }
     val themeMode by vm.themeMode.collectAsStateWithLifecycle()
     val darkTheme = when (themeMode) {
         ThemeMode.LIGHT -> false
@@ -46,24 +61,6 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val questions = catalog.questions
     val schedule by vm.schedule.collectAsStateWithLifecycle()
     val attempts by vm.attempts.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    val preferences = remember(context) {
-        context.appSettingsPreferences()
-    }
-    var dailyGoal by remember {
-        mutableIntStateOf(
-            preferences.getInt("daily_goal", 30).coerceAtLeast(1)
-        )
-    }
-    val todayStart = Calendar.getInstance().apply {
-        set(Calendar.HOUR_OF_DAY, 0)
-        set(Calendar.MINUTE, 0)
-        set(Calendar.SECOND, 0)
-        set(Calendar.MILLISECOND, 0)
-    }.timeInMillis
-    val answeredToday = attempts.count {
-        it.createdAt >= todayStart
-    }
     val session by vm.session.collectAsStateWithLifecycle()
     val status by vm.status.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
@@ -84,6 +81,43 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val examQuestions = catalog.examQuestions
 
     val snackbarHost = remember { SnackbarHostState() }
+    val totalExperience = remember(attempts) { studyExperience(attempts) }
+    val competitivePrefs = remember(context) { context.getSharedPreferences("study_competitive", 0) }
+    var competitiveStart by remember { mutableLongStateOf(competitivePrefs.getLong("start", 0L)) }
+    val sessionPrefs = remember(context) { context.getSharedPreferences("study_session_xp", android.content.Context.MODE_PRIVATE) }
+    val sessionRun = session?.runId
+    var sessionBaseline by remember(sessionRun) { mutableStateOf<Int?>(sessionRun?.let { if (sessionPrefs.getString("run", null) == it) sessionPrefs.getInt("baseline", 0) else null }) }
+    LaunchedEffect(sessionRun, attempts, session?.choices) {
+        val current = session ?: return@LaunchedEffect
+        if (sessionBaseline == null && !current.finished && current.answers().all { it == null }) {
+            sessionBaseline = totalExperience
+            sessionPrefs.edit().putString("run", current.runId).putInt("baseline", totalExperience).apply()
+        }
+    }
+
+    var previousExperience by remember { mutableStateOf<Int?>(null) }
+    var rewardMessage by remember { mutableStateOf<String?>(null) }
+    var rewardVersion by remember { mutableIntStateOf(0) }
+    var showEffectsPreview by remember { mutableStateOf(false) }
+    LaunchedEffect(totalExperience) {
+        val previous = previousExperience
+        previousExperience = totalExperience
+        if (previous != null && totalExperience > previous && session != null && session!!.answers().any { it != null }) {
+            val gain = totalExperience - previous
+            val level = 1 + totalExperience / 500
+            rewardMessage = if (level > 1 + previous / 500)
+                "+$gain XP · Novo nível $level · ${studyRank(totalExperience)}"
+            else "+$gain XP"
+            rewardVersion++
+        }
+    }
+    LaunchedEffect(rewardVersion) {
+        if (rewardMessage != null) {
+            delay(2200)
+            rewardMessage = null
+        }
+    }
+
     var expiredRunId by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(session?.runId, session?.finished, expiredRunId) {
         if (expiredRunId != null && session?.runId == expiredRunId && session?.finished == true) {
@@ -118,27 +152,60 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     }
 
     val colors = if (darkTheme) darkColorScheme(primary = Color(0xFF80DDD9)) else lightColorScheme(primary = teal)
+    CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(systemDensity.density, systemDensity.fontScale * appFont / 100f)) {
     MaterialTheme(colorScheme = colors) {
+        if (showEffectsPreview) {
+            AlertDialog(
+                onDismissRequest = { showEffectsPreview = false },
+                title = { Text("Prévia dos efeitos visuais") },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text("Demonstração: não altera seu XP nem seu histórico.")
+                        if (effectsMode == "full") CelebrationConfetti()
+                        var started by remember { mutableStateOf(false) }
+                        LaunchedEffect(Unit) { started = true }
+                        val animated by animateFloatAsState(if (started) 1f else 0f, animationSpec = if (effectsEnabled) tween(900) else snap(), label = "Preview level")
+                        Text(if (effectsMode == "full") "★ Novo nível · Conquista desbloqueada" else "Novo nível · +10 XP (exemplo)")
+                        LinearProgressIndicator(progress = { animated }, modifier = Modifier.fillMaxWidth())
+                    }
+                },
+                confirmButton = { TextButton(onClick = { showEffectsPreview = false }) { Text("Fechar") } }
+            )
+        }
         Scaffold(
-            snackbarHost = { SnackbarHost(snackbarHost) },
+            snackbarHost = {
+                Column {
+                    rewardMessage?.takeIf { effectsMode != "focus" && (activeSession?.isExam != true || activeSession.finished) }?.let { message ->
+                        val alpha = remember(rewardVersion) { androidx.compose.animation.core.Animatable(if (effectsEnabled) 0f else 1f) }
+                        LaunchedEffect(rewardVersion, effectsEnabled) {
+                            if (effectsEnabled) alpha.animateTo(1f, tween(350)) else alpha.snapTo(1f)
+                        }
+                        Card(Modifier.fillMaxWidth().padding(12.dp).graphicsLayer { this.alpha = alpha.value }) {
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                if (effectsMode == "full" && message.contains("Novo nível")) {
+                                    val scale by animateFloatAsState(targetValue = alpha.value, animationSpec = tween(350), label = "Level celebration")
+                                    CelebrationConfetti()
+                                    Text("Nova etapa conquistada!", modifier = Modifier.graphicsLayer { scaleX = 0.9f + scale * 0.1f; scaleY = 0.9f + scale * 0.1f }, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+                                    LinearProgressIndicator(progress = { scale }, modifier = Modifier.fillMaxWidth())
+                                }
+                                Text(message, style = MaterialTheme.typography.titleMedium)
+                            }
+                        }
+                    }
+                    SnackbarHost(snackbarHost)
+                }
+            },
             topBar = {
                 Surface(color = if (darkTheme) MaterialTheme.colorScheme.surfaceContainer else teal) {
                     Text("INSS Aprova · Estudos independentes", color = Color.White,
-                        modifier = Modifier.fillMaxWidth().padding(18.dp))
+                        modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(18.dp))
                 }
             },
             bottomBar = {
                 NavigationBar {
-                    listOf(
-        "Início" to "⌂",
-        "Questões" to "?",
-        "Resultados" to "%",
-        "Config." to "⚙",
-        "Erros" to "!",
-        "Leis" to "§"
-    )
+                    listOf("Início" to "home", "Questões" to "book", "Resultados" to "chart", "Configurações" to "settings", "Erros" to "book", "Leis" to "book")
                         .forEachIndexed { i, (name, symbol) ->
-                            NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Text(symbol) },
+                            NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { StudyLineIcon(symbol, if (tab == i) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant) },
                                 label = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) })
                         }
                 }
@@ -155,7 +222,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         when {
                             source != null -> SessionSetup(source, activeSession?.finished == false, { setup = null }) {
                                     pool, size, minutes, correct, wrong, replace ->
-                                vm.start(source.title, pool, size, minutes, correct, wrong, replace, source.ordered, source.fullExam)
+                                val cebraspe = source.title.startsWith("Modo Cebraspe")
+                                vm.start(source.title, pool, size, minutes, if (cebraspe) 1 else correct, if (cebraspe) -1 else wrong, replace, source.ordered, source.fullExam)
                                 setup = null
                                 tab = 1
                             }
@@ -187,7 +255,6 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             }
                             else -> {
                                 Text(stringResource(R.string.app_description), style = MaterialTheme.typography.headlineSmall)
-                                DailyGoalCard(answeredToday, dailyGoal)
                                 if (questions.isNotEmpty()) {
                                     val total = NumberFormat.getIntegerInstance(Locale.forLanguageTag("pt-BR"))
                                         .format(questions.size)
@@ -195,21 +262,32 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                                 Text("Aplicativo independente. Sem vínculo com o INSS ou com o Governo Federal.")
                                 Spacer(Modifier.height(12.dp))
+                                if (questions.isNotEmpty()) {
+                                    val dayQuestion = questions[Math.floorMod(java.time.LocalDate.now().toEpochDay(), questions.size.toLong()).toInt()]
+                                    Card(Modifier.fillMaxWidth()) {
+                                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            Text("Questão do dia", style = MaterialTheme.typography.titleMedium)
+                                            Text(if (attempts.any { it.questionId == dayQuestion.id && java.time.Instant.ofEpochMilli(it.createdAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate() == java.time.LocalDate.now() }) "Respondida hoje" else "Uma nova oportunidade de praticar.")
+                                            Button(onClick = { setup = SessionSource("Questão do dia", listOf(dayQuestion)) }, modifier = Modifier.fillMaxWidth()) { Text("Responder") }
+                                        }
+                                    }
+                                    Spacer(Modifier.height(12.dp))
+                                }
+                                if (competitiveStart > 0L) {
+                                    CompetitivePanel(attempts, competitiveStart,
+                                        onPractice = { setup = SessionSource("Desafio competitivo", questions) },
+                                        onReview = { reviewingErrors = true })
+                                    Spacer(Modifier.height(12.dp))
+                                }
+                                StudyPlanningCard(attempts)
+                                Spacer(Modifier.height(12.dp))
+                                StudyMissionPanel(attempts, dailyGoal, onPractice = { setup = SessionSource("Missão diária", questions) }, onReview = { reviewingErrors = true })
+                                Spacer(Modifier.height(12.dp))
                                 if (activeSession != null) {
-                                    Button(onClick = { tab = 1 }) {
+                                    Button(onClick = { tab = 1 }, modifier = Modifier.fillMaxWidth()) {
                                         Text(if (activeSession.finished) "Ver última sessão" else "Retomar sessão")
                                     }
                                 }
-                                Button(enabled = questions.isNotEmpty(), onClick = {
-                                    when {
-                                        activeSession?.finished != false -> {
-                                            vm.startRandomQuestion(questions, activeSession)
-                                            tab = 1
-                                        }
-                                        activeSession.isRandomQuestion -> tab = 1
-                                        else -> confirmRandomReplacement = activeSession.runId
-                                    }
-                                }) { Text("Questão aleatória") }
                                 if (confirmRandomReplacement != null && activeSession?.runId == confirmRandomReplacement) {
                                     AlertDialog(
                                         onDismissRequest = { confirmRandomReplacement = null },
@@ -227,9 +305,37 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         },
                                     )
                                 }
-                                OutlinedButton(enabled = examQuestions.isNotEmpty(), onClick = {
-                                    setup = SessionSource("Simulado Certo ou Errado", examQuestions, exam = true)
-                                }) { Text("Novo simulado") }
+                                val reviewNow = System.currentTimeMillis()
+                                val due = schedule.count { (id, time) -> time <= reviewNow && id in bank }
+                                Text("Atalhos", style = MaterialTheme.typography.titleMedium)
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        HomeShortcut(label = "Praticar questões", symbol = "book", modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = { setup = SessionSource("Todas as matérias", questions) })
+                                        HomeShortcut(label = "Modo Cebraspe", symbol = "clipboard", modifier = Modifier.weight(1f), enabled = examQuestions.isNotEmpty(), onClick = { setup = SessionSource("Modo Cebraspe · Certo ou Errado", examQuestions, exam = true) })
+                                    }
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        HomeShortcut(label = "Revisar hoje · $due", symbol = "refresh", modifier = Modifier.weight(1f), enabled = due > 0, onClick = {
+                                            val now = System.currentTimeMillis()
+                                            val pool = schedule.entries.filter { it.value <= now }.sortedBy { it.value }.mapNotNull { bank[it.key] }
+                                            setup = SessionSource("Revisão espaçada", pool, ordered = true)
+                                        })
+                                        HomeShortcut(label = "Caderno de erros", symbol = "error", modifier = Modifier.weight(1f), onClick = { reviewingErrors = true })
+                                    }
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                HomeShortcut(label = "Questão aleatória", symbol = "shuffle", modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = {
+                                    when {
+                                        activeSession?.finished != false -> {
+                                            vm.startRandomQuestion(questions, activeSession)
+                                            tab = 1
+                                        }
+                                        activeSession.isRandomQuestion -> tab = 1
+                                        else -> confirmRandomReplacement = activeSession.runId
+                                    }
+                                })
+
+                                        HomeShortcut(label = "Buscar questões", symbol = "search", modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = { searching = true })
+                                    }
+                                }
                                 val basicCount = catalog.basicExamCount
                                 OutlinedButton(
                                     enabled = basicCount >= com.inssaprova.app.data.BASIC_ITEMS &&
@@ -239,34 +345,11 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                             examQuestions, exam = true, fullExam = true)
                                     },
                                 ) { Text("Simulado completo · 120 itens") }
-                                val reviewNow = System.currentTimeMillis()
-                                val due = schedule.count { (id, time) -> time <= reviewNow && id in bank }
-                                OutlinedButton(enabled = due > 0, onClick = {
-                                    val now = System.currentTimeMillis()
-                                    val pool = schedule.entries.asSequence()
-                                        .filter { it.value <= now }
-                                        .sortedBy { it.value }
-                                        .mapNotNull { bank[it.key] }
-                                        .toList()
-                                    setup = SessionSource("Revisão espaçada", pool, ordered = true)
-                                }) { Text("Revisar hoje · $due") }
-                                if (catalog.commentedCebraspeQuestions.isNotEmpty()) {
-                                    OutlinedButton(onClick = {
-                                        setup = SessionSource("Questões comentadas · Cebraspe",
-                                            catalog.commentedCebraspeQuestions)
-                                    }) {
-                                        Text("Questões comentadas · Cebraspe · ${catalog.commentedCebraspeQuestions.size}")
-                                    }
-                                }
                                 if (catalog.updatedQuestions.isNotEmpty()) {
                                     OutlinedButton(onClick = {
                                         setup = SessionSource("Atualizações previdenciárias", catalog.updatedQuestions)
                                     }) { Text("Atualizações previdenciárias · ${catalog.updatedQuestions.size}") }
                                 }
-                                OutlinedButton(enabled = questions.isNotEmpty(), onClick = { searching = true }) {
-                                    Text("Buscar questões")
-                                }
-                                OutlinedButton(onClick = { tab = 4 }) { Text("Caderno de erros") }
                                 if (recentCebraspeQuestions.isNotEmpty()) {
                                     OutlinedButton(onClick = {
                                         setup = SessionSource("Cebraspe · Curso de formação 2025–2026", recentCebraspeQuestions)
@@ -276,9 +359,21 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 Text("Matérias", style = MaterialTheme.typography.titleMedium)
                                 Discipline.entries.forEach { item ->
                                     val pool = byDiscipline[item].orEmpty()
-                                    TextButton(enabled = pool.isNotEmpty(), onClick = {
-                                        browsingDiscipline = item
-                                    }) { Text("${item.label} · ${pool.size}") }
+                                    Card(onClick = { browsingDiscipline = item }, enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                                        Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                            StudyLineIcon(when {
+                                                item.label.contains("Previd", true) || item.label.contains("Direito", true) -> "scale"
+                                                item.label.contains("Inform", true) -> "computer"
+                                                item.label.contains("Lógico", true) -> "chart"
+                                                else -> "book"
+                                            }, MaterialTheme.colorScheme.primary)
+                                            Column(Modifier.weight(1f)) {
+                                                Text(item.label, style = MaterialTheme.typography.titleSmall)
+                                                Text("${pool.size} questões", style = MaterialTheme.typography.bodySmall)
+                                            }
+                                            StudyLineIcon("chevron", MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                    }
                                 }
                                 Button(enabled = questions.isNotEmpty(), onClick = {
                                     setup = SessionSource("Todas as matérias", questions)
@@ -295,6 +390,10 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         Text("Escolha uma matéria para iniciar uma sessão.")
                         TextButton(onClick = { tab = 0 }) { Text("Ir para o início") }
                     } else {
+                        if (activeSession.finished && sessionBaseline != null) {
+                            Text("XP conquistado nesta sessão: +${(totalExperience - sessionBaseline!!).coerceAtLeast(0)} XP", style = MaterialTheme.typography.titleMedium)
+                        }
+                        CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(systemDensity.density, systemDensity.fontScale * questionFont / 100f)) {
                         SessionContent(
                             activeSession, bank, remaining, vm, scroll,
                             onNextRandom = { vm.startRandomQuestion(questions, activeSession) },
@@ -304,25 +403,635 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             searching = false
                             tab = 0
                         }
+                        }
                     }
-                    2 -> Performance(questions, attempts, schedule) {
-                        setup = it
-                        tab = 0
+                    2 -> {
+                        ExperiencePanel(attempts, effectsEnabled)
+                        AchievementPanel(attempts, effectsMode == "full")
+                        Spacer(Modifier.height(16.dp))
+                        ProductivityCalendar(attempts)
+                        Spacer(Modifier.height(16.dp))
+                        AdaptiveDiagnosis(byDiscipline, attempts) { source ->
+                            setup = source
+                            tab = 0
+                        }
+                        Spacer(Modifier.height(16.dp))
+                        Performance(questions, attempts, schedule) {
+                            setup = it
+                            tab = 0
+                        }
                     }
                     3 -> {
-        DailyGoalSettings(dailyGoal) { goal ->
-            dailyGoal = goal
-            preferences.edit().putInt("daily_goal", goal).apply()
-        }
-        AppSettings(themeMode, vm::setTheme)
-    }
-    4 -> ErrorNotebook(questions, attempts, schedule, { tab = 0 }) {
-        setup = it
-        tab = 0
-    }
-    5 -> LegislationScreen()
+                        Text("Configurações", style = MaterialTheme.typography.headlineSmall)
+                        SettingsGroup("Aparência e acessibilidade") {
+                            AppSettings(themeMode, vm::setTheme)
+                            HorizontalDivider()
+                            Text("Fonte do aplicativo: $appFont%")
+                            Slider(value = appFont.toFloat(), onValueChange = { appFont = (it / 5).toInt() * 5; fontPrefs.edit().putInt("app", appFont).apply() }, valueRange = 85f..150f, steps = 12)
+                            Text("Minha evolução · Nível 5")
+                            Text("Fonte das questões: $questionFont%")
+                            Slider(value = questionFont.toFloat(), onValueChange = { questionFont = (it / 5).toInt() * 5; fontPrefs.edit().putInt("question", questionFont).apply() }, valueRange = 85f..180f, steps = 18)
+                            CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(systemDensity.density, systemDensity.fontScale * questionFont / 100f)) {
+                                Column {
+                                    Text("Questão de exemplo: A Previdência Social possui caráter contributivo.")
+                                    Text("Certo / Errado")
+                                }
+                            }
+                            OutlinedButton(onClick = { appFont = 100; questionFont = 100; fontPrefs.edit().putInt("app", 100).putInt("question", 100).apply() }) { Text("Restaurar tamanho padrão") }
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        SettingsGroup("Gamificação") {
+                        GamificationGuide(totalExperience)
+                        HorizontalDivider()
+                        Text("Modo competitivo", style = MaterialTheme.typography.titleMedium)
+                        Text("Desafio opcional: +10 pontos por primeiro acerto, -5 por primeiro erro e cinco vidas. O XP normal não muda.")
+                        Switch(checked = competitiveStart > 0L, onCheckedChange = { enabled ->
+                            competitiveStart = if (enabled) System.currentTimeMillis() else 0L
+                            competitivePrefs.edit().putLong("start", competitiveStart).apply()
+                        })
+                        Text("Desativar encerra o desafio atual. Uma nova ativação começa outro desafio.", style = MaterialTheme.typography.bodySmall)
+                        HorizontalDivider()
+                        Text("Efeitos da gamificação", style = MaterialTheme.typography.titleMedium)
+                        listOf(
+                            Triple("focus", "Foco profundo", "Sem animações ou avisos imediatos de XP."),
+                            Triple("balanced", "Equilibrado", "Animações curtas e recompensas discretas."),
+                            Triple("full", "Completo", "Recompensas e celebrações de nível com destaque visual ampliado.")
+                        ).forEach { (mode, title, description) ->
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                                RadioButton(selected = effectsMode == mode, onClick = {
+                                    effectsMode = mode
+                                    rewardMessage = null
+                                    effectsPrefs.edit().putString("mode", mode).apply()
+                                })
+                                Column(Modifier.weight(1f)) {
+                                    Text(title)
+                                    Text(description, style = MaterialTheme.typography.bodySmall)
+                                }
+                            }
+                        }
+                        OutlinedButton(onClick = { showEffectsPreview = true }, modifier = Modifier.fillMaxWidth()) {
+                            Text("Testar efeitos visuais")
+                        }
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        SettingsGroup("Produtividade") {
+                            PomodoroPanel()
+                            HorizontalDivider()
+                            HorizontalDivider()
+                            Text("Modo concentração")
+                            Text("Desativa celebrações e avisos de XP.", style = MaterialTheme.typography.bodySmall)
+                            Switch(checked = effectsMode == "focus", onCheckedChange = { enabled ->
+                                effectsMode = if (enabled) "focus" else "balanced"
+                                rewardMessage = null
+                                effectsPrefs.edit().putString("mode", effectsMode).apply()
+                            })
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        SettingsGroup("Metas de estudo") {
+                            DailyGoalSettings(dailyGoal) { goal ->
+                                dailyGoal = goal
+                                missionPrefs.edit().putInt("daily_goal", goal).apply()
+                                context.appSettingsPreferences().edit().putInt("daily_goal", goal).apply()
+                            }
+                            Text("Meta semanal: estudar em 5 dos últimos 7 dias.")
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        SettingsGroup("Segurança dos dados") {
+                            HistoryBackupControls(vm)
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        SettingsGroup("Sobre") {
+                            Text("INSS Aprova")
+                            Text("Aplicativo independente, sem vínculo com o INSS ou com o Governo Federal.")
+                        }
+                    }
+                    4 -> ErrorNotebook(questions, attempts, schedule, { tab = 0 }) { setup = it; tab = 0 }
+                    5 -> LegislationScreen()
                 }
             }
+        }
+    }
+}
+
+}
+
+@Composable
+private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, goal: Int, onPractice: () -> Unit, onReview: () -> Unit) {
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) { while (true) { now = System.currentTimeMillis(); delay(30000) } }
+    val zone = java.util.TimeZone.getDefault()
+    fun day(time: Long): String = java.text.SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).apply { timeZone = zone }.format(java.util.Date(time))
+    val today = day(now)
+    val daily = remember(attempts, today) { attempts.filter { day(it.createdAt) == today }.distinctBy { it.questionId } }
+    val xp = remember(attempts) { studyExperience(attempts) }
+    val studiedDays = remember(attempts, today) { attempts.map { day(it.createdAt) }.toSet() }
+    val weekDays = (0..6).map { offset ->
+        java.util.Calendar.getInstance(zone).apply { timeInMillis = now; add(java.util.Calendar.DAY_OF_YEAR, -offset) }.let { day(it.timeInMillis) }
+    }
+    val activeDays = weekDays.count { it in studiedDays }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = teal, contentColor = Color.White)
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Nível ${1 + xp / 500}", style = MaterialTheme.typography.labelLarge)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(studyRank(xp), modifier = Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
+                    RankEmblem(studyRanks.indexOfLast { xp >= it.first })
+                }
+                Text("$xp XP acumulados")
+                LinearProgressIndicator(progress = { (xp % 500) / 500f }, modifier = Modifier.fillMaxWidth(), color = Color(0xFFFCD36B), trackColor = Color.White.copy(alpha = 0.25f))
+                Text("${xp % 500}/500 XP · Próximo nível: ${2 + xp / 500}")
+                val nextRank = studyRanks.firstOrNull { it.first > xp }
+                Text(nextRank?.let { "Próxima patente: ${it.second} · faltam ${it.first - xp} XP" }
+                    ?: "Patente máxima conquistada", style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        Text("Suas missões", style = MaterialTheme.typography.titleLarge)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Card(Modifier.weight(1f)) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Meta diária", style = MaterialTheme.typography.titleSmall)
+                    Text("${daily.size}/$goal", style = MaterialTheme.typography.headlineSmall)
+                    LinearProgressIndicator(progress = { (daily.size.toFloat() / goal).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                    Text(if (daily.size >= goal) "Concluída" else "Faltam ${goal - daily.size}", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            Card(Modifier.weight(1f)) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Meta semanal", style = MaterialTheme.typography.titleSmall)
+                    Text("$activeDays/5 dias", style = MaterialTheme.typography.headlineSmall)
+                    LinearProgressIndicator(progress = { (activeDays / 5f).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                    Text(if (activeDays >= 5) "Concluída" else "Faltam ${5 - activeDays} dias", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+        Button(onClick = onPractice, modifier = Modifier.fillMaxWidth()) { Text("Praticar questões") }
+        OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth()) { Text("Revisar meus erros") }
+    }
+}
+
+private fun studyExperience(attempts: List<com.inssaprova.app.data.Attempt>): Int =
+    attempts.groupBy { it.questionId }.values.sumOf { 5 + if (it.any { a -> a.correct }) 5 else 0 } + errorMissionProgress(attempts, System.currentTimeMillis()).recoveryXp
+
+@Composable
+private fun ExperiencePanel(attempts: List<com.inssaprova.app.data.Attempt>, effectsEnabled: Boolean) {
+    val xp = remember(attempts) { studyExperience(attempts) }
+    val level = 1 + xp / 500
+    val progress = xp % 500
+    val animatedProgress by animateFloatAsState(targetValue = progress / 500f, animationSpec = if (effectsEnabled) tween(450) else snap(), label = "XP progress")
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Minha evolução", style = MaterialTheme.typography.titleLarge)
+            Text("$xp XP acumulados", style = MaterialTheme.typography.headlineSmall)
+            Text("Nível $level · ${studyRank(xp)}", style = MaterialTheme.typography.titleMedium)
+            Text("Progresso para o nível ${level + 1}: ${progress * 100 / 500}%")
+            LinearProgressIndicator(progress = { animatedProgress }, modifier = Modifier.fillMaxWidth())
+            Text("Faltam ${500 - progress} XP para o próximo nível.")
+        }
+    }
+}
+
+private val studyRanks = listOf(0 to "Iniciante", 500 to "Estudante", 1500 to "Dedicado", 3000 to "Especialista", 5000 to "Veterano", 10000 to "Mestre dos estudos")
+
+private fun studyRank(xp: Int): String = studyRanks.lastOrNull { xp >= it.first }?.second ?: "Iniciante"
+
+@Composable
+private fun GamificationGuide(xp: Int) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    OutlinedButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
+        Text(if (expanded) "Ocultar guia de gamificação" else "Como funciona a gamificação?")
+    }
+    if (expanded) {
+        Text("Ganhe experiência estudando. Cada questão inédita respondida vale 5 XP; o primeiro acerto nela acrescenta 5 XP. Superar um erro concede 10 XP uma única vez, com mais 10 XP se a questão foi crítica. Repetições não geram XP ilimitado. Não há perda de XP por erro.")
+        Text("A cada 500 XP você sobe um nível. As patentes são marcos de experiência.")
+        Text("Sua patente: ${studyRank(xp)}", style = MaterialTheme.typography.titleMedium)
+        studyRanks.forEach { (threshold, rank) ->
+            val reached = xp >= threshold
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                RankEmblem(studyRanks.indexOf(threshold to rank))
+                Column(Modifier.weight(1f)) {
+                    Text(rank, style = MaterialTheme.typography.titleSmall)
+                    Text("Nível ${1 + threshold / 500} · $threshold XP · " + if (rank == studyRank(xp)) "Atual" else if (reached) "Conquistada" else "Faltam ${threshold - xp} XP", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+        Text("Os perfis de efeitos alteram apenas as animações e avisos, não a pontuação.")
+    }
+}
+
+@Composable
+private fun AchievementPanel(attempts: List<com.inssaprova.app.data.Attempt>, celebrate: Boolean) {
+    val achievements = remember(attempts) {
+        val ordered = attempts.sortedWith(compareBy<com.inssaprova.app.data.Attempt> { it.createdAt }.thenBy { it.id })
+        val groups = ordered.groupBy { it.questionId }
+        val date = java.text.SimpleDateFormat("yyyy-MM-dd", Locale.ROOT)
+        val days = ordered.map { date.format(java.util.Date(it.createdAt)) }.distinct().size
+        var streak = 0
+        var best = 0
+        val seen = mutableSetOf<Int>()
+        ordered.forEach { attempt ->
+            if (!attempt.correct) streak = 0
+            else if (seen.add(attempt.questionId)) { streak++; best = maxOf(best, streak) }
+        }
+        val recovered = groups.values.count { history ->
+            history.indexOfFirst { !it.correct }.let { index -> index >= 0 && history.drop(index + 1).any { it.correct } }
+        }
+        listOf(
+            Triple("Primeiro passo", "Responder uma questão", groups.isNotEmpty()),
+            Triple("Constância", "Estudar em 7 dias diferentes", days >= 7),
+            Triple("Centenário", "Responder 100 questões diferentes", groups.size >= 100),
+            Triple("Precisão", "Acertar 10 questões diferentes sem erro", best >= 10),
+            Triple("Superação", "Corrigir erros em 50 questões diferentes", recovered >= 50)
+        )
+    }
+    Spacer(Modifier.height(12.dp))
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Minhas conquistas", style = MaterialTheme.typography.titleLarge)
+            Text("${achievements.count { it.third }} de ${achievements.size} desbloqueadas")
+            achievements.forEach { (title, description, unlocked) ->
+                val opacity = remember(title, unlocked, celebrate) { androidx.compose.animation.core.Animatable(if (unlocked && celebrate) 0f else 1f) }
+                LaunchedEffect(unlocked, celebrate) { if (unlocked && celebrate) opacity.animateTo(1f, tween(450)) }
+                Text("${if (unlocked) "★ " else ""}$title · ${if (unlocked) "Conquistada" else "A desbloquear"}", modifier = Modifier.graphicsLayer { alpha = opacity.value }, style = MaterialTheme.typography.titleMedium)
+                Text(description, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CelebrationConfetti() {
+    val progress = remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(Unit) { progress.animateTo(1f, tween(850)) }
+    val colors = listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary, MaterialTheme.colorScheme.secondary)
+    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(36.dp)) {
+        repeat(18) { i ->
+            val x = size.width * (i + 0.5f) / 18f
+            val y = size.height * ((i * 7 % 19) / 19f) * progress.value
+            drawCircle(colors[i % colors.size].copy(alpha = 1f - progress.value * 0.65f), radius = 3.dp.toPx(), center = androidx.compose.ui.geometry.Offset(x, y))
+        }
+    }
+}
+
+@Composable
+private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> Unit) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.titleLarge)
+            content()
+        }
+    }
+}
+
+@Composable
+private fun HistoryBackupControls(vm: StudyViewModel) {
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
+    var pending by remember { mutableStateOf<Pair<String, Int>?>(null) }
+    val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) {
+            busy = true
+            scope.launch {
+                try {
+                    vm.exportHistory(uri)
+                    message = "Backup exportado."
+                } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                catch (_: Exception) { message = "Não foi possível exportar o histórico." }
+                finally { busy = false }
+            }
+        }
+    }
+    val importFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            busy = true
+            scope.launch {
+                try { pending = vm.readHistory(uri) }
+                catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                catch (_: Exception) { message = "Arquivo inválido ou incompatível. Nenhum dado alterado." }
+                finally { busy = false }
+            }
+        }
+    }
+    Text("Backup offline do histórico, tema, gamificação, meta diária, data da prova e duração do Pomodoro. XP, conquistas e revisões são recalculados. Sessões não são exportadas.")
+    OutlinedButton(enabled = !busy && pending == null, modifier = Modifier.fillMaxWidth(), onClick = {
+        export.launch("INSSAprova-historico-${System.currentTimeMillis()}.json")
+    }) { Text("Exportar backup") }
+    OutlinedButton(enabled = !busy && pending == null, modifier = Modifier.fillMaxWidth(), onClick = {
+        importFile.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+    }) { Text("Restaurar backup") }
+    if (busy) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+    message?.let { Text(it) }
+    pending?.let { backup ->
+        AlertDialog(
+            onDismissRequest = { pending = null },
+            title = { Text("Restaurar histórico?") },
+            text = { Text("O arquivo contém ${backup.second} tentativas. O histórico atual e a última sessão serão substituídos. As preferências presentes no arquivo também serão restauradas. Exporte um backup atual antes de continuar. Finalize qualquer sessão em andamento.") },
+            dismissButton = { TextButton(onClick = { pending = null }) { Text("Cancelar") } },
+            confirmButton = {
+                TextButton(onClick = {
+                    pending = null
+                    busy = true
+                    scope.launch {
+                        try {
+                            vm.restoreHistory(backup.first)
+                            message = "Backup restaurado. Feche e reabra o aplicativo para atualizar todas as preferências."
+                        } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                        catch (_: Exception) { message = "Restauração não concluída integralmente. Confira o histórico e as preferências antes de tentar novamente." }
+                        finally { busy = false }
+                    }
+                }) { Text("Restaurar") }
+            }
+        )
+    }
+}
+
+@Composable
+private fun HomeShortcut(label: String, symbol: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
+    Card(onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 96.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+        Column(Modifier.fillMaxWidth().padding(12.dp),
+            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.foundation.Canvas(Modifier.size(28.dp)) {
+                val ink = teal
+                val w = size.width
+                val h = size.height
+                val stroke = 2.dp.toPx()
+                fun line(x: Float, y: Float, xx: Float, yy: Float) =
+                    drawLine(ink, androidx.compose.ui.geometry.Offset(w*x,h*y), androidx.compose.ui.geometry.Offset(w*xx,h*yy), stroke)
+                when (symbol) {
+                    "search" -> { drawCircle(ink, w*.29f, androidx.compose.ui.geometry.Offset(w*.4f,h*.4f), style = androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.61f,.61f,.9f,.9f) }
+                    "refresh" -> { drawArc(ink, 35f, 290f, false, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.1f,.1f,.1f,.42f); line(.1f,.42f,.42f,.42f) }
+                    "shuffle" -> { line(.1f,.2f,.9f,.8f); line(.1f,.8f,.9f,.2f); line(.65f,.2f,.9f,.2f); line(.9f,.2f,.9f,.45f); line(.65f,.8f,.9f,.8f); line(.9f,.8f,.9f,.55f) }
+                    else -> { drawRect(ink, androidx.compose.ui.geometry.Offset(w*.15f,h*.1f), androidx.compose.ui.geometry.Size(w*.7f,h*.8f), style = androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.3f,.35f,.7f,.35f); line(.3f,.55f,.7f,.55f); if(symbol=="book") line(.5f,.1f,.5f,.9f) }
+                }
+            }
+            Text(label, style = MaterialTheme.typography.labelLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        }
+    }
+}
+
+@Composable
+private fun RankEmblem(index: Int) {
+    val colors = listOf(0xFFA87548, 0xFF168C83, 0xFF4785BD, 0xFF9163B9, 0xFFD18B35, 0xFFD4A017)
+    val rank = index.coerceIn(0, 5)
+    val ink = Color(colors[rank])
+    Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp), color = ink.copy(alpha = 0.18f)) {
+        androidx.compose.foundation.Canvas(Modifier.size(44.dp).padding(8.dp)) {
+            val w = size.width
+            val h = size.height
+            val path = androidx.compose.ui.graphics.Path().apply {
+                if (rank == 5) {
+                    moveTo(w*.08f,h*.22f); lineTo(w*.32f,h*.45f); lineTo(w*.5f,h*.08f)
+                    lineTo(w*.68f,h*.45f); lineTo(w*.92f,h*.22f); lineTo(w*.8f,h*.83f); lineTo(w*.2f,h*.83f)
+                } else {
+                    moveTo(w*.5f,h*.05f); lineTo(w*.92f,h*.2f); lineTo(w*.84f,h*.65f)
+                    lineTo(w*.5f,h*.95f); lineTo(w*.16f,h*.65f); lineTo(w*.08f,h*.2f)
+                }
+                close()
+            }
+            drawPath(path, ink, style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
+            if (rank < 5) {
+                repeat(rank + 1) { i ->
+                    drawCircle(ink, w*.045f, androidx.compose.ui.geometry.Offset(w*(.25f + .5f*(i+1)/(rank+2)), h*.43f))
+                }
+                drawLine(ink, androidx.compose.ui.geometry.Offset(w*.32f,h*.58f), androidx.compose.ui.geometry.Offset(w*.68f,h*.58f), 2.dp.toPx())
+            }
+        }
+    }
+}
+
+@Composable
+private fun StudyLineIcon(symbol: String, ink: Color) {
+    androidx.compose.foundation.Canvas(Modifier.size(24.dp)) {
+        val w = size.width
+        val h = size.height
+        val stroke = 2.dp.toPx()
+        fun line(x: Float,y: Float,xx: Float,yy: Float) = drawLine(ink, androidx.compose.ui.geometry.Offset(w*x,h*y), androidx.compose.ui.geometry.Offset(w*xx,h*yy),stroke)
+        when(symbol) {
+            "home" -> { line(.1f,.45f,.5f,.1f); line(.5f,.1f,.9f,.45f); line(.2f,.4f,.2f,.9f); line(.8f,.4f,.8f,.9f); line(.2f,.9f,.8f,.9f); line(.45f,.9f,.45f,.6f); line(.55f,.9f,.55f,.6f) }
+            "chart" -> { line(.15f,.9f,.9f,.9f); line(.3f,.8f,.3f,.5f); line(.55f,.8f,.55f,.3f); line(.8f,.8f,.8f,.1f) }
+            "settings" -> { drawCircle(ink,w*.32f,style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); drawCircle(ink,w*.12f,style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); repeat(8) { i -> val a=i*Math.PI/4; line(.5f+.32f*kotlin.math.cos(a).toFloat(),.5f+.32f*kotlin.math.sin(a).toFloat(),.5f+.46f*kotlin.math.cos(a).toFloat(),.5f+.46f*kotlin.math.sin(a).toFloat()) } }
+            "chevron" -> { line(.35f,.2f,.65f,.5f); line(.65f,.5f,.35f,.8f) }
+            "scale" -> { line(.5f,.1f,.5f,.9f); line(.15f,.25f,.85f,.25f); line(.15f,.25f,.05f,.65f); line(.15f,.25f,.3f,.65f); line(.05f,.65f,.3f,.65f); line(.85f,.25f,.7f,.65f); line(.85f,.25f,.95f,.65f); line(.7f,.65f,.95f,.65f); line(.25f,.9f,.75f,.9f) }
+            else -> { drawRect(ink, androidx.compose.ui.geometry.Offset(w*.12f,h*.12f), androidx.compose.ui.geometry.Size(w*.76f,h*.65f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); if(symbol=="computer") { line(.5f,.77f,.5f,.92f); line(.3f,.92f,.7f,.92f) } else { line(.5f,.12f,.5f,.77f); line(.22f,.35f,.4f,.35f); line(.6f,.35f,.78f,.35f) } }
+        }
+    }
+}
+
+@Composable
+private fun AdaptiveDiagnosis(
+    disciplines: Map<Discipline, List<com.inssaprova.app.data.Question>>,
+    attempts: List<com.inssaprova.app.data.Attempt>,
+    onPractice: (SessionSource) -> Unit
+) {
+    var period by rememberSaveable { mutableIntStateOf(30) }
+    val recent = remember(attempts, period) {
+        val cutoff = System.currentTimeMillis() - period * 86_400_000L
+        attempts.filter { period == 0 || it.createdAt >= cutoff }
+            .groupBy { it.questionId }.mapValues { (_, history) -> history.maxWithOrNull(compareBy<com.inssaprova.app.data.Attempt> { it.createdAt }.thenBy { it.id })!! }
+    }
+    val stats = remember(disciplines, recent) {
+        Discipline.entries.map { discipline ->
+            val pool = disciplines[discipline].orEmpty()
+            val answered = pool.mapNotNull { recent[it.id] }
+            Triple(discipline, answered.size, answered.count { it.correct })
+        }.sortedWith(compareBy<Triple<Discipline, Int, Int>> { if (it.second >= 10) it.third.toFloat()/it.second else 2f }.thenByDescending { it.second })
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Diagnóstico de desempenho", style = MaterialTheme.typography.titleLarge)
+            Text("Última resposta de cada questão no período. Prioridades exigem pelo menos 10 questões diferentes.", style = MaterialTheme.typography.bodySmall)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(7 to "7 dias", 30 to "30 dias", 0 to "Tudo").forEach { (days, label) ->
+                    FilterChip(selected = period == days, onClick = { period = days }, label = { Text(label) })
+                }
+            }
+            stats.forEach { (discipline, count, correct) ->
+                Text(discipline.label, style = MaterialTheme.typography.titleSmall)
+                if (count == 0) Text("Ainda sem dados", style = MaterialTheme.typography.bodySmall)
+                else {
+                    val rate = correct.toFloat()/count
+                    LinearProgressIndicator(progress = { rate }, modifier = Modifier.fillMaxWidth())
+                    Text("${(rate*100).toInt()}% · $correct/$count questões" + if (count < 10) " · Amostra pequena" else "", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            val priority = stats.firstOrNull { it.second >= 10 && it.third < it.second }
+            if (priority != null) {
+                val pool = disciplines[priority.first].orEmpty().filter { recent[it.id]?.correct == false }
+                Text("Prioridade sugerida: ${priority.first.label}", style = MaterialTheme.typography.titleMedium)
+                Button(enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth(), onClick = {
+                    onPractice(SessionSource("Estudo adaptativo · ${priority.first.label}", pool))
+                }) { Text("Praticar questões com erro") }
+            } else Text("Continue estudando para receber recomendações com dados suficientes.")
+        }
+    }
+}
+
+@Composable
+private fun ProductivityCalendar(attempts: List<com.inssaprova.app.data.Attempt>) {
+    val zone = java.util.TimeZone.getDefault()
+    val format = remember { java.text.SimpleDateFormat("yyyy-MM-dd", Locale.ROOT) }
+    format.timeZone = zone
+    val now = System.currentTimeMillis()
+    val today = format.format(java.util.Date(now))
+    val grouped = remember(attempts, today) { attempts.groupBy { format.format(java.util.Date(it.createdAt)) } }
+    val days = remember(today) {
+        (27 downTo 0).map { offset ->
+            java.util.Calendar.getInstance(zone).apply { timeInMillis = now; add(java.util.Calendar.DAY_OF_YEAR, -offset) }.let { format.format(it.time) }
+        }
+    }
+    var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Calendário de produtividade", style = MaterialTheme.typography.titleLarge)
+            Text("Últimos 28 dias · ${days.count { grouped[it].orEmpty().isNotEmpty() }} dias estudados")
+            days.chunked(7).forEach { week ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    week.forEach { day ->
+                        val count = grouped[day].orEmpty().size
+                        val tint = if (count == 0) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.primary.copy(alpha = when { count >= 20 -> 1f; count >= 10 -> .75f; else -> .4f })
+                        Surface(onClick = { selected = day }, modifier = Modifier.weight(1f).heightIn(min = 48.dp), shape = androidx.compose.foundation.shape.RoundedCornerShape(6.dp), color = tint, contentColor = if(count >= 10) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface) {
+                            Box(contentAlignment = androidx.compose.ui.Alignment.Center) { Text(day.takeLast(2), style = MaterialTheme.typography.labelMedium) }
+                        }
+                    }
+                }
+            }
+            Text("Toque em um dia para ver suas tentativas.", style = MaterialTheme.typography.bodySmall)
+            selected?.let { day ->
+                val entries = grouped[day].orEmpty()
+                Text("${day.takeLast(2)}/${day.substring(5,7)} · ${entries.size} tentativas · ${entries.count { it.correct }} acertos")
+            }
+            HorizontalDivider()
+            Text("Evolução semanal", style = MaterialTheme.typography.titleMedium)
+            days.chunked(7).forEach { week ->
+                val entries = week.flatMap { grouped[it].orEmpty() }
+                val rate = if (entries.isEmpty()) 0f else entries.count { it.correct }.toFloat()/entries.size
+                Text("${week.first().takeLast(2)}/${week.first().substring(5,7)} – ${week.last().takeLast(2)}/${week.last().substring(5,7)} · ${entries.size} tentativas")
+                if(entries.isNotEmpty()) {
+                    LinearProgressIndicator(progress = { rate }, modifier = Modifier.fillMaxWidth())
+                    Text("${(rate*100).toInt()}% de acertos", style = MaterialTheme.typography.bodySmall)
+                } else Text("Sem atividade", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+}
+
+@Composable
+private fun StudyPlanningCard(attempts: List<com.inssaprova.app.data.Attempt>) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember(context) { context.getSharedPreferences("study_planning", android.content.Context.MODE_PRIVATE) }
+    var examDate by remember { mutableLongStateOf(prefs.getLong("exam_date", 0L)) }
+    val today = java.time.LocalDate.now()
+    val studied = remember(attempts) { attempts.map { java.time.Instant.ofEpochMilli(it.createdAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate() }.distinct().sorted() }
+    var current = 0
+    var cursor = if (today in studied) today else today.minusDays(1)
+    val dates = studied.toHashSet()
+    while (cursor in dates) { current++; cursor = cursor.minusDays(1) }
+    var best = 0
+    var run = 0
+    var previous: java.time.LocalDate? = null
+    studied.forEach { date ->
+        run = if (previous?.plusDays(1) == date) run + 1 else 1
+        best = maxOf(best, run)
+        previous = date
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Planejamento", style = MaterialTheme.typography.titleMedium)
+            Text("Sequência atual: $current dias · Recorde: $best dias")
+            if (examDate != 0L) {
+                val date = java.time.LocalDate.ofEpochDay(examDate)
+                val remaining = java.time.temporal.ChronoUnit.DAYS.between(today, date)
+                Text(when { remaining > 0 -> "$remaining dias até a prova"; remaining == 0L -> "Hoje é o dia da prova"; else -> "Data da prova já passou" }, style = MaterialTheme.typography.headlineSmall)
+                Text(date.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+            } else Text("Defina a data da sua prova.")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = {
+                    val initial = if (examDate == 0L) today else java.time.LocalDate.ofEpochDay(examDate)
+                    android.app.DatePickerDialog(context, { _, year, month, day ->
+                        examDate = java.time.LocalDate.of(year, month + 1, day).toEpochDay()
+                        prefs.edit().putLong("exam_date", examDate).apply()
+                    }, initial.year, initial.monthValue - 1, initial.dayOfMonth).show()
+                }) { Text("Definir prova") }
+                if (examDate != 0L) TextButton(onClick = { examDate = 0L; prefs.edit().remove("exam_date").apply() }) { Text("Limpar") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PomodoroPanel() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember(context) { context.getSharedPreferences("study_pomodoro", android.content.Context.MODE_PRIVATE) }
+    var duration by remember { mutableIntStateOf(prefs.getInt("duration", 25).coerceIn(5, 60)) }
+    var remaining by remember { mutableLongStateOf(prefs.getLong("remaining", duration * 60L).coerceAtLeast(0)) }
+    var deadline by remember { mutableLongStateOf(prefs.getLong("deadline", 0L)) }
+    fun save() { prefs.edit().putInt("duration", duration).putLong("remaining", remaining).putLong("deadline", deadline).apply() }
+    LaunchedEffect(deadline) {
+        while (deadline > 0L) {
+            remaining = ((deadline - System.currentTimeMillis() + 999L) / 1000L).coerceAtLeast(0)
+            if (remaining == 0L) { deadline = 0L; save(); break }
+            delay(250)
+        }
+    }
+    Text("Pomodoro", style = MaterialTheme.typography.titleMedium)
+    Text("Cronômetro de estudo local. A contagem continua ao sair desta tela.", style = MaterialTheme.typography.bodySmall)
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        listOf(5, 25, 50).forEach { minutes ->
+            FilterChip(selected = duration == minutes, enabled = deadline == 0L, onClick = { duration = minutes; remaining = minutes * 60L; save() }, label = { Text("$minutes min") })
+        }
+    }
+    Text(String.format(Locale.ROOT, "%02d:%02d", remaining / 60, remaining % 60), style = MaterialTheme.typography.headlineLarge)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(onClick = {
+            if (deadline > 0L) {
+                remaining = ((deadline - System.currentTimeMillis() + 999L) / 1000L).coerceAtLeast(0)
+                deadline = 0L
+            } else {
+                if (remaining == 0L) remaining = duration * 60L
+                deadline = System.currentTimeMillis() + remaining * 1000L
+            }
+            save()
+        }) { Text(if (deadline > 0L) "Pausar" else "Iniciar") }
+        OutlinedButton(onClick = { deadline = 0L; remaining = duration * 60L; save() }) { Text("Reiniciar") }
+    }
+    if (remaining == 0L) Text("Sessão concluída. Faça uma pausa.")
+}
+
+@Composable
+private fun CompetitivePanel(
+    attempts: List<com.inssaprova.app.data.Attempt>,
+    start: Long,
+    onPractice: () -> Unit,
+    onReview: () -> Unit,
+) {
+    val score = remember(attempts, start) {
+        var points = 0
+        var lives = 5
+        val seen = mutableSetOf<Int>()
+        val missed = mutableSetOf<Int>()
+        attempts.filter { it.createdAt >= start }.sortedWith(compareBy({ it.createdAt }, { it.id })).forEach { a ->
+            if (seen.add(a.questionId)) {
+                if (a.correct) points += 10
+                else { points -= 5; lives = (lives - 1).coerceAtLeast(0); missed.add(a.questionId) }
+            } else if (a.correct && missed.remove(a.questionId)) {
+                lives = (lives + 1).coerceAtMost(5)
+            }
+        }
+        points to lives
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Modo competitivo", style = MaterialTheme.typography.titleLarge)
+            Text("${score.first} pontos · ${score.second}/5 vidas")
+            LinearProgressIndicator(progress = { score.second / 5f }, modifier = Modifier.fillMaxWidth())
+            Text(if (score.second == 0) "Recupere vidas revisando questões erradas. O estudo normal continua disponível." else "Corrija questões erradas para recuperar vidas.")
+            Button(onClick = onPractice, enabled = score.second > 0, modifier = Modifier.fillMaxWidth()) { Text("Praticar desafio") }
+            OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth()) { Text("Revisar erros") }
         }
     }
 }

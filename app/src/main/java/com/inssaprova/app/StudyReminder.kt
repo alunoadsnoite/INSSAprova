@@ -58,7 +58,7 @@ class StudyReminderReceiver : BroadcastReceiver() {
                 val start = Calendar.getInstance().apply {
                     set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
                 }.timeInMillis
-                val remaining = p.getInt("daily_goal", 30).coerceAtLeast(1) - attempts.count { it.createdAt >= start }
+                val remaining = context.getSharedPreferences("study_missions", Context.MODE_PRIVATE).getInt("daily_goal", p.getInt("daily_goal", 30)).coerceAtLeast(1) - attempts.filter { it.createdAt >= start }.distinctBy { it.questionId }.size
                 val errors = attempts.distinctBy { it.questionId }.count { !it.correct }
                 val messages = mutableListOf<String>()
                 if (p.getBoolean("reminder_goal", true) && remaining > 0) messages.add("Faltam $remaining questões para sua meta diária.")
