@@ -247,6 +247,11 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     GroupedStudyTopics(disciplineQuestions, computingTopicGroups, "Informática") { title, pool -> setup = SessionSource(title, pool) }
                                 } else if (currentDiscipline.label.lowercase(Locale.ROOT).let { it.contains("raciocínio") || it.contains("raciocinio") || it == "rlm" }) {
                                     GroupedStudyTopics(disciplineQuestions, logicTopicGroups, "RLM") { title, pool -> setup = SessionSource(title, pool) }
+                                } else if (currentDiscipline.label.lowercase(Locale.ROOT).contains("previdenci")) {
+                                    GroupedStudyTopics(disciplineQuestions, previdenciarioTopicGroups, "Previdenciário") { title, pool ->
+                                        val previousIds = previousPrevidenciarioTopics.values.flatten().map { it.id }.toSet()
+                                        setup = SessionSource(title, pool.filterNot { it.id in previousIds }, previousQuestions = pool.filter { it.id in previousIds })
+                                    }
                                 } else {
                                 Text("Subitens", style = MaterialTheme.typography.titleMedium)
                                 advancedTopics.forEach { (title, pool) ->
@@ -319,6 +324,16 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                                 val reviewNow = System.currentTimeMillis()
                                 val due = schedule.count { (id, time) -> time <= reviewNow && id in bank }
+                                Discipline.entries.firstOrNull { it.label.lowercase(Locale.ROOT).contains("previdenci") }?.let { mainDiscipline ->
+                                    Card(onClick = { browsingDiscipline = mainDiscipline }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+                                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            Text("Disciplina principal", style = MaterialTheme.typography.labelLarge)
+                                            Text(mainDiscipline.label, style = MaterialTheme.typography.titleLarge)
+                                            Text("${byDiscipline[mainDiscipline].orEmpty().size} questões · Estude por assunto")
+                                            Text("Acessar conhecimentos específicos ›")
+                                        }
+                                    }
+                                }
                                 Text("Atalhos", style = MaterialTheme.typography.titleMedium)
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1194,7 +1209,7 @@ private fun GroupedStudyTopics(questions: List<com.inssaprova.app.data.Question>
             Card(onClick = { onSelect(title, pool) }, enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 Row(Modifier.padding(14.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     StudyLineIcon(when {
-                        subjectLabel == "Administrativo" || subjectLabel == "Constitucional" -> "scale"
+                        subjectLabel == "Administrativo" || subjectLabel == "Constitucional" || subjectLabel == "Previdenciário" -> "scale"
                         title.startsWith("Segurança") -> "shield"
                         title.startsWith("Redes") || title.startsWith("Lógica de argumentação") -> "network"
                         title.startsWith("Computação") -> "cloud"
@@ -1283,5 +1298,37 @@ private val logicTopicGroups = listOf(
     "Matemática aplicada" to listOf(
         "Porcentagem e operações com conjuntos" to listOf("porcentagem", "percentual", "percentagem", "desconto", "aumento", "conjunto", "união", "intersec", "interseç", "venn", "gráfico", "tabelas"),
         "Análise combinatória e probabilidade" to listOf("combinatória", "contagem", "arranjo", "combinação", "permutação", "probabilidade", "casos favoráveis", "espaço amostral")
+    )
+)
+
+
+private val previdenciarioTopicGroups = listOf(
+    "Fundamentos da Previdência" to listOf(
+        "Seguridade Social: origem, evolução e princípios" to listOf("seguridade", "origem", "evolução", "princípios", "histórico"),
+        "Legislação previdenciária" to listOf("legislação", "fontes", "interpretação", "vigência", "hierarquia"),
+        "Regime Geral de Previdência Social (RGPS)" to listOf("rgps", "regime geral", "regimes previdenciários")
+    ),
+    "Segurados e dependentes" to listOf(
+        "Segurados obrigatórios e facultativos" to listOf("segurados", "segurado obrigatório", "facultativo", "contribuinte individual", "segurado especial", "avulso", "empregado"),
+        "Filiação e inscrição" to listOf("filiação", "inscrição"),
+        "Dependentes" to listOf("dependente", "dependência"),
+        "Qualidade de segurado e período de graça" to listOf("qualidade de segurado", "período de graça", "perda da qualidade"),
+        "Carência" to listOf("carência")
+    ),
+    "Custeio da Previdência Social" to listOf(
+        "Financiamento da Seguridade Social" to listOf("financiamento", "custeio", "receitas"),
+        "Salário de contribuição" to listOf("salário de contribuição", "salário-de-contribuição"),
+        "Contribuições previdenciárias" to listOf("contribuições", "contribuição previdenciária", "alíquota"),
+        "Arrecadação e recolhimento" to listOf("arrecadação", "recolhimento", "prazo", "retenção")
+    ),
+    "Benefícios e serviços previdenciários" to listOf(
+        "Aposentadorias e regras de transição" to listOf("aposentadoria", "transição", "ec 103"),
+        "Benefícios por incapacidade" to listOf("incapacidade", "auxílio-doença", "auxílio doença", "auxílio-acidente", "auxílio acidente", "invalidez"),
+        "Pensão por morte e auxílio-reclusão" to listOf("pensão", "reclusão"),
+        "Salário-maternidade e salário-família" to listOf("maternidade", "salário-família", "salário família"),
+        "Serviço social e reabilitação profissional" to listOf("serviço social", "reabilitação")
+    ),
+    "Assistência Social" to listOf(
+        "LOAS e Benefício de Prestação Continuada (BPC)" to listOf("loas", "bpc", "prestação continuada", "assistência social", "8.742")
     )
 )
