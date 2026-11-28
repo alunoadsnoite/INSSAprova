@@ -86,6 +86,13 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var browsingDiscipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
     var studyMaterial by rememberSaveable { mutableStateOf<String?>(null) }
+    var theoryFullScreen by rememberSaveable { mutableStateOf(false) }
+
+    LaunchedEffect(tab, studyMaterial) {
+        if (tab != 6 || studyMaterial != "theory") {
+            theoryFullScreen = false
+        }
+    }
     var searching by rememberSaveable { mutableStateOf(false) }
     var reviewingErrors by rememberSaveable { mutableStateOf(false) }
     var confirmRandomReplacement by rememberSaveable { mutableStateOf<String?>(null) }
@@ -310,7 +317,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                 }
             },
             bottomBar = {
-                NavigationBar {
+                if (!theoryFullScreen) NavigationBar {
                     listOf(
         Triple(0, "Início", "home"),
         Triple(1, "Questões", "book"),
@@ -628,7 +635,18 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         Spacer(Modifier.height(16.dp))
                         ExamDayChecklist()
                     }
-                    6 -> if (studyMaterial != null) {
+                    6 -> if (studyMaterial == "theory") {
+                        TheorySummaries(
+                            onBack = {
+                                theoryFullScreen = false
+                                studyMaterial = null
+                            },
+                            fullScreen = theoryFullScreen,
+                            onFullScreenChange = {
+                                theoryFullScreen = it
+                            }
+                        )
+                    } else if (studyMaterial != null) {
                         StudyMaterials(
                             showMaps = studyMaterial == "maps",
                             onBack = { studyMaterial = null }
@@ -637,6 +655,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         StudyCenter(
                             onMaps = { studyMaterial = "maps" },
                             onCards = { studyMaterial = "cards" },
+                            onTheory = { studyMaterial = "theory" },
                             onFinalStretch = { tab = 7 },
                             onLegislation = { tab = 4 },
                             onErrors = { tab = 3 },
@@ -1599,6 +1618,7 @@ private fun StudyTimePanel(
 private fun StudyCenter(
     onMaps: () -> Unit,
     onCards: () -> Unit,
+    onTheory: () -> Unit,
     onFinalStretch: () -> Unit,
     onLegislation: () -> Unit,
     onErrors: () -> Unit,
@@ -1633,9 +1653,10 @@ private fun StudyCenter(
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HomeShortcut(
-                "Resumos teóricos · Em breve",
-                "document", Modifier.weight(1f), false
-            ) {}
+                "Resumos teóricos",
+                "document", Modifier.weight(1f),
+                onClick = onTheory
+            )
             HomeShortcut(
                 "Legislação",
                 "scale", Modifier.weight(1f),
