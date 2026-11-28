@@ -1,5 +1,6 @@
 package com.inssaprova.app.legislation
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -10,6 +11,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
@@ -20,6 +26,7 @@ fun LegislationLibrary() {
         LegislationRepository(context)
     }
     val scope = rememberCoroutineScope()
+    val uriHandler = LocalUriHandler.current
 
     var documents by remember {
         mutableStateOf<List<LegalDocument>>(emptyList())
@@ -41,12 +48,46 @@ fun LegislationLibrary() {
     LaunchedEffect(repository) {
         try {
             documents = repository.loadDocuments()
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
         } catch (e: Exception) {
             error = e.message ?: "Erro ao carregar legislação"
         } finally {
             loading = false
         }
     }
+
+    val librarySections = listOf("Prioridade principal", "Normas por benefício e assunto", "Legislação complementar")
+    val marksByArticle = remember(highlights) { highlights.groupBy { it.lawId to it.articleId } }
+    val favoritesByArticle = remember(favorites) { favorites.associateBy { it.lawId to it.articleId } }
+    val notesByArticle = remember(notes) { notes.associateBy { it.lawId to it.articleId } }
+    val historyByArticle = remember(history) { history.associateBy { it.lawId to it.articleId } }
+    val articles = remember(documents, selectedLaw, search, filter, marksByArticle, favoritesByArticle, notesByArticle, historyByArticle) {
+        val query = search.trim()
+        documents.asSequence()
+            .filter { selectedLaw == null || it.id == selectedLaw }
+            .flatMap { law -> law.articles.asSequence().map { law to it } }
+            .filter { (law, article) ->
+                val key = law.id to article.id
+                val matches = query.isBlank() ||
+                    article.number.contains(query, true) ||
+                    article.text.contains(query, true) ||
+                    law.title.contains(query, true) ||
+                    law.description.contains(query, true)
+                matches && when (filter) {
+                    "Favoritos" -> key in favoritesByArticle
+                    "Marcados" -> key in marksByArticle
+                    "Anotações" -> key in notesByArticle
+                    "Recentes" -> key in historyByArticle
+                    else -> true
+                }
+            }.toList().let { matches ->
+                if (filter == "Recentes") matches.sortedByDescending { (law, article) ->
+                    historyByArticle[law.id to article.id]?.lastReadAt
+                } else matches
+            }
+    }
+    BackHandler(enabled = selectedLaw != null) { selectedLaw = null }
 
     Column(Modifier.fillMaxSize()) {
         Text(
@@ -95,7 +136,9 @@ fun LegislationLibrary() {
                 }
             }
 
+            val listState = key(selectedLaw, filter, search) { androidx.compose.foundation.lazy.rememberLazyListState() }
             LazyColumn(
+                state = listState,
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -104,58 +147,36 @@ fun LegislationLibrary() {
                     search.isBlank() &&
                     filter == "Todos"
                 ) {
-                    items(documents, key = { it.id }) { law ->
-                        Card(
-                            onClick = { selectedLaw = law.id },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(Modifier.padding(16.dp)) {
-                                Text(
-                                    law.title,
-                                    style = MaterialTheme.typography.titleMedium
-                                )
-                                Text(law.description)
-                                Text("${law.articles.size} artigos")
-                                Text("Referência: ${law.updatedAt}")
+                    librarySections.forEach { section ->
+                        val laws = documents.filter { it.group == section }
+                        if (laws.isNotEmpty()) item { Text(section, style = MaterialTheme.typography.titleMedium) }
+                        items(laws, key = { it.id }) { law ->
+                            Card(
+                                onClick = { selectedLaw = law.id },
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(Modifier.padding(16.dp)) {
+                                    Text(law.title, style = MaterialTheme.typography.titleMedium)
+                                    Text(law.description)
+                                    Text(law.edition)
+                                    if (law.articles.isNotEmpty()) Text("${law.articles.size} artigos offline")
+                                }
                             }
                         }
                     }
                 } else {
-                    val articles = documents
-                        .filter {
-                            selectedLaw == null ||
-                            it.id == selectedLaw
-                        }
-                        .flatMap { law ->
-                            law.articles.map { law to it }
-                        }
-                        .filter { (law, article) ->
-                            val matches = search.isBlank() ||
-                                article.number.contains(search, true) ||
-                                article.text.contains(search, true) ||
-                                law.title.contains(search, true)
-
-                            matches && when (filter) {
-                                "Favoritos" -> favorites.any {
-                                    it.lawId == law.id &&
-                                    it.articleId == article.id
+                    if (selectedLaw != null) {
+                        documents.firstOrNull { it.id == selectedLaw }?.let { law ->
+                            item {
+                                Text(law.title, style = MaterialTheme.typography.titleLarge)
+                                Text(law.edition)
+                                Text("Fonte consultada em ${law.updatedAt.removePrefix("Consulta em ")}")
+                                TextButton(onClick = { uriHandler.openUri(law.sourceUrl) }) {
+                                    Text("Abrir texto na fonte oficial")
                                 }
-                                "Marcados" -> highlights.any {
-                                    it.lawId == law.id &&
-                                    it.articleId == article.id
-                                }
-                                "Anotações" -> notes.any {
-                                    it.lawId == law.id &&
-                                    it.articleId == article.id
-                                }
-                                "Recentes" -> history.any {
-                                    it.lawId == law.id &&
-                                    it.articleId == article.id
-                                }
-                                else -> true
                             }
                         }
-
+                    }
                     if (articles.isEmpty()) {
                         item { Text("Nenhum artigo encontrado.") }
                     }
@@ -165,45 +186,24 @@ fun LegislationLibrary() {
                         key = { "${it.first.id}:${it.second.id}" }
                     ) { (law, article) ->
 
-                        val marks = highlights.filter {
-                            it.lawId == law.id &&
-                            it.articleId == article.id
-                        }
-
-                        val favorite = favorites.firstOrNull {
-                            it.lawId == law.id &&
-                            it.articleId == article.id
-                        }
-
-                        val note = notes.firstOrNull {
-                            it.lawId == law.id &&
-                            it.articleId == article.id
-                        }
+                        val key = law.id to article.id
+                        val marks = marksByArticle[key].orEmpty()
+                        val favorite = favoritesByArticle[key]
+                        val note = notesByArticle[key]
 
                         LegalArticleCard(
                             law = law,
                             article = article,
-                            highlight = marks.firstOrNull(),
+                            highlights = marks,
                             favorite = favorite != null,
                             note = note?.note.orEmpty(),
-                            onHighlight = { color ->
+                            onHighlight = { color, range ->
                                 scope.launch {
-                                    marks.forEach {
-                                        repository.removeHighlight(it)
-                                    }
-                                    if (color != null) {
-                                        repository.addHighlight(
-                                            ArticleHighlight(
-                                                lawId = law.id,
-                                                articleId = article.id,
-                                                color = color
-                                            )
-                                        )
-                                    }
-                                    repository.saveReading(
-                                        law.id, article.id
-                                    )
+                                    repository.markPassage(law.id, article, color, range.min, range.max)
                                 }
+                            },
+                            onRemoveHighlight = { mark ->
+                                scope.launch { repository.removeHighlight(mark) }
                             },
                             onFavorite = {
                                 scope.launch {
@@ -254,10 +254,11 @@ fun LegislationLibrary() {
 private fun LegalArticleCard(
     law: LegalDocument,
     article: LegalArticle,
-    highlight: ArticleHighlight?,
+    highlights: List<ArticleHighlight>,
     favorite: Boolean,
     note: String,
-    onHighlight: (String?) -> Unit,
+    onHighlight: (HighlightColor, TextRange) -> Unit,
+    onRemoveHighlight: (ArticleHighlight) -> Unit,
     onFavorite: () -> Unit,
     onNote: (String) -> Unit,
     onRead: () -> Unit
@@ -269,95 +270,63 @@ private fun LegalArticleCard(
         mutableStateOf("")
     }
 
-    val background = when (highlight?.color) {
-        "YELLOW" -> Color(0xFFFFE082)
-        "GREEN" -> Color(0xFFA5D6A7)
-        "BLUE" -> Color(0xFF90CAF9)
-        "PINK" -> Color(0xFFF48FB1)
-        else -> MaterialTheme.colorScheme.surfaceVariant
-    }
-
-    val foreground = if (highlight != null)
-        Color(0xFF202020)
-    else MaterialTheme.colorScheme.onSurfaceVariant
-
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = background,
-            contentColor = foreground
-        )
-    ) {
-        Column(Modifier.padding(12.dp)) {
-            Text(law.title)
-            Text(
-                article.number,
-                style = MaterialTheme.typography.titleMedium
-            )
-
-            Spacer(Modifier.height(8.dp))
-
-            SelectionContainer {
-                Text(article.text)
-            }
-
-            Spacer(Modifier.height(8.dp))
-
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                listOf(
-                    "YELLOW" to Color(0xFFFFC107),
-                    "GREEN" to Color(0xFF66BB6A),
-                    "BLUE" to Color(0xFF42A5F5),
-                    "PINK" to Color(0xFFEC407A)
-                ).forEach { (name, color) ->
-                    FilledTonalButton(
-                        onClick = { onHighlight(name) },
-                        modifier = Modifier.size(48.dp),
-                        contentPadding = PaddingValues(0.dp),
-                        colors = ButtonDefaults.filledTonalButtonColors(
-                            containerColor = color,
-                            contentColor = Color.Black
-                        )
-                    ) {
-                        Text(
-                            when (name) {
-                                "YELLOW" -> "A"
-                                "GREEN" -> "V"
-                                "BLUE" -> "Az"
-                                else -> "R"
-                            }
-                        )
-                    }
-                }
-
-                TextButton(onClick = {
-                    onHighlight(null)
-                }) {
-                    Text("Limpar", color = foreground)
-                }
-            }
-
-            Row {
-                TextButton(onClick = onFavorite) {
-                    Text(
-                        if (favorite) "★ Favorito"
-                        else "☆ Favoritar",
-                        color = foreground
+    var selecting by rememberSaveable { mutableStateOf(false) }
+    var selection by remember(article.text) { mutableStateOf(TextFieldValue(article.text)) }
+    var color by rememberSaveable { mutableStateOf(HighlightColor.YELLOW) }
+    val markedText = remember(article.text, highlights) {
+        buildAnnotatedString {
+            append(article.text)
+            highlights.asReversed().forEach { mark ->
+                val range = mark.rangeIn(article.text)
+                val palette = HighlightColor.entries.firstOrNull { it.name == mark.color }
+                if (range != null && palette != null) {
+                    addStyle(
+                        SpanStyle(background = palette.ink, color = Color(0xFF202020)),
+                        range.min, range.max
                     )
                 }
+            }
+        }
+    }
 
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp)) {
+            Text(law.title)
+            if (article.chapter.isNotBlank()) {
+                Text(article.chapter, style = MaterialTheme.typography.labelSmall)
+            }
+            Text(
+                if (article.id.startsWith("reg-")) "${article.number} · Regulamento" else article.number,
+                style = MaterialTheme.typography.titleMedium
+            )
+            Spacer(Modifier.height(8.dp))
+            SelectionContainer { Text(markedText) }
+
+            Row {
                 TextButton(onClick = {
-                    draft = note
-                    editingNote = true
-                }) {
-                    Text("Anotar", color = foreground)
+                    selection = TextFieldValue(article.text)
+                    selecting = true
+                }) { Text("Destacar trecho") }
+                TextButton(onClick = onFavorite) {
+                    Text(if (favorite) "★ Favorito" else "☆ Favoritar")
                 }
             }
+            Row {
+                TextButton(onClick = { draft = note; editingNote = true }) { Text("Anotar") }
+                TextButton(onClick = onRead) { Text("Registrar leitura") }
+            }
 
-            TextButton(onClick = onRead) {
-                Text("Registrar leitura", color = foreground)
+            highlights.forEach { mark ->
+                val palette = HighlightColor.entries.firstOrNull { it.name == mark.color }
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Text(
+                        text = "${palette?.label.orEmpty()} · ${mark.selectedText.ifBlank { "Artigo inteiro" }}",
+                        modifier = Modifier.weight(1f),
+                        maxLines = 2,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                    )
+                    TextButton(onClick = { onRemoveHighlight(mark) }) { Text("Remover") }
+                }
             }
 
             if (note.isNotBlank()) {
@@ -366,6 +335,50 @@ private fun LegalArticleCard(
                 Text(note)
             }
         }
+    }
+
+    if (selecting) {
+        AlertDialog(
+            onDismissRequest = { selecting = false },
+            title = { Text("Destacar trecho") },
+            text = {
+                Column {
+                    Text("Toque e segure no texto para selecionar o trecho.")
+                    OutlinedTextField(
+                        value = selection,
+                        onValueChange = { selection = it },
+                        readOnly = true,
+                        maxLines = 7,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    TextButton(onClick = { selection = selection.copy(selection = TextRange(0, article.text.length)) }) {
+                        Text("Selecionar artigo inteiro")
+                    }
+                    HighlightColor.entries.chunked(2).forEach { pair ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            pair.forEach { value ->
+                                FilterChip(
+                                    selected = value == color,
+                                    onClick = { color = value },
+                                    label = { Text(value.label) },
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = value.ink,
+                                        selectedLabelColor = Color.Black
+                                    )
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(enabled = !selection.selection.collapsed, onClick = {
+                    onHighlight(color, selection.selection)
+                    selecting = false
+                }) { Text("Salvar destaque") }
+            },
+            dismissButton = { TextButton(onClick = { selecting = false }) { Text("Cancelar") } }
+        )
     }
 
     if (editingNote) {

@@ -13,6 +13,9 @@ interface LegislationDao {
     @Insert
     suspend fun addHighlight(item: ArticleHighlight)
 
+    @Query("DELETE FROM article_highlights WHERE lawId = :lawId AND articleId = :articleId AND startOffset = :start AND endOffset = :end")
+    suspend fun deleteRange(lawId: String, articleId: String, start: Int, end: Int)
+
     @Delete
     suspend fun removeHighlight(item: ArticleHighlight)
 

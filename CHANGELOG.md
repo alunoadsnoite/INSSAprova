@@ -1,5 +1,31 @@
 # Histórico de versões
 
+## 2.5.0-beta.1
+
+- Integra a Home compacta, a Central de Estudos e as mensagens de incentivo da 2.5 ao banco e aos materiais offline da 2.4.2.
+- Usa a progressão de 750 XP por nível na Home e no painel de evolução.
+- Mapas mentais e flashcards estão disponíveis na Home e na Central de Estudos.
+
+## 2.4.2
+
+- 152 questões autorais ampliam o banco para 11.184 itens e garantem pelo menos 10 enunciados distintos, pela normalização editorial, em cada assunto do catálogo.
+- Reforço em seguro-defeso, aposentadoria da pessoa com deficiência e CNIS.
+- Os itens de reforma foram redistribuídos pelo conteúdo cobrado. Questões de crimes e contribuições foram encaminhadas aos assuntos próprios.
+- A biblioteca de revisão tem 120 flashcards, com 31 de Previdenciário, e os atalhos receberam novos ícones.
+- As 11 páginas dos dois cadernos complementares de mapas mentais aparecem junto dos respectivos assuntos em Previdenciário.
+
+## 2.4.1
+
+- Banco com 11.032 questões. Foram incorporadas 32 questões do lote de revisão, com gabarito comentado e assunto. Quatro questões existentes foram identificadas na conferência de duplicatas.
+
+## 2.4.0
+
+- As 11.000 questões têm assunto de estudo nas sete matérias. Os IDs e gabaritos do banco foram preservados.
+- A biblioteca offline cobre todas as normas solicitadas e inclui a Lei nº 15.156/2025, relacionada à síndrome congênita do Zika. Cada obra indica a edição disponível e oferece acesso à fonte oficial.
+- Os artigos aceitam múltiplos destaques por trecho, com quatro cores e remoção individual.
+- Mapas mentais e flashcards estão disponíveis pelos atalhos da tela inicial.
+- Cada nível requer 750 XP. Dedicado passa ao nível 10, Mestre dos estudos ao nível 40, e as novas patentes Mentor e Lenda começam nos níveis 55 e 75.
+
 ## 0.3.0
 
 - Banco de 11.000 questões, com 650 novas fáceis em 65 subtemas e 350 de nível médio em sete subtemas de Previdenciário.
