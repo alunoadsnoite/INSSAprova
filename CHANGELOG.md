@@ -4,6 +4,7 @@
 
 - 152 questões autorais ampliam o banco para 11.184 itens e garantem pelo menos 10 enunciados distintos, pela normalização editorial, em cada assunto do catálogo.
 - Reforço em seguro-defeso, aposentadoria da pessoa com deficiência e CNIS.
+- Os itens de reforma foram redistribuídos pelo conteúdo cobrado. Questões de crimes e contribuições foram encaminhadas aos assuntos próprios.
 - A biblioteca de revisão tem 120 flashcards, com 31 de Previdenciário, e os atalhos receberam novos ícones.
 - As 11 páginas dos dois cadernos complementares de mapas mentais aparecem junto dos respectivos assuntos em Previdenciário.
 
