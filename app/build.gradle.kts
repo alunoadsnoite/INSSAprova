@@ -13,8 +13,8 @@ android {
         applicationId = "com.inssaprova.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 34
-        versionName = "2.4.0"
+        versionCode = 35
+        versionName = "2.4.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

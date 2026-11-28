@@ -143343,5 +143343,453 @@
     "explanation": "A Lei de Custeio contempla contribuição própria do empregador doméstico e contribuição da empregada, com apuração e recolhimento conforme o regime aplicável. Referência: Lei nº 8.212/1991, arts. 20 e 24.",
     "source": "Treino autoral INSS Aprova · Médio · Contribuição dos Segurados e das Empresas",
     "topic": "Segurados obrigatórios e facultativos"
+  },
+  {
+    "id": 11001,
+    "subject": "Ética",
+    "prompt": "Durante a apuração de um incidente administrativo, uma servidora da área de comunicação institucional recebeu determinação verbal de sua chefia para omitir parte de um relatório técnico sobre falhas em um sistema de atendimento ao cidadão, sob o argumento de que \"a exposição das deficiências prejudicaria a imagem da Administração Pública e seria inconveniente politicamente\". A servidora, ao avaliar a situação, decidiu incluir integralmente os dados no relatório, justificando que o dever de verdade e a transparência são elementos indissociáveis da moralidade pública. Com base nas Regras Deontológicas do Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal (Decreto nº 1.171/1994), a conduta da servidora é eticamente correta, pois a publicidade e o dever de verdade são requisitos de moralidade e eficácia do ato administrativo, sendo sua omissão falta grave contra o bem comum.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A conveniência política não autoriza ocultar fatos relevantes de relatório técnico. As regras deontológicas protegem a publicidade, respeitado o sigilo legal, e vedam omitir ou falsear a verdade.",
+    "source": "Simulado INSS · PDF 009, item 23a, p. 5",
+    "topic": "Código de Ética · Decreto 1.171/1994",
+    "legalReference": "Decreto nº 1.171/1994, regras VII e VIII"
+  },
+  {
+    "id": 11002,
+    "subject": "Ética",
+    "prompt": "Durante sindicância administrativa, uma Comissão de Ética instituída em uma autarquia federal analisou denúncia contra um servidor contratado temporariamente, acusado de utilizar informações internas para beneficiar empresa particular. Após a apuração, a Comissão elaborou parecer unânime aplicando pena de censura, e comunicou a decisão ao órgão de pessoal para registro funcional, informando que o servidor não possuía vínculo efetivo, mas prestava serviços temporários. O dirigente da autarquia questionou se a Comissão teria competência para atuar sobre contratados não efetivos e se a censura poderia repercutir em futuras promoções. Com base nas disposições do Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal (Decreto nº 1.171/1994), é correto afirmar que a pena de censura é meramente simbólica e não produz efeitos funcionais, não podendo constar de registros funcionais nem influenciar promoções",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A competência ética alcança agentes temporários. A censura é sanção ética, e as comissões fornecem registros de conduta para instruir atos de carreira. A repercussão depende da situação funcional do agente.",
+    "source": "Simulado INSS · PDF 009, item 23b, p. 5",
+    "topic": "Comissões de Ética",
+    "legalReference": "Decretos nº 1.171/1994 e nº 6.029/2007"
+  },
+  {
+    "id": 11003,
+    "subject": "Direito Constitucional",
+    "prompt": "Como regra, a concessão judicial de benefício previdenciário pressupõe requerimento administrativo, e o interesse de agir pode surgir se o INSS indeferir o pedido ou exceder o prazo legal para analisá-lo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O indeferimento ou a demora além do prazo legal pode caracterizar interesse de agir. A tese tem ressalvas e dispensa esgotar a via administrativa.",
+    "source": "Simulado INSS · PDF 009, item 36, p. 8 · adaptada",
+    "topic": "Prévio requerimento administrativo",
+    "legalReference": "STF, Tema 350"
+  },
+  {
+    "id": 11004,
+    "subject": "Direito Constitucional",
+    "prompt": "A pessoa jurídica em débito com o sistema da seguridade social, como estabelecido em lei, pode contratar com o Poder Público e dele receber benefícios ou incentivos fiscais ou creditícios.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Constituição veda, nos termos da lei, tanto a contratação quanto o recebimento dos benefícios ou incentivos mencionados.",
+    "source": "Simulado INSS · PDF 009, item 38, p. 8 · adaptada",
+    "topic": "Seguridade Social · Arts. 194 a 204",
+    "legalReference": "Constituição Federal, art. 195, § 3º"
+  },
+  {
+    "id": 11005,
+    "subject": "Direito Constitucional",
+    "prompt": "O Poder Judiciário pode controlar o ato administrativo de heteroidentificação de candidatos que concorrem às vagas reservadas a pessoas pretas e pardas em concurso público, para garantia de contraditório e ampla defesa.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O STF admite o controle judicial do procedimento de heteroidentificação para assegurar contraditório e ampla defesa.",
+    "source": "Simulado INSS · PDF 009, item 42, p. 8",
+    "topic": "Controle judicial da Administração Pública",
+    "legalReference": "STF, Tema 1.420"
+  },
+  {
+    "id": 11006,
+    "subject": "Informática",
+    "prompt": "Na representação hexadecimal usual de um endereço IPv6, zeros à esquerda dentro de cada bloco podem ser omitidos, e uma sequência de blocos inteiramente zerados pode ser abreviada uma única vez com “::”.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zeros à esquerda dentro de um bloco podem ser omitidos. A notação :: abrevia uma sequência de blocos inteiramente nulos e só pode aparecer uma vez no endereço.",
+    "source": "Simulado INSS · PDF 009, item 49, p. 9 · adaptada",
+    "topic": "Redes, Internet e Intranet",
+    "legalReference": "IETF, RFC 4291, seção 2.2"
+  },
+  {
+    "id": 11007,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Seguridade Social compreende apenas as ações relativas à Previdência Social e à Assistência Social.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A seguridade social abrange saúde, previdência social e assistência social.",
+    "source": "Simulado INSS · PDF 009, item 86, p. 15",
+    "topic": "Seguridade Social: origem, evolução e princípios",
+    "legalReference": "Constituição Federal, art. 194"
+  },
+  {
+    "id": 11008,
+    "subject": "Direito Previdenciário",
+    "prompt": "A universalidade da cobertura e do atendimento é um dos princípios constitucionais da Seguridade Social, o que permite a concessão de benefícios previdenciários a todas as pessoas, independente de contribuição.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A universalidade da seguridade social não elimina os requisitos dos benefícios previdenciários. O RGPS tem caráter contributivo.",
+    "source": "Simulado INSS · PDF 009, item 87, p. 15",
+    "topic": "Seguridade Social: origem, evolução e princípios",
+    "legalReference": "Constituição Federal, arts. 194 e 201"
+  },
+  {
+    "id": 11009,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Previdência Social tem caráter contributivo e filiação obrigatória.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O RGPS tem caráter contributivo e filiação obrigatória para quem exerce atividade remunerada nele abrangida.",
+    "source": "Simulado INSS · PDF 009, item 88, p. 15",
+    "topic": "Regime Geral de Previdência Social (RGPS)",
+    "legalReference": "Constituição Federal, art. 201"
+  },
+  {
+    "id": 11010,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Assistência Social é prestada apenas aos segurados que contribuírem regularmente para o sistema.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A assistência social é prestada a quem dela necessitar, independentemente de contribuição à seguridade social.",
+    "source": "Simulado INSS · PDF 009, item 89, p. 15",
+    "topic": "LOAS e Benefício de Prestação Continuada (BPC)",
+    "legalReference": "Constituição Federal, art. 203"
+  },
+  {
+    "id": 11011,
+    "subject": "Direito Previdenciário",
+    "prompt": "O trabalhador avulso, aquele que sindicalizado ou não, preste serviço de natureza urbana ou rural a diversas empresas, ou equiparados, sem vínculo empregatício, com intermediação obrigatória do órgão gestor de mão de obra ou sindicato, é considerado segurado obrigatório do RGPS.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O avulso é segurado obrigatório. Sua atividade é prestada sem vínculo empregatício a diversas empresas com a intermediação exigida pelo regulamento.",
+    "source": "Simulado INSS · PDF 009, item 90, p. 15",
+    "topic": "Segurados obrigatórios e facultativos",
+    "legalReference": "Decreto nº 3.048/1999, art. 9º, VI"
+  },
+  {
+    "id": 11012,
+    "subject": "Direito Previdenciário",
+    "prompt": "Julia é empregada em uma empresa multinacional e também estudante de administração, no período noturno, e deseja realizar uma contribuição extra para o INSS e no futuro ter uma melhor aposentadoria. Neste caso, poderá contribuir como segurado facultativo, pois este pode contribuir mesmo exercendo atividade remunerada.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Júlia já é segurada obrigatória por exercer atividade remunerada abrangida pelo RGPS. Estudar à noite não permite contribuição como facultativa.",
+    "source": "Simulado INSS · PDF 009, item 91, p. 16",
+    "topic": "Segurados obrigatórios e facultativos",
+    "legalReference": "Decreto nº 3.048/1999, art. 11"
+  },
+  {
+    "id": 11013,
+    "subject": "Direito Previdenciário",
+    "prompt": "Márcia, brasileira, trabalha para uma missão diplomática em São Paulo. Nesta situação, Márcia estará excluída do RGPS se amparada pela legislação previdenciária do país da respectiva missão diplomática.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A alínea excepciona o brasileiro amparado pela legislação previdenciária do país da missão diplomática ou repartição consular.",
+    "source": "Simulado INSS · PDF 009, item 92, p. 16",
+    "topic": "Segurados obrigatórios e facultativos",
+    "legalReference": "Lei nº 8.213/1991, art. 11, I, d"
+  },
+  {
+    "id": 11014,
+    "subject": "Direito Previdenciário",
+    "prompt": "O empregado doméstico é segurado obrigatório e responsável por recolher a sua contribuição social.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O empregado doméstico é segurado obrigatório, mas o empregador doméstico arrecada e recolhe a contribuição do empregado.",
+    "source": "Simulado INSS · PDF 009, item 93, p. 16",
+    "topic": "Arrecadação e recolhimento",
+    "legalReference": "Lei nº 8.212/1991, art. 30, V"
+  },
+  {
+    "id": 11015,
+    "subject": "Direito Previdenciário",
+    "prompt": "João era segurado do RGPS e pagava a Maria, sua ex-esposa, pensão alimentícia vitalícia fixada no divórcio. Se João falecer e os requisitos gerais da pensão por morte estiverem presentes, Maria poderá receber o benefício.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O ex-cônjuge que recebia alimentos pode concorrer com os demais dependentes da primeira classe, preenchidos os requisitos gerais da pensão.",
+    "source": "Simulado INSS · PDF 009, item 94, p. 16 · adaptada",
+    "topic": "Pensão por morte e auxílio-reclusão",
+    "legalReference": "Lei nº 8.213/1991, art. 76, § 2º"
+  },
+  {
+    "id": 11016,
+    "subject": "Direito Previdenciário",
+    "prompt": "Segundo o Regulamento da Previdência Social, uma filha de segurados do RGPS que se casa aos 18 anos, sem hipótese de invalidez ou deficiência que preserve a condição, perde a qualidade de dependente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O regulamento prevê o casamento antes dos 21 anos como causa de perda da condição de dependente, observada a exceção legal indicada no § 1º.",
+    "source": "Simulado INSS · PDF 009, item 95, p. 16 · adaptada",
+    "topic": "Dependentes",
+    "legalReference": "Decreto nº 3.048/1999, art. 17, III, a e § 1º"
+  },
+  {
+    "id": 11017,
+    "subject": "Direito Previdenciário",
+    "prompt": "A perda da qualidade de segurado impede o cômputo do tempo de contribuição anterior para nova aposentadoria.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A perda da qualidade de segurado não apaga o tempo anteriormente contribuído. Há regras específicas por modalidade de aposentadoria.",
+    "source": "Simulado INSS · PDF 009, item 96, p. 16",
+    "topic": "Qualidade de segurado e período de graça",
+    "legalReference": "Lei nº 10.666/2003, art. 3º"
+  },
+  {
+    "id": 11018,
+    "subject": "Direito Previdenciário",
+    "prompt": "Caso o servidor ou o militar venham a exercer, concomitantemente, uma ou mais atividades abrangidas pelo Regime Geral de Previdência Social, tornar-se-ão segurados obrigatórios em relação a essas atividades.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A atividade concomitante abrangida pelo RGPS torna o servidor ou militar segurado obrigatório em relação a ela.",
+    "source": "Simulado INSS · PDF 009, item 97, p. 16",
+    "topic": "Segurados obrigatórios e facultativos",
+    "legalReference": "Lei nº 8.213/1991, art. 12, § 1º"
+  },
+  {
+    "id": 11019,
+    "subject": "Direito Previdenciário",
+    "prompt": "Os filhos e equiparados perdem a qualidade de dependentes ao completarem 21 anos de idade, salvo se forem universitários.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Estar na universidade não prorroga a condição de dependente após os 21 anos. As exceções legais dizem respeito a invalidez ou às deficiências previstas.",
+    "source": "Simulado INSS · PDF 009, item 99, p. 17",
+    "topic": "Dependentes",
+    "legalReference": "Lei nº 8.213/1991, arts. 16 e 77"
+  },
+  {
+    "id": 11020,
+    "subject": "Direito Previdenciário",
+    "prompt": "O salário-maternidade é devido à segurada empregada independentemente de carência.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O salário-maternidade da segurada empregada independe de carência.",
+    "source": "Simulado INSS · PDF 009, item 101, p. 17",
+    "topic": "Salário-maternidade e salário-família",
+    "legalReference": "Lei nº 8.213/1991, art. 26, VI"
+  },
+  {
+    "id": 11021,
+    "subject": "Direito Previdenciário",
+    "prompt": "A pensão por morte independe de carência, mas o cônjuge que estava casado havia menos de dois anos na data do óbito fica sem direito ao benefício.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dois anos de casamento podem afetar a duração da cota, com ressalvas legais. Casamento inferior a dois anos não exclui, por si só, o direito à pensão.",
+    "source": "Simulado INSS · PDF 009, item 102, p. 17 · adaptada",
+    "topic": "Pensão por morte e auxílio-reclusão",
+    "legalReference": "Lei nº 8.213/1991, arts. 26, I, e 77, § 2º"
+  },
+  {
+    "id": 11022,
+    "subject": "Direito Previdenciário",
+    "prompt": "A regra geral de carência da aposentadoria programada do RGPS é de 180 contribuições mensais.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A regra geral é de 180 contribuições mensais de carência, observadas regras específicas aplicáveis.",
+    "source": "Simulado INSS · PDF 009, item 103, p. 17 · adaptada",
+    "topic": "Carência",
+    "legalReference": "Lei nº 8.213/1991, art. 25, II"
+  },
+  {
+    "id": 11023,
+    "subject": "Direito Previdenciário",
+    "prompt": "Josefa tinha 57 anos quando completou 30 anos de contribuição em 2024. É incorreto afirmar que a EC nº 103/2019 impediu toda concessão de aposentadoria por tempo de contribuição, pois há hipóteses de direito adquirido ou de aplicação de regras de transição.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A reforma resguardou o direito adquirido e instituiu transições para filiados anteriores. Os dados informados não bastam para determinar a regra aplicável a Josefa.",
+    "source": "Simulado INSS · PDF 009, item 108, p. 18 · adaptada",
+    "topic": "Aposentadorias e regras de transição",
+    "legalReference": "Emenda Constitucional nº 103/2019, arts. 3º, 15 a 17 e 20"
+  },
+  {
+    "id": 11024,
+    "subject": "Direito Previdenciário",
+    "prompt": "Lucila completou 62 anos em 2025. Pela regra geral da aposentadoria programada do RGPS, se tiver 15 anos de contribuição e cumprir a carência exigida, ela atende aos requisitos de idade e contribuição.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Para a mulher, a regra programada exige 62 anos de idade e 15 anos de contribuição, além da carência exigida.",
+    "source": "Simulado INSS · PDF 009, item 109, p. 18 · adaptada",
+    "topic": "Aposentadorias e regras de transição",
+    "legalReference": "Emenda Constitucional nº 103/2019, art. 19"
+  },
+  {
+    "id": 11025,
+    "subject": "Direito Previdenciário",
+    "prompt": "Marta trabalha na pecuária e conta com ajuda para cuidar do gado e administrar a propriedade. Completar 55 anos, por si só, garante a ela aposentadoria rural.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A idade reduzida não basta. O benefício rural pressupõe o enquadramento previdenciário aplicável e a comprovação do período exigido.",
+    "source": "Simulado INSS · PDF 009, item 110, p. 18 · adaptada",
+    "topic": "Aposentadorias e regras de transição",
+    "legalReference": "Lei nº 8.213/1991, arts. 39, I, e 48, §§ 1º e 2º"
+  },
+  {
+    "id": 11026,
+    "subject": "Direito Previdenciário",
+    "prompt": "A assistência social tem por objetivos, dentre outros, a proteção social, que visa à garantia da vida, à redução de danos e à prevenção da incidência de riscos, especialmente a proteção à família, à maternidade, à infância, à adolescência e à velhice.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A proteção social visa garantir a vida, reduzir danos e prevenir riscos, abrangendo a proteção à família e aos grupos mencionados.",
+    "source": "Simulado INSS · PDF 009, item 111, p. 18",
+    "topic": "LOAS e Benefício de Prestação Continuada (BPC)",
+    "legalReference": "Lei nº 8.742/1993, art. 2º, I, a"
+  },
+  {
+    "id": 11027,
+    "subject": "Direito Previdenciário",
+    "prompt": "As fontes de custeio da Seguridade Social incluem apenas contribuições dos segurados.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A sociedade financia direta e indiretamente a seguridade, que também recebe recursos orçamentários e outras contribuições.",
+    "source": "Simulado INSS · PDF 009, item 115, p. 19",
+    "topic": "Financiamento da Seguridade Social",
+    "legalReference": "Constituição Federal, art. 195"
+  },
+  {
+    "id": 11028,
+    "subject": "Direito Previdenciário",
+    "prompt": "O salário de contribuição do empregado inclui as gorjetas, as férias indenizadas e o adicional constitucional correspondente a essas férias indenizadas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gorjetas integram o salário de contribuição. Férias indenizadas e o respectivo adicional constitucional ficam excluídos.",
+    "source": "Simulado INSS · PDF 009, item 116, p. 19 · adaptada",
+    "topic": "Salário de contribuição",
+    "legalReference": "Lei nº 8.212/1991, art. 28, I e § 9º, d"
+  },
+  {
+    "id": 11029,
+    "subject": "Direito Previdenciário",
+    "prompt": "As contribuições sociais do empregador sobre a folha de salários, a receita ou o faturamento, não poderão ter alíquotas diferenciadas em razão da atividade econômica.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Constituição permite alíquotas diferenciadas, entre outros critérios, em razão da atividade econômica.",
+    "source": "Simulado INSS · PDF 009, item 117, p. 19",
+    "topic": "Contribuições previdenciárias",
+    "legalReference": "Constituição Federal, art. 195, § 9º"
+  },
+  {
+    "id": 11030,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na tabela progressiva do RGPS, a primeira faixa do empregado, do empregado doméstico e do trabalhador avulso tem alíquota de 7,5%. No plano normal de recolhimento por conta própria, a alíquota do contribuinte individual é de 20% sobre o salário de contribuição.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A primeira faixa segue a alíquota de 7,5%. O plano normal do contribuinte individual usa 20% sobre o salário de contribuição, observados os limites legais.",
+    "source": "Simulado INSS · PDF 009, item 118, p. 19 · adaptada",
+    "topic": "Contribuições previdenciárias",
+    "legalReference": "Emenda Constitucional nº 103/2019, art. 28; Lei nº 8.212/1991, art. 21"
+  },
+  {
+    "id": 11031,
+    "subject": "Direito Previdenciário",
+    "prompt": "O desemprego involuntário é objeto de legislação específica e fica excluído das prestações do RGPS disciplinadas pela Lei nº 8.213/1991.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O desemprego involuntário fica excluído das prestações do RGPS reguladas pela Lei nº 8.213/1991 e é objeto de lei específica.",
+    "source": "Simulado INSS · PDF 009, item 120, p. 19 · adaptada",
+    "topic": "Benefícios e serviços do RGPS",
+    "legalReference": "Lei nº 8.213/1991, art. 18, § 1º"
+  },
+  {
+    "id": 11032,
+    "subject": "Português",
+    "prompt": "Na frase “Foram aprovadas medidas para elas tornarem mais rápido o atendimento telefônico em emergências”, a forma “tornarem” deve ficar obrigatoriamente no singular, mesmo com o sujeito plural expresso “elas”.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Na frase proposta, as medidas são o sujeito expresso da oração final. O infinitivo flexionado em tornarem é gramatical.",
+    "source": "Simulado #72 de Língua Portuguesa · PDF 021, item 5, p. 3 · adaptada",
+    "topic": "Sintaxe e classes de palavras",
+    "legalReference": null
   }
 ]

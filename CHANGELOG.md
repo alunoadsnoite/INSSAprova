@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 2.4.1
+
+- Banco com 11.032 questões. Foram incorporadas 32 questões do lote de revisão, com gabarito comentado e assunto. Quatro questões existentes foram identificadas na conferência de duplicatas.
+
 ## 2.4.0
 
 - As 11.000 questões têm assunto de estudo nas sete matérias. Os IDs e gabaritos do banco foram preservados.
