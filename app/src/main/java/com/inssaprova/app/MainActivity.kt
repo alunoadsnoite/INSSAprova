@@ -400,36 +400,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         .format(questions.size)
                                     Text("$total questões offline", style = MaterialTheme.typography.titleMedium)
                                 }
-                                Text("Aplicativo independente. Sem vínculo com o INSS ou com o Governo Federal.")
-                                Spacer(Modifier.height(12.dp))
-                                if (questions.isNotEmpty()) {
-                                    val dayQuestion = questions[Math.floorMod(java.time.LocalDate.now().toEpochDay(), questions.size.toLong()).toInt()]
-                                    Card(Modifier.fillMaxWidth()) {
-                                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            Text("Questão do dia", style = MaterialTheme.typography.titleMedium)
-                                            Text(if (attempts.any { it.questionId == dayQuestion.id && java.time.Instant.ofEpochMilli(it.createdAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate() == java.time.LocalDate.now() }) "Respondida hoje" else "Uma nova oportunidade de praticar.")
-                                            Button(onClick = { setup = SessionSource("Questão do dia", listOf(dayQuestion)) }, modifier = Modifier.fillMaxWidth()) { Text("Responder") }
-                                        }
-                                    }
-                                    Spacer(Modifier.height(12.dp))
-                                }
-                                if (competitiveStart > 0L) {
-                                    CompetitivePanel(attempts, competitiveStart,
-                                        onPractice = { setup = SessionSource("Desafio competitivo", questions) },
-                                        onReview = { tab = 3 })
-                                    Spacer(Modifier.height(12.dp))
-                                }
-                                StudyMissionPanel(attempts, bank, dailyGoal, onPractice = { setup = SessionSource("Missão diária", questions) }, onReview = { tab = 3 })
-
-                                Spacer(Modifier.height(8.dp))
-
-                                OutlinedButton(
-                                    onClick = { tab = 8 },
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Text("Meu plano de estudo")
-                                }
-
+                                Text("Aplicativo independente. Sem vínculo com o INSS ou com o Governo Federal.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 Spacer(Modifier.height(12.dp))
                                 if (confirmRandomReplacement != null && activeSession?.runId == confirmRandomReplacement) {
                                     AlertDialog(
@@ -450,16 +421,6 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                                 val reviewNow = System.currentTimeMillis()
                                 val due = schedule.count { (id, time) -> time <= reviewNow && id in bank }
-                                Discipline.entries.firstOrNull { it.label.lowercase(Locale.ROOT).contains("previdenci") }?.let { mainDiscipline ->
-                                    Card(onClick = { browsingDiscipline = mainDiscipline }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-                                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                            Text("Disciplina principal", style = MaterialTheme.typography.labelLarge)
-                                            Text(mainDiscipline.label, style = MaterialTheme.typography.titleLarge)
-                                            Text("${byDiscipline[mainDiscipline].orEmpty().size} questões · Estude por assunto")
-                                            Text("Acessar conhecimentos específicos ›")
-                                        }
-                                    }
-                                }
                                 Text("Acesso rápido", style = MaterialTheme.typography.titleMedium)
                                 Spacer(Modifier.height(8.dp))
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -507,6 +468,38 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         HomeShortcut(label = "Buscar questões", symbol = "search", modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = { searching = true })
                                     }
                                 }
+                                var showMissions by rememberSaveable { mutableStateOf(false) }
+                                OutlinedButton(onClick = { showMissions = !showMissions }, modifier = Modifier.fillMaxWidth()) {
+                                    Text(if (showMissions) "Ocultar missões e desafios" else "Missões e desafios · Ver tudo")
+                                }
+                                if (showMissions) {
+                                if (questions.isNotEmpty()) {
+                                    val dayQuestion = questions[Math.floorMod(java.time.LocalDate.now().toEpochDay(), questions.size.toLong()).toInt()]
+                                    Card(Modifier.fillMaxWidth()) {
+                                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            Text("Questão do dia", style = MaterialTheme.typography.titleMedium)
+                                            Text(if (attempts.any { it.questionId == dayQuestion.id && java.time.Instant.ofEpochMilli(it.createdAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate() == java.time.LocalDate.now() }) "Respondida hoje" else "Uma nova oportunidade de praticar.")
+                                            Button(onClick = { setup = SessionSource("Questão do dia", listOf(dayQuestion)) }, modifier = Modifier.fillMaxWidth()) { Text("Responder") }
+                                        }
+                                    }
+                                    Spacer(Modifier.height(12.dp))
+                                }
+                                if (competitiveStart > 0L) {
+                                    CompetitivePanel(attempts, competitiveStart,
+                                        onPractice = { setup = SessionSource("Desafio competitivo", questions) },
+                                        onReview = { tab = 3 })
+                                    Spacer(Modifier.height(12.dp))
+                                }
+                                StudyMissionPanel(attempts, bank, dailyGoal, onPractice = { setup = SessionSource("Missão diária", questions) }, onReview = { tab = 3 })
+
+                                Spacer(Modifier.height(8.dp))
+
+                                }
+                                var showCatalog by rememberSaveable { mutableStateOf(false) }
+                                OutlinedButton(onClick = { showCatalog = !showCatalog }, modifier = Modifier.fillMaxWidth()) {
+                                    Text(if (showCatalog) "Ocultar matérias e simulados" else "Matérias e simulados · Ver tudo")
+                                }
+                                if (showCatalog) {
                                 val basicCount = catalog.basicExamCount
                                 OutlinedButton(
                                     enabled = basicCount >= com.inssaprova.app.data.BASIC_ITEMS &&
@@ -554,6 +547,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         Text("Questões autorais · ${authorQuestions.size}")
                                     }
                                 }
+                                }
+
                             }
                         }
                     }
@@ -1872,9 +1867,9 @@ private fun HomeExperienceCard(xp: Int) {
                     Text(studyRank(xp), modifier = Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
                     RankEmblem(studyRanks.indexOfLast { xp >= it.first })
                 }
-                Text("$xp XP acumulados")
+                Text("$xp XP acumulados", style = MaterialTheme.typography.bodySmall)
                 LinearProgressIndicator(progress = { (xp % 500) / 500f }, modifier = Modifier.fillMaxWidth(), color = Color(0xFFFCD36B), trackColor = Color.White.copy(alpha = 0.25f))
-                Text("${xp % 500}/500 XP · Próximo nível: ${2 + xp / 500}")
+                Text("${xp % 500}/500 XP · Próximo nível: ${2 + xp / 500}", style = MaterialTheme.typography.bodySmall)
                 val nextRank = studyRanks.firstOrNull { it.first > xp }
                 Text(nextRank?.let { "Próxima patente: ${it.second} · faltam ${it.first - xp} XP" }
                     ?: "Patente máxima conquistada", style = MaterialTheme.typography.bodyMedium)
@@ -2039,10 +2034,10 @@ private fun HomeDailyOverview(
                 )
                 Text(
                     if (answered >= goal) "Meta concluída!"
-                    else "Faltam \${goal - answered} questões",
+                    else "Faltam ${goal - answered} questões",
                     style = MaterialTheme.typography.bodySmall
                 )
-                Text("\${(progress * 100).toInt()}% concluída")
+                if (answered < goal) Text("${(progress * 100).toInt()}% concluída", style = MaterialTheme.typography.bodySmall)
             }
         }
         Card(
@@ -2124,7 +2119,7 @@ private fun DailyDiscipline(
             Text(
                 if (recommendation == null)
                     "Prioridade do concurso. Diagnóstico em avaliação."
-                else "Acertos recentes: \${recommendation.third * 100 / recommendation.second}% · \${recommendation.second} questões avaliadas",
+                else "Acertos recentes: ${recommendation.third * 100 / recommendation.second}% · ${recommendation.second} questões avaliadas",
                 style = MaterialTheme.typography.bodySmall
             )
             Button(
