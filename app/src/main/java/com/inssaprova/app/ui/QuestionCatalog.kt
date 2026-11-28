@@ -2,6 +2,7 @@ package com.inssaprova.app.ui
 
 import com.inssaprova.app.Discipline
 import com.inssaprova.app.advancedNotebookTopic
+import com.inssaprova.app.data.Attempt
 import com.inssaprova.app.data.Question
 import com.inssaprova.app.data.QuestionSource
 import com.inssaprova.app.disciplineFor
@@ -11,8 +12,23 @@ import com.inssaprova.app.trainingLevel
 import java.text.Collator
 import java.util.Locale
 
-internal class QuestionCatalog(val questions: List<Question>) {
-    val byId = questions.associateBy { it.id }
+internal class QuestionCatalog(allQuestions: List<Question>) {
+    val byId = allQuestions.associateBy { it.id }
+    val questions = allQuestions.filter { it.active }
+    private val aliases = allQuestions.filter { it.canonicalId != null }
+    val notebookQuestions = allQuestions.filter { it.canonicalId == null }
+    val legacyIdsByQuestion = aliases.groupBy({ requireNotNull(it.canonicalId) }, { it.id })
+    private val canonicalByLegacyId = aliases.associate { row ->
+        row.id to byId.getValue(requireNotNull(row.canonicalId))
+    }
+
+    fun combineHistory(attempts: List<Attempt>): List<Attempt> = attempts.map { attempt ->
+        val canonical = canonicalByLegacyId[attempt.questionId] ?: return@map attempt
+        val optionText = byId.getValue(attempt.questionId).options.getOrNull(attempt.selectedIndex)
+        val index = optionText?.let(canonical.options::indexOf)?.takeIf { it >= 0 } ?: attempt.selectedIndex
+        attempt.copy(questionId = canonical.id, selectedIndex = index)
+    }
+
     val byDiscipline = questions.groupBy { disciplineFor(it.subject) }
     private val topicOrder = Collator.getInstance(Locale.forLanguageTag("pt-BR"))
     val advancedTopics = byDiscipline.mapValues { (_, pool) ->

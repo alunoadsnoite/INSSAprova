@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 2.6.0
+
+- Resumos teóricos com leitura offline e registro de confiança ao responder questões.
+- Diagnóstico por assunto e recomendações de treino que consideram erros cometidos com confiança e acertos por chute.
+- Banco com 11.023 questões ativas, incluindo 303 novos itens de Previdenciário com gabarito comentado.
+- 464 repetições confirmadas retiradas dos treinos. Seus identificadores continuam disponíveis para histórico e sessões salvas.
+- Oito subtemas de Direito Previdenciário unificados nos filtros e indicadores. A atualização preserva IDs e o progresso de estudo.
+
 ## 2.5.0-beta.1
 
 - Integra a Home compacta, a Central de Estudos e as mensagens de incentivo da 2.5 ao banco e aos materiais offline da 2.4.2.

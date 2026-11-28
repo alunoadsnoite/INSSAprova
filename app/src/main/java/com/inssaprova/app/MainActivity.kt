@@ -80,7 +80,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val catalog by vm.catalog.collectAsStateWithLifecycle()
     val questions = catalog.questions
     val schedule by vm.schedule.collectAsStateWithLifecycle()
-    val attempts by vm.attempts.collectAsStateWithLifecycle()
+    val rawAttempts by vm.attempts.collectAsStateWithLifecycle()
+    val attempts by vm.studyAttempts.collectAsStateWithLifecycle()
     val session by vm.session.collectAsStateWithLifecycle()
     val status by vm.status.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
@@ -108,7 +109,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val examQuestions = catalog.examQuestions
 
     val snackbarHost = remember { SnackbarHostState() }
-    val totalExperience = remember(attempts, bank) { studyExperience(attempts, bank) }
+    val totalExperience = remember(rawAttempts, bank) { studyExperience(rawAttempts, bank) }
     val competitivePrefs = remember(context) { context.getSharedPreferences("study_competitive", 0) }
     var competitiveStart by remember { mutableLongStateOf(competitivePrefs.getLong("start", 0L)) }
     val sessionPrefs = remember(context) { context.getSharedPreferences("study_session_xp", android.content.Context.MODE_PRIVATE) }
@@ -362,7 +363,10 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 showMaps = studyMaterial == "maps",
                                 onBack = { studyMaterial = null }
                             )
-                            reviewingErrors -> ErrorNotebook(questions, attempts, schedule, { reviewingErrors = false }) { setup = it }
+                            reviewingErrors -> ErrorNotebook(
+                                catalog.notebookQuestions, attempts, schedule, catalog.legacyIdsByQuestion,
+                                { reviewingErrors = false },
+                            ) { setup = it }
                             currentDiscipline != null -> {
                                 TextButton(onClick = { browsingDiscipline = null }) { Text("Voltar às matérias") }
                                 Text(currentDiscipline.label, style = MaterialTheme.typography.headlineSmall)
@@ -505,7 +509,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         onReview = { tab = 3 })
                                     Spacer(Modifier.height(12.dp))
                                 }
-                                StudyMissionPanel(attempts, bank, dailyGoal, onPractice = { setup = SessionSource("Missão diária", questions) }, onReview = { tab = 3 })
+                                StudyMissionPanel(rawAttempts, bank, dailyGoal, onPractice = { setup = SessionSource("Missão diária", questions) }, onReview = { tab = 3 })
 
                                 Spacer(Modifier.height(8.dp))
 
@@ -594,7 +598,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                     2 -> {
                         ConfidenceAnalyticsPanel(questions, attempts)
                         Spacer(Modifier.height(16.dp))
-                        ExperiencePanel(attempts, bank, effectsEnabled)
+                        ExperiencePanel(rawAttempts, bank, effectsEnabled)
                         AchievementPanel(attempts, effectsMode == "full")
                         Spacer(Modifier.height(16.dp))
                         StudyTimePanel(attempts, bank)
@@ -612,7 +616,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         }
                     }
                     3 -> ErrorNotebook(
-                        questions, attempts, schedule, { tab = 6 }
+                        catalog.notebookQuestions, attempts, schedule, catalog.legacyIdsByQuestion, { tab = 6 }
                     ) {
                         setup = it
                         tab = 0
@@ -1129,7 +1133,10 @@ private fun AdaptiveDiagnosis(
     var period by rememberSaveable { mutableIntStateOf(30) }
     var selectedDiscipline by rememberSaveable { mutableStateOf<String?>(null) }
     var expanded by remember { mutableStateOf(false) }
-    var selectedTopic by rememberSaveable { mutableStateOf<String?>(null) }
+    var savedTopic by rememberSaveable { mutableStateOf<String?>(null) }
+    val selectedTopic = if (selectedDiscipline == null || selectedDiscipline == Discipline.PREVIDENCIARIO.name) {
+        unifiedPrevidenciarioTopic(savedTopic) ?: savedTopic
+    } else savedTopic
     var topicExpanded by remember { mutableStateOf(false) }
     val topics = disciplines.filterKeys { selectedDiscipline == null || it.name == selectedDiscipline }.values.flatten().mapNotNull { it.topic?.trim()?.takeIf { topic -> topic.isNotEmpty() } }.distinct().sorted()
     val recent = remember(attempts, period) {
@@ -1157,15 +1164,15 @@ private fun AdaptiveDiagnosis(
                 Text(Discipline.entries.firstOrNull { it.name == selectedDiscipline }?.label ?: "Todas as disciplinas")
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                DropdownMenuItem(text = { Text("Todas as disciplinas") }, onClick = { selectedDiscipline = null; selectedTopic = null; expanded = false })
+                DropdownMenuItem(text = { Text("Todas as disciplinas") }, onClick = { selectedDiscipline = null; savedTopic = null; expanded = false })
                 Discipline.entries.forEach { discipline ->
-                    DropdownMenuItem(text = { Text(discipline.label) }, onClick = { selectedDiscipline = discipline.name; selectedTopic = null; expanded = false })
+                    DropdownMenuItem(text = { Text(discipline.label) }, onClick = { selectedDiscipline = discipline.name; savedTopic = null; expanded = false })
                 }
             }
             OutlinedButton(onClick = { topicExpanded = true }, modifier = Modifier.fillMaxWidth()) { Text(selectedTopic ?: "Todos os assuntos") }
             DropdownMenu(expanded = topicExpanded, onDismissRequest = { topicExpanded = false }) {
-                DropdownMenuItem(text = { Text("Todos os assuntos") }, onClick = { selectedTopic = null; topicExpanded = false })
-                topics.forEach { topic -> DropdownMenuItem(text = { Text(topic) }, onClick = { selectedTopic = topic; topicExpanded = false }) }
+                DropdownMenuItem(text = { Text("Todos os assuntos") }, onClick = { savedTopic = null; topicExpanded = false })
+                topics.forEach { topic -> DropdownMenuItem(text = { Text(topic) }, onClick = { savedTopic = topic; topicExpanded = false }) }
             }
             val filtered = stats.filter { selectedDiscipline == null || it.first.name == selectedDiscipline }
             val answeredTotal = filtered.sumOf { it.second }
@@ -1294,7 +1301,7 @@ private fun AdaptiveDiagnosis(
             val eligible = disciplines.filterKeys { selectedDiscipline == null || it.name == selectedDiscipline }
             val topicPriority = eligible.values.flatten()
                 .filter { !it.topic.isNullOrBlank() && (selectedTopic == null || it.topic?.trim() == selectedTopic) }
-                .groupBy { it.subject to it.topic!!.trim() }
+                .groupBy { disciplineFor(it.subject) to it.topic!!.trim() }
                 .values.map { pool -> pool to pool.mapNotNull { recent[it.id] } }
                 .filter { (_, history) -> history.size >= 10 && history.count { !it.correct } >= 3 }
                 .minByOrNull { (_, history) -> history.count { it.correct }.toDouble() / history.size }

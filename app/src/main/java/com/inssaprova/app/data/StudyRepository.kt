@@ -92,21 +92,46 @@ class StudyRepository(private val context: Context) {
     suspend fun initialize() = withContext(Dispatchers.IO) {
         db.withTransaction {
             if (dao.bankVersion() == BuildConfig.VERSION_CODE) return@withTransaction
+            val aliases = context.assets.open("question-aliases.json").bufferedReader()
+                .use { readQuestionAliases(it.readText()) }
+            val targetIds = aliases.mapTo(hashSetOf()) { it.targetId }
+            val targets = mutableMapOf<Int, Question>()
+            dao.archiveBank()
             JsonReader(context.assets.open("questions.json").bufferedReader()).use { reader ->
                 reader.beginArray()
                 val batch = ArrayList<Question>(200)
                 while (reader.hasNext()) {
                     batch.add(reader.readQuestion())
                     if (batch.size == 200) {
-                        dao.seed(batch)
+                        seedActiveQuestions(batch, targetIds, targets)
                         batch.clear()
                     }
                 }
                 reader.endArray()
-                if (batch.isNotEmpty()) dao.seed(batch)
+                if (batch.isNotEmpty()) seedActiveQuestions(batch, targetIds, targets)
             }
+            val legacyRows = aliases.map { it.restore(targets.getValue(it.targetId)) }
+            val existing = dao.findQuestions(legacyRows.map { it.id }).associateBy { it.id }
+            dao.seed(legacyRows.filter { row ->
+                existing[row.id]?.let(row::hasSameContent) != false
+            })
             dao.saveBankVersion(QuestionBank(version = BuildConfig.VERSION_CODE))
         }
+    }
+
+    private suspend fun seedActiveQuestions(
+        batch: List<Question>,
+        targetIds: Set<Int>,
+        targets: MutableMap<Int, Question>,
+    ) {
+        val existing = dao.findQuestions(batch.flatMap { listOf(it.id, it.alternateBankId) })
+            .associateBy { it.id }
+        val compatible = batch.map { question ->
+            question.withCompatibleId(existing).also {
+                if (question.id in targetIds) targets[question.id] = it
+            }
+        }
+        dao.seed(compatible)
     }
 
     suspend fun start(title: String, ids: List<Int>, minutes: Int?, correct: Int, wrong: Int, replace: Boolean,

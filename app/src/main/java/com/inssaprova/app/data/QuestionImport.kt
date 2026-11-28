@@ -1,6 +1,7 @@
 package com.inssaprova.app.data
 
 import android.util.JsonReader
+import com.inssaprova.app.canonicalQuestionTopic
 import com.inssaprova.app.questionTopic
 import com.inssaprova.app.TRAINING_PREFIX
 
@@ -53,9 +54,9 @@ internal fun JsonReader.readQuestion(): Question {
     }
     return Question(requireNotNull(id), subjectName, requireNotNull(prompt), choices, correct,
         requireNotNull(explanation), source, sourceType,
-        topic = topic ?: questionTopic(subjectName, source),
+        topic = canonicalQuestionTopic(subjectName, topic ?: questionTopic(subjectName, source)),
         discipline = discipline,
-        subtopic = subtopic,
+        subtopic = canonicalQuestionTopic(subjectName, subtopic),
         difficulty = difficulty,
         legalReference = legalReference)
 }

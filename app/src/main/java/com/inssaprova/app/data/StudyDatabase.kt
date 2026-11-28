@@ -4,6 +4,11 @@ import android.content.Context
 import androidx.room.*
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.inssaprova.app.Discipline
+import com.inssaprova.app.canonicalQuestionTopic
+import com.inssaprova.app.disciplineFor
+import com.inssaprova.app.questionTopic
+import com.inssaprova.app.unifiedPrevidenciarioTopic
 import kotlinx.coroutines.flow.Flow
 import org.json.JSONArray
 
@@ -37,6 +42,8 @@ data class Question(
     val subtopic: String? = null,
     val difficulty: String? = null,
     val legalReference: String? = null,
+    @ColumnInfo(defaultValue = "0") val active: Boolean = true,
+    val canonicalId: Int? = null,
 )
 
 @Entity(tableName = "attempts", indices = [Index("questionId")])
@@ -59,6 +66,8 @@ interface StudyDao {
     @Query("SELECT * FROM study_session WHERE slot = 1") suspend fun loadSession(): StudySession?
     @Query("SELECT version FROM question_bank WHERE slot = 1") suspend fun bankVersion(): Int?
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveBankVersion(bank: QuestionBank)
+    @Query("UPDATE questions SET active = 0, canonicalId = NULL WHERE active = 1 OR canonicalId IS NOT NULL")
+    suspend fun archiveBank()
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun seed(questions: List<Question>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveSession(session: StudySession)
     @Insert suspend fun addAttempts(attempts: List<Attempt>)
@@ -68,7 +77,7 @@ interface StudyDao {
 }
 
 @TypeConverters(QuestionOptionsConverter::class)
-@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 7, exportSchema = true)
+@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 9, exportSchema = true)
 abstract class StudyDatabase : RoomDatabase() {
     abstract fun dao(): StudyDao
 
@@ -130,9 +139,43 @@ abstract class StudyDatabase : RoomDatabase() {
             }
         }
 
+        internal val unifyPrevidenciarioTopics = object : Migration(7, 8) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                val updates = db.query("SELECT id, subject, source, topic, subtopic FROM questions").use { rows ->
+                    buildList {
+                        while (rows.moveToNext()) {
+                            val subject = rows.getString(1)
+                            if (disciplineFor(subject) != Discipline.PREVIDENCIARIO) continue
+                            val topic = rows.getString(3)
+                            val subtopic = rows.getString(4)
+                            val updatedTopic = if (topic.isNullOrBlank()) {
+                                unifiedPrevidenciarioTopic(questionTopic(subject, rows.getString(2))) ?: topic
+                            } else {
+                                canonicalQuestionTopic(subject, topic)
+                            }
+                            val updatedSubtopic = canonicalQuestionTopic(subject, subtopic)
+                            if (updatedTopic != topic || updatedSubtopic != subtopic) {
+                                add(arrayOf(updatedTopic, updatedSubtopic, rows.getInt(0)))
+                            }
+                        }
+                    }
+                }
+                updates.forEach { values ->
+                    db.execSQL("UPDATE questions SET topic = ?, subtopic = ? WHERE id = ?", values)
+                }
+            }
+        }
+
+        internal val archiveQuestionVariants = object : Migration(8, 9) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE questions ADD COLUMN active INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE questions ADD COLUMN canonicalId INTEGER")
+            }
+        }
+
         fun get(context: Context): StudyDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, StudyDatabase::class.java, "study.db")
-                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration, addQuestionMetadata, addConfidence)
+                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration, addQuestionMetadata, addConfidence, unifyPrevidenciarioTopics, archiveQuestionVariants)
                 .build()
                 .also { instance = it }
         }

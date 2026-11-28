@@ -57,7 +57,10 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
     internal val catalog = repository.questions.map(::QuestionCatalog).flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.Eagerly, QuestionCatalog(emptyList()))
     val attempts = repository.attempts.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
-    internal val schedule = attempts.map(::reviewSchedule).flowOn(Dispatchers.Default)
+    internal val studyAttempts = combine(catalog, attempts) { currentCatalog, history ->
+        currentCatalog.combineHistory(history)
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    internal val schedule = studyAttempts.map(::reviewSchedule).flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
     private val settings = app.themePreferences
     internal val themeMode = settings.data
