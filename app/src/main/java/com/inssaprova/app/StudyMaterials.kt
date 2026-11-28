@@ -67,8 +67,9 @@ internal fun StudyMaterials(showMaps: Boolean, onBack: () -> Unit) {
 @Composable
 private fun MindMaps(subject: String, selected: String?, onSelect: (String) -> Unit) {
     val context = LocalContext.current
-    val maps by produceState<List<MindMapPage>?>(null, context, subject) {
-        value = withContext(Dispatchers.IO) {
+    var maps by remember(context, subject) { mutableStateOf<List<MindMapPage>?>(null) }
+    LaunchedEffect(context, subject) {
+        val result = withContext(Dispatchers.IO) {
             runCatching {
                 val json = JSONArray(context.assets.open("maps/index.json").bufferedReader().use { it.readText() })
                 List(json.length()) { index ->
@@ -82,6 +83,7 @@ private fun MindMaps(subject: String, selected: String?, onSelect: (String) -> U
                 }.filter { it.discipline == subject }
             }.getOrDefault(emptyList())
         }
+        maps = result
     }
     val loaded = maps
     val map = loaded?.firstOrNull { it.asset == selected }
@@ -102,10 +104,12 @@ private fun MindMaps(subject: String, selected: String?, onSelect: (String) -> U
 @Composable
 private fun MindMapViewer(map: MindMapPage) {
     val context = LocalContext.current
-    val bitmap by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, map.asset) {
-        value = withContext(Dispatchers.IO) {
+    var bitmap by remember(map.asset) { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
+    LaunchedEffect(map.asset) {
+        val result = withContext(Dispatchers.IO) {
             context.assets.open("maps/${map.asset}").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
         }
+        bitmap = result
     }
     var zoom by remember(map.asset) { mutableFloatStateOf(1f) }
     var offset by remember(map.asset) { mutableStateOf(Offset.Zero) }
@@ -143,8 +147,9 @@ private fun MindMapViewer(map: MindMapPage) {
 @Composable
 private fun StudyCards(subject: String) {
     val context = LocalContext.current
-    val cards by produceState<List<StudyCard>?>(null, context, subject) {
-        value = withContext(Dispatchers.IO) {
+    var cards by remember(context, subject) { mutableStateOf<List<StudyCard>?>(null) }
+    LaunchedEffect(context, subject) {
+        val result = withContext(Dispatchers.IO) {
             runCatching {
                 context.assets.open("flashcards.tsv").bufferedReader().useLines { lines ->
                     lines.mapNotNull { line ->
@@ -155,6 +160,7 @@ private fun StudyCards(subject: String) {
                 }
             }.getOrDefault(emptyList())
         }
+        cards = result
     }
     val deck = cards
     if (deck == null) { CircularProgressIndicator(); return }

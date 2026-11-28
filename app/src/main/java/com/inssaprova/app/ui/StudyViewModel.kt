@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.datastore.preferences.core.edit
+import com.inssaprova.app.confidenceReviewGrade
 import com.inssaprova.app.ThemeMode
 import com.inssaprova.app.themePreferences
 import com.inssaprova.app.themeModeKey
@@ -37,10 +38,10 @@ internal fun reviewSchedule(attempts: List<Attempt>): Map<Int, Long> {
     for (attempt in attempts.asReversed()) {
         val previous = states[attempt.questionId] ?: ReviewState()
         // With binary feedback, map correct to SM-2 grade 5 and wrong to grade 2.
-        val grade = if (attempt.correct) 5 else 2
+        val grade = confidenceReviewGrade(attempt.correct, attempt.confidence)
         val gap = 5 - grade
         val ease = (previous.ease + 0.1 - gap * (0.08 + gap * 0.02)).coerceAtLeast(1.3)
-        val repetitions = if (attempt.correct) previous.repetitions + 1 else 0
+        val repetitions = if (grade >= 4) previous.repetitions + 1 else 0
         val days = when (repetitions) {
             0, 1 -> 1
             2 -> 6
@@ -107,8 +108,8 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
             )
         }
 
-    fun choose(s: StudySession, question: Question, index: Int?, durationMillis: Long? = null) =
-        runOperation { repository.choose(s.runId, s.position, question, index, durationMillis) }
+    fun choose(s: StudySession, question: Question, index: Int?, durationMillis: Long? = null, confidence: Int? = null) =
+        runOperation { repository.choose(s.runId, s.position, question, index, durationMillis, confidence) }
 
     fun move(s: StudySession, to: Int) = runOperation { repository.move(s.runId, s.position, to) }
     fun setFlag(s: StudySession, marked: Boolean) =

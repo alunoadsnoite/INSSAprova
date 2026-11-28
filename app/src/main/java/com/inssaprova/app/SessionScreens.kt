@@ -630,6 +630,10 @@ internal fun SessionContent(
     val answer = answers[position]
     val canAnswer = !session.finished && (session.isExam || answer == null) && remainingMillis != 0L
 
+    var confidence by rememberSaveable(session.runId, position) {
+        mutableStateOf<Int?>(null)
+    }
+
     val answeredCount = answers.count { it != null }
     var explanationExpanded by rememberSaveable(session.runId, position) { mutableStateOf(false) }
 
@@ -672,11 +676,35 @@ internal fun SessionContent(
         Spacer(Modifier.height(12.dp))
         Text(question.prompt)
         Spacer(Modifier.height(8.dp))
+        if (!session.isExam && canAnswer) {
+            Text(
+                "Qual sua confiança? (opcional)",
+                style = MaterialTheme.typography.labelMedium
+            )
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                AnswerConfidence.entries.reversed().forEach { level ->
+                    androidx.compose.material3.FilterChip(
+                        selected = confidence == level.value,
+                        onClick = {
+                            confidence = if (confidence == level.value)
+                                null else level.value
+                        },
+                        label = { Text(level.label) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        }
+
         val answerButton: @Composable (Int, String, Modifier) -> Unit = { index, label, modifier ->
             val click = {
                 vm.choose(
                     session, question, index,
-                    if (session.isExam) null else questionElapsed
+                    if (session.isExam) null else questionElapsed,
+                    if (session.isExam) null else confidence
                 )
             }
             if (answer == index) {
@@ -705,6 +733,16 @@ internal fun SessionContent(
                 else -> "Resposta incorreta"
             }, style = MaterialTheme.typography.titleMedium)
             Text("Gabarito: ${labels[question.correctIndex]}")
+            if (!session.isExam && answer != null && confidence != null) {
+                Text(
+                    confidenceDiagnosis(
+                        answer == question.correctIndex,
+                        confidence
+                    ),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+
             if (question.explanation.isNotBlank()) {
                 TextButton(onClick = { explanationExpanded = !explanationExpanded }) {
                     Text(if (explanationExpanded) "Ocultar explicação" else "Mostrar explicação")

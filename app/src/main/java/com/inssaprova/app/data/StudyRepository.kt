@@ -26,7 +26,8 @@ class StudyRepository(private val context: Context) {
                     .put("selectedIndex", attempt.selectedIndex)
                     .put("correct", attempt.correct)
                     .put("createdAt", attempt.createdAt)
-                    .put("durationMillis", attempt.durationMillis ?: org.json.JSONObject.NULL))
+                    .put("durationMillis", attempt.durationMillis ?: org.json.JSONObject.NULL)
+                    .put("confidence", attempt.confidence ?: org.json.JSONObject.NULL))
             }
             org.json.JSONObject()
                 .put("format", "INSSAprova-history")
@@ -55,6 +56,8 @@ class StudyRepository(private val context: Context) {
                 createdAt = item.getLong("createdAt"),
                 durationMillis = if (item.isNull("durationMillis")) null
                     else item.getLong("durationMillis").also { require(it >= 0L) },
+                confidence = if (item.isNull("confidence")) null
+                    else item.getInt("confidence").also { require(it in 1..3) },
             ).also {
                 require(it.id > 0 && ids.add(it.id))
                 require(it.questionId > 0 && it.selectedIndex >= 0 && it.createdAt > 0)
@@ -135,7 +138,7 @@ class StudyRepository(private val context: Context) {
             )
         }
 
-    suspend fun choose(runId: String, position: Int, question: Question, index: Int?, durationMillis: Long? = null) = db.withTransaction {
+    suspend fun choose(runId: String, position: Int, question: Question, index: Int?, durationMillis: Long? = null, confidence: Int? = null) = db.withTransaction {
         val current = active(runId) ?: return@withTransaction
         val ids = current.questionIds()
         if (position != current.position || ids.getOrNull(position) != question.id) return@withTransaction
@@ -147,7 +150,7 @@ class StudyRepository(private val context: Context) {
             choices = JSONArray(answers).toString(),
             finished = current.isRandomQuestion,
         ))
-        if (!current.isExam && index != null) dao.addAttempts(listOf(question.attempt(index, durationMillis)))
+        if (!current.isExam && index != null) dao.addAttempts(listOf(question.attempt(index, durationMillis, confidence)))
     }
 
     suspend fun move(runId: String, from: Int, to: Int) = db.withTransaction {
@@ -205,6 +208,6 @@ class StudyRepository(private val context: Context) {
     private fun isExpired(session: StudySession) =
         session.deadlineMillis?.let { System.currentTimeMillis() >= it } ?: false
 
-    private fun Question.attempt(index: Int, durationMillis: Long? = null) =
-        Attempt(questionId = id, selectedIndex = index, correct = index == correctIndex, durationMillis = durationMillis?.coerceAtLeast(0L))
+    private fun Question.attempt(index: Int, durationMillis: Long? = null, confidence: Int? = null) =
+        Attempt(questionId = id, selectedIndex = index, correct = index == correctIndex, durationMillis = durationMillis?.coerceAtLeast(0L), confidence = confidence?.takeIf { it in 1..3 })
 }

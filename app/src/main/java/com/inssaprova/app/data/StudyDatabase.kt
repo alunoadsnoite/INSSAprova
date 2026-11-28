@@ -47,6 +47,7 @@ data class Attempt(
     val correct: Boolean,
     val createdAt: Long = System.currentTimeMillis(),
     val durationMillis: Long? = null,
+    val confidence: Int? = null,
 )
 
 @Dao
@@ -67,7 +68,7 @@ interface StudyDao {
 }
 
 @TypeConverters(QuestionOptionsConverter::class)
-@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 6, exportSchema = true)
+@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 7, exportSchema = true)
 abstract class StudyDatabase : RoomDatabase() {
     abstract fun dao(): StudyDao
 
@@ -123,9 +124,15 @@ abstract class StudyDatabase : RoomDatabase() {
             }
         }
 
+        private val addConfidence = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE attempts ADD COLUMN confidence INTEGER")
+            }
+        }
+
         fun get(context: Context): StudyDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, StudyDatabase::class.java, "study.db")
-                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration, addQuestionMetadata)
+                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration, addQuestionMetadata, addConfidence)
                 .build()
                 .also { instance = it }
         }
