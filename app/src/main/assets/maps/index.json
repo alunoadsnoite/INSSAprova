@@ -694,6 +694,13 @@
   },
   {
     "discipline": "PREVIDENCIARIO",
+    "title": "Reforma da Previdência · regras, cálculo e acumulação",
+    "asset": "previdenciario-74-1.webp",
+    "page": 1,
+    "pages": 4
+  },
+  {
+    "discipline": "PREVIDENCIARIO",
     "title": "Da Seguridade Social",
     "asset": "previdenciario-11-1.webp",
     "page": 1,
@@ -740,6 +747,13 @@
     "asset": "previdenciario-17-1.webp",
     "page": 1,
     "pages": 1
+  },
+  {
+    "discipline": "PREVIDENCIARIO",
+    "title": "Dependentes do RGPS · classes e concorrência",
+    "asset": "previdenciario-75-1.webp",
+    "page": 1,
+    "pages": 7
   },
   {
     "discipline": "PREVIDENCIARIO",
@@ -820,6 +834,13 @@
   },
   {
     "discipline": "PREVIDENCIARIO",
+    "title": "Acidente do trabalho e Comunicação de Acidente de Trabalho (CAT)",
+    "asset": "previdenciario-75-2.webp",
+    "page": 2,
+    "pages": 7
+  },
+  {
+    "discipline": "PREVIDENCIARIO",
     "title": "Aposentadoria por Incapacidade Permanente",
     "asset": "previdenciario-29-1.webp",
     "page": 1,
@@ -848,6 +869,13 @@
   },
   {
     "discipline": "PREVIDENCIARIO",
+    "title": "Benefícios do RGPS · cálculo, carência e reajustamento",
+    "asset": "previdenciario-75-3.webp",
+    "page": 3,
+    "pages": 7
+  },
+  {
+    "discipline": "PREVIDENCIARIO",
     "title": "Do Custeio Previdenciário",
     "asset": "previdenciario-33-1.webp",
     "page": 1,
@@ -873,6 +901,13 @@
     "asset": "previdenciario-36-1.webp",
     "page": 1,
     "pages": 1
+  },
+  {
+    "discipline": "PREVIDENCIARIO",
+    "title": "Processo administrativo previdenciário e recursos ao CRPS",
+    "asset": "previdenciario-75-6.webp",
+    "page": 6,
+    "pages": 7
   },
   {
     "discipline": "PREVIDENCIARIO",
@@ -946,6 +981,13 @@
   },
   {
     "discipline": "PREVIDENCIARIO",
+    "title": "RPS · cadastro, atividades concomitantes e ajustes",
+    "asset": "previdenciario-74-2.webp",
+    "page": 2,
+    "pages": 4
+  },
+  {
+    "discipline": "PREVIDENCIARIO",
     "title": "Pensão por Morte do INSS 2",
     "asset": "previdenciario-47-1.webp",
     "page": 1,
@@ -995,6 +1037,13 @@
   },
   {
     "discipline": "PREVIDENCIARIO",
+    "title": "Crimes contra a Seguridade Social · apropriação indébita e sonegação",
+    "asset": "previdenciario-75-7.webp",
+    "page": 7,
+    "pages": 7
+  },
+  {
+    "discipline": "PREVIDENCIARIO",
     "title": "Acordos Internacionais do INSS",
     "asset": "previdenciario-54-1.webp",
     "page": 1,
@@ -1013,6 +1062,13 @@
     "asset": "previdenciario-56-1.webp",
     "page": 1,
     "pages": 1
+  },
+  {
+    "discipline": "PREVIDENCIARIO",
+    "title": "Rotinas do INSS · CRPS, prova de vida e Atestmed",
+    "asset": "previdenciario-74-4.webp",
+    "page": 4,
+    "pages": 4
   },
   {
     "discipline": "PREVIDENCIARIO",
@@ -1044,10 +1100,24 @@
   },
   {
     "discipline": "PREVIDENCIARIO",
+    "title": "Arrecadação previdenciária · retenções e prazos",
+    "asset": "previdenciario-75-4.webp",
+    "page": 4,
+    "pages": 7
+  },
+  {
+    "discipline": "PREVIDENCIARIO",
     "title": "Contribuições ao INSS",
     "asset": "previdenciario-61-1.webp",
     "page": 1,
     "pages": 1
+  },
+  {
+    "discipline": "PREVIDENCIARIO",
+    "title": "Contribuições previdenciárias · alíquotas de empresa, doméstico e rural",
+    "asset": "previdenciario-75-5.webp",
+    "page": 5,
+    "pages": 7
   },
   {
     "discipline": "PREVIDENCIARIO",
@@ -1083,6 +1153,13 @@
     "asset": "previdenciario-66-1.webp",
     "page": 1,
     "pages": 1
+  },
+  {
+    "discipline": "PREVIDENCIARIO",
+    "title": "Jurisprudência previdenciária · revisão, aposentadoria especial e BPC",
+    "asset": "previdenciario-74-3.webp",
+    "page": 3,
+    "pages": 4
   },
   {
     "discipline": "PREVIDENCIARIO",
@@ -1132,83 +1209,6 @@
     "asset": "previdenciario-73-1.webp",
     "page": 1,
     "pages": 1
-  },
-  {
-    "discipline": "PREVIDENCIARIO",
-    "title": "Complementares 2",
-    "asset": "previdenciario-74-1.webp",
-    "page": 1,
-    "pages": 4
-  },
-  {
-    "discipline": "PREVIDENCIARIO",
-    "title": "Complementares 2",
-    "asset": "previdenciario-74-2.webp",
-    "page": 2,
-    "pages": 4
-  },
-  {
-    "discipline": "PREVIDENCIARIO",
-    "title": "Complementares 2",
-    "asset": "previdenciario-74-3.webp",
-    "page": 3,
-    "pages": 4
-  },
-  {
-    "discipline": "PREVIDENCIARIO",
-    "title": "Complementares 2",
-    "asset": "previdenciario-74-4.webp",
-    "page": 4,
-    "pages": 4
-  },
-  {
-    "discipline": "PREVIDENCIARIO",
-    "title": "Complementares INSS",
-    "asset": "previdenciario-75-1.webp",
-    "page": 1,
-    "pages": 7
-  },
-  {
-    "discipline": "PREVIDENCIARIO",
-    "title": "Complementares INSS",
-    "asset": "previdenciario-75-2.webp",
-    "page": 2,
-    "pages": 7
-  },
-  {
-    "discipline": "PREVIDENCIARIO",
-    "title": "Complementares INSS",
-    "asset": "previdenciario-75-3.webp",
-    "page": 3,
-    "pages": 7
-  },
-  {
-    "discipline": "PREVIDENCIARIO",
-    "title": "Complementares INSS",
-    "asset": "previdenciario-75-4.webp",
-    "page": 4,
-    "pages": 7
-  },
-  {
-    "discipline": "PREVIDENCIARIO",
-    "title": "Complementares INSS",
-    "asset": "previdenciario-75-5.webp",
-    "page": 5,
-    "pages": 7
-  },
-  {
-    "discipline": "PREVIDENCIARIO",
-    "title": "Complementares INSS",
-    "asset": "previdenciario-75-6.webp",
-    "page": 6,
-    "pages": 7
-  },
-  {
-    "discipline": "PREVIDENCIARIO",
-    "title": "Complementares INSS",
-    "asset": "previdenciario-75-7.webp",
-    "page": 7,
-    "pages": 7
   },
   {
     "discipline": "INFORMATICA",

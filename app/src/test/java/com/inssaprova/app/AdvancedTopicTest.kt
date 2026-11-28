@@ -35,7 +35,7 @@ class AdvancedTopicTest {
     fun newQuestionsCoverEveryExistingTopicAndOnlyPrevidenciarioAtMediumLevel() {
         val asset = JSONArray(File("src/main/assets/questions.json").readText())
         val rows = List(asset.length()) { asset.getJSONObject(it) }
-        assertEquals(11_032, rows.size)
+        assertEquals(11_184, rows.size)
         assertEquals(rows.size, rows.map { it.getInt("id") }.toSet().size)
         val originalTopics = rows.mapNotNull { row ->
             advancedTopic(row.optString("source"))?.let { row.getString("subject") to it }

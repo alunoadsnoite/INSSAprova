@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 2.4.2
+
+- 152 questões autorais ampliam o banco para 11.184 itens e garantem pelo menos 10 enunciados distintos, pela normalização editorial, em cada assunto do catálogo.
+- Reforço em seguro-defeso, aposentadoria da pessoa com deficiência e CNIS.
+- As 11 páginas dos dois cadernos complementares de mapas mentais aparecem junto dos respectivos assuntos em Previdenciário.
+
 ## 2.4.1
 
 - Banco com 11.032 questões. Foram incorporadas 32 questões do lote de revisão, com gabarito comentado e assunto. Quatro questões existentes foram identificadas na conferência de duplicatas.

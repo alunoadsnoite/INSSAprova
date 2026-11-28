@@ -7551,7 +7551,7 @@
     "explanation": "O Cadastro Nacional de Informações Sociais controla informações dos segurados e contribuintes, abrangendo vínculos, remunerações e contribuições. Além da função cadastral, o art. 19, caput, do Decreto nº 3.048/1999 atribui a esses dados valor de prova de filiação à previdência social, tempo de contribuição e salários de contribuição. Por isso, não se trata apenas de identificar uma pessoa já cadastrada. Os registros também documentam elementos de sua relação com o regime. Essa função probatória não deve ser confundida com o fato que gera filiação: para o obrigatório, o vínculo decorre do trabalho remunerado, e o CNIS reúne informações capazes de demonstrá-lo. O item reconhece o alcance mais amplo do sistema sem atribuir ao cadastro a criação de toda filiação.",
     "source": "Rubens Maurício Corrêa · Simulado 02 Filiação e Inscrição no RGPS · item 28",
     "id": 558,
-    "topic": "Filiação e inscrição"
+    "topic": "CNIS e acerto de dados"
   },
   {
     "subject": "Filiação e Inscrição no RGPS",
@@ -7707,7 +7707,7 @@
     "explanation": "O art. 19, caput, do Decreto nº 3.048/1999 confere aos dados do CNIS relativos a vínculos, remunerações e contribuições valor de prova de filiação, tempo de contribuição e salários de contribuição. O extrato descrito não perde essa última função probatória pelo fato de retratar empregos anteriores. O item aceita parte dos efeitos dos registros e exclui indevidamente outro efeito previsto na regra. As remunerações cadastradas integram justamente o conjunto de informações com valor de prova dos salários de contribuição. Para julgar situações semelhantes, observe o que está documentado e quais elementos a norma permite demonstrar; não reduza o CNIS a uma prova apenas de ingresso no regime.",
     "source": "Rubens Maurício Corrêa · Simulado 02 Filiação e Inscrição no RGPS · item 40",
     "id": 570,
-    "topic": "Filiação e inscrição"
+    "topic": "CNIS e acerto de dados"
   },
   {
     "subject": "Filiação e Inscrição no RGPS",
@@ -63633,7 +63633,7 @@
     "explanation": "Os dados constantes do Cadastro Nacional de Informações Sociais são utilizados para comprovar filiação à previdência social, tempo de contribuição e salários de contribuição. Caso não existam informações no CNIS ou haja dúvida sobre os dados registrados, o segurado poderá comprovar o período mediante documentos contemporâneos, como a Carteira de Trabalho e Previdência Social.",
     "source": "Esquadrão de Elite · 2° Simulado Comentado · item 108",
     "id": 4872,
-    "topic": "Filiação e inscrição"
+    "topic": "CNIS e acerto de dados"
   },
   {
     "subject": "Direito Previdenciário",
@@ -72869,7 +72869,7 @@
     "explanation": "A lei disciplina o uso do cadastro para filiação, tempo e cálculo. Lei 8.213/1991, art. 29-A.",
     "source": "Simulado previdenciário curto 06 · Integração · item 7",
     "id": 5579,
-    "topic": "Filiação e inscrição"
+    "topic": "CNIS e acerto de dados"
   },
   {
     "subject": "Direito Previdenciário",
@@ -72934,7 +72934,7 @@
     "explanation": "O segurado pode requerer inclusão, exclusão, ratificação ou retificação. Lei 8.213/1991, art. 29-A, § 2º.",
     "source": "Simulado previdenciário curto 06 · Integração · item 12",
     "id": 5584,
-    "topic": "Processo administrativo previdenciário"
+    "topic": "CNIS e acerto de dados"
   },
   {
     "subject": "Direito Previdenciário",
@@ -75950,7 +75950,7 @@
     "explanation": "A IN disciplina essa complementação documental eletrônica. IN 128/2022, art. 12, § 1º.",
     "source": "Simulado previdenciário curto 18 · IN 128 e processo recursal · item 4",
     "id": 5816,
-    "topic": "Processo administrativo previdenciário"
+    "topic": "CNIS e acerto de dados"
   },
   {
     "subject": "Direito Previdenciário",
@@ -75963,7 +75963,7 @@
     "explanation": "A solicitação deve se relacionar às lacunas ou dúvidas indicadas. IN 128/2022, art. 11.",
     "source": "Simulado previdenciário curto 18 · IN 128 e processo recursal · item 5",
     "id": 5817,
-    "topic": "Processo administrativo previdenciário"
+    "topic": "CNIS e acerto de dados"
   },
   {
     "subject": "Direito Previdenciário",
@@ -76028,7 +76028,7 @@
     "explanation": "É a cautela prevista para exclusão dessas informações. IN 128/2022, art. 12, § 2º, redação da IN 164/2024.",
     "source": "Simulado previdenciário curto 18 · IN 128 e processo recursal · item 10",
     "id": 5822,
-    "topic": "Processo administrativo previdenciário"
+    "topic": "CNIS e acerto de dados"
   },
   {
     "subject": "Benefícios Previdenciários Parte 2",
@@ -76132,7 +76132,7 @@
     "explanation": "O acerto pode ser requerido independentemente de pedido de benefício. IN 128/2022, art. 12, caput.",
     "source": "Simulado previdenciário curto 18 · IN 128 e processo recursal · item 18",
     "id": 5830,
-    "topic": "Aposentadorias e regras de transição"
+    "topic": "CNIS e acerto de dados"
   },
   {
     "subject": "Direito Previdenciário",
@@ -77406,7 +77406,7 @@
     "explanation": "Dados podem ser corrigidos e complementados por provas. A ausência cadastral não representa impossibilidade absoluta de reconhecimento. Lei 8.213/1991, art. 29-A; IN 128/2022.",
     "source": "Simulado INSS longo 01 · Fundamentos · item 64",
     "id": 5928,
-    "topic": "Processo administrativo previdenciário"
+    "topic": "CNIS e acerto de dados"
   },
   {
     "subject": "Direito Previdenciário",
@@ -77744,7 +77744,7 @@
     "explanation": "CNIS é fonte de dados e prova, mas não substitui universalmente a certificação exigida para contagem recíproca. Lei 8.213/1991, arts. 94 a 99; Decreto 3.048/1999.",
     "source": "Simulado INSS longo 01 · Fundamentos · item 90",
     "id": 5954,
-    "topic": "Contagem recíproca e compensação financeira"
+    "topic": "CNIS e acerto de dados"
   },
   {
     "subject": "Direito Previdenciário",
@@ -143791,5 +143791,2075 @@
     "source": "Simulado #72 de Língua Portuguesa · PDF 021, item 5, p. 3 · adaptada",
     "topic": "Sintaxe e classes de palavras",
     "legalReference": null
+  },
+  {
+    "id": 11033,
+    "subject": "Direito Administrativo",
+    "prompt": "Na Administração Pública, a competência vinculada deve ser exercida conforme a norma que a atribuiu, ainda que o órgão tenha adotado costume interno em sentido contrário.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O costume administrativo não afasta competência nem procedimento previstos em norma superior.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Fontes do Direito Administrativo",
+    "legalReference": "Constituição Federal, art. 37"
+  },
+  {
+    "id": 11034,
+    "subject": "Direito Administrativo",
+    "prompt": "A repetição de uma prática administrativa proibida por lei transforma essa prática em fonte legítima para novas decisões.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Uma prática contra a lei não ganha validade por ser reiterada.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Fontes do Direito Administrativo",
+    "legalReference": "Constituição Federal, art. 37"
+  },
+  {
+    "id": 11035,
+    "subject": "Direito Administrativo",
+    "prompt": "Um manual doutrinário pode auxiliar a interpretação de um conceito jurídico indeterminado, mas sua publicação não vincula, por si só, a Administração.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A doutrina tem função interpretativa. Sua publicação não cria comando jurídico obrigatório.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Fontes do Direito Administrativo"
+  },
+  {
+    "id": 11036,
+    "subject": "Direito Administrativo",
+    "prompt": "Todo acórdão de tribunal inferior publicado no diário oficial passa a vincular todos os órgãos da Administração Pública.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A publicação torna a decisão pública. Efeito vinculante depende do regime jurídico aplicável ao pronunciamento.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Fontes do Direito Administrativo"
+  },
+  {
+    "id": 11037,
+    "subject": "Direito Administrativo",
+    "prompt": "Uma súmula vinculante do STF pode vincular a administração direta e indireta dos três níveis federativos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Constituição estende seu efeito vinculante à administração federal, estadual e municipal.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Fontes do Direito Administrativo",
+    "legalReference": "Constituição Federal, art. 103-A"
+  },
+  {
+    "id": 11038,
+    "subject": "Direito Administrativo",
+    "prompt": "Um regulamento executivo pode revogar a obrigação fixada na lei que deveria executar.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O regulamento de execução é subordinado à lei e não a revoga.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Fontes do Direito Administrativo",
+    "legalReference": "Constituição Federal, art. 84, IV"
+  },
+  {
+    "id": 11039,
+    "subject": "Direito Administrativo",
+    "prompt": "Uma decisão definitiva de mérito do STF em ação declaratória de constitucionalidade produz efeito vinculante sobre a Administração Pública nos termos da Constituição.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A eficácia vinculante decorre do regime constitucional do controle concentrado.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Fontes do Direito Administrativo",
+    "legalReference": "Constituição Federal, art. 102, § 2º"
+  },
+  {
+    "id": 11040,
+    "subject": "Direito Administrativo",
+    "prompt": "Sem lei formal específica para cada princípio, os princípios expressos no art. 37 da Constituição só servem como orientação facultativa.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Os princípios constitucionais vinculam diretamente a administração pública.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Fontes do Direito Administrativo",
+    "legalReference": "Constituição Federal, art. 37"
+  },
+  {
+    "id": 11041,
+    "subject": "Direito Administrativo",
+    "prompt": "Parecer técnico usado para interpretar uma norma administrativa não pode, por si só, substituir a base legal exigida para aplicar uma sanção.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A fundamentação técnica auxilia a decisão, que precisa identificar a regra sancionadora aplicável.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Fontes do Direito Administrativo",
+    "legalReference": "Lei nº 9.784/1999, art. 50, II"
+  },
+  {
+    "id": 11042,
+    "subject": "Direito Administrativo",
+    "prompt": "Quando o objeto tem padrões de desempenho e qualidade que podem ser definidos objetivamente por especificações usuais de mercado, pode enquadrar-se como bem ou serviço comum para fins de pregão.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A definição legal se apoia em padrões objetivamente definíveis e usuais no mercado.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Licitações e contratos administrativos",
+    "legalReference": "Lei nº 14.133/2021, arts. 6º, XIII, e 29"
+  },
+  {
+    "id": 11043,
+    "subject": "Direito Administrativo",
+    "prompt": "A impossibilidade de competição é fundamento para licitação dispensável por valor.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Inviabilidade de competição caracteriza inexigibilidade. Dispensa em razão do valor depende das hipóteses do art. 75.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Licitações e contratos administrativos",
+    "legalReference": "Lei nº 14.133/2021, arts. 74 e 75"
+  },
+  {
+    "id": 11044,
+    "subject": "Direito Administrativo",
+    "prompt": "Leilão é modalidade cabível para alienar bens imóveis ou bens móveis inservíveis ou legalmente apreendidos, a quem oferecer o maior lance.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Essa é a finalidade legal da modalidade leilão.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Licitações e contratos administrativos",
+    "legalReference": "Lei nº 14.133/2021, art. 6º, XL"
+  },
+  {
+    "id": 11045,
+    "subject": "Direito Administrativo",
+    "prompt": "A Lei nº 14.133/2021 conserva convite em seu rol de modalidades para compras de menor porte.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Convite não integra o rol de modalidades da nova Lei de Licitações.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Licitações e contratos administrativos",
+    "legalReference": "Lei nº 14.133/2021, art. 28"
+  },
+  {
+    "id": 11046,
+    "subject": "Direito Administrativo",
+    "prompt": "Em contratação direta, devem ser instruídas a razão da escolha do contratado e a justificativa do preço.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A organização do processo de contratação direta exige esses dois documentos de motivação.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Licitações e contratos administrativos",
+    "legalReference": "Lei nº 14.133/2021, art. 72, VI e VII"
+  },
+  {
+    "id": 11047,
+    "subject": "Direito Administrativo",
+    "prompt": "Sob a Lei nº 14.133/2021, a preferência por um fornecedor transforma o objeto usual de mercado em caso de fornecedor exclusivo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Exclusividade deve ser demonstrada e não pode resultar de preferência arbitrária da Administração.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Licitações e contratos administrativos",
+    "legalReference": "Lei nº 14.133/2021, art. 74, § 1º"
+  },
+  {
+    "id": 11048,
+    "subject": "Direito Administrativo",
+    "prompt": "A fiscalização da execução de um contrato administrativo pode ser atribuída a um ou mais fiscais especialmente designados.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei prevê acompanhamento e fiscalização por representante ou representantes designados.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Licitações e contratos administrativos",
+    "legalReference": "Lei nº 14.133/2021, art. 117"
+  },
+  {
+    "id": 11049,
+    "subject": "Direito Administrativo",
+    "prompt": "Enquanto uma praça mantiver sua destinação ao uso comum do povo, ela permanece inalienável nessa condição.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bens de uso comum e de uso especial são inalienáveis enquanto conservarem sua qualificação.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Serviços e bens públicos",
+    "legalReference": "Código Civil, arts. 99 e 100"
+  },
+  {
+    "id": 11050,
+    "subject": "Direito Administrativo",
+    "prompt": "Um bem público dominical torna-se usucapível por estar desocupado e sem destinação imediata.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nenhum bem público está sujeito a usucapião, inclusive o dominical.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Serviços e bens públicos",
+    "legalReference": "Código Civil, art. 102"
+  },
+  {
+    "id": 11051,
+    "subject": "Direito Constitucional",
+    "prompt": "O juiz pode invalidar uma sanção administrativa imposta sem oportunidade de defesa quando o contraditório era devido.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O controle protege a legalidade do procedimento e as garantias do processo administrativo.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle judicial da Administração Pública",
+    "legalReference": "Constituição Federal, art. 5º, LV"
+  },
+  {
+    "id": 11052,
+    "subject": "Direito Constitucional",
+    "prompt": "A discricionariedade impede o juiz de examinar a competência do agente que assinou um ato administrativo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mesmo em atos discricionários, o Judiciário pode controlar a competência e outros requisitos de legalidade.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle judicial da Administração Pública"
+  },
+  {
+    "id": 11053,
+    "subject": "Direito Constitucional",
+    "prompt": "Em processo judicial, alegação de desvio de finalidade pode ser examinada mesmo quando a Administração dispõe de escolhas legítimas para atuar.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A liberdade administrativa opera dentro da finalidade legal e não exclui controle de desvio.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle judicial da Administração Pública"
+  },
+  {
+    "id": 11054,
+    "subject": "Direito Constitucional",
+    "prompt": "Se um despacho administrativo admite duas soluções igualmente legais, o juiz pode substituir a escolha apenas por considerar a outra mais conveniente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O controle judicial de legalidade não transfere ao juiz a decisão política ou administrativa legítima.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle judicial da Administração Pública"
+  },
+  {
+    "id": 11055,
+    "subject": "Direito Constitucional",
+    "prompt": "A existência de recurso administrativo normalmente não exclui o exame judicial de lesão ou ameaça a direito.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A inafastabilidade da jurisdição não cria uma exigência geral de esgotamento da via administrativa.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle judicial da Administração Pública",
+    "legalReference": "Constituição Federal, art. 5º, XXXV"
+  },
+  {
+    "id": 11056,
+    "subject": "Direito Constitucional",
+    "prompt": "O mandado de segurança exige, em regra, que os fatos essenciais sejam provados por longa fase de depoimentos após a impetração.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O direito líquido e certo exige prova pré-constituída dos fatos relevantes, em vez de dilação probatória.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle judicial da Administração Pública",
+    "legalReference": "Constituição Federal, art. 5º, LXIX"
+  },
+  {
+    "id": 11057,
+    "subject": "Direito Constitucional",
+    "prompt": "Uma decisão administrativa pode ser judicialmente controlada se a motivação obrigatória omitir os fatos que justificariam a sanção.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Indicar pressupostos de fato e de direito é parte do dever de motivar sanções administrativas.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle judicial da Administração Pública",
+    "legalReference": "Lei nº 9.784/1999, art. 50, II"
+  },
+  {
+    "id": 11058,
+    "subject": "Direito Constitucional",
+    "prompt": "A inscrição de uma pessoa em concurso público exige que toda decisão da banca seja revista pelo juiz para verificar se a avaliação foi pedagogicamente acertada.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O controle judicial de concursos examina ilegalidades. Ele não substitui a banca em avaliação técnica regular.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle judicial da Administração Pública",
+    "legalReference": "STF, Tema 485"
+  },
+  {
+    "id": 11059,
+    "subject": "Direito Constitucional",
+    "prompt": "A ação popular é instrumento do cidadão para questionar ato lesivo à moralidade administrativa mesmo quando a discussão não se limita a perda financeira.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A moralidade administrativa é bem expressamente tutelado pela garantia constitucional.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle judicial da Administração Pública",
+    "legalReference": "Constituição Federal, art. 5º, LXXIII"
+  },
+  {
+    "id": 11060,
+    "subject": "Direito Constitucional",
+    "prompt": "Se a administração já recusou o pedido inicial de benefício, a falta de recurso à Junta de Recursos não impede, por si só, a ida ao Judiciário.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O Tema 350 distingue requerimento inicial de esgotamento da via administrativa.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Prévio requerimento administrativo",
+    "legalReference": "STF, Tema 350"
+  },
+  {
+    "id": 11061,
+    "subject": "Direito Constitucional",
+    "prompt": "Quem nunca pediu um benefício de concessão inicial ao INSS sempre terá interesse processual pela simples discordância com as regras do órgão.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Como regra o requerimento inicial é exigido. A tese admite hipóteses excepcionais delimitadas.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Prévio requerimento administrativo",
+    "legalReference": "STF, Tema 350"
+  },
+  {
+    "id": 11062,
+    "subject": "Direito Constitucional",
+    "prompt": "A demora do INSS além do prazo legal pode caracterizar interesse de agir, ainda que não exista decisão de indeferimento por escrito.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O Tema 350 considera suficiente, na hipótese tratada, a demora administrativa além do prazo.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Prévio requerimento administrativo",
+    "legalReference": "STF, Tema 350"
+  },
+  {
+    "id": 11063,
+    "subject": "Direito Constitucional",
+    "prompt": "A exigência de requerimento prévio é absoluta mesmo se o INSS adota entendimento público e reiteradamente contrário à pretensão.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O Tema 350 afasta a exigência nessa hipótese.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Prévio requerimento administrativo",
+    "legalReference": "STF, Tema 350"
+  },
+  {
+    "id": 11064,
+    "subject": "Direito Constitucional",
+    "prompt": "Pedido de restabelecimento de benefício já concedido pode, em regra, ser levado diretamente a juízo se não depender de matéria de fato inédita para o INSS.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O Tema 350 diferencia concessão inicial de revisão, manutenção ou restabelecimento.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Prévio requerimento administrativo",
+    "legalReference": "STF, Tema 350"
+  },
+  {
+    "id": 11065,
+    "subject": "Direito Constitucional",
+    "prompt": "A tese do Tema 350 exige pedido administrativo novo para toda revisão, ainda que nenhum fato novo seja apresentado e o INSS já conheça todos os elementos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pedidos de revisão de benefício anteriormente concedido podem ser formulados diretamente, observada a ressalva de matéria fática nova.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Prévio requerimento administrativo",
+    "legalReference": "STF, Tema 350"
+  },
+  {
+    "id": 11066,
+    "subject": "Direito Constitucional",
+    "prompt": "Segundo o STF, a exigência de prévio requerimento em hipóteses de concessão inicial é compatível com a garantia constitucional de acesso à Justiça.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A exigência permite caracterizar que a pretensão foi resistida ou que a análise excedeu o prazo, ressalvadas as exceções.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Prévio requerimento administrativo",
+    "legalReference": "STF, Tema 350"
+  },
+  {
+    "id": 11067,
+    "subject": "Direito Constitucional",
+    "prompt": "Transcorrida somente parte do prazo legal para o INSS apreciar um requerimento inicial, a mera ausência de resposta já equivale automaticamente a indeferimento para fins do Tema 350.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pela regra geral, é preciso haver indeferimento ou exceder o prazo legal.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Prévio requerimento administrativo",
+    "legalReference": "STF, Tema 350"
+  },
+  {
+    "id": 11068,
+    "subject": "Direito Constitucional",
+    "prompt": "Em caso de manutenção de prestação já concedida, a apresentação de fato decisivo que nunca foi submetido ao INSS pode exigir sua prévia apreciação pelo órgão.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O Tema 350 ressalva matéria de fato ainda não levada ao conhecimento da Administração.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Prévio requerimento administrativo",
+    "legalReference": "STF, Tema 350"
+  },
+  {
+    "id": 11069,
+    "subject": "Direito Constitucional",
+    "prompt": "As ações governamentais de assistência social admitem participação da população, por meio de organizações representativas, na formulação das políticas e no controle das ações.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "É diretriz constitucional a participação da população na política de assistência, nos termos do art. 204, II.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguridade Social · Arts. 194 a 204",
+    "legalReference": "Constituição Federal, art. 204, II"
+  },
+  {
+    "id": 11070,
+    "subject": "Informática",
+    "prompt": "Um commit no Git registra uma versão do conteúdo preparado no índice e pode ser consultado posteriormente pelo histórico do repositório.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O commit relaciona o estado versionado com informações de autoria e histórico.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de versão e formatos de arquivo"
+  },
+  {
+    "id": 11071,
+    "subject": "Informática",
+    "prompt": "Ao executar git status, o Git apaga os arquivos não rastreados da pasta de trabalho.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O comando consulta o estado dos arquivos e do índice. Ele não executa limpeza.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de versão e formatos de arquivo"
+  },
+  {
+    "id": 11072,
+    "subject": "Informática",
+    "prompt": "Em uma planilha exportada como CSV simples, fórmulas e estilos não fazem parte do formato de dados tabulares do arquivo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "CSV armazena campos textuais separados por delimitadores. A preservação de fórmulas funcionais e estilos exige outro formato.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de versão e formatos de arquivo"
+  },
+  {
+    "id": 11073,
+    "subject": "Informática",
+    "prompt": "Alterar a extensão de um arquivo de .csv para .xlsx converte automaticamente seus dados para o formato interno de uma pasta de trabalho.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Renomear um arquivo não modifica seu conteúdo nem cria a estrutura exigida pelo formato XLSX.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de versão e formatos de arquivo"
+  },
+  {
+    "id": 11074,
+    "subject": "Informática",
+    "prompt": "Dois ramos de um repositório Git podem apontar para o mesmo commit antes de receberem alterações separadas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cada ramo é uma referência. Ele pode apontar para o mesmo commit que outro ramo.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de versão e formatos de arquivo"
+  },
+  {
+    "id": 11075,
+    "subject": "Informática",
+    "prompt": "Um arquivo JSON válido só pode representar tabelas com o mesmo número de células em todas as linhas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON representa valores, objetos e listas e não exige uma estrutura tabular uniforme.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de versão e formatos de arquivo"
+  },
+  {
+    "id": 11076,
+    "subject": "Informática",
+    "prompt": "Se um documento em texto simples for compactado em um ZIP e depois descompactado normalmente, o conteúdo do documento pode ser recuperado sem perdas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A compressão ZIP aplicada ao arquivo é sem perdas.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de versão e formatos de arquivo"
+  },
+  {
+    "id": 11077,
+    "subject": "Informática",
+    "prompt": "Um PDF contendo apenas imagens digitalizadas oferece, por definição, texto selecionável e pesquisável.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sem camada de texto ou reconhecimento óptico, cada página pode conter somente imagem.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de versão e formatos de arquivo"
+  },
+  {
+    "id": 11078,
+    "subject": "Informática",
+    "prompt": "Uma mensagem enviada a vários destinatários pode ocultar de cada um os outros destinatários colocados em Cco.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cco impede que a lista desse campo seja revelada aos demais destinatários.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Correio eletrônico"
+  },
+  {
+    "id": 11079,
+    "subject": "Informática",
+    "prompt": "O protocolo IMAP foi criado para enviar mensagens do aplicativo do usuário ao servidor do remetente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "IMAP permite acesso à caixa de mensagens no servidor. SMTP é utilizado para transferência de mensagens.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Correio eletrônico"
+  },
+  {
+    "id": 11080,
+    "subject": "Informática",
+    "prompt": "Para responder somente ao remetente de uma mensagem em vez de enviar a resposta aos demais destinatários, a opção adequada normalmente é Responder.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Responder a todos distribui a resposta aos destinatários visíveis abrangidos pelo cliente de e-mail.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Correio eletrônico"
+  },
+  {
+    "id": 11081,
+    "subject": "Informática",
+    "prompt": "Um endereço remetente visualmente semelhante ao oficial confirma, sozinho, que a mensagem foi enviada pelo órgão público.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O remetente pode ser falsificado ou usar um domínio parecido. Uma aparência convincente não comprova autenticidade.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Correio eletrônico"
+  },
+  {
+    "id": 11082,
+    "subject": "Português",
+    "prompt": "Em “A agência fica perto do banco” e “O banco negou o empréstimo”, a palavra banco pode ter sentidos diferentes conforme o contexto.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "No primeiro exemplo o contexto admite assento ou instituição. No segundo, o empréstimo indica a instituição financeira.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Semântica e tipologia textual"
+  },
+  {
+    "id": 11083,
+    "subject": "Português",
+    "prompt": "Em “Ele abriu a porta para novas oportunidades”, a construção só admite uma leitura literal, necessariamente ligada a um objeto físico.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A expressão pode ter sentido figurado de criar condições para novas oportunidades.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Semântica e tipologia textual"
+  },
+  {
+    "id": 11084,
+    "subject": "Português",
+    "prompt": "Um texto que descreve o funcionamento de um serviço público pode ser predominantemente expositivo mesmo quando inclui um exemplo narrativo breve.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O tipo predominante depende da finalidade e da organização global do texto.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Semântica e tipologia textual"
+  },
+  {
+    "id": 11085,
+    "subject": "Português",
+    "prompt": "Em “A equipe agiu com discrição”, discrição pode ser substituída por descrição sem alteração de sentido.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Discrição significa reserva ou comedimento. Descrição é o ato de descrever.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Semântica e tipologia textual"
+  },
+  {
+    "id": 11086,
+    "subject": "Português",
+    "prompt": "Em um manual, a sequência “Selecione a opção, confirme os dados e guarde o protocolo” tem caráter injuntivo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Os verbos orientam o leitor a executar ações em sequência.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Semântica e tipologia textual"
+  },
+  {
+    "id": 11087,
+    "subject": "Português",
+    "prompt": "Em “O prazo venceu, mas o protocolo foi aceito”, mas estabelece uma relação de causa.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A conjunção marca oposição ou contraste.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Semântica e tipologia textual"
+  },
+  {
+    "id": 11088,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Se os termos são 11, 18, 25 e 32 e a diferença constante se mantém, o sexto termo é 46.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A razão é 7. Os dois próximos termos são 39 e 46.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Aritmética, equações e sequências"
+  },
+  {
+    "id": 11089,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Se três caixas idênticas e 4 kg pesam 19 kg no total, cada caixa pesa 6 kg.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "As caixas totalizam 15 kg. Dividindo por três, cada uma pesa 5 kg.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Aritmética, equações e sequências"
+  },
+  {
+    "id": 11090,
+    "subject": "Raciocínio Lógico",
+    "prompt": "A soma de cinco números inteiros consecutivos cujo termo central é 12 vale 60.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Os termos equidistantes somam 24 por par. A soma total equivale a cinco vezes o termo central.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Aritmética, equações e sequências"
+  },
+  {
+    "id": 11091,
+    "subject": "Ética",
+    "prompt": "Usar equipamento do órgão para promover negócio de familiar é permitido desde que o servidor reponha os materiais consumidos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A reposição não autoriza usar o cargo ou facilidades para obter favorecimento a terceiros.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Vedações ao servidor",
+    "legalReference": "Decreto nº 1.171/1994, Anexo, XV"
+  },
+  {
+    "id": 11092,
+    "subject": "Ética",
+    "prompt": "A conivência com infração ao Código de Ética por solidariedade a colega é conduta vedada.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O Código veda expressamente esse tipo de conivência.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Vedações ao servidor",
+    "legalReference": "Decreto nº 1.171/1994, Anexo, XV, c"
+  },
+  {
+    "id": 11093,
+    "subject": "Ética",
+    "prompt": "Para melhorar estatísticas de atendimento, o servidor pode alterar a informação de um documento que deva encaminhar ao órgão de controle.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O Código veda alterar ou deturpar o teor de documentos que devam ser encaminhados para providências.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Vedações ao servidor",
+    "legalReference": "Decreto nº 1.171/1994, Anexo, XV, h"
+  },
+  {
+    "id": 11094,
+    "subject": "Ética",
+    "prompt": "Retirar documento pertencente ao serviço público sem autorização legal é vedado, mesmo quando o servidor pretende devolvê-lo no dia seguinte.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A intenção de devolução não substitui a autorização exigida.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Vedações ao servidor",
+    "legalReference": "Decreto nº 1.171/1994, Anexo, XV, l"
+  },
+  {
+    "id": 11095,
+    "subject": "Ética",
+    "prompt": "A demora deliberada no exercício regular do direito de um usuário é admitida se não houver vantagem patrimonial para o servidor.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O Código veda artifícios para procrastinar ou dificultar o exercício regular de direito.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Vedações ao servidor",
+    "legalReference": "Decreto nº 1.171/1994, Anexo, XV, d"
+  },
+  {
+    "id": 11096,
+    "subject": "Ética",
+    "prompt": "Utilizar informação privilegiada obtida no serviço em benefício de amigos é vedado ainda que o servidor não receba pagamento.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A vedação abrange o proveito próprio e de terceiros e não pressupõe remuneração.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Vedações ao servidor",
+    "legalReference": "Decreto nº 1.171/1994, Anexo, XV, m"
+  },
+  {
+    "id": 11097,
+    "subject": "Informática",
+    "prompt": "Em um serviço de edição de documentos acessado como SaaS, o usuário normalmente utiliza o aplicativo sem administrar a infraestrutura que o hospeda.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "No modelo SaaS, o provedor entrega o aplicativo pronto para uso.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Computação na nuvem"
+  },
+  {
+    "id": 11098,
+    "subject": "Informática",
+    "prompt": "Contratar uma máquina virtual como IaaS transfere automaticamente ao provedor toda a administração de contas e aplicativos instalados pelo cliente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Na IaaS, a administração da máquina virtual e das aplicações instaladas pode continuar sob responsabilidade do cliente.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Computação na nuvem"
+  },
+  {
+    "id": 11099,
+    "subject": "Informática",
+    "prompt": "A elasticidade permite aumentar e reduzir recursos computacionais conforme a demanda, respeitados os limites do serviço contratado.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Os recursos alocados podem acompanhar a carga. Elasticidade inclui expansão e redução.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Computação na nuvem"
+  },
+  {
+    "id": 11100,
+    "subject": "Informática",
+    "prompt": "Se duas pessoas editam arquivos de uma pasta sincronizada, o serviço garante que nunca haverá conflito, mesmo quando ambas estiverem sem conexão.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O trabalho offline pode gerar alterações concorrentes e conflitos na sincronização.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Computação na nuvem"
+  },
+  {
+    "id": 11101,
+    "subject": "Informática",
+    "prompt": "Uma pasta sincronizada e um backup independente atendem a riscos diferentes, pois a sincronização pode propagar exclusões entre dispositivos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Uma cópia independente oferece recuperação quando uma alteração indesejada é replicada.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Computação na nuvem"
+  },
+  {
+    "id": 11102,
+    "subject": "Informática",
+    "prompt": "Uma plataforma PaaS obriga o cliente a comprar e manter fisicamente os servidores em que suas aplicações são executadas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A plataforma fornece ambiente gerenciado sobre infraestrutura do provedor.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Computação na nuvem"
+  },
+  {
+    "id": 11103,
+    "subject": "Informática",
+    "prompt": "Revogar um link público restringe acessos futuros por aquele link, mas não recupera cópias que terceiros já baixaram.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O controle do link atua no acesso ao serviço, sem poder retirar arquivos distribuídos anteriormente.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Computação na nuvem"
+  },
+  {
+    "id": 11104,
+    "subject": "Informática",
+    "prompt": "Armazenar um arquivo em nuvem elimina a necessidade de controlar quais usuários têm permissão para lê-lo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Autorização e política de compartilhamento continuam necessárias.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Computação na nuvem"
+  },
+  {
+    "id": 11105,
+    "subject": "Informática",
+    "prompt": "Uma organização pode usar nuvem privada em infraestrutura dedicada à própria organização, ainda que administrada por fornecedor externo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O critério característico é o uso exclusivo pela organização, não a propriedade física do equipamento.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Computação na nuvem"
+  },
+  {
+    "id": 11106,
+    "subject": "Informática",
+    "prompt": "Uma política de menor privilégio exige dar permissão de edição a todos que só precisam consultar os arquivos de uma equipe.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O acesso deve se limitar às permissões necessárias para a tarefa.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Computação na nuvem"
+  },
+  {
+    "id": 11107,
+    "subject": "Direito Administrativo",
+    "prompt": "O interessado pode requerer informação pública sem justificar o motivo do pedido.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A LAI veda exigir os motivos determinantes da solicitação.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Transparência e acesso à informação",
+    "legalReference": "Lei nº 12.527/2011, art. 10, § 3º"
+  },
+  {
+    "id": 11108,
+    "subject": "Direito Administrativo",
+    "prompt": "Um órgão pode aguardar todo o prazo legal para abrir acesso a um documento que já está disponível para fornecimento imediato.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A LAI determina acesso imediato à informação disponível.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Transparência e acesso à informação",
+    "legalReference": "Lei nº 12.527/2011, art. 11"
+  },
+  {
+    "id": 11109,
+    "subject": "Direito Administrativo",
+    "prompt": "Quando o acesso imediato é inviável, o prazo inicial de resposta de até 20 dias pode ser prorrogado por mais dez mediante justificativa expressa e ciência do interessado.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A extensão é condicionada à justificativa e à ciência.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Transparência e acesso à informação",
+    "legalReference": "Lei nº 12.527/2011, art. 11, §§ 1º e 2º"
+  },
+  {
+    "id": 11110,
+    "subject": "Direito Administrativo",
+    "prompt": "Se apenas parte de um documento estiver sob sigilo, todo o documento deve ser negado mesmo quando a parte ostensiva puder ser separada.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A LAI garante acesso à parte pública por cópia, certidão ou extrato que oculte o trecho sigiloso.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Transparência e acesso à informação",
+    "legalReference": "Lei nº 12.527/2011, art. 7º, § 2º"
+  },
+  {
+    "id": 11111,
+    "subject": "Direito Administrativo",
+    "prompt": "A divulgação de informações de interesse coletivo em local de fácil acesso, mesmo sem pedido, é exemplo de transparência ativa.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A obrigação de divulgação independe de requerimento.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Transparência e acesso à informação",
+    "legalReference": "Lei nº 12.527/2011, art. 8º"
+  },
+  {
+    "id": 11112,
+    "subject": "Direito Administrativo",
+    "prompt": "A busca e o fornecimento de informação pública devem ser tarifados mesmo quando a entrega digital não tem custo de reprodução.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O serviço de busca e fornecimento é gratuito, ressalvada a cobrança de custos de reprodução quando cabível.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Transparência e acesso à informação",
+    "legalReference": "Lei nº 12.527/2011, art. 12"
+  },
+  {
+    "id": 11113,
+    "subject": "Direito Administrativo",
+    "prompt": "Em caso de negativa de acesso, a LAI assegura recurso no prazo de dez dias a contar da ciência.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O recurso é dirigido à autoridade hierarquicamente superior à que proferiu a decisão.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Transparência e acesso à informação",
+    "legalReference": "Lei nº 12.527/2011, art. 15"
+  },
+  {
+    "id": 11114,
+    "subject": "Direito Administrativo",
+    "prompt": "O caráter público da instituição torna pública a informação pessoal sobre intimidade de qualquer cidadão que lhe tenha solicitado atendimento.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A LAI protege informações pessoais relativas à intimidade, vida privada, honra e imagem.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Transparência e acesso à informação",
+    "legalReference": "Lei nº 12.527/2011, art. 31"
+  },
+  {
+    "id": 11115,
+    "subject": "Direito Administrativo",
+    "prompt": "Em regra, o poder público deve divulgar informações sobre suas licitações, inclusive editais, resultados e contratos celebrados.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "São informações exigidas na divulgação ativa.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Transparência e acesso à informação",
+    "legalReference": "Lei nº 12.527/2011, art. 8º, § 1º, IV"
+  },
+  {
+    "id": 11116,
+    "subject": "Direito Administrativo",
+    "prompt": "As entidades públicas podem retirar a possibilidade de formular pedidos eletrônicos por entenderem que o atendimento presencial é suficiente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A LAI exige alternativa de encaminhamento pelo sítio oficial na internet.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Transparência e acesso à informação",
+    "legalReference": "Lei nº 12.527/2011, art. 10, § 2º"
+  },
+  {
+    "id": 11117,
+    "subject": "Direito Constitucional",
+    "prompt": "Compete ao STF julgar ação direta de inconstitucionalidade de lei estadual em face da Constituição Federal.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A competência originária do STF abrange lei ou ato normativo federal ou estadual.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de constitucionalidade",
+    "legalReference": "Constituição Federal, art. 102, I, a"
+  },
+  {
+    "id": 11118,
+    "subject": "Direito Constitucional",
+    "prompt": "Uma lei estadual pode ser objeto de ação declaratória de constitucionalidade no STF, na mesma extensão em que pode ser objeto de ADI.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A ADC perante o STF se refere a lei ou ato normativo federal.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de constitucionalidade",
+    "legalReference": "Constituição Federal, art. 102, I, a"
+  },
+  {
+    "id": 11119,
+    "subject": "Direito Constitucional",
+    "prompt": "O Conselho Federal da OAB integra o rol constitucional de legitimados a propor ADI.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O Conselho Federal consta expressamente do rol.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de constitucionalidade",
+    "legalReference": "Constituição Federal, art. 103, VII"
+  },
+  {
+    "id": 11120,
+    "subject": "Direito Constitucional",
+    "prompt": "Qualquer eleitor tem legitimidade para propor diretamente ação direta de inconstitucionalidade no STF.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A ADI tem legitimados específicos enumerados pela Constituição.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de constitucionalidade",
+    "legalReference": "Constituição Federal, art. 103"
+  },
+  {
+    "id": 11121,
+    "subject": "Direito Constitucional",
+    "prompt": "A declaração de inconstitucionalidade por tribunal sujeita-se à regra de maioria absoluta de seus membros ou dos membros do respectivo órgão especial.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "É a regra constitucional de reserva de plenário.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de constitucionalidade",
+    "legalReference": "Constituição Federal, art. 97"
+  },
+  {
+    "id": 11122,
+    "subject": "Direito Constitucional",
+    "prompt": "A análise de constitucionalidade jamais pode surgir como questão incidental em uma demanda individual.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O controle difuso admite examinar a questão constitucional necessária à solução do caso concreto.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de constitucionalidade"
+  },
+  {
+    "id": 11123,
+    "subject": "Direito Constitucional",
+    "prompt": "Em ADI, o STF pode modular os efeitos da declaração de inconstitucionalidade com quórum qualificado e motivos de segurança jurídica ou excepcional interesse social.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei autoriza modulação por maioria de dois terços dos membros do STF.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de constitucionalidade",
+    "legalReference": "Lei nº 9.868/1999, art. 27"
+  },
+  {
+    "id": 11124,
+    "subject": "Direito Constitucional",
+    "prompt": "Como regra da Lei nº 9.868/1999, o autor pode desistir da ADI depois da sua propositura.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei veda desistência após a proposição da ação direta.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de constitucionalidade",
+    "legalReference": "Lei nº 9.868/1999, art. 5º"
+  },
+  {
+    "id": 11125,
+    "subject": "Direito Constitucional",
+    "prompt": "No controle difuso, a discussão da constitucionalidade pode ser antecedente lógico do pedido principal discutido entre as partes.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A questão constitucional pode ser resolvida incidentalmente para decidir a causa.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de constitucionalidade"
+  },
+  {
+    "id": 11126,
+    "subject": "Direito Constitucional",
+    "prompt": "A arguição de descumprimento de preceito fundamental é admitida sempre que exista outro meio igualmente eficaz de sanar a lesividade.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A ADPF tem caráter subsidiário e é inadmissível se houver outro meio eficaz.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Controle de constitucionalidade",
+    "legalReference": "Lei nº 9.882/1999, art. 4º, § 1º"
+  },
+  {
+    "id": 11127,
+    "subject": "Direito Previdenciário",
+    "prompt": "Ao orientar uma pessoa sobre acesso a um serviço, o servidor promove cidadania mesmo quando a concessão depende de análise por outra unidade.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A orientação reduz barreiras de informação sem antecipar decisão administrativa.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Servidor público como agente de desenvolvimento social"
+  },
+  {
+    "id": 11128,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma política de atendimento inclusivo deve priorizar quem consegue preencher formulários sem apoio e dispensar a orientação a usuários com dificuldades.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A inclusão pressupõe reduzir barreiras para o exercício dos direitos.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Servidor público como agente de desenvolvimento social"
+  },
+  {
+    "id": 11129,
+    "subject": "Direito Previdenciário",
+    "prompt": "Ouvir o usuário durante a formulação de melhorias pode revelar obstáculos que os indicadores de tempo de espera não medem.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A escuta identifica barreiras qualitativas que medidas agregadas podem ocultar.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Servidor público como agente de desenvolvimento social"
+  },
+  {
+    "id": 11130,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma parceria com serviço municipal autoriza o órgão federal a transferir informalmente ao município toda competência decisória que a lei lhe atribuiu.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A colaboração não altera competências legais automaticamente.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Servidor público como agente de desenvolvimento social"
+  },
+  {
+    "id": 11131,
+    "subject": "Direito Previdenciário",
+    "prompt": "Ao identificar que o usuário procura serviço de outro órgão, o servidor pode informar o canal responsável sem prometer a concessão de direito.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O encaminhamento orienta o usuário e preserva a competência do órgão decisor.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Servidor público como agente de desenvolvimento social"
+  },
+  {
+    "id": 11132,
+    "subject": "Direito Previdenciário",
+    "prompt": "Padronizar critérios objetivos de atendimento é incompatível com adaptar a comunicação a diferentes necessidades de acessibilidade.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "É possível aplicar o mesmo critério substantivo por canais e formatos acessíveis.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Servidor público como agente de desenvolvimento social"
+  },
+  {
+    "id": 11133,
+    "subject": "Direito Previdenciário",
+    "prompt": "O atendimento voltado à cidadania pode explicar o motivo pelo qual falta um documento e o que o usuário pode fazer para suprir a pendência.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Orientação compreensível favorece participação efetiva no processo.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Servidor público como agente de desenvolvimento social"
+  },
+  {
+    "id": 11134,
+    "subject": "Direito Previdenciário",
+    "prompt": "Atender de modo acessível pessoas com deficiência dispensa proteger os dados pessoais que elas fornecem no atendimento.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Acessibilidade e proteção de dados permanecem exigências concomitantes.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Servidor público como agente de desenvolvimento social"
+  },
+  {
+    "id": 11135,
+    "subject": "Direito Previdenciário",
+    "prompt": "O servidor pode identificar um padrão recorrente de exigências mal compreendidas e propor revisão dos formulários para facilitar o acesso ao serviço.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O contato com os usuários pode subsidiar a melhoria do serviço público.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Servidor público como agente de desenvolvimento social"
+  },
+  {
+    "id": 11136,
+    "subject": "Direito Previdenciário",
+    "prompt": "O controle social das políticas públicas é incompatível com a participação de organizações representativas dos usuários.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A participação social pode ocorrer por organizações representativas, conforme o desenho da política.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Servidor público como agente de desenvolvimento social"
+  },
+  {
+    "id": 11137,
+    "subject": "Direito Previdenciário",
+    "prompt": "Avaliar fatores da organização do trabalho é parte da prevenção de riscos, além de orientar individualmente os servidores.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A prevenção alcança condições de trabalho, tarefas, fluxos e exposições coletivas.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Saúde e qualidade de vida no serviço público"
+  },
+  {
+    "id": 11138,
+    "subject": "Direito Previdenciário",
+    "prompt": "O controle coletivo de um ruído excessivo no ambiente pode ser omitido sempre que os trabalhadores recebam equipamento individual.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Em prevenção, medidas coletivas atuam sobre a exposição na fonte. Proteção individual não torna essas medidas desnecessárias.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Saúde e qualidade de vida no serviço público"
+  },
+  {
+    "id": 11139,
+    "subject": "Direito Previdenciário",
+    "prompt": "Alternar tarefas de alta exigência repetitiva pode reduzir a exposição a sobrecarga quando a alternância é planejada adequadamente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A alternância pode variar a demanda biomecânica e mental das tarefas.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Saúde e qualidade de vida no serviço público"
+  },
+  {
+    "id": 11140,
+    "subject": "Direito Previdenciário",
+    "prompt": "Dificuldade persistente causada por volume excessivo de trabalho deve ser tratada somente com recomendações individuais de motivação.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Problemas organizacionais exigem análise e ações sobre o trabalho, além do apoio individual.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Saúde e qualidade de vida no serviço público"
+  },
+  {
+    "id": 11141,
+    "subject": "Direito Previdenciário",
+    "prompt": "Investigar acidentes e quase acidentes ajuda a identificar falhas de processo antes que ocorram novos danos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Os dois tipos de ocorrência trazem informação preventiva.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Saúde e qualidade de vida no serviço público"
+  },
+  {
+    "id": 11142,
+    "subject": "Direito Previdenciário",
+    "prompt": "Indicadores de absenteísmo, isoladamente, identificam a causa de todos os problemas de saúde de uma equipe.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O indicador aponta ocorrências. Definir causas exige outras evidências.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Saúde e qualidade de vida no serviço público"
+  },
+  {
+    "id": 11143,
+    "subject": "Direito Previdenciário",
+    "prompt": "Acessibilidade do posto de trabalho pode contribuir tanto para a permanência no trabalho quanto para a autonomia do servidor.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A adaptação reduz barreiras e favorece participação em condições adequadas.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Saúde e qualidade de vida no serviço público"
+  },
+  {
+    "id": 11144,
+    "subject": "Direito Previdenciário",
+    "prompt": "Prevenção de riscos no trabalho e confidencialidade de informações médicas são práticas incompatíveis.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A gestão pode agir sobre riscos coletivos e preservar o sigilo de dados de saúde individuais.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Saúde e qualidade de vida no serviço público"
+  },
+  {
+    "id": 11145,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma medida de ergonomia deve considerar também a atividade real, inclusive interrupções e demandas que não constam da descrição formal do cargo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "As exigências reais ajudam a identificar fatores de sobrecarga.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Saúde e qualidade de vida no serviço público"
+  },
+  {
+    "id": 11146,
+    "subject": "Direito Previdenciário",
+    "prompt": "A única medida útil depois do retorno de servidor afastado é cobrar de imediato a mesma carga de trabalho anterior.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O retorno pode exigir avaliação de necessidades, acompanhamento e adequação de tarefas.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Saúde e qualidade de vida no serviço público"
+  },
+  {
+    "id": 11147,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um pescador artesanal que exerce a atividade nas condições legais pode receber o equivalente a um salário mínimo mensal no período de defeso da espécie que captura.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei define o valor mensal e vincula a prestação ao defeso pesqueiro.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 10.779/2003, art. 1º"
+  },
+  {
+    "id": 11148,
+    "subject": "Direito Previdenciário",
+    "prompt": "Quando a pesca habitual recai sobre duas espécies, dois defesos distintos no mesmo ano dão ao mesmo pescador direito a dois benefícios de seguro-desemprego.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei veda mais de um benefício no mesmo ano em razão de defesos de espécies distintas.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 10.779/2003, art. 1º, § 5º"
+  },
+  {
+    "id": 11149,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na aferição da continuidade da pesca, considera-se o menor entre o intervalo dos defesos e os 12 meses imediatamente anteriores ao defeso em curso.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei aplica o menor dos dois períodos para caracterizar atividade ininterrupta.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 10.779/2003, art. 1º, § 3º"
+  },
+  {
+    "id": 11150,
+    "subject": "Direito Previdenciário",
+    "prompt": "A obtenção de registro de pescador artesanal dois meses antes do pedido satisfaz a antecedência legal do registro para habilitação ao seguro-defeso.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei exige registro atualizado com antecedência mínima de um ano contado da data do requerimento.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 10.779/2003, art. 2º, § 2º, I"
+  },
+  {
+    "id": 11151,
+    "subject": "Direito Previdenciário",
+    "prompt": "O domicílio em município limítrofe à área definida no ato de defeso pode satisfazer o requisito territorial.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei admite município abrangido ou limítrofe, conforme os critérios do Codefat.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 10.779/2003, art. 1º, § 11"
+  },
+  {
+    "id": 11152,
+    "subject": "Direito Previdenciário",
+    "prompt": "A inscrição no CadÚnico, por si só, faz a lei do seguro-defeso adotar um teto de renda familiar idêntico ao do BPC.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A exigência cadastral não produz efeitos de limite de renda para acesso, sem prejuízo dos demais requisitos do seguro-defeso.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 10.779/2003, art. 1º, § 10"
+  },
+  {
+    "id": 11153,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pensão por morte é exceção à vedação de recebimento de benefício previdenciário continuado na habilitação ao seguro-defeso.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A pensão por morte figura entre as exceções legais.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 10.779/2003, art. 2º, § 1º"
+  },
+  {
+    "id": 11154,
+    "subject": "Direito Previdenciário",
+    "prompt": "O recebimento de auxílio-acidente impede necessariamente a habilitação ao seguro-defeso, ainda que todos os outros requisitos estejam preenchidos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O auxílio-acidente é uma das exceções expressas.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 10.779/2003, art. 2º, § 1º"
+  },
+  {
+    "id": 11155,
+    "subject": "Direito Previdenciário",
+    "prompt": "Para períodos de defeso até 31 de outubro de 2025, a Lei nº 15.399/2026 atribuiu ao INSS o recebimento, processamento e habilitação dos pedidos correspondentes.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei estabeleceu uma regra de transição vinculada ao período de defeso.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 15.399/2026, art. 2º"
+  },
+  {
+    "id": 11156,
+    "subject": "Direito Previdenciário",
+    "prompt": "Para os períodos sujeitos ao regime atual, o Ministério da Pesca e Aquicultura substitui o Ministério do Trabalho e Emprego no recebimento, processamento e habilitação dos pedidos de seguro-defeso.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A competência geral é do MTE. O Ministério da Pesca fornece acesso aos dados do RGP.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 10.779/2003, art. 2º, caput e § 4º"
+  },
+  {
+    "id": 11157,
+    "subject": "Direito Previdenciário",
+    "prompt": "Ao divulgar a lista mensal de beneficiários do seguro-defeso, o MTE deve preservar o endereço completo e outros dados que identifiquem especificamente o domicílio do pescador.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lista pode divulgar nome, município e número de inscrição no RGP, nos limites da lei.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 10.779/2003, art. 2º, § 7º"
+  },
+  {
+    "id": 11158,
+    "subject": "Direito Previdenciário",
+    "prompt": "O canal de revisão de uma exclusão por falha de conferência biométrica pode cobrar tarifa obrigatória do pescador.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei determina a oferta de canais de revisão céleres e gratuitos.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 10.779/2003, art. 1º, § 12"
+  },
+  {
+    "id": 11159,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em regra, o relatório anual de atividade pesqueira utilizado para demonstrar o exercício da pesca entre defesos deve conter informações sobre a venda do pescado.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O relatório observa as condições do Codefat e a lei ressalva os casos justificados de impossibilidade de exercer a atividade.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 10.779/2003, art. 2º, § 12"
+  },
+  {
+    "id": 11160,
+    "subject": "Direito Previdenciário",
+    "prompt": "A reincidência no uso fraudulento do seguro-defeso não altera a duração do impedimento de requerer o benefício.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O impedimento é de cinco anos e dobra em caso de reincidência.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Seguro-defeso",
+    "legalReference": "Lei nº 10.779/2003, art. 3º, III"
+  },
+  {
+    "id": 11161,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um impedimento sensorial de longo prazo pode ser considerado na avaliação da deficiência para a LC nº 142/2013.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A definição inclui impedimentos sensoriais e sua interação com barreiras à participação.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Aposentadoria da pessoa com deficiência",
+    "legalReference": "Lei Complementar nº 142/2013, art. 2º"
+  },
+  {
+    "id": 11162,
+    "subject": "Direito Previdenciário",
+    "prompt": "A aposentadoria por idade da pessoa com deficiência é reservada a quem apresente deficiência de grau grave.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O grau não condiciona essa modalidade. A idade e os períodos mínimos continuam exigidos.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Aposentadoria da pessoa com deficiência",
+    "legalReference": "Lei Complementar nº 142/2013, art. 3º, IV"
+  },
+  {
+    "id": 11163,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na modalidade por tempo de contribuição para deficiência grave, a LC nº 142/2013 fixa 25 anos para homem e 20 anos para mulher.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Esses são os tempos previstos para o grau grave.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Aposentadoria da pessoa com deficiência",
+    "legalReference": "Lei Complementar nº 142/2013, art. 3º, I"
+  },
+  {
+    "id": 11164,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na modalidade por tempo de contribuição, a mulher com deficiência moderada deve cumprir os mesmos 28 anos exigidos para deficiência leve.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A deficiência moderada exige 24 anos para mulher. Os 28 se referem ao grau leve.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Aposentadoria da pessoa com deficiência",
+    "legalReference": "Lei Complementar nº 142/2013, art. 3º, II e III"
+  },
+  {
+    "id": 11165,
+    "subject": "Direito Previdenciário",
+    "prompt": "A pessoa que adquire deficiência depois de se filiar ao RGPS pode ter os períodos ajustados proporcionalmente para o exame da aposentadoria por tempo de contribuição.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei prevê ajuste se a deficiência é posterior à filiação ou se o grau se altera.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Aposentadoria da pessoa com deficiência",
+    "legalReference": "Lei Complementar nº 142/2013, art. 7º"
+  },
+  {
+    "id": 11166,
+    "subject": "Direito Previdenciário",
+    "prompt": "A prova exclusivamente testemunhal basta para comprovar tempo de contribuição como pessoa com deficiência em período anterior à vigência da LC nº 142/2013.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei exclui a prova exclusivamente testemunhal para essa finalidade.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Aposentadoria da pessoa com deficiência",
+    "legalReference": "Lei Complementar nº 142/2013, art. 6º, § 2º"
+  },
+  {
+    "id": 11167,
+    "subject": "Direito Previdenciário",
+    "prompt": "A redução de tempo da LC nº 142/2013 não pode acumular-se, no mesmo período contributivo, com a redução decorrente de atividade em condições especiais prejudiciais à saúde ou à integridade física.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A vedação refere-se à sobreposição das reduções no mesmo período.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Aposentadoria da pessoa com deficiência",
+    "legalReference": "Lei Complementar nº 142/2013, art. 10"
+  },
+  {
+    "id": 11168,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na aposentadoria da pessoa com deficiência, o fator previdenciário é aplicado mesmo quando reduz a renda mensal inicial.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O fator só é aplicado se resultar em renda mensal mais elevada.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Aposentadoria da pessoa com deficiência",
+    "legalReference": "Lei Complementar nº 142/2013, art. 9º, I"
+  },
+  {
+    "id": 11169,
+    "subject": "Direito Previdenciário",
+    "prompt": "A hipótese de aposentadoria por idade exige, além da idade reduzida, 15 anos de contribuição e deficiência comprovada durante igual período.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A mera condição na data do pedido não substitui a demonstração de deficiência durante o período exigido.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Aposentadoria da pessoa com deficiência",
+    "legalReference": "Lei Complementar nº 142/2013, art. 3º, IV"
+  },
+  {
+    "id": 11170,
+    "subject": "Direito Previdenciário",
+    "prompt": "O tempo de contribuição na condição de pessoa com deficiência pode ser objeto de contagem recíproca entre regimes previdenciários, com compensação financeira.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei garante a contagem recíproca nesse caso e prevê a compensação entre os regimes.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "Aposentadoria da pessoa com deficiência",
+    "legalReference": "Lei Complementar nº 142/2013, art. 9º, II"
+  },
+  {
+    "id": 11171,
+    "subject": "Direito Previdenciário",
+    "prompt": "O dado relativo ao início de vínculo empregatício inserido depois do último dia do quinto mês subsequente ao mês da admissão enquadra-se no critério regulamentar de extemporaneidade, respeitada a procedência das informações.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Essa regra se refere especificamente à data de início do vínculo empregatício.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19, § 3º, I"
+  },
+  {
+    "id": 11172,
+    "subject": "Direito Previdenciário",
+    "prompt": "Somente dados inteiramente novos podem ser considerados extemporâneos. Uma retificação de informação já existente está sempre dispensada de comprovação.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A regra incide sobre dados extemporâneos inéditos ou retificadores.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19, § 2º"
+  },
+  {
+    "id": 11173,
+    "subject": "Direito Previdenciário",
+    "prompt": "A extemporaneidade de informação relativa a vínculo ou remuneração pode ser desconsiderada após um ano da inserção, conforme critérios definidos pelo INSS.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A passagem do prazo permite, mas não obriga automaticamente, desconsiderar a extemporaneidade.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19, § 4º"
+  },
+  {
+    "id": 11174,
+    "subject": "Direito Previdenciário",
+    "prompt": "Os registros do CNIS sujeitos a comprovação devem aparecer indistintamente entre os registros regulares, sem identificação específica.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O INSS e a Dataprev devem adotar providências para identificar e destacar esses registros.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19, § 7º"
+  },
+  {
+    "id": 11175,
+    "subject": "Direito Previdenciário",
+    "prompt": "O CNIS pode conter dados de segurados e beneficiários de RPPS quando necessários para verificar situações que afetem benefícios do RGPS.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O regulamento prevê a presença desses dados para as verificações pertinentes.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19, § 9º"
+  },
+  {
+    "id": 11176,
+    "subject": "Direito Previdenciário",
+    "prompt": "A identificação do trabalho intermitente no instrumento de informações previdenciárias pode ocultar os períodos de inatividade por se tratar de um único contrato.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A identificação específica deve permitir distinguir períodos de prestação e de inatividade.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19, § 10"
+  },
+  {
+    "id": 11177,
+    "subject": "Direito Previdenciário",
+    "prompt": "Após a obrigatoriedade do eSocial, os registros eletrônicos do emprego doméstico podem ser incorporados ao CNIS e à Carteira de Trabalho Digital.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O regulamento atribui aos registros do eSocial equivalência às anotações do contrato nessa categoria.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19, § 11, I"
+  },
+  {
+    "id": 11178,
+    "subject": "Direito Previdenciário",
+    "prompt": "O extrato dos recolhimentos do FGTS é sempre inadmissível para comprovar tempo de contribuição, mesmo quando contemporâneo e pertinente aos fatos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O regulamento inclui o extrato do FGTS entre os documentos aptos, observadas as condições de prova.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19-B, § 1º, XIII"
+  },
+  {
+    "id": 11179,
+    "subject": "Direito Previdenciário",
+    "prompt": "Cópia simples de documento pode instruir a atualização do CNIS, ressalvadas as hipóteses legais ou de dúvida fundada sobre autenticidade ou integridade.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A autenticação não é exigência universal. Há hipóteses que justificam conferir o original.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19-B, § 2º"
+  },
+  {
+    "id": 11180,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma empresa pode se recusar, só porque ainda não houve pedido de benefício, a fornecer a um servidor do INSS designado os registros disponíveis sobre segurado previamente identificado.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O dever de disponibilizar as informações previstas no regulamento independe do pedido de benefício.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19-B, § 5º"
+  },
+  {
+    "id": 11181,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Administração deve obter diretamente da base oficial uma certidão que esteja disponível ali, em vez de exigir do segurado o documento expedido pelo órgão público.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O regulamento só admite exigir o documento público se sua obtenção direta não for possível.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19-B, § 6º"
+  },
+  {
+    "id": 11182,
+    "subject": "Direito Previdenciário",
+    "prompt": "Cabe exclusivamente ao INSS alterar a data de pagamento informada em Guia da Previdência Social para fins de acerto cadastral.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Esse acerto é de atribuição exclusiva da Receita Federal segundo o regulamento.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19-B, § 7º, I"
+  },
+  {
+    "id": 11183,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na falta de documento contemporâneo, uma declaração do empregador extraída de registros existentes pode ser aceita, sujeita às condições de confirmação do regulamento.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O regulamento admite a via subsidiária quando a declaração se apoia em registros e atende às condições de confirmação.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19-B, § 4º"
+  },
+  {
+    "id": 11184,
+    "subject": "Direito Previdenciário",
+    "prompt": "A mera adesão a um parcelamento permite computar de imediato todo o período correspondente para emitir CTC, sem comprovação de quitação.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O cômputo do período depende da comprovação de quitação dos valores devidos.",
+    "source": "Banco autoral INSS Aprova · Cobertura por assunto",
+    "topic": "CNIS e acerto de dados",
+    "legalReference": "Decreto nº 3.048/1999, art. 19-C, § 3º"
   }
 ]
