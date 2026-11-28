@@ -1,6 +1,7 @@
 package com.inssaprova.app.legislation
 
 import android.content.Context
+import androidx.room.withTransaction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -8,7 +9,8 @@ import org.json.JSONObject
 class LegislationRepository(context: Context) {
 
     private val appContext = context.applicationContext
-    private val dao = LegislationDatabase.get(appContext).dao()
+    private val database = LegislationDatabase.get(appContext)
+    private val dao = database.dao()
 
     val highlights = dao.highlights()
     val notes = dao.notes()
@@ -40,6 +42,8 @@ class LegislationRepository(context: Context) {
                     description = json.getString("description"),
                     sourceUrl = json.getString("sourceUrl"),
                     updatedAt = json.getString("updatedAt"),
+                    edition = json.optString("edition", "Texto offline"),
+                    group = json.optString("group", "Prioridade principal"),
                     articles = List(articles.length()) { index ->
                         val article = articles.getJSONObject(index)
 
@@ -54,8 +58,21 @@ class LegislationRepository(context: Context) {
             }
         }
 
-    suspend fun addHighlight(item: ArticleHighlight) {
-        dao.addHighlight(item)
+    suspend fun markPassage(lawId: String, article: LegalArticle, color: HighlightColor, start: Int, end: Int) {
+        if (start < 0 || end > article.text.length || start >= end) return
+        val passage = article.text.substring(start, end)
+        if (passage.isBlank()) return
+        val whole = start == 0 && end == article.text.length
+        database.withTransaction {
+            dao.deleteRange(lawId, article.id, start, end)
+            if (whole) dao.deleteRange(lawId, article.id, 0, -1)
+            dao.addHighlight(ArticleHighlight(
+                lawId = lawId, articleId = article.id, color = color.name,
+                startOffset = start, endOffset = if (whole) -1 else end,
+                selectedText = if (whole) "" else passage
+            ))
+            saveReading(lawId, article.id)
+        }
     }
 
     suspend fun removeHighlight(item: ArticleHighlight) {
