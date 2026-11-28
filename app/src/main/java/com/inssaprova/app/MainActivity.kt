@@ -11,6 +11,19 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Assignment
+import androidx.compose.material.icons.outlined.Balance
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Computer
+import androidx.compose.material.icons.outlined.FindInPage
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Replay
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Shuffle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -18,8 +31,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.inssaprova.app.ui.StudyViewModel
@@ -421,8 +436,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                                 Text("Atalhos", style = MaterialTheme.typography.titleMedium)
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    HomeShortcut("Mapas mentais", "book", Modifier.weight(1f), onClick = { studyMaterial = "maps" })
-                                    HomeShortcut("Flashcards", "refresh", Modifier.weight(1f), onClick = { studyMaterial = "cards" })
+                                    HomeShortcut("Mapas mentais", "book", Modifier.weight(1f), emoji = "🧠", onClick = { studyMaterial = "maps" })
+                                    HomeShortcut("Flashcards", "refresh", Modifier.weight(1f), emoji = "🗂️", onClick = { studyMaterial = "cards" })
                                 }
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -478,7 +493,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     Card(onClick = { browsingDiscipline = item }, enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                                         Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                             StudyLineIcon(when {
-                                                item.label.contains("Previd", true) || item.label.contains("Direito", true) -> "scale"
+                                                item in listOf(Discipline.PREVIDENCIARIO, Discipline.ADMINISTRATIVO, Discipline.CONSTITUCIONAL) -> "scale"
                                                 item.label.contains("Inform", true) -> "computer"
                                                 item.label.contains("Lógico", true) -> "chart"
                                                 else -> "book"
@@ -886,25 +901,27 @@ private fun HistoryBackupControls(vm: StudyViewModel) {
 }
 
 @Composable
-private fun HomeShortcut(label: String, symbol: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
+private fun HomeShortcut(
+    label: String,
+    symbol: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    emoji: String? = null,
+    onClick: () -> Unit
+) {
     Card(onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 96.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
         Column(Modifier.fillMaxWidth().padding(12.dp),
             horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            androidx.compose.foundation.Canvas(Modifier.size(28.dp)) {
-                val ink = teal
-                val w = size.width
-                val h = size.height
-                val stroke = 2.dp.toPx()
-                fun line(x: Float, y: Float, xx: Float, yy: Float) =
-                    drawLine(ink, androidx.compose.ui.geometry.Offset(w*x,h*y), androidx.compose.ui.geometry.Offset(w*xx,h*yy), stroke)
-                when (symbol) {
-                    "search" -> { drawCircle(ink, w*.29f, androidx.compose.ui.geometry.Offset(w*.4f,h*.4f), style = androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.61f,.61f,.9f,.9f) }
-                    "refresh" -> { drawArc(ink, 35f, 290f, false, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.1f,.1f,.1f,.42f); line(.1f,.42f,.42f,.42f) }
-                    "shuffle" -> { line(.1f,.2f,.9f,.8f); line(.1f,.8f,.9f,.2f); line(.65f,.2f,.9f,.2f); line(.9f,.2f,.9f,.45f); line(.65f,.8f,.9f,.8f); line(.9f,.8f,.9f,.55f) }
-                    else -> { drawRect(ink, androidx.compose.ui.geometry.Offset(w*.15f,h*.1f), androidx.compose.ui.geometry.Size(w*.7f,h*.8f), style = androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.3f,.35f,.7f,.35f); line(.3f,.55f,.7f,.55f); if(symbol=="book") line(.5f,.1f,.5f,.9f) }
-                }
+            if (emoji != null) {
+                Text(emoji, fontSize = 26.sp, modifier = Modifier.clearAndSetSemantics { })
+            } else {
+                StudyLineIcon(
+                    symbol,
+                    if (enabled) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
             Text(label, style = MaterialTheme.typography.labelLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
@@ -947,28 +964,21 @@ private fun RankEmblem(index: Int) {
 
 @Composable
 private fun StudyLineIcon(symbol: String, ink: Color) {
-    androidx.compose.foundation.Canvas(Modifier.size(24.dp)) {
-        val w = size.width
-        val h = size.height
-        val stroke = 2.dp.toPx()
-        fun line(x: Float,y: Float,xx: Float,yy: Float) = drawLine(ink, androidx.compose.ui.geometry.Offset(w*x,h*y), androidx.compose.ui.geometry.Offset(w*xx,h*yy),stroke)
-        when(symbol) {
-            "home" -> { line(.1f,.45f,.5f,.1f); line(.5f,.1f,.9f,.45f); line(.2f,.4f,.2f,.9f); line(.8f,.4f,.8f,.9f); line(.2f,.9f,.8f,.9f); line(.45f,.9f,.45f,.6f); line(.55f,.9f,.55f,.6f) }
-            "chart" -> { line(.15f,.9f,.9f,.9f); line(.3f,.8f,.3f,.5f); line(.55f,.8f,.55f,.3f); line(.8f,.8f,.8f,.1f) }
-            "settings" -> { drawCircle(ink,w*.32f,style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); drawCircle(ink,w*.12f,style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); repeat(8) { i -> val a=i*Math.PI/4; line(.5f+.32f*kotlin.math.cos(a).toFloat(),.5f+.32f*kotlin.math.sin(a).toFloat(),.5f+.46f*kotlin.math.cos(a).toFloat(),.5f+.46f*kotlin.math.sin(a).toFloat()) } }
-            "shield" -> { line(.5f,.08f,.88f,.22f); line(.88f,.22f,.8f,.65f); line(.8f,.65f,.5f,.92f); line(.5f,.92f,.2f,.65f); line(.2f,.65f,.12f,.22f); line(.12f,.22f,.5f,.08f); line(.32f,.48f,.46f,.62f); line(.46f,.62f,.7f,.34f) }
-            "network" -> { line(.5f,.2f,.2f,.75f); line(.5f,.2f,.8f,.75f); line(.2f,.75f,.8f,.75f); listOf(.5f to .2f,.2f to .75f,.8f to .75f).forEach { (x,y) -> drawCircle(ink,w*.09f,androidx.compose.ui.geometry.Offset(w*x,h*y)) } }
-            "cloud" -> { drawCircle(ink,w*.23f,androidx.compose.ui.geometry.Offset(w*.38f,h*.48f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); drawCircle(ink,w*.25f,androidx.compose.ui.geometry.Offset(w*.65f,h*.43f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.18f,.72f,.85f,.72f) }
-            "mail" -> { drawRect(ink,androidx.compose.ui.geometry.Offset(w*.1f,h*.22f),androidx.compose.ui.geometry.Size(w*.8f,h*.56f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.1f,.22f,.5f,.55f); line(.5f,.55f,.9f,.22f) }
-            "table" -> { drawRect(ink,androidx.compose.ui.geometry.Offset(w*.1f,h*.1f),androidx.compose.ui.geometry.Size(w*.8f,h*.8f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.1f,.37f,.9f,.37f); line(.1f,.63f,.9f,.63f); line(.5f,.1f,.5f,.9f) }
-            "swap" -> { line(.12f,.3f,.88f,.3f); line(.88f,.3f,.68f,.1f); line(.88f,.3f,.68f,.5f); line(.88f,.7f,.12f,.7f); line(.12f,.7f,.32f,.5f); line(.12f,.7f,.32f,.9f) }
-            "percent" -> { line(.2f,.8f,.8f,.2f); drawCircle(ink,w*.12f,androidx.compose.ui.geometry.Offset(w*.25f,h*.25f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); drawCircle(ink,w*.12f,androidx.compose.ui.geometry.Offset(w*.75f,h*.75f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)) }
-            "calculator" -> { drawRect(ink,androidx.compose.ui.geometry.Offset(w*.2f,h*.08f),androidx.compose.ui.geometry.Size(w*.6f,h*.84f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.2f,.35f,.8f,.35f); for(y in listOf(.5f,.68f,.82f)) for(x in listOf(.35f,.65f)) drawCircle(ink,w*.035f,androidx.compose.ui.geometry.Offset(w*x,h*y)) }
-            "chevron" -> { line(.35f,.2f,.65f,.5f); line(.65f,.5f,.35f,.8f) }
-            "scale" -> { line(.5f,.1f,.5f,.9f); line(.15f,.25f,.85f,.25f); line(.15f,.25f,.05f,.65f); line(.15f,.25f,.3f,.65f); line(.05f,.65f,.3f,.65f); line(.85f,.25f,.7f,.65f); line(.85f,.25f,.95f,.65f); line(.7f,.65f,.95f,.65f); line(.25f,.9f,.75f,.9f) }
-            else -> { drawRect(ink, androidx.compose.ui.geometry.Offset(w*.12f,h*.12f), androidx.compose.ui.geometry.Size(w*.76f,h*.65f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); if(symbol=="computer") { line(.5f,.77f,.5f,.92f); line(.3f,.92f,.7f,.92f) } else { line(.5f,.12f,.5f,.77f); line(.22f,.35f,.4f,.35f); line(.6f,.35f,.78f,.35f) } }
-        }
+    val vector = when (symbol) {
+        "home" -> Icons.Outlined.Home
+        "chart" -> Icons.Outlined.BarChart
+        "settings" -> Icons.Outlined.Settings
+        "scale" -> Icons.Outlined.Balance
+        "computer" -> Icons.Outlined.Computer
+        "chevron" -> Icons.Outlined.ChevronRight
+        "error" -> Icons.Outlined.FindInPage
+        "clipboard" -> Icons.Outlined.Assignment
+        "refresh" -> Icons.Outlined.Replay
+        "shuffle" -> Icons.Outlined.Shuffle
+        "search" -> Icons.Outlined.Search
+        else -> Icons.Outlined.MenuBook
     }
+    Icon(imageVector = vector, contentDescription = null, tint = ink)
 }
 
 @Composable
