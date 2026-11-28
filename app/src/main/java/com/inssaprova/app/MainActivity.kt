@@ -11,6 +11,23 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Assignment
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Balance
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Computer
+import androidx.compose.material.icons.outlined.FindInPage
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Replay
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Shuffle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -18,8 +35,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.inssaprova.app.ui.StudyViewModel
@@ -66,6 +85,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val status by vm.status.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var browsingDiscipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
+    var studyMaterial by rememberSaveable { mutableStateOf<String?>(null) }
     var searching by rememberSaveable { mutableStateOf(false) }
     var reviewingErrors by rememberSaveable { mutableStateOf(false) }
     var confirmRandomReplacement by rememberSaveable { mutableStateOf<String?>(null) }
@@ -75,7 +95,6 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     val byDiscipline = catalog.byDiscipline
     val currentDiscipline = browsingDiscipline
     val disciplineQuestions = byDiscipline[currentDiscipline].orEmpty()
-    val advancedTopics = catalog.advancedTopics[currentDiscipline].orEmpty()
     val previousPrevidenciarioTopics = catalog.previousPrevidenciarioTopics
     val authorQuestions = catalog.authorQuestions
     val recentCebraspeQuestions = catalog.recentCebraspeQuestions
@@ -105,8 +124,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
         previousExperience = totalExperience
         if (previous != null && totalExperience > previous && session != null && session!!.answers().any { it != null }) {
             val gain = totalExperience - previous
-            val level = 1 + totalExperience / 500
-            rewardMessage = if (level > 1 + previous / 500)
+            val level = studyLevel(totalExperience)
+            rewardMessage = if (level > studyLevel(previous))
                 "+$gain XP · Novo nível $level · ${studyRank(totalExperience)}"
             else "+$gain XP"
             rewardVersion++
@@ -173,11 +192,12 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
             }
         }
     }
-    BackHandler(tab == 0 && (setup != null || browsingDiscipline != null || reviewingErrors || searching)) {
+    BackHandler(tab == 0 && (setup != null || browsingDiscipline != null || reviewingErrors || searching || studyMaterial != null)) {
         when {
             setup != null -> setup = null
             reviewingErrors -> reviewingErrors = false
             searching -> searching = false
+            studyMaterial != null -> studyMaterial = null
             else -> browsingDiscipline = null
         }
     }
@@ -301,7 +321,9 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         .forEach { (i, name, symbol) ->
                             NavigationBarItem(
         selected = tab == i || (i == 6 && tab in listOf(3, 4, 7)) || (i == 0 && tab == 8),
-        onClick = { tab = i }, icon = { StudyLineIcon(symbol, if (tab == i) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant) },
+        onClick = { studyMaterial = null; tab = i },
+        icon = { StudyLineIcon(symbol, if (tab == i || (i == 6 && tab in listOf(3, 4, 7)) || (i == 0 && tab == 8))
+            MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant) },
                                 label = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) })
                         }
                 }
@@ -310,7 +332,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
             val scroll = key(tab, browsingDiscipline, reviewingErrors, searching, setup?.title, activeSession?.runId, activeSession?.position) {
                 rememberScrollState()
             }
-            Column(Modifier.fillMaxSize().padding(pad).then(if (tab == 4) Modifier else Modifier.verticalScroll(scroll)).padding(16.dp)) {
+            Column(Modifier.fillMaxSize().padding(pad).then(if (tab == 4 || ((tab == 0 || tab == 6) && studyMaterial != null)) Modifier else Modifier.verticalScroll(scroll)).padding(16.dp)) {
                 status?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 when (tab) {
                     0 -> {
@@ -329,6 +351,10 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             searching -> QuestionSearch(questions, { searching = false }) {
                                 setup = SessionSource("Busca de questões", listOf(it))
                             }
+                            studyMaterial != null -> StudyMaterials(
+                                showMaps = studyMaterial == "maps",
+                                onBack = { studyMaterial = null }
+                            )
                             reviewingErrors -> ErrorNotebook(questions, attempts, schedule, { reviewingErrors = false }) { setup = it }
                             currentDiscipline != null -> {
                                 TextButton(onClick = { browsingDiscipline = null }) { Text("Voltar às matérias") }
@@ -336,39 +362,16 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 Button(onClick = { setup = SessionSource(currentDiscipline.label, disciplineQuestions) }) {
                                     Text("Praticar toda a matéria")
                                 }
-                                if (currentDiscipline.label.lowercase(Locale.ROOT).contains("portugu")) {
-                                    GroupedStudyTopics(disciplineQuestions) { title, pool -> setup = SessionSource(title, pool) }
-                                } else if (currentDiscipline.label.lowercase(Locale.ROOT).contains("administrativo")) {
-                                    GroupedStudyTopics(disciplineQuestions, administrativeTopicGroups, "Administrativo") { title, pool -> setup = SessionSource(title, pool) }
-                                } else if (currentDiscipline.label.lowercase(Locale.ROOT).contains("constitucional")) {
-                                    GroupedStudyTopics(disciplineQuestions, constitutionalTopicGroups, "Constitucional") { title, pool -> setup = SessionSource(title, pool) }
-                                } else if (currentDiscipline.label.lowercase(Locale.ROOT).let { it.contains("informática") || it.contains("informatica") }) {
-                                    GroupedStudyTopics(disciplineQuestions, computingTopicGroups, "Informática") { title, pool -> setup = SessionSource(title, pool) }
-                                } else if (currentDiscipline.label.lowercase(Locale.ROOT).let { it.contains("raciocínio") || it.contains("raciocinio") || it == "rlm" }) {
-                                    GroupedStudyTopics(disciplineQuestions, logicTopicGroups, "RLM") { title, pool -> setup = SessionSource(title, pool) }
-                                } else if (currentDiscipline.label.lowercase(Locale.ROOT).let { it.contains("ética") || it.contains("etica") }) {
-                                    GroupedStudyTopics(disciplineQuestions, ethicsTopicGroups, "Ética") { title, pool -> setup = SessionSource(title, pool) }
-                                } else if (currentDiscipline.label.lowercase(Locale.ROOT).contains("previdenci")) {
-                                    GroupedStudyTopics(disciplineQuestions, previdenciarioTopicGroups, "Previdenciário") { title, pool ->
-                                        val previousIds = previousPrevidenciarioTopics.values.flatten().map { it.id }.toSet()
-                                        setup = SessionSource(title, pool.filterNot { it.id in previousIds }, previousQuestions = pool.filter { it.id in previousIds })
-                                    }
-                                } else {
-                                Text("Subitens", style = MaterialTheme.typography.titleMedium)
-                                advancedTopics.forEach { (title, pool) ->
-                                    val previous = previousPrevidenciarioTopics[title].orEmpty()
-                                    TextButton(onClick = {
-                                        setup = SessionSource(title, pool, previousQuestions = previous)
-                                    }) {
-                                        val label = "$title · ${pool.size + previous.size} questões"
-                                        Text(label)
-                                    }
+                                val olderIds = remember(previousPrevidenciarioTopics) {
+                                    previousPrevidenciarioTopics.values.flatten().map { it.id }.toSet()
                                 }
-                                previousPrevidenciarioTopics[generalTopic]?.let { pool ->
-                                    TextButton(onClick = { setup = SessionSource(generalTopic, pool) }) {
-                                        Text("$generalTopic · ${pool.size}")
+                                GroupedStudyTopics(disciplineQuestions) { title, pool ->
+                                    setup = if (currentDiscipline == Discipline.PREVIDENCIARIO) {
+                                        val (older, current) = pool.partition { it.id in olderIds }
+                                        SessionSource(title, current, previousQuestions = older)
+                                    } else {
+                                        SessionSource(title, pool)
                                     }
-                                }
                                 }
                             }
                             else -> {
@@ -438,6 +441,11 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         "Legislação", "scale",
                                         Modifier.weight(1f)
                                     ) { tab = 4 }
+                                }
+                                Spacer(Modifier.height(8.dp))
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    HomeShortcut("Mapas mentais", "book", Modifier.weight(1f), emoji = "🧠", onClick = { studyMaterial = "maps" })
+                                    HomeShortcut("Flashcards", "refresh", Modifier.weight(1f), emoji = "🗂️", onClick = { studyMaterial = "cards" })
                                 }
                                 Spacer(Modifier.height(8.dp))
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -526,7 +534,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     Card(onClick = { browsingDiscipline = item }, enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                                         Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                             StudyLineIcon(when {
-                                                item.label.contains("Previd", true) || item.label.contains("Direito", true) -> "scale"
+                                                item in listOf(Discipline.PREVIDENCIARIO, Discipline.ADMINISTRATIVO, Discipline.CONSTITUCIONAL) -> "scale"
                                                 item.label.contains("Inform", true) -> "computer"
                                                 item.label.contains("Lógico", true) -> "chart"
                                                 else -> "book"
@@ -620,8 +628,15 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         Spacer(Modifier.height(16.dp))
                         ExamDayChecklist()
                     }
-                    6 -> {
+                    6 -> if (studyMaterial != null) {
+                        StudyMaterials(
+                            showMaps = studyMaterial == "maps",
+                            onBack = { studyMaterial = null }
+                        )
+                    } else {
                         StudyCenter(
+                            onMaps = { studyMaterial = "maps" },
+                            onCards = { studyMaterial = "cards" },
                             onFinalStretch = { tab = 7 },
                             onLegislation = { tab = 4 },
                             onErrors = { tab = 3 },
@@ -662,7 +677,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             HorizontalDivider()
                             Text("Fonte do aplicativo: $appFont%")
                             Slider(value = appFont.toFloat(), onValueChange = { appFont = (it / 5).toInt() * 5; fontPrefs.edit().putInt("app", appFont).apply() }, valueRange = 85f..150f, steps = 12)
-                            Text("Minha evolução · Nível ${1 + totalExperience / 500}")
+                            Text("Minha evolução · Nível ${studyLevel(totalExperience)}")
                             Text("Fonte das questões: $questionFont%")
                             Slider(value = questionFont.toFloat(), onValueChange = { questionFont = (it / 5).toInt() * 5; fontPrefs.edit().putInt("question", questionFont).apply() }, valueRange = 85f..180f, steps = 18)
                             CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(systemDensity.density, systemDensity.fontScale * questionFont / 100f)) {
@@ -820,24 +835,20 @@ private fun studyExperience(
 @Composable
 private fun ExperiencePanel(attempts: List<com.inssaprova.app.data.Attempt>, bank: Map<Int, com.inssaprova.app.data.Question>, effectsEnabled: Boolean) {
     val xp = remember(attempts, bank) { studyExperience(attempts, bank) }
-    val level = 1 + xp / 500
-    val progress = xp % 500
-    val animatedProgress by animateFloatAsState(targetValue = progress / 500f, animationSpec = if (effectsEnabled) tween(450) else snap(), label = "XP progress")
+    val level = studyLevel(xp)
+    val progress = xp % XP_PER_LEVEL
+    val animatedProgress by animateFloatAsState(targetValue = progress / XP_PER_LEVEL.toFloat(), animationSpec = if (effectsEnabled) tween(450) else snap(), label = "XP progress")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Minha evolução", style = MaterialTheme.typography.titleLarge)
             Text("$xp XP acumulados", style = MaterialTheme.typography.headlineSmall)
             Text("Nível $level · ${studyRank(xp)}", style = MaterialTheme.typography.titleMedium)
-            Text("Progresso para o nível ${level + 1}: ${progress * 100 / 500}%")
+            Text("Progresso para o nível ${level + 1}: ${progress * 100 / XP_PER_LEVEL}%")
             LinearProgressIndicator(progress = { animatedProgress }, modifier = Modifier.fillMaxWidth())
-            Text("Faltam ${500 - progress} XP para o próximo nível.")
+            Text("Faltam ${XP_PER_LEVEL - progress} XP para o próximo nível.")
         }
     }
 }
-
-private val studyRanks = listOf(0 to "Iniciante", 500 to "Estudante", 1500 to "Dedicado", 3000 to "Especialista", 5000 to "Veterano", 10000 to "Mestre dos estudos")
-
-private fun studyRank(xp: Int): String = studyRanks.lastOrNull { xp >= it.first }?.second ?: "Iniciante"
 
 @Composable
 private fun GamificationGuide(xp: Int) {
@@ -847,7 +858,7 @@ private fun GamificationGuide(xp: Int) {
     }
     if (expanded) {
         Text("Ganhe experiência estudando. Cada questão inédita respondida vale 5 XP; o primeiro acerto nela acrescenta 5 XP. Previdenciário concede XP em dobro, inclusive na recuperação de erros. Repetições não geram XP ilimitado. Não há perda de XP por erro.")
-        Text("A cada 500 XP você sobe um nível. As patentes são marcos de experiência.")
+        Text("A cada $XP_PER_LEVEL XP você sobe um nível. As patentes são marcos de experiência.")
         Text("Sua patente: ${studyRank(xp)}", style = MaterialTheme.typography.titleMedium)
         studyRanks.forEach { (threshold, rank) ->
             val reached = xp >= threshold
@@ -855,7 +866,7 @@ private fun GamificationGuide(xp: Int) {
                 RankEmblem(studyRanks.indexOf(threshold to rank))
                 Column(Modifier.weight(1f)) {
                     Text(rank, style = MaterialTheme.typography.titleSmall)
-                    Text("Nível ${1 + threshold / 500} · $threshold XP · " + if (rank == studyRank(xp)) "Atual" else if (reached) "Conquistada" else "Faltam ${threshold - xp} XP", style = MaterialTheme.typography.bodySmall)
+                    Text("Nível ${studyLevel(threshold)} · $threshold XP · " + if (rank == studyRank(xp)) "Atual" else if (reached) "Conquistada" else "Faltam ${threshold - xp} XP", style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
@@ -1004,13 +1015,28 @@ private fun HistoryBackupControls(vm: StudyViewModel) {
 }
 
 @Composable
-private fun HomeShortcut(label: String, symbol: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
+private fun HomeShortcut(
+    label: String,
+    symbol: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    emoji: String? = null,
+    onClick: () -> Unit
+) {
     Card(onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 96.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
         Column(Modifier.fillMaxWidth().padding(12.dp),
             horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            StudyLineIcon(symbol, MaterialTheme.colorScheme.primary)
+            if (emoji != null) {
+                Text(emoji, fontSize = 26.sp, modifier = Modifier.clearAndSetSemantics { })
+            } else {
+                StudyLineIcon(
+                    symbol,
+                    if (enabled) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             Text(label, style = MaterialTheme.typography.labelLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
@@ -1018,15 +1044,15 @@ private fun HomeShortcut(label: String, symbol: String, modifier: Modifier = Mod
 
 @Composable
 private fun RankEmblem(index: Int) {
-    val colors = listOf(0xFFA87548, 0xFF168C83, 0xFF4785BD, 0xFF9163B9, 0xFFD18B35, 0xFFD4A017)
-    val rank = index.coerceIn(0, 5)
+    val colors = listOf(0xFFA87548, 0xFF168C83, 0xFF4785BD, 0xFF9163B9, 0xFFD18B35, 0xFFD4A017, 0xFFB64061, 0xFF725DD2)
+    val rank = index.coerceIn(colors.indices)
     val ink = Color(colors[rank])
     Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp), color = ink.copy(alpha = 0.18f)) {
         androidx.compose.foundation.Canvas(Modifier.size(44.dp).padding(8.dp)) {
             val w = size.width
             val h = size.height
             val path = androidx.compose.ui.graphics.Path().apply {
-                if (rank == 5) {
+                if (rank >= 5) {
                     moveTo(w*.08f,h*.22f); lineTo(w*.32f,h*.45f); lineTo(w*.5f,h*.08f)
                     lineTo(w*.68f,h*.45f); lineTo(w*.92f,h*.22f); lineTo(w*.8f,h*.83f); lineTo(w*.2f,h*.83f)
                 } else {
@@ -1036,7 +1062,11 @@ private fun RankEmblem(index: Int) {
                 close()
             }
             drawPath(path, ink, style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
-            if (rank < 5) {
+            if (rank >= 5) {
+                repeat(rank - 4) { star ->
+                    drawCircle(ink, w * .045f, androidx.compose.ui.geometry.Offset(w * (.35f + .15f * star), h * .66f))
+                }
+            } else {
                 repeat(rank + 1) { i ->
                     drawCircle(ink, w*.045f, androidx.compose.ui.geometry.Offset(w*(.25f + .5f*(i+1)/(rank+2)), h*.43f))
                 }
@@ -1048,84 +1078,25 @@ private fun RankEmblem(index: Int) {
 
 @Composable
 private fun StudyLineIcon(symbol: String, ink: Color) {
-    androidx.compose.foundation.Canvas(Modifier.size(24.dp)) {
-        val w = size.width
-        val h = size.height
-        val stroke = 2.dp.toPx()
-        fun line(x: Float,y: Float,xx: Float,yy: Float) = drawLine(ink, androidx.compose.ui.geometry.Offset(w*x,h*y), androidx.compose.ui.geometry.Offset(w*xx,h*yy),stroke)
-        when(symbol) {
-            "cards" -> {
-                line(.08f,.25f,.7f,.25f)
-                line(.08f,.25f,.08f,.85f)
-                line(.08f,.85f,.7f,.85f)
-                line(.7f,.25f,.7f,.85f)
-                line(.25f,.08f,.92f,.08f)
-                line(.92f,.08f,.92f,.7f)
-            }
-            "flag" -> {
-                line(.2f,.1f,.2f,.95f)
-                line(.2f,.15f,.85f,.15f)
-                line(.85f,.15f,.7f,.35f)
-                line(.7f,.35f,.85f,.55f)
-                line(.85f,.55f,.2f,.55f)
-            }
-            "document", "clipboard", "error", "calendar" -> {
-                drawRect(ink,
-                    androidx.compose.ui.geometry.Offset(w*.15f,h*.1f),
-                    androidx.compose.ui.geometry.Size(w*.7f,h*.8f),
-                    style=androidx.compose.ui.graphics.drawscope.Stroke(stroke))
-                when(symbol) {
-                    "error" -> {
-                        line(.3f,.3f,.7f,.7f)
-                        line(.7f,.3f,.3f,.7f)
-                    }
-                    "clipboard" -> {
-                        line(.3f,.5f,.45f,.65f)
-                        line(.45f,.65f,.75f,.3f)
-                    }
-                    else -> {
-                        line(.3f,.35f,.7f,.35f)
-                        line(.3f,.55f,.7f,.55f)
-                        line(.3f,.75f,.6f,.75f)
-                    }
-                }
-            }
-            "search" -> {
-                drawCircle(ink,w*.28f,
-                    androidx.compose.ui.geometry.Offset(w*.4f,h*.4f),
-                    style=androidx.compose.ui.graphics.drawscope.Stroke(stroke))
-                line(.6f,.6f,.9f,.9f)
-            }
-            "refresh" -> {
-                drawArc(ink,35f,290f,false,
-                    style=androidx.compose.ui.graphics.drawscope.Stroke(stroke))
-                line(.1f,.1f,.1f,.4f)
-                line(.1f,.4f,.4f,.4f)
-            }
-            "shuffle" -> {
-                line(.1f,.2f,.9f,.8f)
-                line(.1f,.8f,.9f,.2f)
-                line(.65f,.2f,.9f,.2f)
-                line(.9f,.2f,.9f,.45f)
-                line(.65f,.8f,.9f,.8f)
-                line(.9f,.8f,.9f,.55f)
-            }
-            "home" -> { line(.1f,.45f,.5f,.1f); line(.5f,.1f,.9f,.45f); line(.2f,.4f,.2f,.9f); line(.8f,.4f,.8f,.9f); line(.2f,.9f,.8f,.9f); line(.45f,.9f,.45f,.6f); line(.55f,.9f,.55f,.6f) }
-            "chart" -> { line(.15f,.9f,.9f,.9f); line(.3f,.8f,.3f,.5f); line(.55f,.8f,.55f,.3f); line(.8f,.8f,.8f,.1f) }
-            "settings" -> { drawCircle(ink,w*.32f,style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); drawCircle(ink,w*.12f,style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); repeat(8) { i -> val a=i*Math.PI/4; line(.5f+.32f*kotlin.math.cos(a).toFloat(),.5f+.32f*kotlin.math.sin(a).toFloat(),.5f+.46f*kotlin.math.cos(a).toFloat(),.5f+.46f*kotlin.math.sin(a).toFloat()) } }
-            "shield" -> { line(.5f,.08f,.88f,.22f); line(.88f,.22f,.8f,.65f); line(.8f,.65f,.5f,.92f); line(.5f,.92f,.2f,.65f); line(.2f,.65f,.12f,.22f); line(.12f,.22f,.5f,.08f); line(.32f,.48f,.46f,.62f); line(.46f,.62f,.7f,.34f) }
-            "network" -> { line(.5f,.2f,.2f,.75f); line(.5f,.2f,.8f,.75f); line(.2f,.75f,.8f,.75f); listOf(.5f to .2f,.2f to .75f,.8f to .75f).forEach { (x,y) -> drawCircle(ink,w*.09f,androidx.compose.ui.geometry.Offset(w*x,h*y)) } }
-            "cloud" -> { drawCircle(ink,w*.23f,androidx.compose.ui.geometry.Offset(w*.38f,h*.48f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); drawCircle(ink,w*.25f,androidx.compose.ui.geometry.Offset(w*.65f,h*.43f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.18f,.72f,.85f,.72f) }
-            "mail" -> { drawRect(ink,androidx.compose.ui.geometry.Offset(w*.1f,h*.22f),androidx.compose.ui.geometry.Size(w*.8f,h*.56f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.1f,.22f,.5f,.55f); line(.5f,.55f,.9f,.22f) }
-            "table" -> { drawRect(ink,androidx.compose.ui.geometry.Offset(w*.1f,h*.1f),androidx.compose.ui.geometry.Size(w*.8f,h*.8f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.1f,.37f,.9f,.37f); line(.1f,.63f,.9f,.63f); line(.5f,.1f,.5f,.9f) }
-            "swap" -> { line(.12f,.3f,.88f,.3f); line(.88f,.3f,.68f,.1f); line(.88f,.3f,.68f,.5f); line(.88f,.7f,.12f,.7f); line(.12f,.7f,.32f,.5f); line(.12f,.7f,.32f,.9f) }
-            "percent" -> { line(.2f,.8f,.8f,.2f); drawCircle(ink,w*.12f,androidx.compose.ui.geometry.Offset(w*.25f,h*.25f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); drawCircle(ink,w*.12f,androidx.compose.ui.geometry.Offset(w*.75f,h*.75f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)) }
-            "calculator" -> { drawRect(ink,androidx.compose.ui.geometry.Offset(w*.2f,h*.08f),androidx.compose.ui.geometry.Size(w*.6f,h*.84f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); line(.2f,.35f,.8f,.35f); for(y in listOf(.5f,.68f,.82f)) for(x in listOf(.35f,.65f)) drawCircle(ink,w*.035f,androidx.compose.ui.geometry.Offset(w*x,h*y)) }
-            "chevron" -> { line(.35f,.2f,.65f,.5f); line(.65f,.5f,.35f,.8f) }
-            "scale" -> { line(.5f,.1f,.5f,.9f); line(.15f,.25f,.85f,.25f); line(.15f,.25f,.05f,.65f); line(.15f,.25f,.3f,.65f); line(.05f,.65f,.3f,.65f); line(.85f,.25f,.7f,.65f); line(.85f,.25f,.95f,.65f); line(.7f,.65f,.95f,.65f); line(.25f,.9f,.75f,.9f) }
-            else -> { drawRect(ink, androidx.compose.ui.geometry.Offset(w*.12f,h*.12f), androidx.compose.ui.geometry.Size(w*.76f,h*.65f),style=androidx.compose.ui.graphics.drawscope.Stroke(stroke)); if(symbol=="computer") { line(.5f,.77f,.5f,.92f); line(.3f,.92f,.7f,.92f) } else { line(.5f,.12f,.5f,.77f); line(.22f,.35f,.4f,.35f); line(.6f,.35f,.78f,.35f) } }
-        }
+    val vector = when (symbol) {
+        "home" -> Icons.Outlined.Home
+        "chart" -> Icons.Outlined.BarChart
+        "settings" -> Icons.Outlined.Settings
+        "scale" -> Icons.Outlined.Balance
+        "computer" -> Icons.Outlined.Computer
+        "chevron" -> Icons.Outlined.ChevronRight
+        "error" -> Icons.Outlined.FindInPage
+        "clipboard" -> Icons.AutoMirrored.Outlined.Assignment
+        "refresh" -> Icons.Outlined.Replay
+        "shuffle" -> Icons.Outlined.Shuffle
+        "search" -> Icons.Outlined.Search
+        "network" -> Icons.Outlined.School
+        "calendar" -> Icons.Outlined.CalendarMonth
+        "flag" -> Icons.Outlined.Flag
+        "document" -> Icons.Outlined.Description
+        else -> Icons.AutoMirrored.Outlined.MenuBook
     }
+    Icon(imageVector = vector, contentDescription = null, tint = ink)
 }
 
 @Composable
@@ -1528,183 +1499,28 @@ private fun CompetitivePanel(
 }
 
 
-private val portugueseTopicGroups = listOf(
-    "Texto e sentido" to listOf(
-        "Compreensão e interpretação de textos" to listOf("interpreta", "compreens", "inferên", "pressupost", "subentendid", "ideia central"),
-        "Coesão e coerência" to listOf("coesão", "coerência", "conectiv", "anáfora", "catáfora", "referencia"),
-        "Semântica e tipologia textual" to listOf("semânt", "tipologia", "sinôn", "parôn", "denota", "conota", "gênero textual")
-    ),
-    "Gramática e reescrita" to listOf(
-        "Pontuação" to listOf("pontua", "vírgula", "travessão", "dois-pontos"),
-        "Reescrita de frases" to listOf("reescrit", "reescr", "voz verbal", "vozes verbais", "equivalência"),
-        "Concordância verbal e nominal" to listOf("concordância"),
-        "Regência verbal e nominal e crase" to listOf("regência", "crase"),
-        "Sintaxe e classes de palavras" to listOf("sintax", "oração", "orações", "classe", "pronome", "advérbio", "verbo", "período")
-    )
-)
-
 @Composable
-private fun GroupedStudyTopics(questions: List<com.inssaprova.app.data.Question>, topicGroups: List<Pair<String, List<Pair<String, List<String>>>>> = portugueseTopicGroups, subjectLabel: String = "Português", onSelect: (String, List<com.inssaprova.app.data.Question>) -> Unit) {
-    val groups = remember(questions, topicGroups) {
-        topicGroups.flatMap { it.second }.associate { (title, terms) ->
-            title to questions.filter { q ->
-                val topic = q.topic.orEmpty().lowercase(Locale.ROOT)
-                terms.any { topic.contains(it) }
+private fun GroupedStudyTopics(
+    questions: List<com.inssaprova.app.data.Question>,
+    onSelect: (String, List<com.inssaprova.app.data.Question>) -> Unit
+) {
+    val groups = remember(questions) {
+        questions.groupBy { it.topic ?: it.subject }
+            .toSortedMap(java.text.Collator.getInstance(Locale.forLanguageTag("pt-BR")))
+    }
+    Text("Estude por assunto", style = MaterialTheme.typography.titleLarge)
+    groups.forEach { (title, pool) ->
+        Card(
+            onClick = { onSelect(title, pool) },
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+        ) {
+            Column(Modifier.padding(14.dp)) {
+                Text(title, style = MaterialTheme.typography.titleSmall)
+                Text("${pool.size} questões", style = MaterialTheme.typography.bodySmall)
             }
-        }
-    }
-    val classified = groups.values.flatten().map { it.id }.toSet()
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-        Column(Modifier.padding(16.dp)) {
-            Text("Estude por assunto", style = MaterialTheme.typography.titleLarge)
-            Text("Escolha o conteúdo que deseja praticar.")
-        }
-    }
-    topicGroups.forEach { (section, topics) ->
-        Spacer(Modifier.height(12.dp))
-        Text(section, style = MaterialTheme.typography.titleMedium)
-        topics.forEach { (title, _) ->
-            val pool = groups[title].orEmpty()
-            Card(onClick = { onSelect(title, pool) }, enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                Row(Modifier.padding(14.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    StudyLineIcon(when {
-                        subjectLabel == "Administrativo" || subjectLabel == "Constitucional" || subjectLabel == "Previdenciário" -> "scale"
-                        title.startsWith("Segurança") -> "shield"
-                        title.startsWith("Redes") || title.startsWith("Lógica de argumentação") -> "network"
-                        title.startsWith("Computação") -> "cloud"
-                        title.startsWith("Sistemas") -> "computer"
-                        title.startsWith("Correio") -> "mail"
-                        title.startsWith("Editores") || title.startsWith("Estruturas lógicas") -> "table"
-                        title.startsWith("Equivalências") -> "swap"
-                        title.startsWith("Porcentagem") -> "percent"
-                        title.startsWith("Análise combinatória") -> "calculator"
-                        else -> "book"
-                    }, MaterialTheme.colorScheme.primary)
-                    Column(Modifier.weight(1f)) {
-                        Text(title, style = MaterialTheme.typography.titleSmall)
-                        Text("${pool.size} questões", style = MaterialTheme.typography.bodySmall)
-                    }
-                    Text("›")
-                }
-            }
-        }
-    }
-    val other = questions.filter { it.id !in classified }
-    if (other.isNotEmpty()) {
-        OutlinedButton(onClick = { onSelect("$subjectLabel · Outros assuntos", other) }, modifier = Modifier.fillMaxWidth()) {
-            Text("Outros assuntos · ${other.size} questões")
         }
     }
 }
-
-
-private val administrativeTopicGroups = listOf(
-    "Estrutura e fundamentos" to listOf(
-        "Organização da Administração Pública" to listOf("organização", "administração direta", "administração indireta", "autarquia", "fundação", "fundações", "empresa pública", "economia mista", "desconcentra", "descentraliza"),
-        "Princípios da Administração Pública" to listOf("princípio", "princípios", "limpe", "legalidade", "impessoalidade", "moralidade", "publicidade", "eficiência", "supremacia", "indisponibilidade", "autotutela", "razoabilidade", "proporcionalidade")
-    ),
-    "Atuação administrativa" to listOf(
-        "Atos administrativos" to listOf("ato administrativo", "atos administrativos", "convalida", "revogação", "anulação", "autoexecutoriedade", "imperatividade", "tipicidade", "presunção de legitimidade"),
-        "Poderes administrativos" to listOf("poder", "discricion", "hierárquico", "disciplinar", "regulamentar", "polícia", "abuso", "desvio de finalidade"),
-        "Agentes públicos e Lei nº 8.112/1990" to listOf("agente", "servidor", "8.112", "8112", "provimento", "vacância", "vantagens", "regime disciplinar", "penalidade", "processo administrativo disciplinar", "deveres", "proibições")
-    ),
-    "Responsabilidade e fiscalização" to listOf(
-        "Responsabilidade civil do Estado" to listOf("responsabilidade civil", "responsabilidade do estado", "risco administrativo", "regresso", "excludente"),
-        "Controle e improbidade administrativa" to listOf("controle", "improbidade", "8.429", "8429", "14.230", "14230")
-    )
-)
-
-
-private val constitutionalTopicGroups = listOf(
-    "Direitos fundamentais" to listOf(
-        "Direitos e deveres individuais e coletivos · Art. 5º" to listOf("direitos individuais", "direitos e deveres individuais", "direitos fundamentais", "art. 5", "artigo 5", "domicílio", "sigilo", "liberdade", "propriedade", "habeas corpus", "habeas data", "mandado de segurança", "mandado de injunção", "ação popular", "extradição", "remédios constitucionais"),
-        "Direitos sociais · Arts. 6º a 11" to listOf("direitos sociais", "trabalhadores", "sindical", "greve", "art. 6", "art. 7", "art. 8", "art. 9"),
-        "Nacionalidade · Arts. 12 e 13" to listOf("nacionalidade", "brasileiro nato", "naturaliza", "art. 12", "art. 13"),
-        "Direitos políticos · Arts. 14 a 16" to listOf("direitos políticos", "alistamento", "elegibilidade", "inelegibilidade", "art. 14", "art. 15", "art. 16")
-    ),
-    "Estado e Administração" to listOf(
-        "Organização político-administrativa · Arts. 18 a 31" to listOf("organização político", "organização do estado", "repartição de competências", "competências constitucionais", "federalismo", "entes federativos", "art. 18", "art. 21", "art. 22", "art. 23", "art. 24", "art. 30"),
-        "Administração Pública · Arts. 37 a 41" to listOf("administração pública", "servidor público", "cargos públicos", "acumulação", "teto constitucional", "estabilidade", "improbidade", "art. 37", "art. 38", "art. 39", "art. 40", "art. 41")
-    ),
-    "Ordem social" to listOf(
-        "Seguridade Social · Arts. 194 a 204" to listOf("seguridade", "ordem social", "previdência", "assistência social", "saúde", "art. 194", "art. 195", "art. 196", "art. 197", "art. 198", "art. 199", "art. 200", "art. 201", "art. 202", "art. 203", "art. 204")
-    )
-)
-
-
-private val computingTopicGroups = listOf(
-    "Segurança e conectividade" to listOf(
-        "Segurança da informação" to listOf("segurança", "malware", "vírus", "virus", "worm", "trojan", "ransomware", "spyware", "phishing", "antivírus", "antivirus", "firewall", "antispam", "backup", "assinatura digital", "certificado digital", "criptografia"),
-        "Redes, Internet e Intranet" to listOf("rede", "internet", "intranet", "extranet", "protocolo", "http", "ftp", "smtp", "pop3", "imap", "dns", "tcp/ip", "navegador", "chrome", "firefox", "edge", "busca", "pesquisa"),
-        "Computação na nuvem" to listOf("nuvem", "cloud", "saas", "paas", "iaas", "google drive", "onedrive")
-    ),
-    "Sistemas e produtividade" to listOf(
-        "Sistemas operacionais · Windows 10/11" to listOf("sistema operacional", "sistemas operacionais", "windows", "arquivos e pastas", "explorador de arquivos", "painel de controle", "atalhos de teclado"),
-        "Editores de texto e planilhas" to listOf("editor de texto", "editores de texto", "planilha", "word", "writer", "excel", "calc", "libreoffice", "office", "mala direta", "controle de alterações", "fórmula", "funções", "procv", "procx", "cont.se", "referências relativas", "referências absolutas", "gráficos")
-    ),
-    "Comunicação digital" to listOf(
-        "Correio eletrônico" to listOf("correio eletrônico", "e-mail", "email", "webmail", "outlook", "thunderbird", "cco", "anexo", "smtp", "pop3", "imap", "phishing")
-    )
-)
-
-
-private val logicTopicGroups = listOf(
-    "Lógica proposicional e argumentação" to listOf(
-        "Estruturas lógicas e tabela-verdade" to listOf("estrutura lógica", "proposi", "tabela-verdade", "tabela verdade", "conectivo", "tautologia", "contradição", "contingência", "valoração", "bicondicional", "disjunção exclusiva"),
-        "Equivalências e negações lógicas" to listOf("equivalência", "negação", "negações", "de morgan", "contrapositiva", "condicional", "disjuntiva", "mané"),
-        "Lógica de argumentação e diagramas lógicos" to listOf("argumenta", "argumento", "quantificador", "quantifica", "diagrama lógico", "silogismo", "validade", "lógica de predicados")
-    ),
-    "Matemática aplicada" to listOf(
-        "Porcentagem e operações com conjuntos" to listOf("porcentagem", "percentual", "percentagem", "desconto", "aumento", "conjunto", "união", "intersec", "interseç", "venn", "gráfico", "tabelas"),
-        "Análise combinatória e probabilidade" to listOf("combinatória", "contagem", "arranjo", "combinação", "permutação", "probabilidade", "casos favoráveis", "espaço amostral")
-    )
-)
-
-
-private val previdenciarioTopicGroups = listOf(
-    "Fundamentos da Previdência" to listOf(
-        "Seguridade Social: origem, evolução e princípios" to listOf("seguridade", "origem", "evolução", "princípios", "histórico"),
-        "Legislação previdenciária" to listOf("legislação", "fontes", "interpretação", "vigência", "hierarquia"),
-        "Regime Geral de Previdência Social (RGPS)" to listOf("rgps", "regime geral", "regimes previdenciários")
-    ),
-    "Segurados e dependentes" to listOf(
-        "Segurados obrigatórios e facultativos" to listOf("segurados", "segurado obrigatório", "facultativo", "contribuinte individual", "segurado especial", "avulso", "empregado"),
-        "Filiação e inscrição" to listOf("filiação", "inscrição"),
-        "Dependentes" to listOf("dependente", "dependência"),
-        "Qualidade de segurado e período de graça" to listOf("qualidade de segurado", "período de graça", "perda da qualidade"),
-        "Carência" to listOf("carência")
-    ),
-    "Custeio da Previdência Social" to listOf(
-        "Financiamento da Seguridade Social" to listOf("financiamento", "custeio", "receitas"),
-        "Salário de contribuição" to listOf("salário de contribuição", "salário-de-contribuição"),
-        "Contribuições previdenciárias" to listOf("contribuições", "contribuição previdenciária", "alíquota"),
-        "Arrecadação e recolhimento" to listOf("arrecadação", "recolhimento", "prazo", "retenção")
-    ),
-    "Benefícios e serviços previdenciários" to listOf(
-        "Aposentadorias e regras de transição" to listOf("aposentadoria", "transição", "ec 103"),
-        "Benefícios por incapacidade" to listOf("incapacidade", "auxílio-doença", "auxílio doença", "auxílio-acidente", "auxílio acidente", "invalidez"),
-        "Pensão por morte e auxílio-reclusão" to listOf("pensão", "reclusão"),
-        "Salário-maternidade e salário-família" to listOf("maternidade", "salário-família", "salário família"),
-        "Serviço social e reabilitação profissional" to listOf("serviço social", "reabilitação")
-    ),
-    "Assistência Social" to listOf(
-        "LOAS e Benefício de Prestação Continuada (BPC)" to listOf("loas", "bpc", "prestação continuada", "assistência social", "8.742")
-    )
-)
-
-
-private val ethicsTopicGroups = listOf(
-    "Fundamentos e conduta" to listOf(
-        "Ética e moral" to listOf("ética e moral", "etica e moral", "valores", "cidadania", "conduta ética", "princípios éticos"),
-        "Código de Ética · Decreto 1.171/1994" to listOf("código de ética", "codigo de etica", "1.171", "1171", "deontológ"),
-        "Deveres do servidor" to listOf("deveres", "probidade", "zelo", "cortesia", "responsabilidade", "eficiência"),
-        "Vedações ao servidor" to listOf("vedações", "vedação", "proibições", "favorecimento", "uso indevido", "condutas proibidas")
-    ),
-    "Gestão e fiscalização da ética" to listOf(
-        "Comissões de Ética" to listOf("comissão de ética", "comissões de ética", "censura", "processo ético"),
-        "Sistema de Gestão da Ética · Decreto 6.029/2007" to listOf("gestão da ética", "6.029", "6029", "comissão de ética pública", "sistema de ética")
-    )
-)
 
 
 @Composable
@@ -1781,6 +1597,8 @@ private fun StudyTimePanel(
 
 @Composable
 private fun StudyCenter(
+    onMaps: () -> Unit,
+    onCards: () -> Unit,
     onFinalStretch: () -> Unit,
     onLegislation: () -> Unit,
     onErrors: () -> Unit,
@@ -1804,13 +1622,13 @@ private fun StudyCenter(
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HomeShortcut(
-                "Mapas mentais · Em breve",
-                "network", Modifier.weight(1f), false
-            ) {}
+                "Mapas mentais", "book", Modifier.weight(1f),
+                emoji = "🧠", onClick = onMaps
+            )
             HomeShortcut(
-                "Flashcards · Em breve",
-                "cards", Modifier.weight(1f), false
-            ) {}
+                "Flashcards", "refresh", Modifier.weight(1f),
+                emoji = "🗂️", onClick = onCards
+            )
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1862,14 +1680,14 @@ private fun HomeExperienceCard(xp: Int) {
             colors = CardDefaults.cardColors(containerColor = teal, contentColor = Color.White)
         ) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Nível ${1 + xp / 500}", style = MaterialTheme.typography.labelLarge)
+                Text("Nível ${studyLevel(xp)}", style = MaterialTheme.typography.labelLarge)
                 Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(studyRank(xp), modifier = Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
                     RankEmblem(studyRanks.indexOfLast { xp >= it.first })
                 }
                 Text("$xp XP acumulados", style = MaterialTheme.typography.bodySmall)
-                LinearProgressIndicator(progress = { (xp % 500) / 500f }, modifier = Modifier.fillMaxWidth(), color = Color(0xFFFCD36B), trackColor = Color.White.copy(alpha = 0.25f))
-                Text("${xp % 500}/500 XP · Próximo nível: ${2 + xp / 500}", style = MaterialTheme.typography.bodySmall)
+                LinearProgressIndicator(progress = { (xp % XP_PER_LEVEL) / XP_PER_LEVEL.toFloat() }, modifier = Modifier.fillMaxWidth(), color = Color(0xFFFCD36B), trackColor = Color.White.copy(alpha = 0.25f))
+                Text("${xp % XP_PER_LEVEL}/$XP_PER_LEVEL XP · Próximo nível: ${studyLevel(xp) + 1}", style = MaterialTheme.typography.bodySmall)
                 val nextRank = studyRanks.firstOrNull { it.first > xp }
                 Text(nextRank?.let { "Próxima patente: ${it.second} · faltam ${it.first - xp} XP" }
                     ?: "Patente máxima conquistada", style = MaterialTheme.typography.bodyMedium)
