@@ -105,7 +105,7 @@ private fun MindMapViewer(map: MindMapPage) {
     val context = LocalContext.current
     var bitmap by remember(context, map.asset) { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
     LaunchedEffect(context, map.asset) {
-        value = withContext(Dispatchers.IO) {
+        bitmap = withContext(Dispatchers.IO) {
             context.assets.open("maps/${map.asset}").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
         }
     }
@@ -147,7 +147,7 @@ private fun StudyCards(subject: String) {
     val context = LocalContext.current
     var cards by remember(context, subject) { mutableStateOf<List<StudyCard>?>(null) }
     LaunchedEffect(context, subject) {
-        value = withContext(Dispatchers.IO) {
+        cards = withContext(Dispatchers.IO) {
             runCatching {
                 context.assets.open("flashcards.tsv").bufferedReader().useLines { lines ->
                     lines.mapNotNull { line ->
