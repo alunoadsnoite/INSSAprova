@@ -67,8 +67,9 @@ internal fun StudyMaterials(showMaps: Boolean, onBack: () -> Unit) {
 @Composable
 private fun MindMaps(subject: String, selected: String?, onSelect: (String) -> Unit) {
     val context = LocalContext.current
-    val maps by produceState<List<MindMapPage>?>(null, context, subject) {
-        value = withContext(Dispatchers.IO) {
+    var maps by remember(context, subject) { mutableStateOf<List<MindMapPage>?>(null) }
+    LaunchedEffect(context, subject) {
+        maps = withContext(Dispatchers.IO) {
             runCatching {
                 val json = JSONArray(context.assets.open("maps/index.json").bufferedReader().use { it.readText() })
                 List(json.length()) { index ->
@@ -102,7 +103,8 @@ private fun MindMaps(subject: String, selected: String?, onSelect: (String) -> U
 @Composable
 private fun MindMapViewer(map: MindMapPage) {
     val context = LocalContext.current
-    val bitmap by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, map.asset) {
+    var bitmap by remember(context, map.asset) { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
+    LaunchedEffect(context, map.asset) {
         value = withContext(Dispatchers.IO) {
             context.assets.open("maps/${map.asset}").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
         }
@@ -143,7 +145,8 @@ private fun MindMapViewer(map: MindMapPage) {
 @Composable
 private fun StudyCards(subject: String) {
     val context = LocalContext.current
-    val cards by produceState<List<StudyCard>?>(null, context, subject) {
+    var cards by remember(context, subject) { mutableStateOf<List<StudyCard>?>(null) }
+    LaunchedEffect(context, subject) {
         value = withContext(Dispatchers.IO) {
             runCatching {
                 context.assets.open("flashcards.tsv").bufferedReader().useLines { lines ->
