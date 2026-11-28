@@ -202,6 +202,22 @@ fun LegislationLibrary() {
                                     repository.markPassage(law.id, article, color, range.min, range.max)
                                 }
                             },
+                            onToggleArticle = {
+                                scope.launch {
+                                    val wholeMarks = marks.filter {
+                                        it.startOffset == 0 &&
+                                            (it.endOffset == -1 || it.endOffset == article.text.length)
+                                    }
+                                    if (wholeMarks.isEmpty()) {
+                                        repository.markPassage(
+                                            law.id, article, HighlightColor.YELLOW,
+                                            0, article.text.length
+                                        )
+                                    } else {
+                                        wholeMarks.forEach { repository.removeHighlight(it) }
+                                    }
+                                }
+                            },
                             onRemoveHighlight = { mark ->
                                 scope.launch { repository.removeHighlight(mark) }
                             },
@@ -258,6 +274,7 @@ private fun LegalArticleCard(
     favorite: Boolean,
     note: String,
     onHighlight: (HighlightColor, TextRange) -> Unit,
+    onToggleArticle: () -> Unit,
     onRemoveHighlight: (ArticleHighlight) -> Unit,
     onFavorite: () -> Unit,
     onNote: (String) -> Unit,
@@ -289,7 +306,19 @@ private fun LegalArticleCard(
         }
     }
 
-    Card(Modifier.fillMaxWidth()) {
+    val wholeArticleMarked = highlights.any {
+        it.startOffset == 0 &&
+            (it.endOffset == -1 || it.endOffset == article.text.length)
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = if (wholeArticleMarked)
+                MaterialTheme.colorScheme.secondaryContainer
+            else MaterialTheme.colorScheme.surfaceContainerHighest
+        )
+    ) {
         Column(Modifier.padding(12.dp)) {
             Text(law.title)
             if (article.chapter.isNotBlank()) {
@@ -299,6 +328,15 @@ private fun LegalArticleCard(
                 if (article.id.startsWith("reg-")) "${article.number} · Regulamento" else article.number,
                 style = MaterialTheme.typography.titleMedium
             )
+            if (wholeArticleMarked) {
+                Text("Artigo marcado", style = MaterialTheme.typography.labelMedium)
+            }
+            TextButton(
+                onClick = onToggleArticle,
+                enabled = article.text.isNotBlank()
+            ) {
+                Text(if (wholeArticleMarked) "Desmarcar artigo" else "Marcar artigo")
+            }
             Spacer(Modifier.height(8.dp))
             SelectionContainer { Text(markedText) }
 
