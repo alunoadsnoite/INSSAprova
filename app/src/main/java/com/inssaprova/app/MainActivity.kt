@@ -592,6 +592,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         }
                     }
                     2 -> {
+                        ConfidenceAnalyticsPanel(questions, attempts)
+                        Spacer(Modifier.height(16.dp))
                         ExperiencePanel(attempts, bank, effectsEnabled)
                         AchievementPanel(attempts, effectsMode == "full")
                         Spacer(Modifier.height(16.dp))

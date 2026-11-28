@@ -28,6 +28,10 @@ internal fun recommendTraining(
         .distinctBy { it.questionId }
         .associateBy { it.questionId }
 
+    val latest = latestConfidenceAttempts(
+        attempts.filter { it.createdAt <= now }
+    ).associateBy { it.questionId }
+
     val cutoff = now - 30 * DAY_MILLIS
 
     return questions
@@ -73,13 +77,27 @@ internal fun recommendTraining(
                 }
             }
 
-            val practice = (due + orderedUnseen)
+            val unstable = pool.filter {
+                val a = latest[it.id]
+                a != null && (
+                    (!a.correct && a.confidence == 3) ||
+                    (a.correct && a.confidence in 1..2)
+                )
+            }.sortedByDescending {
+                confidenceReviewPriority(latest[it.id])
+            }
+
+            val falseCertainty = unstable.count {
+                latest[it.id]?.correct == false
+            }
+
+            val practice = (unstable + due + orderedUnseen)
                 .distinctBy { it.id }
 
             val notStudied = pool.none { it.id in firstAttempts }
 
             if (practice.isEmpty() ||
-                (due.isEmpty() && !notStudied &&
+                (due.isEmpty() && unstable.isEmpty() && !notStudied &&
                     (recent.size < 5 || errors == 0))
             ) {
                 null
@@ -90,12 +108,19 @@ internal fun recommendTraining(
 
                 val priority =
                     errorRate * 60.0 +
+                    falseCertainty.coerceAtMost(10) * 6.0 +
+                    (unstable.size - falseCertainty)
+                        .coerceAtMost(10) * 3.0 +
                     due.size.coerceAtMost(10) * 4.0 +
                     (if (notStudied) 20.0 else 0.0) +
                     (if (discipline == Discipline.PREVIDENCIARIO)
                         15.0 else 0.0)
 
                 val reason = when {
+                    falseCertainty > 0 ->
+                        "Erros cometidos com certeza"
+                    unstable.isNotEmpty() ->
+                        "Conhecimento ainda instável"
                     due.isNotEmpty() -> "Revisões pendentes"
                     notStudied -> "Assunto ainda não estudado"
                     else -> "Dificuldade identificada no desempenho"

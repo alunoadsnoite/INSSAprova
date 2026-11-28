@@ -336,11 +336,133 @@ internal fun ErrorNotebook(
                 (difficultyFilter == "Todas" || (if (it.source.contains(" · Fácil · ")) "Fácil" else if (it.source.contains(" · Médio · ")) "Médio" else if (it.sourceType == QuestionSource.AVANCADO) "Avançada" else "Não classificada") == difficultyFilter) &&
                 (currentDiscipline == null || disciplineFor(it.subject) == currentDiscipline)
         }
-        matches.sortedWith(compareBy<Question> { when (records[it.id]) { "Crítica" -> 0; "Pendente" -> 1; "Em recuperação" -> 2; else -> 3 } }.thenByDescending { errors[it.id]?.createdAt ?: 0L })
+        matches.sortedWith(
+            compareBy<Question> {
+                if (records[it.id] == "Superada") 1 else 0
+            }.thenByDescending {
+                confidenceReviewPriority(latest[it.id])
+            }.thenBy {
+                when (records[it.id]) {
+                    "Crítica" -> 0
+                    "Pendente" -> 1
+                    "Em recuperação" -> 2
+                    else -> 3
+                }
+            }.thenBy {
+                if (disciplineFor(it.subject) ==
+                    Discipline.PREVIDENCIARIO) 0 else 1
+            }.thenByDescending {
+                errors[it.id]?.createdAt ?: 0L
+            }
+        )
     }
 
     TextButton(onClick = onBack) { Text("Voltar") }
     Text("Caderno de erros", style = MaterialTheme.typography.headlineSmall)
+
+    val conceptualErrors = remember(questions, attempts) {
+        val ids = questions.map { it.id }.toHashSet()
+
+        latestConfidenceAttempts(attempts).count {
+            it.questionId in ids &&
+                !it.correct && it.confidence == 3
+        }
+    }
+
+    if (conceptualErrors > 0) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(
+                containerColor =
+                    MaterialTheme.colorScheme.errorContainer
+            )
+        ) {
+            Column(
+                Modifier.padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    "Atenção: falsa certeza",
+                    style = MaterialTheme.typography.titleMedium
+                )
+
+                Text("$conceptualErrors questões erradas com certeza.")
+
+                Text(
+                    "Revise os conceitos dessas questões antes de respondê-las novamente.",
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        }
+    }
+
+
+    val confidenceReviewGroups = remember(questions, attempts) {
+        val latest = latestConfidenceAttempts(attempts)
+            .associateBy { it.questionId }
+
+        val ordered = questions.sortedWith(
+            compareByDescending<Question> {
+                confidenceReviewPriority(latest[it.id])
+            }.thenBy {
+                if (disciplineFor(it.subject) ==
+                    Discipline.PREVIDENCIARIO) 0 else 1
+            }
+        )
+
+        listOf(
+            "Erros com certeza" to ordered.filter {
+                latest[it.id]?.let { a ->
+                    !a.correct && a.confidence == 3
+                } == true
+            },
+            "Acertos por chute" to ordered.filter {
+                latest[it.id]?.let { a ->
+                    a.correct && a.confidence == 1
+                } == true
+            },
+            "Acertos com dúvida" to ordered.filter {
+                latest[it.id]?.let { a ->
+                    a.correct && a.confidence == 2
+                } == true
+            }
+        )
+    }
+
+    Card(Modifier.fillMaxWidth()) {
+        Column(
+            Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                "Revisão inteligente",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            Text(
+                "Reforce os conceitos e os conhecimentos ainda instáveis.",
+                style = MaterialTheme.typography.bodySmall
+            )
+
+            confidenceReviewGroups.forEach { (label, pool) ->
+                OutlinedButton(
+                    enabled = pool.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        onPractice(
+                            SessionSource(
+                                label,
+                                pool,
+                                ordered = true
+                            )
+                        )
+                    }
+                ) {
+                    Text("$label (${pool.size})")
+                }
+            }
+        }
+    }
 
     val knownRecords = remember(questions, records) { val ids = questions.map { it.id }.toHashSet(); records.filterKeys { it in ids } }
     Card(Modifier.fillMaxWidth()) {

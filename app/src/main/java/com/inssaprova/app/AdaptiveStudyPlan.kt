@@ -40,9 +40,14 @@ internal fun createAdaptiveStudyPlan(
 
     val review = questions.filter {
         schedule[it.id]?.let { date -> date <= now } == true ||
-            latest[it.id]?.correct == false
+            latest[it.id]?.correct == false ||
+            latest[it.id]?.let { a ->
+                a.correct && a.confidence in 1..2
+            } == true
     }.sortedWith(
-        compareBy<Question> {
+        compareByDescending<Question> {
+            confidenceReviewPriority(latest[it.id])
+        }.thenBy {
             schedule[it.id] ?: Long.MAX_VALUE
         }.thenBy {
             if (disciplineFor(it.subject) ==
