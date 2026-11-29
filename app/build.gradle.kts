@@ -13,8 +13,8 @@ android {
         applicationId = "com.inssaprova.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 261
-        versionName = "2.6.0-alpha.2"
+        versionCode = 262
+        versionName = "2.6.0-alpha.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -68,3 +68,4 @@ tasks.withType<Test>().configureEach {
         systemProperty("robolectric.dependency.dir", directory)
     }
 }
+

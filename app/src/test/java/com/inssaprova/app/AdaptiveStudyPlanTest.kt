@@ -38,8 +38,9 @@ class AdaptiveStudyPlanTest {
 
         assertEquals(20, plan.total)
         assertEquals(3, plan.review.size)
-        assertEquals(12, plan.specific.size)
-        assertEquals(5, plan.basic.size)
+        assertEquals(9, plan.specific.size)
+        assertEquals(8, plan.basic.size)
+        assertEquals(12, plan.pool.count { disciplineFor(it.subject) == Discipline.PREVIDENCIARIO })
         assertEquals(20, plan.pool.map { it.id }.distinct().size)
     }
 
@@ -64,3 +65,4 @@ class AdaptiveStudyPlanTest {
         assertEquals(20, plan.specific.size)
     }
 }
+

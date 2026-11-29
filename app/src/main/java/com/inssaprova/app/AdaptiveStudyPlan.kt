@@ -35,7 +35,7 @@ internal fun createAdaptiveStudyPlan(
         .associateBy { it.questionId }
 
     val reviewTarget = if (target >= 3)
-        (target * 0.15).toInt().coerceAtLeast(1)
+        (target * 0.20).toInt().coerceAtLeast(1)
     else 0
 
     val review = questions.filter {
@@ -86,7 +86,9 @@ internal fun createAdaptiveStudyPlan(
         )
 
     val specificTarget = minOf(
-        (target * 0.60 + 0.5).toInt(),
+        ((target * 0.60 + 0.5).toInt() - review.count {
+            disciplineFor(it.subject) == Discipline.PREVIDENCIARIO
+        }).coerceAtLeast(0),
         target - review.size
     )
 
@@ -123,3 +125,4 @@ internal fun createAdaptiveStudyPlan(
 
     return AdaptiveStudyPlan(specific, basic, review)
 }
+

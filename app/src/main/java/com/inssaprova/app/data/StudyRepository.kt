@@ -92,7 +92,8 @@ class StudyRepository(private val context: Context) {
     suspend fun initialize() = withContext(Dispatchers.IO) {
         db.withTransaction {
             if (dao.bankVersion() == BuildConfig.VERSION_CODE) return@withTransaction
-            JsonReader(context.assets.open("questions.json").bufferedReader()).use { reader ->
+            for (asset in listOf("questions.json", "questions_autoral_210.json")) {
+            JsonReader(context.assets.open(asset).bufferedReader()).use { reader ->
                 reader.beginArray()
                 val batch = ArrayList<Question>(200)
                 while (reader.hasNext()) {
@@ -104,6 +105,7 @@ class StudyRepository(private val context: Context) {
                 }
                 reader.endArray()
                 if (batch.isNotEmpty()) dao.seed(batch)
+            }
             }
             dao.saveBankVersion(QuestionBank(version = BuildConfig.VERSION_CODE))
         }
@@ -211,3 +213,4 @@ class StudyRepository(private val context: Context) {
     private fun Question.attempt(index: Int, durationMillis: Long? = null, confidence: Int? = null) =
         Attempt(questionId = id, selectedIndex = index, correct = index == correctIndex, durationMillis = durationMillis?.coerceAtLeast(0L), confidence = confidence?.takeIf { it in 1..3 })
 }
+
