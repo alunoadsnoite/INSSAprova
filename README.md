@@ -1,12 +1,12 @@
 # INSSAprova — aplicativo Android de estudos offline para o concurso do INSS
 
-[![Baixar APK](https://img.shields.io/badge/Baixar_APK-2.6.0--alpha.3-008577?style=for-the-badge&logo=android)](https://github.com/alunoadsnoite/INSSAprova/releases/download/v2.6.0-alpha.3/INSSAprova-2.6.0-alpha.3.apk)
+[![Baixar APK 3.0.0](https://img.shields.io/badge/Baixar_APK-3.0.0-008577?style=for-the-badge&logo=android)](https://chatgpt.com/library?file_id=libfile_c7ca59b06e548191964fce8e180bd74d&account_id=personal)
 
-**Android 8 ou superior · Versão de testes · 2.6.0-alpha.3**
+**APK de referência: 3.0.0 — INSSAprova-3.0.0.apk**
 
-[Detalhes e arquivos da versão](https://github.com/alunoadsnoite/INSSAprova/releases/tag/v2.6.0-alpha.3). Como o repositório é privado, entre na sua conta do GitHub para baixar. Instale sobre a versão anterior, sem desinstalar.
+O botão acima abre o APK 3.0.0 enviado pelo desenvolvedor, na sua conta do ChatGPT. É necessário entrar na conta que possui o arquivo. O APK ainda não foi anexado a uma Release do GitHub. Esta indicação identifica o arquivo disponibilizado; não confirma que o código-fonte desta branch corresponde a esse APK.
 
-Novidades: 300 questões autorais, filtro Difícil e plano opcional de 210 dias. Ative em **Configurações → Planejamento da prova → Iniciar plano de 210 dias**. A data será identificada como estimativa editável.
+[Releases no GitHub](https://github.com/alunoadsnoite/INSSAprova/releases). A publicação anterior, 2.6.0-alpha.3, está disponível [nesta release](https://github.com/alunoadsnoite/INSSAprova/releases/tag/v2.6.0-alpha.3). Como o repositório é privado, entre na sua conta do GitHub para acessar as releases.
 
 App de estudos offline para o INSS, desenvolvido com Kotlin, Jetpack Compose e Room. Projeto independente, sem vínculo com o INSS ou com o Governo Federal.
 
