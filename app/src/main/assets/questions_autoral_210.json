@@ -4205,13 +4205,13 @@
     "topic": "Administração Pública · Arts. 37 a 41",
     "subtopic": "Art. 37, V",
     "difficulty": "Médio",
-    "prompt": "Funções de confiança são exercidas exclusivamente por servidores ocupantes de cargo efetivo.",
+    "prompt": "Um órgão pretende criar cargo em comissão destinado exclusivamente ao protocolo de documentos, sem atribuições de direção, chefia ou assessoramento. Essa finalidade atende ao art. 37, V.",
     "options": [
       "Certo",
       "Errado"
     ],
-    "correctIndex": 0,
-    "explanation": "A regra difere daquela aplicável aos cargos em comissão.\nFundamento: Art. 37, V.",
+    "correctIndex": 1,
+    "explanation": "Os cargos em comissão destinam-se apenas às atribuições de direção, chefia e assessoramento; execução rotineira isolada não satisfaz essa finalidade.\nFundamento: Art. 37, V.",
     "source": "Treino autoral INSS Aprova · Médio · Administração Pública · Arts. 37 a 41",
     "legalReference": "Art. 37, V · https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
   },
@@ -4628,15 +4628,15 @@
     "subject": "Raciocínio Lógico",
     "discipline": "Raciocínio Lógico",
     "topic": "Estruturas lógicas e tabela-verdade",
-    "subtopic": "Tabela-verdade da conjunção",
+    "subtopic": "Proposição e frase imperativa",
     "difficulty": "Fácil",
-    "prompt": "Se P é verdadeira e Q é falsa, a conjunção P e Q é falsa.",
+    "prompt": "A ordem “Envie o requerimento agora” não é proposição lógica, pois não recebe valor de verdade.",
     "options": [
       "Certo",
       "Errado"
     ],
     "correctIndex": 0,
-    "explanation": "A conjunção só é verdadeira quando ambas as parcelas são verdadeiras.\nFundamento: Tabela-verdade da conjunção.",
+    "explanation": "Uma frase imperativa expressa comando e não uma declaração passível de julgamento como verdadeira ou falsa.\nFundamento: Proposição e frase imperativa.",
     "source": "Treino autoral INSS Aprova · Fácil · Estruturas lógicas e tabela-verdade",
     "legalReference": null
   },

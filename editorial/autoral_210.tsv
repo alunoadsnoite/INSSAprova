@@ -262,7 +262,7 @@ F|E|A liberdade de expressão assegura constitucionalmente o anonimato irrestrit
 F|C|O acesso ao Judiciário abrange lesão e ameaça a direito.|A garantia não exige aguardar que a lesão se consume.|Art. 5º, XXXV
 M|C|O concurso público é regra para investidura em cargo ou emprego público, ressalvadas as nomeações para cargos em comissão declarados em lei de livre nomeação e exoneração.|A exceção é constitucional e não autoriza dispensar concurso indistintamente.|Art. 37, II
 M|E|Todo cargo em comissão deve obrigatoriamente ser preenchido por servidor efetivo, sem possibilidade de participação externa.|A Constituição exige percentuais mínimos e condições legais para servidores de carreira, não exclusividade universal.|Art. 37, V
-M|C|Funções de confiança são exercidas exclusivamente por servidores ocupantes de cargo efetivo.|A regra difere daquela aplicável aos cargos em comissão.|Art. 37, V
+M|E|Um órgão pretende criar cargo em comissão destinado exclusivamente ao protocolo de documentos, sem atribuições de direção, chefia ou assessoramento. Essa finalidade atende ao art. 37, V.|Os cargos em comissão destinam-se apenas às atribuições de direção, chefia e assessoramento; execução rotineira isolada não satisfaz essa finalidade.|Art. 37, V
 M|E|A publicidade institucional pode conter nome e imagem da autoridade para promoção pessoal, desde que a obra seja real.|A Constituição veda elementos que caracterizem promoção pessoal.|Art. 37, § 1º
 M|C|O prazo de validade do concurso público é de até dois anos, prorrogável uma vez por igual período.|A Constituição estabelece limite e possibilidade de prorrogação única.|Art. 37, III
 D|E|A reserva legal de percentual de cargos para pessoas com deficiência afasta os critérios de admissão definidos em lei.|A Constituição prevê reserva e critérios de admissão; uma exigência não elimina a outra.|Art. 37, VIII
@@ -289,7 +289,7 @@ D|E|Divulgar informação sujeita a sigilo é dever ético automático porque a 
 @Raciocínio Lógico|Proposições, equivalências e argumentos|Lógica proposicional
 F|C|A frase declarativa “O pedido foi deferido” pode ser tratada como proposição, quando admite valor verdadeiro ou falso.|Proposições são enunciados declarativos suscetíveis de valoração.|Definição de proposição
 F|E|A pergunta “Qual é o prazo?” é uma proposição lógica com valor falso.|Perguntas não recebem valor lógico verdadeiro ou falso como proposições.|Proposição e interrogação
-F|C|Se P é verdadeira e Q é falsa, a conjunção P e Q é falsa.|A conjunção só é verdadeira quando ambas as parcelas são verdadeiras.|Tabela-verdade da conjunção
+F|C|A ordem “Envie o requerimento agora” não é proposição lógica, pois não recebe valor de verdade.|Uma frase imperativa expressa comando e não uma declaração passível de julgamento como verdadeira ou falsa.|Proposição e frase imperativa
 F|E|A disjunção inclusiva P ou Q é falsa sempre que apenas uma das parcelas é verdadeira.|Basta uma parcela verdadeira para a disjunção inclusiva ser verdadeira.|Disjunção inclusiva
 F|C|A negação de “Todos os cadastros estão corretos” é “Existe pelo menos um cadastro que não está correto”.|Negar a universalidade exige um contraexemplo existencial.|Negação de quantificadores
 M|C|A condicional P implica Q é falsa somente quando P é verdadeira e Q é falsa.|Esse é o único caso falso na tabela da condicional material.|Condicional material
