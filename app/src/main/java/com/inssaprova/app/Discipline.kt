@@ -43,7 +43,7 @@ internal const val TRAINING_PREFIX = "Treino autoral INSS Aprova · "
 
 internal fun trainingLevel(source: String): String? =
     source.takeIf { it.startsWith(TRAINING_PREFIX) }?.removePrefix(TRAINING_PREFIX)
-        ?.substringBefore(" · ")?.takeIf { it == "Fácil" || it == "Médio" }
+        ?.substringBefore(" · ")?.takeIf { it == "Fácil" || it == "Médio" || it == "Difícil" }
 
 private fun trainingTopic(source: String): String? =
     trainingLevel(source)?.let { source.removePrefix("$TRAINING_PREFIX$it · ").takeIf { topic -> topic != source } }
@@ -68,3 +68,4 @@ internal fun questionXpMultiplier(
     if (question != null &&
         disciplineFor(question.subject) == Discipline.PREVIDENCIARIO
     ) 2 else 1
+

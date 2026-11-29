@@ -99,13 +99,15 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
             label = { Text("Só Caderno avançado") })
     }
     if (!source.exam && !source.ordered) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("Fácil", "Médio").filter { it in levelPools }.forEach { option ->
-                FilterChip(
-                    selected = level == option,
-                    onClick = { advancedOnly = false; level = if (level == option) null else option },
-                    label = { Text("$option · ${levelPools[option].orEmpty().size}") },
-                )
+        listOf("Fácil", "Médio", "Difícil").filter { it in levelPools }.chunked(2).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { option ->
+                    FilterChip(
+                        selected = level == option,
+                        onClick = { advancedOnly = false; level = if (level == option) null else option },
+                        label = { Text("$option · ${levelPools[option].orEmpty().size}") },
+                    )
+                }
             }
         }
     }
@@ -333,7 +335,7 @@ internal fun ErrorNotebook(
         val matches = questions.filter {
             it.id in errors && (!favoritesOnly || personal.getBoolean("favorite_${it.id}", false)) && (state == "Todas" || (state == "Ativas" && records[it.id] != "Superada") || records[it.id] == state) &&
                 (topicFilter.isEmpty() || it.topic == topicFilter) &&
-                (difficultyFilter == "Todas" || (if (it.source.contains(" · Fácil · ")) "Fácil" else if (it.source.contains(" · Médio · ")) "Médio" else if (it.sourceType == QuestionSource.AVANCADO) "Avançada" else "Não classificada") == difficultyFilter) &&
+                (difficultyFilter == "Todas" || (questionDifficulty(it) ?: if (it.sourceType == QuestionSource.AVANCADO) "Avançada" else "Não classificada") == difficultyFilter) &&
                 (currentDiscipline == null || disciplineFor(it.subject) == currentDiscipline)
         }
         matches.sortedWith(
@@ -608,7 +610,7 @@ internal fun ErrorNotebook(
     Box {
         OutlinedButton(onClick = { difficultyMenu = true }) { Text("Dificuldade: $difficultyFilter") }
         DropdownMenu(expanded = difficultyMenu, onDismissRequest = { difficultyMenu = false }) {
-            listOf("Todas", "Fácil", "Médio", "Avançada", "Não classificada").forEach { item ->
+            listOf("Todas", "Fácil", "Médio", "Difícil", "Avançada", "Não classificada").forEach { item ->
                 DropdownMenuItem(text = { Text(item) }, onClick = { difficultyFilter = item; difficultyMenu = false })
             }
         }
@@ -1178,3 +1180,4 @@ private fun PerformanceCard(summary: PerformanceSummary) {
         }
     }
 }
+

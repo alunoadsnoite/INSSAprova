@@ -24,7 +24,7 @@ internal fun AdaptiveStudyPlanCard(
     }.timeInMillis
 
     val answered = remember(attempts, todayStart) {
-        attempts.count { it.createdAt >= todayStart }
+        attempts.filter { it.createdAt >= todayStart }.distinctBy { it.questionId }.size
     }
 
     val remaining = (goal - answered).coerceAtLeast(0)
@@ -65,7 +65,7 @@ internal fun AdaptiveStudyPlanCard(
 
                 PlanItem("Previdenciário", plan.specific.size)
                 PlanItem("Conhecimentos básicos", plan.basic.size)
-                PlanItem("Revisão de erros", plan.review.size)
+                PlanItem("Erros e acertos com dúvida", plan.review.size)
 
                 Button(
                     enabled = plan.total > 0,
@@ -100,3 +100,4 @@ private fun PlanItem(label: String, count: Int) {
         )
     }
 }
+

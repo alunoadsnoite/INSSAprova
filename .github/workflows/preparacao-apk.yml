@@ -1,0 +1,81 @@
+name: Preparação 210 dias - APK assinado
+on:
+  push:
+    branches: [feature/plano210-autoral]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: preparacao-apk-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Conferir banco anterior e lote autoral
+        run: |
+          python3 tools/audit_questions.py
+          python3 tools/audit_questions.py app/src/main/assets/questions_autoral_210.json
+          python3 tools/check_autoral_210.py
+      - name: Validar e compilar
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleRelease
+      - name: Assinar com a chave original e conferir atualização
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${KEYSTORE_BASE64:?Chave original não configurada}"
+          : "${KEYSTORE_PASSWORD:?Senha da chave não configurada}"
+          : "${KEY_ALIAS:?Alias não configurado}"
+          : "${KEY_PASSWORD:?Senha do alias não configurada}"
+          keystore="$(mktemp)"
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          tool_dir="$ANDROID_HOME/build-tools/35.0.0"
+          unsigned=app/build/outputs/apk/release/app-release-unsigned.apk
+          "$tool_dir/aapt" dump badging "$unsigned" | sed -n '1p' | tee "$RUNNER_TEMP/version.txt"
+          grep -F "versionCode='262'" "$RUNNER_TEMP/version.txt"
+          grep -F "versionName='2.6.0-alpha.3'" "$RUNNER_TEMP/version.txt"
+          "$tool_dir/zipalign" -p -f 4 "$unsigned" "$RUNNER_TEMP/aligned.apk"
+          "$tool_dir/apksigner" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out INSSAprova-2.6.0-alpha.3.apk "$RUNNER_TEMP/aligned.apk"
+          "$tool_dir/apksigner" verify --verbose --print-certs INSSAprova-2.6.0-alpha.3.apk | tee "$RUNNER_TEMP/cert.txt"
+          grep -iF 'Signer #1 certificate SHA-256 digest: 7a12dd994b7a0b308a21dcb99a545f4f5b51a227bef05a00fb601716b0101b81' "$RUNNER_TEMP/cert.txt"
+          sha256sum INSSAprova-2.6.0-alpha.3.apk > INSSAprova-2.6.0-alpha.3.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: INSSAprova-2.6.0-alpha.3-assinado
+          path: |
+            INSSAprova-2.6.0-alpha.3.apk
+            INSSAprova-2.6.0-alpha.3.apk.sha256
+          if-no-files-found: error
+          retention-days: 90
+      - name: Publicar APK para baixar pelo README
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v2.6.0-alpha.3
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'A versão já existe. Não substituir APK publicado.' >&2
+            exit 1
+          fi
+          gh release create "$tag" INSSAprova-2.6.0-alpha.3.apk INSSAprova-2.6.0-alpha.3.apk.sha256 \
+            --target "$GITHUB_SHA" --prerelease --title 'INSSAprova 2.6.0-alpha.3' --notes-file editorial/release-2.6.0-alpha.3.md
