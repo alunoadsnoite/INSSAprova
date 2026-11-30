@@ -146896,5 +146896,1970 @@
     "explanation": "O estágio regular exige termo de compromisso firmado pelo estudante, pela parte concedente e pela instituição de ensino. A falta do termo ou o descumprimento de suas obrigações caracteriza vínculo de emprego com a parte concedente para fins trabalhistas e previdenciários. Nesse caso, o estagiário é segurado obrigatório do RGPS na categoria de empregado.",
     "source": "CESPE/Cebraspe · TRF da 6ª Região, Analista Judiciário — Contabilidade (2025), item 88 · Eduardo Tanaka, Módulo C, questão 3C, p. 1 · gabarito definitivo da banca",
     "legalReference": "Lei nº 11.788/2008, art. 3º, II e § 2º. Decreto nº 3.048/1999, art. 9º, I, h."
+  },
+  {
+    "id": 11664,
+    "subject": "Português",
+    "topic": "Coesão e coerência",
+    "prompt": "Em “Os analistas compararam as duas projeções. No cenário pessimista, porém, elas convergiam”, o pronome “elas” retoma “as duas projeções”.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O pronome feminino plural recupera o referente “as duas projeções”, objeto direto da oração anterior. A locução “no cenário pessimista” está no singular e apenas delimita a situação em que houve convergência.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 2, p. 1 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11665,
+    "subject": "Português",
+    "topic": "Ortografia e acentuação",
+    "prompt": "Em “Os relatórios úteis ficaram ao lado da bússola”, as palavras “relatórios”, “úteis” e “bússola” recebem acento pela mesma regra.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "“Bússola” é proparoxítona. Pela divisão escolar re-la-tó-rios, “relatórios” é paroxítona terminada em ditongo oral. “Úteis” também é paroxítona terminada em ditongo oral. Assim, uma regra única não explica os três acentos.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 8, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11666,
+    "subject": "Português",
+    "topic": "Sintaxe e classes de palavras",
+    "prompt": "Em “Ao fim do plantão, Helena voltou à recepção, rouca e exausta”, o segmento “rouca e exausta” é adjunto adverbial de modo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O segmento atua como predicativo do sujeito Helena. Ele atribui à pessoa duas características no momento da volta e concorda com ela no feminino singular.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 12, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11667,
+    "subject": "Raciocínio Lógico",
+    "topic": "Lógica de argumentação e diagramas lógicos",
+    "prompt": "Considere as premissas “O pedido vai para triagem ou não entra na pauta” e “O pedido não vai para triagem”. É inválida a conclusão de que o pedido entra na pauta.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Com T para a ida à triagem e P para a entrada na pauta, as premissas são T ∨ ¬P e ¬T. Para a primeira premissa ser verdadeira com T falso, ¬P precisa ser verdadeiro. Logo, as premissas implicam que o pedido fica fora da pauta.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 15, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11668,
+    "subject": "Raciocínio Lógico",
+    "topic": "Razões, proporções e médias",
+    "prompt": "Uma equipe concluiu 115, 125, 140 e 120 análises de janeiro a abril, respectivamente. Se a média mensal de janeiro a maio excedeu 150, então a equipe concluiu pelo menos 251 análises em maio.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Os quatro primeiros meses somam 500 análises. Para a média dos cinco meses superar 150, o total deve ser maior que 750. Assim, maio precisa somar mais de 250 análises, ou seja, pelo menos 251.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 18, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11669,
+    "subject": "Direito Constitucional",
+    "topic": "Poderes da República e processo legislativo",
+    "prompt": "É inconstitucional atribuir ao Ministério Público a consultoria jurídica permanente de uma autarquia, ainda que a atribuição esteja prevista em lei.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Constituição permite a atribuição de outras funções compatíveis com a finalidade do Ministério Público, mas veda expressamente a representação judicial e a consultoria jurídica de entidades públicas. A criação por lei não supera essa vedação.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 19, p. 2 · adaptação com gabarito definitivo",
+    "legalReference": "CF/1988, art. 129, IX."
+  },
+  {
+    "id": 11670,
+    "subject": "Direito Constitucional",
+    "topic": "Poderes da República e processo legislativo",
+    "prompt": "A Defensoria Pública estadual integra a hierarquia do governador, a quem cabe formular, com exclusividade, a proposta orçamentária da instituição.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Defensoria Pública estadual tem autonomia funcional e administrativa e iniciativa de sua proposta orçamentária nos limites da lei de diretrizes orçamentárias. A integração ao orçamento estadual não cria subordinação hierárquica.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 20, p. 2 · adaptação com gabarito definitivo",
+    "legalReference": "CF/1988, art. 134, § 2º."
+  },
+  {
+    "id": 11671,
+    "subject": "Direito Constitucional",
+    "topic": "Organização político-administrativa · Arts. 18 a 31",
+    "prompt": "Os municípios estão sujeitos tanto à vedação de recusar fé a documentos públicos quanto à de criar preferências entre si.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "As duas vedações constitucionais vinculam União, estados, Distrito Federal e municípios. Elas protegem a fé dos documentos públicos e a igualdade na Federação.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 21, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "CF/1988, art. 19, II e III."
+  },
+  {
+    "id": 11672,
+    "subject": "Ética",
+    "topic": "Conflitos de interesses e integridade",
+    "prompt": "Em uma unidade de compras, alternar periodicamente o servidor responsável pela conferência, mesmo com capacitação e registro das atividades, necessariamente enfraquece a prevenção a fraudes.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Com capacitação e transição documentada, a alternância pode preservar conhecimento e reduzir a concentração prolongada do controle em uma pessoa. O rodízio é distinto da segregação de funções, que evita acumular funções simultâneas particularmente sujeitas a riscos.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 32, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "Lei nº 14.133/2021, arts. 7º, § 1º, e 169."
+  },
+  {
+    "id": 11673,
+    "subject": "Ética",
+    "topic": "Deveres do servidor",
+    "prompt": "Uma servidora que recebe de moradores propostas para melhorar o agendamento e as encaminha à área responsável, dentro de suas atribuições, atua de acordo com o dever ético de atender e aperfeiçoar a comunicação com o público.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ouvir os usuários e conduzir sugestões à unidade competente é compatível com um atendimento cuidadoso e com a melhoria da comunicação. O encaminhamento respeita a competência de quem avaliará as propostas.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 33, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "Decreto nº 1.171/1994, anexo, inciso XIV, alíneas “e” e “g”, como referência federal."
+  },
+  {
+    "id": 11674,
+    "subject": "Direito Administrativo",
+    "topic": "Licitações e contratos administrativos",
+    "prompt": "Para financiar uma obra estadual de interesse recíproco, a União transfere recursos por meio de instituição financeira oficial que atua como sua mandatária. Essa forma de transferência corresponde à figura do contrato de repasse.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "No contrato de repasse, a transferência federal é processada por intermédio de instituição ou agente financeiro oficial federal que atua como mandatário da União. O item avalia a natureza do instrumento, cujos demais requisitos devem ser analisados em cada caso.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 42, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "Decreto nº 11.531/2023, art. 2º, II."
+  },
+  {
+    "id": 11675,
+    "subject": "Direito Administrativo",
+    "topic": "Licitações e contratos administrativos",
+    "prompt": "A continuidade de uma frota institucional padronizada pode justificar, formalmente, a indicação de marca ou modelo em licitação para adquirir bens.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A indicação é excepcional e deve ser formalmente justificada. A necessidade de padronização do objeto é uma das hipóteses legais. Uma preferência informal do setor demandante é insuficiente.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 38, p. 2 · adaptação com gabarito definitivo",
+    "legalReference": "Lei nº 14.133/2021, art. 41, I, “a”."
+  },
+  {
+    "id": 11676,
+    "subject": "Direito Administrativo",
+    "topic": "Licitações e contratos administrativos",
+    "prompt": "Duas empresas participam juntas de uma licitação, por meio de consórcio. A responsabilidade solidária entre elas pelas obrigações do consórcio alcança tanto a etapa licitatória quanto a execução contratual.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei estabelece a responsabilidade solidária dos integrantes pelos atos praticados em consórcio nas duas etapas. A indicação de empresa líder não elimina a solidariedade dos consorciados.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 39, p. 2 · adaptação com gabarito definitivo",
+    "legalReference": "Lei nº 14.133/2021, art. 15, II e V."
+  },
+  {
+    "id": 11677,
+    "subject": "Direito Previdenciário",
+    "topic": "Regime Próprio de Previdência Social",
+    "prompt": "Na revisão da segregação da massa do RPPS de Alagoas, a transferência de segurados e beneficiários do Fundo Financeiro para o Fundo Previdenciário em Capitalização exige estudo atuarial prévio que demonstre a viabilidade financeira e atuarial.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei complementar estadual exige estudo técnico atuarial antes de implementar a transferência e delimita a medida aos vinculados ao Fundo Financeiro. O item trata do regime próprio estadual de Alagoas.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 44, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "Lei Complementar de Alagoas nº 70/2025, art. 2º, I, II, IV e V."
+  },
+  {
+    "id": 11678,
+    "subject": "Direito Previdenciário",
+    "topic": "Gestão e controle da Previdência Social",
+    "prompt": "Em um RPPS, ainda que os responsáveis pelo investimento tenham contribuído para causar prejuízo por aplicação irregular de recursos previdenciários, é vedado responsabilizá-los solidariamente pelo ressarcimento.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A norma geral dos RPPS prevê responsabilidade solidária pelo ressarcimento, na medida da participação dos responsáveis que tenham dado causa ao prejuízo decorrente de aplicação irregular dos recursos.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 49, p. 4 · adaptação com gabarito definitivo",
+    "legalReference": "Lei nº 9.717/1998, art. 8º-A."
+  },
+  {
+    "id": 11679,
+    "subject": "Informática",
+    "topic": "Controle de versão e formatos de arquivo",
+    "prompt": "Os formatos nativos padrão de documentos de texto do Microsoft Word e do LibreOffice Writer são idênticos, pois ambos os editores conseguem abrir arquivos do outro pacote.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O Word normalmente salva no formato DOCX e o Writer, no formato ODT. Conseguir ler ou exportar o formato de outro aplicativo não torna os formatos nativos idênticos.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 43, p. 3 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11680,
+    "subject": "Informática",
+    "topic": "Editores de texto e planilhas",
+    "prompt": "Com um AutoFiltro ativo em uma tabela do Excel, é obrigatório limpar o filtro antes de poder classificar as linhas pelos valores de uma coluna.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O menu da coluna oferece comandos de classificação juntamente com os critérios de filtragem. Filtrar seleciona as linhas exibidas e classificar altera a ordem dos dados.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 45, p. 3 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11681,
+    "subject": "Informática",
+    "topic": "Sistemas operacionais · Windows e Linux",
+    "prompt": "Em um Linux sem mecanismo de atualização a quente, instalar um pacote que contém uma nova versão do kernel basta para que essa versão substitua imediatamente o kernel em execução, sem reinicialização.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A instalação grava os arquivos do novo kernel, mas o kernel carregado continua em execução. Normalmente é necessário inicializar o sistema com a versão nova. Mecanismos de atualização a quente podem aplicar certas correções e foram excluídos pelo enunciado.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 48, p. 3 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11682,
+    "subject": "Informática",
+    "topic": "Editores de texto e planilhas",
+    "prompt": "Para usar o AutoFiltro do Excel em uma coluna com nomes de municípios, é preciso primeiro converter cada nome em um código numérico.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O Excel filtra valores textuais diretamente. Pode-se selecionar nomes na lista ou usar condições de texto, como “contém” e “começa com”.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 50, p. 3 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11683,
+    "subject": "Português",
+    "topic": "Concordância verbal e nominal",
+    "prompt": "A frase “Porém, serão necessárias mais duas perícias para que a equipe emita o parecer” mantém a correção gramatical se “serão necessárias” for substituído por “será necessário”.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O sujeito de “serão necessárias” é “mais duas perícias”, mesmo aparecendo depois do verbo. O verbo vai ao plural, e “necessárias” concorda com “perícias” em gênero e número.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 5, p. 1 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11684,
+    "subject": "Português",
+    "topic": "Verbos, tempos e vozes",
+    "prompt": "Em “No ambulatório, realizou-se uma auditoria”, a substituição de “realizou-se” por “foi realizado” preserva a correção gramatical.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Na construção original, “uma auditoria” é o sujeito paciente. Na passiva analítica, tanto a forma do auxiliar quanto o particípio concordam com o sujeito, portanto a redação correta é “foi realizada uma auditoria”.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 13, p. 1 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11685,
+    "subject": "Português",
+    "topic": "Regência verbal e nominal e crase",
+    "prompt": "Na pergunta “Que recurso lhe proporciona mais autonomia no trabalho?”, é possível trocar “lhe” por “o” sem alterar a regência de “proporciona”.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O verbo, nesse uso, rege um complemento direto e um indireto. “Mais autonomia” é o objeto direto, e “lhe” equivale a “a você”, objeto indireto. O pronome “o” exerce função de objeto direto.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 18, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11686,
+    "subject": "Raciocínio Lógico",
+    "topic": "Equivalências e negações lógicas",
+    "prompt": "“Se a inspeção foi concluída e o relatório foi assinado, então o processo foi encerrado” é equivalente a “Se o processo não foi encerrado, então a inspeção não foi concluída ou o relatório não foi assinado”.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Na contrapositiva de (I ∧ R) → P, invertem-se e negam-se os lados: ¬P → ¬(I ∧ R). Pela lei de De Morgan, ¬(I ∧ R) corresponde a ¬I ∨ ¬R.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 22, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11687,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "Se o parecer não foi assinado, a proposição “Se o parecer foi assinado e o protocolo foi emitido, então a análise terminou” é verdadeira quaisquer que sejam os valores das outras proposições simples.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Como uma das parcelas da conjunção é falsa, o antecedente completo é falso. Uma condicional material com antecedente falso é verdadeira, quer o consequente seja verdadeiro, quer seja falso.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 25, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11688,
+    "subject": "Direito Constitucional",
+    "topic": "Fundamentos da Constituição",
+    "prompt": "Ao formular suas relações internacionais, o Brasil observa, entre seus princípios constitucionais, a concessão de asilo político e o repúdio ao racismo e ao terrorismo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O art. 4º enumera os princípios que regem as relações internacionais do Brasil. O inciso VIII prevê o repúdio ao terrorismo e ao racismo, e o inciso X estabelece a concessão de asilo político.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 24, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "CF/1988, art. 4º, VIII e X."
+  },
+  {
+    "id": 11689,
+    "subject": "Ética",
+    "topic": "Ética e moral",
+    "prompt": "Costumes e normas de conduta podem mudar com a época e a sociedade, ao passo que a reflexão ética examina se as obrigações podem ser justificadas por razões que ultrapassem o costume local.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A moral descreve e orienta práticas em determinado contexto social. A ética permite avaliar criticamente essas práticas e perguntar que razões podem justificar uma obrigação também fora daquele contexto.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 31, p. 3 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11690,
+    "subject": "Ética",
+    "topic": "Código de Ética · Decreto 1.171/1994",
+    "prompt": "No exercício da função pública, o zelo pela preservação dos bens coletivos é uma aplicação do dever de probidade.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A probidade exige agir com honestidade no uso e na guarda dos bens públicos. O Código de Ética federal veda usar facilidades da função para favorecer interesses particulares e veda retirar bens da repartição sem autorização.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 35, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "CF/1988, art. 37, caput e § 4º. Decreto nº 1.171/1994, anexo, XV, “a” e “l”."
+  },
+  {
+    "id": 11691,
+    "subject": "Direito Administrativo",
+    "topic": "Controle e improbidade administrativa",
+    "prompt": "A omissão de prestar contas nunca pode configurar improbidade administrativa, ainda que o agente tenha condições de cumprir o dever e deixe de fazê-lo para esconder irregularidades.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei prevê como ato de improbidade a omissão de quem está obrigado a prestar contas, dispõe de condições para isso e deixa de cumprir o dever com o objetivo de ocultar irregularidades. A mera inadimplência, sem esse fim, é insuficiente.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · cargo 4, conhecimentos específicos · item 54 · adaptação com gabarito definitivo",
+    "legalReference": "Lei nº 8.429/1992, art. 11, VI."
+  },
+  {
+    "id": 11692,
+    "subject": "Direito Administrativo",
+    "topic": "Processo administrativo federal · Lei nº 9.784/1999",
+    "prompt": "Em um processo administrativo federal, eventual falta sanável na documentação apresentada exige orientação ao interessado. A Administração não pode recusar o recebimento dos documentos sem fundamentar a recusa.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Lei do Processo Administrativo veda a recusa imotivada de recebimento e obriga o servidor a orientar o interessado sobre como suprir falhas. Receber o documento é uma etapa distinta de deferir o pedido.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · cargo 4, conhecimentos específicos · item 59 · adaptação com gabarito definitivo",
+    "legalReference": "Lei nº 9.784/1999, art. 6º, parágrafo único."
+  },
+  {
+    "id": 11693,
+    "subject": "Direito Previdenciário",
+    "topic": "Previdência complementar",
+    "prompt": "Viola o princípio da igualdade a cláusula de previdência complementar que reduz o valor da complementação de aposentadoria da participante pelo fato de a regra de contribuição aplicável às mulheres exigir menos tempo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "No Tema 452, o STF declarou inconstitucional a cláusula que estabelece benefício inferior para mulheres em razão do menor tempo de contribuição previsto para elas. O entendimento diz respeito ao valor da complementação de aposentadoria no contrato.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · cargo 4, conhecimentos específicos · item 69 · adaptação com gabarito definitivo",
+    "legalReference": "STF, Tema 452 da repercussão geral, RE 639.138."
+  },
+  {
+    "id": 11694,
+    "subject": "Informática",
+    "topic": "Editores de texto e planilhas",
+    "prompt": "No Excel, a fórmula =Resumo!B2 pode ser inserida em outra aba do mesmo arquivo para buscar o valor de B2 na planilha Resumo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O ponto de exclamação separa o nome da planilha da referência à célula. Se Resumo!B2 mudar, a fórmula na outra planilha passa a usar o valor atualizado no recálculo.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 44, p. 3 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11695,
+    "subject": "Informática",
+    "topic": "Sistemas operacionais · Windows e Linux",
+    "prompt": "Em uma distribuição Linux que usa APT ou YUM, o gerenciador de pacotes pode instalar atualizações de segurança dos repositórios oficiais configurados.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "APT e YUM consultam os repositórios configurados, resolvem dependências e instalam as versões atualizadas dos pacotes. As correções de segurança podem ser distribuídas como atualizações desses pacotes.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 49, p. 3 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11696,
+    "subject": "Ética",
+    "topic": "Conflitos de interesses e integridade",
+    "prompt": "Em reunião reservada com fornecedores, um gestor considera que o simples fato de a reunião estar fechada ao público basta para afastar qualquer repercussão ética das declarações que fizer sobre a atuação de seu órgão.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O caráter reservado da reunião não resolve a questão ética. É preciso examinar o teor, a finalidade e o contexto das declarações, inclusive eventuais favorecimentos ou divulgação indevida. Uma crítica técnica legítima pode integrar o exercício da função.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 34, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "CF/1988, art. 37, caput. Decreto nº 1.171/1994, anexo, XIV, “u”, e XV, “a” e “m”, como referência federal."
+  },
+  {
+    "id": 11697,
+    "subject": "Direito Previdenciário",
+    "topic": "Contribuições previdenciárias",
+    "prompt": "Uma servidora acumula licitamente dois cargos efetivos e se afasta dos dois para assumir um cargo em comissão. Para continuar computando o tempo de contribuição nos dois vínculos do RPPS, é necessário recolher a contribuição incidente sobre a base de cada cargo efetivo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Para esse tipo de afastamento, a contribuição incide sobre as bases dos dois cargos. A falta de recolhimento em um deles suspende a contagem do tempo de contribuição relativa àquele cargo.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · cargo 4, conhecimentos específicos · item 118 · adaptação com gabarito definitivo",
+    "legalReference": "Portaria MTP nº 1.467/2022, art. 24."
+  },
+  {
+    "id": 11698,
+    "subject": "Direito Constitucional",
+    "topic": "Administração Pública · Arts. 37 a 41",
+    "prompt": "Demonstrado que uma greve de servidores foi provocada pelo atraso ilícito e reiterado dos salários pelo ente público, é incabível descontar dos vencimentos os dias parados.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O STF admite, em regra, descontar os dias sem trabalho, com possibilidade de compensação por acordo. A tese exclui o desconto quando se comprova que a greve foi provocada por conduta ilícita do poder público.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · cargo 4, conhecimentos específicos · item 66 · adaptação com gabarito definitivo",
+    "legalReference": "CF/1988, art. 37, VII. STF, Tema 531 da repercussão geral, RE 693.456."
+  },
+  {
+    "id": 11699,
+    "subject": "Informática",
+    "topic": "Correio eletrônico",
+    "prompt": "Uma caixa postal configurada com IMAP pode manter as mensagens no servidor, permitindo que dois dispositivos consultem a mesma caixa e sincronizem estados como a marcação de leitura.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O IMAP permite consultar e manipular caixas mantidas no servidor. A marca de leitura pode ser armazenada no servidor e refletida em outros clientes que acessam a mesma conta. O envio de mensagens usa protocolo próprio, normalmente SMTP.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 30, p. 3 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11700,
+    "subject": "Português",
+    "topic": "Pontuação",
+    "prompt": "No trecho “Já conhecia os dois fiscais; trabalhavam na minha seção”, é possível substituir o ponto e vírgula por ponto final, iniciando “trabalhavam” com maiúscula, sem alterar o sentido nem comprometer a correção gramatical.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "As orações têm autonomia sintática. O contexto permite identificar “os dois fiscais” como sujeito subentendido de “trabalhavam” mesmo com a mudança de pontuação.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Justiça Eleitoral unificada (08/12/2024) · CB5, cargo 19 · item 11, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11701,
+    "subject": "Português",
+    "topic": "Sintaxe e classes de palavras",
+    "prompt": "Em “Eram sete horas quando cheguei. Havia quatro pessoas na sala”, as formas “eram” e “havia” são impessoais.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Na indicação de horas sem sujeito, “ser” pode ser impessoal e flexiona-se conforme a expressão numeral. “Haver” com sentido de existir é impessoal e fica na terceira pessoa do singular.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Justiça Eleitoral unificada (08/12/2024) · CB5, cargo 19 · item 16, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11702,
+    "subject": "Direito Administrativo",
+    "topic": "Licitações e contratos administrativos",
+    "prompt": "Se uma licitação realizada há oito meses ficou sem interessados, é possível dispensar nova licitação para contratar o mesmo objeto, desde que o novo procedimento preserve todas as condições do edital anterior.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei admite a dispensa quando se mantêm as condições de licitação realizada há menos de um ano e naquela ocasião não apareceram interessados ou não foram apresentadas propostas válidas. A contratação direta continua sujeita à instrução legal.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Justiça Eleitoral unificada (08/12/2024) · CB5, cargo 19 · item 34, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "Lei nº 14.133/2021, arts. 72 e 75, III, “a”."
+  },
+  {
+    "id": 11703,
+    "subject": "Direito Administrativo",
+    "topic": "Controle e improbidade administrativa",
+    "prompt": "O Judiciário federal deve manter sistema de controle interno integrado ao dos demais Poderes, inclusive para avaliar resultados da gestão de recursos públicos aplicados por entidades privadas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O dever constitucional de manter controle interno integrado abrange Legislativo, Executivo e Judiciário. A verificação de resultados alcança a gestão de recursos públicos federais aplicada por entidades de direito privado.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Justiça Eleitoral unificada (08/12/2024) · CB5, cargo 19 · item 37, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "CF/1988, art. 74, caput e II."
+  },
+  {
+    "id": 11704,
+    "subject": "Direito Constitucional",
+    "topic": "Poderes da República e processo legislativo",
+    "prompt": "Um servidor do Judiciário pode receber delegação para praticar atos de mero expediente e de administração, desde que esses atos não tenham conteúdo decisório.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Constituição prevê delegação aos servidores para atos de administração e de mero expediente sem caráter decisório. A decisão judicial continua a cargo da autoridade competente.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Justiça Eleitoral unificada (08/12/2024) · CB5, cargo 19 · item 47, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "CF/1988, art. 93, XIV."
+  },
+  {
+    "id": 11705,
+    "subject": "Direito Constitucional",
+    "topic": "Poderes da República e processo legislativo",
+    "prompt": "A Defensoria Pública somente pode defender direitos por meio de processo judicial.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Constituição atribui à Defensoria a orientação jurídica, a promoção dos direitos humanos e a defesa judicial e extrajudicial dos direitos individuais e coletivos dos necessitados.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Justiça Eleitoral unificada (08/12/2024) · CB5, cargo 19 · item 48, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "CF/1988, art. 134, caput."
+  },
+  {
+    "id": 11706,
+    "subject": "Direito Previdenciário",
+    "topic": "Regime Próprio de Previdência Social",
+    "prompt": "Em condições ordinárias de custeio de um RPPS, a contribuição normal total do ente federativo não pode ser inferior à dos servidores ativos nem superior ao dobro dela.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A regra geral fixa o piso da contribuição patronal no valor da contribuição do servidor ativo e o teto no dobro desse valor. O dispositivo ressalva que o ente é responsável por insuficiências financeiras do seu regime.",
+    "source": "CESPE/Cebraspe · Provas 2024 · PGE-PR (17/11/2024) · Procurador · questão 21, alternativa D · adaptação com gabarito definitivo",
+    "legalReference": "Lei nº 9.717/1998, art. 2º, caput e § 1º."
+  },
+  {
+    "id": 11707,
+    "subject": "Direito Previdenciário",
+    "topic": "Previdência complementar",
+    "prompt": "A aplicação do novo regime de previdência complementar a um servidor já ingressado no serviço público até a data da publicação do ato de instituição do regime depende de opção prévia e expressa.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Constituição exige prévia e expressa opção dos servidores abrangidos pela regra de transição para aplicar a eles os §§ 14 e 15 do art. 40, que disciplinam a previdência complementar e o teto do RPPS.",
+    "source": "CESPE/Cebraspe · Provas 2024 · PGE-PR (17/11/2024) · Procurador · questão 23, alternativa B · adaptação com gabarito definitivo",
+    "legalReference": "CF/1988, art. 40, §§ 14 a 16."
+  },
+  {
+    "id": 11708,
+    "subject": "Informática",
+    "topic": "Apresentações · PowerPoint e Impress",
+    "prompt": "É possível inserir em um slide do PowerPoint uma planilha incorporada do Excel e editar suas células a partir da apresentação.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A incorporação preserva um objeto de planilha editável. A colagem como imagem cria apenas uma representação visual e não permite editar células.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Prefeitura de Mossoró (28/07/2024) · CB2 · item 23, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11709,
+    "subject": "Informática",
+    "topic": "Apresentações · PowerPoint e Impress",
+    "prompt": "Na reutilização de slides do PowerPoint, o usuário pode escolher manter a formatação da apresentação de origem ou adotar a da apresentação de destino.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A opção de manter a formatação de origem conserva o tema do arquivo original. Sem essa opção, o slide reutilizado pode adotar a formatação de destino.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Prefeitura de Mossoró (28/07/2024) · CB2 · item 25, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11710,
+    "subject": "Ética",
+    "topic": "Código de Ética · Decreto 1.171/1994",
+    "prompt": "O alcance do Código de Ética federal exclui os funcionários de entidades paraestatais de sua incidência em qualquer situação.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O Código usa conceito amplo de servidor para fins éticos. Abrange quem presta serviços de forma permanente, temporária ou excepcional, mesmo sem remuneração, se houver vínculo direto ou indireto nas hipóteses previstas, que incluem as paraestatais.",
+    "source": "CESPE/Cebraspe · Provas 2024 · CNPq (14/01/2024) · CG1 · item 15, p. 1 · adaptação com gabarito definitivo",
+    "legalReference": "Decreto nº 1.171/1994, anexo, XXIV."
+  },
+  {
+    "id": 11711,
+    "subject": "Raciocínio Lógico",
+    "topic": "Análise combinatória e probabilidade",
+    "prompt": "Um conjunto reúne seis propostas, duas das quais têm prioridade. O número de maneiras de selecionar três propostas com, no máximo, uma prioritária é maior que 15.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Escolher três das quatro comuns dá 4 grupos. Escolher uma das duas prioritárias e duas das quatro comuns dá 2 × 6 = 12 grupos. O total é 16.",
+    "source": "CESPE/Cebraspe · Provas 2024 · CNPq (14/01/2024) · CG1 · item 23, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11712,
+    "subject": "Português",
+    "topic": "Reescrita de frases",
+    "prompt": "Em “Uma falha difícil de perceber é a que ocorre no cadastro”, a retirada de “é a que” altera a estrutura sintática, mas mantém a correção e a coerência da frase.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Na frase reduzida, “Uma falha difícil de perceber ocorre no cadastro”, “ocorre” torna-se o verbo principal. Antes, integrava a oração relativa que caracterizava a falha no predicativo.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 15, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11713,
+    "subject": "Português",
+    "topic": "Pontuação",
+    "prompt": "Em “O órgão ampliou o atendimento remoto, modalidade que reduz deslocamentos”, pode-se substituir a vírgula por travessão sem alterar o sentido nem comprometer a correção.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "“Modalidade que reduz deslocamentos” explica o que é o atendimento remoto nesse contexto. O aposto explicativo em final de período pode ser introduzido por vírgula ou por travessão.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 16, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11714,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "De 60 pessoas, 17 usam o atendimento presencial e 53 usam o digital. Pelo menos dez pessoas usam os dois canais.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pela inclusão-exclusão, a interseção é 17 + 53 menos o total de pessoas que usam algum canal. A união pode ter no máximo 60 participantes, logo a interseção é de pelo menos dez.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 26, p. 3 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11715,
+    "subject": "Ética",
+    "topic": "Conflitos de interesses e integridade",
+    "prompt": "Para um agente público federal abrangido pela Lei de Conflito de Interesses, prestar consultoria esporádica a empresa fiscalizada pelo ente ao qual se vincula configura conflito durante o exercício do cargo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei inclui a prestação de serviços, mesmo eventual, a empresa cuja atividade seja controlada, fiscalizada ou regulada pelo ente ao qual o agente está vinculado. O caráter esporádico não exclui o conflito.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 36, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "Lei nº 12.813/2013, art. 5º, VII."
+  },
+  {
+    "id": 11716,
+    "subject": "Informática",
+    "topic": "Sistemas operacionais · Windows e Linux",
+    "prompt": "No Windows 10, o comando Win+Tab abre um painel voltado a listar processos em segundo plano e o consumo de recursos de cada processo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O atalho abre a Visão de Tarefas, usada para alternar entre janelas e áreas de trabalho virtuais. A lista de processos e indicadores de uso de recursos faz parte do Gerenciador de Tarefas.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 43, p. 3 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11717,
+    "subject": "Informática",
+    "topic": "Sistemas operacionais · Windows e Linux",
+    "prompt": "No Explorador de Arquivos do Windows 10, é possível habilitar tanto a exibição de extensões de arquivo quanto a de itens ocultos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "As opções da guia Exibir permitem mostrar extensões de nomes de arquivo e itens ocultos. Ativar uma opção não depende de ativar a outra.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 47, p. 3 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11718,
+    "subject": "Direito Constitucional",
+    "topic": "Poderes da República e processo legislativo",
+    "prompt": "Ao enumerar atribuições dos ministros de Estado, a Constituição reserva ao presidente da República a expedição de instruções para executar leis, decretos e regulamentos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A expedição de instruções para execução das leis, decretos e regulamentos figura entre as atribuições dos ministros. Ao presidente, a Constituição atribui expedir decretos e regulamentos para a fiel execução das leis.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · cargo 15, conhecimentos específicos · item 53, p. 1 · adaptação com gabarito definitivo",
+    "legalReference": "CF/1988, arts. 84, IV, e 87, parágrafo único, II."
+  },
+  {
+    "id": 11719,
+    "subject": "Direito Administrativo",
+    "topic": "Controle e improbidade administrativa",
+    "prompt": "No controle externo federal, o TCU pode fiscalizar as contas nacionais de uma empresa supranacional da qual a União participe indiretamente, observados os termos do tratado constitutivo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O TCU auxilia o Congresso no controle externo. A Constituição lhe atribui fiscalização das contas nacionais de empresa supranacional com participação direta ou indireta da União, nos termos do tratado constitutivo.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · cargo 15, conhecimentos específicos · item 62, p. 1 · adaptação com gabarito definitivo",
+    "legalReference": "CF/1988, art. 71, V."
+  },
+  {
+    "id": 11720,
+    "subject": "Direito Previdenciário",
+    "topic": "Arrecadação e recolhimento",
+    "prompt": "Uma empresa sujeita à contribuição previdenciária sobre a receita bruta pode usar a EFD-Reinf tanto para informar a receita destinada à apuração dessa contribuição quanto para registrar os salários pagos em decorrência do vínculo de emprego.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A EFD-Reinf recebe informações sobre a contribuição previdenciária sobre a receita bruta, quando aplicável. Os pagamentos ligados à relação de trabalho são informados no eSocial. A escrituração da contribuição sobre a receita não transfere a folha para a EFD-Reinf.",
+    "source": "CESPE/Cebraspe · Provas 2025 · TRF6 (19/01/2025) · cargo 6, conhecimentos específicos · item 86 · adaptação com gabarito definitivo",
+    "legalReference": "IN RFB nº 2.043/2021. Receita Federal, orientações da EFD-Reinf e do eSocial."
+  },
+  {
+    "id": 11721,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "Considere “Se o balcão abrir, o sistema funcionar e a equipe estiver completa, então o atendimento começará mesmo que a impressora esteja indisponível”. Tratando cada uma das cinco afirmações simples como independente, a tabela-verdade tem mais de 30 linhas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cada uma das cinco proposições simples pode receber dois valores lógicos. A tabela completa contém 2⁵ = 32 combinações. A forma como as proposições são ligadas altera o valor lógico resultante, mas não o número de combinações.",
+    "source": "CESPE/Cebraspe · Provas 2024 · CNPq (14/01/2024) · CG1 · item 20, p. 2 · adaptação com gabarito definitivo"
+  },
+  {
+    "id": 11722,
+    "subject": "Direito Administrativo",
+    "topic": "Controle e improbidade administrativa",
+    "prompt": "O agente que dolosamente permite a locação de imóvel público por valor inferior ao de mercado, com perda patrimonial efetiva e comprovada, comete improbidade necessariamente enquadrada como enriquecimento ilícito.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei enquadra a conduta, reunidos os requisitos, como improbidade que causa lesão ao erário. O enquadramento como enriquecimento ilícito exige os elementos próprios do art. 9º, entre eles a obtenção de vantagem patrimonial indevida.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 39, p. 3 · adaptação com gabarito definitivo",
+    "legalReference": "Lei nº 8.429/1992, arts. 9º, caput, e 10, caput e IV."
+  },
+  {
+    "id": 11723,
+    "subject": "Português",
+    "topic": "Semântica e tipologia textual",
+    "prompt": "No comentário “Sua autoindulgência o levava a desculpar erros que ele censurava nos colegas”, “autoindulgência” equivale a",
+    "options": [
+      "autocrítica.",
+      "autoironia.",
+      "autossuficiência.",
+      "autocomplacência.",
+      "autodisciplina."
+    ],
+    "correctIndex": 3,
+    "explanation": "Autoindulgência é a disposição de tolerar ou desculpar os próprios deslizes. Autocomplacência expressa essa tolerância consigo.",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 3, p. 2 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11724,
+    "subject": "Português",
+    "topic": "Coesão e coerência",
+    "prompt": "Em “A reunião precisou ser adiada, porquanto o laudo ainda não havia chegado”, a oração iniciada por “porquanto” apresenta",
+    "options": [
+      "uma comparação.",
+      "uma consequência.",
+      "uma causa.",
+      "uma finalidade.",
+      "uma concessão."
+    ],
+    "correctIndex": 2,
+    "explanation": "O atraso do laudo fornece a razão do adiamento. Nesse contexto, “porquanto” pode ser substituído por “porque”.",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 6, p. 3 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11725,
+    "subject": "Português",
+    "topic": "Regência verbal e nominal e crase",
+    "prompt": "Em “As atas em que foram registradas as decisões estão no arquivo”, a expressão “em que” pode ser corretamente substituída por",
+    "options": [
+      "nas quais.",
+      "às quais.",
+      "das quais.",
+      "pelas quais.",
+      "com as quais."
+    ],
+    "correctIndex": 0,
+    "explanation": "A preposição “em” indica onde as decisões foram registradas e se contrai com “as quais”. O relativo concorda com o antecedente feminino plural “atas”.",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 10, p. 3 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11726,
+    "subject": "Raciocínio Lógico",
+    "topic": "Razões, proporções e médias",
+    "prompt": "Um ciclista parte às 7h40 a 15 km/h. Às 7h52, outra pessoa sai do mesmo ponto pelo mesmo caminho a 25 km/h. Mantidas as velocidades, a que horas ocorre o encontro?",
+    "options": [
+      "8h04.",
+      "8h10.",
+      "8h12.",
+      "8h16.",
+      "8h22."
+    ],
+    "correctIndex": 1,
+    "explanation": "Em 12 minutos, o primeiro ciclista percorre 3 km. A velocidade relativa é de 10 km/h, então a diferença se fecha em 3/10 de hora, ou 18 minutos. Somando esse tempo a 7h52, chega-se a 8h10.",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 11, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11727,
+    "subject": "Raciocínio Lógico",
+    "topic": "Aritmética, equações e sequências",
+    "prompt": "Quatro equipes finalizaram, juntas, 34 análises. Cada equipe finalizou uma quantidade inteira e diferente das demais. Qual é o maior valor possível para a quantidade da equipe que menos produziu?",
+    "options": [
+      "5.",
+      "6.",
+      "8.",
+      "9.",
+      "7."
+    ],
+    "correctIndex": 4,
+    "explanation": "Se o menor valor for x, a menor soma de quatro quantidades distintas será x+(x+1)+(x+2)+(x+3) = 4x+6. Como são 34 análises, x pode chegar a 7. O conjunto 7, 8, 9 e 10 atinge esse limite.",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 12, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11728,
+    "subject": "Raciocínio Lógico",
+    "topic": "Razões, proporções e médias",
+    "prompt": "Duas equipes começam juntas a digitalizar um acervo. Cada equipe recebe metade do total, sem redistribuição posterior. A primeira digitaliza 240 documentos por dia e conclui sua metade em 15 dias. A segunda digitaliza 180 por dia. Em quantos dias o acervo estará completo?",
+    "options": [
+      "12.",
+      "18.",
+      "20.",
+      "30.",
+      "35."
+    ],
+    "correctIndex": 2,
+    "explanation": "Cada metade tem 240 × 15 = 3.600 documentos. A segunda equipe precisa de 3.600 ÷ 180 = 20 dias. Como as duas começam juntas e cada uma tem sua metade, prevalece o prazo mais longo.",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 13, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11729,
+    "subject": "Raciocínio Lógico",
+    "topic": "Análise combinatória e probabilidade",
+    "prompt": "Um arquivo contém 74 fichas. Cada ficha foi classificada em um de 18 códigos possíveis. Qual é o maior número que se pode garantir para a quantidade de fichas em pelo menos um código?",
+    "options": [
+      "2.",
+      "3.",
+      "4.",
+      "5.",
+      "6."
+    ],
+    "correctIndex": 3,
+    "explanation": "Se cada código tivesse no máximo 4 fichas, caberiam apenas 72. Logo, algum código tem pelo menos 5. Esse limite é exato, pois 16 códigos com 4 fichas e 2 códigos com 5 somam 74.",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 14, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11730,
+    "subject": "Direito Constitucional",
+    "topic": "Poderes da República e processo legislativo",
+    "prompt": "Para uma vaga do quinto constitucional em um TRF, Luísa é advogada com 13 anos de atividade profissional, notório saber jurídico e reputação ilibada. Caio é membro do Ministério Público com 12 anos de carreira. Qual descrição do procedimento está correta, considerados os requisitos de carreira informados?",
+    "options": [
+      "O STF forma a lista sêxtupla e remete ao TRF para nomeação.",
+      "O Executivo escolhe diretamente a partir da lista sêxtupla.",
+      "A OAB forma lista tríplice também para o Ministério Público.",
+      "Os órgãos representativos encaminham listas sêxtuplas, o tribunal reduz a lista a três nomes e o Executivo faz a escolha.",
+      "A lista tríplice é formada pelo Senado e submetida ao STF."
+    ],
+    "correctIndex": 3,
+    "explanation": "O art. 94 prevê mais de dez anos de carreira no MP ou de atividade profissional na advocacia. A representação de classe elabora lista sêxtupla. O tribunal forma lista tríplice e o Executivo escolhe um nome em até 30 dias do recebimento.",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 27, p. 7 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "CF/1988, arts. 94 e 107, I."
+  },
+  {
+    "id": 11731,
+    "subject": "Direito Administrativo",
+    "topic": "Licitações e contratos administrativos",
+    "prompt": "A execução de uma prestação determinada durante a obra exigiria, em regra, um termo aditivo prévio. A Administração demonstrou que precisa antecipar os efeitos da alteração. Qual prazo máximo tem para formalizar o aditivo nessa hipótese?",
+    "options": [
+      "Dez dias.",
+      "Um mês.",
+      "Dois meses.",
+      "Noventa dias.",
+      "Até o fim da execução."
+    ],
+    "correctIndex": 1,
+    "explanation": "O aditivo é condição para executar prestações determinadas no curso do contrato. A antecipação de efeitos exige justificativa e, nesse caso excepcional, a formalização deve ocorrer em até um mês.",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 28, p. 8 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "Lei nº 14.133/2021, art. 132."
+  },
+  {
+    "id": 11732,
+    "subject": "Direito Previdenciário",
+    "topic": "Financiamento da Seguridade Social",
+    "prompt": "Considere três bases previdenciárias sob a Constituição: remuneração paga pela empresa a prestador pessoa física sem vínculo, contribuição do segurado sobre seu salário de contribuição e pensão paga pelo RGPS. Qual combinação é constitucionalmente correta?",
+    "options": [
+      "A primeira base é vedada e a terceira é exigida.",
+      "A primeira depende de vínculo e o segurado deve ter alíquota única.",
+      "A segunda usa o salário de benefício e a terceira é exigida.",
+      "A primeira pode alcançar o prestador, a segunda admite progressividade e a terceira é excluída.",
+      "A primeira é vedada e a segunda admite somente alíquota regressiva."
+    ],
+    "correctIndex": 3,
+    "explanation": "A contribuição patronal pode alcançar rendimentos pagos a pessoa física que presta serviço sem vínculo. A contribuição do segurado pode adotar alíquotas progressivas conforme o salário de contribuição. A Constituição afasta contribuição sobre aposentadorias e pensões do RGPS.",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 50, p. 13 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "CF/1988, art. 195, I, “a”, e II."
+  },
+  {
+    "id": 11733,
+    "subject": "Direito Previdenciário",
+    "topic": "Dependentes",
+    "prompt": "Qual opção descreve corretamente um critério que a Lei nº 8.213/1991 aplica tanto ao filho quanto ao irmão do segurado, observada a classe de cada um?",
+    "options": [
+      "Só a invalidez anterior aos 18 anos é legalmente relevante.",
+      "O limite etário ordinário é de 24 anos.",
+      "A previsão abrange o não emancipado menor de 21 anos ou a hipótese de invalidez ou das deficiências especificadas em lei.",
+      "A condição exige matrícula em curso superior.",
+      "Irmãos e filhos pertencem sempre à mesma classe."
+    ],
+    "correctIndex": 2,
+    "explanation": "A lei enumera, para filho e irmão, o critério etário do não emancipado menor de 21 anos e as hipóteses de invalidez ou deficiência intelectual, mental ou grave. Filho e irmão pertencem a classes diferentes.",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 53, p. 14 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "Lei nº 8.213/1991, art. 16, I, III e § 1º."
+  },
+  {
+    "id": 11734,
+    "subject": "Português",
+    "topic": "Semântica e tipologia textual",
+    "prompt": "No comentário “O episódio termina com uma história água-com-açúcar que logo se esquece”, a expressão “água-com-açúcar” qualifica a história como",
+    "options": [
+      "sombria e assustadora.",
+      "documental e rigorosa.",
+      "sentimental e pouco complexa.",
+      "satírica e agressiva.",
+      "formal e solene."
+    ],
+    "correctIndex": 2,
+    "explanation": "No uso figurado, “água-com-açúcar” caracteriza narrativa sentimental e leve, geralmente com avaliação de pouca profundidade.",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 7, p. 3 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11735,
+    "subject": "Raciocínio Lógico",
+    "topic": "Aritmética, equações e sequências",
+    "prompt": "A soma de três inteiros positivos é 116. Um deles é múltiplo de 11 e os outros dois são múltiplos de 8. Qual é o múltiplo de 11?",
+    "options": [
+      "22.",
+      "33.",
+      "55.",
+      "44.",
+      "66."
+    ],
+    "correctIndex": 3,
+    "explanation": "A soma dos dois múltiplos de 8 também é múltipla de 8. Entre as opções, somente 44 deixa resto 4 na divisão por 8, tal como 116. Os outros dois números podem ser 32 e 40.",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 16, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11736,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Em uma palestra, 35% do público veio de outra cidade e 156 pessoas moram no município. Os visitantes de fora ocupam exatamente 7/22 das cadeiras. Quantas cadeiras há no local?",
+    "options": [
+      "220.",
+      "250.",
+      "264.",
+      "286.",
+      "308."
+    ],
+    "correctIndex": 2,
+    "explanation": "Os moradores são 65% do público, então são 156 ÷ 0,65 = 240 pessoas ao todo. As pessoas de fora são 84. Como 84 é 7/22 do total de cadeiras, o local tem 84 × 22 ÷ 7 = 264.",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 17, p. 5 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11737,
+    "subject": "Ética",
+    "topic": "Conflitos de interesses e integridade",
+    "prompt": "Para fins do Código de Ética dos Servidores do TRT da 15ª Região, qual hipótese é expressamente tratada como presente ao examinar a aplicação das restrições?",
+    "options": [
+      "Brinde sem valor comercial.",
+      "Brinde de cortesia dentro do teto da norma.",
+      "Brinde de propaganda dentro do teto da norma.",
+      "Brinde comemorativo dentro do teto da norma.",
+      "Brinde concedido por autoridade estrangeira."
+    ],
+    "correctIndex": 4,
+    "explanation": "O código local classifica o brinde concedido por autoridade estrangeira como presente. A norma diferencia essa hipótese dos brindes sem valor comercial e de certas distribuições de cortesia, propaganda ou data comemorativa dentro do teto aplicável.",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 21, p. 5 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "Código de Ética dos Servidores do TRT da 15ª Região, Resolução Administrativa nº 7/2020, conforme a redação cobrada em 2025."
+  },
+  {
+    "id": 11738,
+    "subject": "Ética",
+    "topic": "Apuração e procedimento ético",
+    "prompt": "No Código de Ética do TRT da 15ª Região cobrado na prova, quem pode aplicar a censura ética?",
+    "options": [
+      "O Diretor-Geral ou o Presidente do Tribunal, conforme o caso.",
+      "Somente o Presidente.",
+      "Somente a Comissão de Ética.",
+      "O corregedor ou o procurador regional.",
+      "Somente o Diretor-Geral."
+    ],
+    "correctIndex": 0,
+    "explanation": "A norma do TRT15 atribui a aplicação da censura ética ao Diretor-Geral ou ao Presidente do Tribunal, conforme o caso. A previsão é própria do tribunal e deve ser consultada no seu código.",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 23, p. 6 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "Código de Ética dos Servidores do TRT da 15ª Região, Resolução Administrativa nº 7/2020, conforme a redação cobrada em 2025."
+  },
+  {
+    "id": 11739,
+    "subject": "Informática",
+    "topic": "Sistemas operacionais · Windows e Linux",
+    "prompt": "No Windows 11, qual caminho permite selecionar o Firefox como navegador padrão pela interface do sistema?",
+    "options": [
+      "Configurações → Aplicativos → Aplicativos padrão → Firefox → Definir padrão.",
+      "Segurança do Windows → Firewall → Firefox → Autorizar.",
+      "Gerenciador de Tarefas → Inicialização → Firefox → Ativar.",
+      "Explorador de Arquivos → Exibir → Firefox → Definir padrão.",
+      "Windows Update → Histórico → Firefox → Reparar."
+    ],
+    "correctIndex": 0,
+    "explanation": "Em Aplicativos padrão, selecione o navegador instalado e associe a ele os tipos de links ou use o botão Definir padrão quando disponível.",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 29, p. 7 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11740,
+    "subject": "Informática",
+    "topic": "Editores de texto e planilhas",
+    "prompt": "Em uma planilha do Google configurada para nomes de função em inglês e argumentos separados por ponto e vírgula, A2 contém “DOCXX-071”. Que fórmula troca apenas os dois caracteres “XX” por “41”?",
+    "options": [
+      "=REPLACE(A2;3;2;\"41\")",
+      "=REPLACE(A2;4;3;\"41\")",
+      "=REPLACE(A2;4;2;\"41\")",
+      "=REPLACE(A2;2;4;\"41\")",
+      "=REPLACE(A2;4;1;\"41\")"
+    ],
+    "correctIndex": 2,
+    "explanation": "REPLACE recebe texto original, posição inicial, número de caracteres e texto substituto. O trecho “XX” começa na quarta posição e tem dois caracteres, resultando em “DOC41-071”.",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 30, p. 7 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11741,
+    "subject": "Direito Administrativo",
+    "topic": "Serviços e bens públicos",
+    "prompt": "Segundo a Lei nº 13.460/2017, qual tratamento cabe à identificação de quem apresenta manifestação formal sobre um serviço público?",
+    "options": [
+      "Deve ser publicada para garantir transparência.",
+      "Pode ser exigida apenas se o usuário justificar seus motivos.",
+      "É informação pessoal protegida com restrição de acesso.",
+      "Nunca pode ser solicitada pela unidade responsável.",
+      "Deve integrar relatórios públicos nominais."
+    ],
+    "correctIndex": 2,
+    "explanation": "A manifestação formal prevista na lei contém identificação, mas essa identificação é informação pessoal com acesso restrito. A lei também veda exigências sobre os motivos da apresentação.",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 35, p. 9 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "Lei nº 13.460/2017, art. 10, caput e §§ 2º e 7º."
+  },
+  {
+    "id": 11742,
+    "subject": "Direito Administrativo",
+    "topic": "Licitações e contratos administrativos",
+    "prompt": "Uma autarquia contrata a entrega de um objeto específico em período determinado. A execução pode ser prorrogada pelo tempo necessário para concluir o objeto, mediante justificativa. Qual figura descreve esse ajuste?",
+    "options": [
+      "Contrato com escopo predefinido.",
+      "Credenciamento.",
+      "Empreitada por preço unitário obrigatória.",
+      "Fornecimento contínuo por prazo indeterminado.",
+      "Ata de registro de preços."
+    ],
+    "correctIndex": 0,
+    "explanation": "O contrato com escopo predefinido tem entrega de objeto específico em período predeterminado e admite prorrogação justificada para concluir a prestação. A lei também prevê a prorrogação automática da vigência se o objeto não tiver sido concluído no prazo.",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 36, p. 9 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "Lei nº 14.133/2021, arts. 6º, XVII, e 111."
+  },
+  {
+    "id": 11743,
+    "subject": "Português",
+    "topic": "Verbos, tempos e vozes",
+    "prompt": "Qual oração traz verbo no mesmo tempo e modo de “O relator examinava os autos ao chegar ao gabinete”?",
+    "options": [
+      "O relator examinou os autos de manhã.",
+      "O relator examinará os autos amanhã.",
+      "O relator examinaria os autos se tivesse tempo.",
+      "Talvez o relator examine os autos hoje.",
+      "Os servidores conferiam os autos ao fim do turno."
+    ],
+    "correctIndex": 4,
+    "explanation": "“Examinava” e “conferiam” estão no pretérito imperfeito do indicativo. As demais formas pertencem ao pretérito perfeito, ao futuro do presente, ao futuro do pretérito ou ao presente do subjuntivo.",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 6, p. 3 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11744,
+    "subject": "Raciocínio Lógico",
+    "topic": "Aritmética, equações e sequências",
+    "prompt": "Em um treino com 32 respostas, cada acerto vale 4 pontos e cada erro retira 3 pontos. Ao responder todos os itens, uma candidata fez 58 pontos. Qual é o algarismo das unidades do número de acertos?",
+    "options": [
+      "0.",
+      "4.",
+      "6.",
+      "8.",
+      "2."
+    ],
+    "correctIndex": 4,
+    "explanation": "Se x é o número de acertos, há 32−x erros. Assim, 4x−3(32−x)=58. Logo, 7x=154 e x=22. O algarismo das unidades é 2.",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 13, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11745,
+    "subject": "Raciocínio Lógico",
+    "topic": "Razões, proporções e médias",
+    "prompt": "Uma réplica foi ampliada na razão de 7 para 4 em todas as suas dimensões. Se a peça original tem 144 cm de altura, qual será a altura da réplica em metros?",
+    "options": [
+      "1,82.",
+      "2,52.",
+      "2,24.",
+      "3,15.",
+      "3,60."
+    ],
+    "correctIndex": 1,
+    "explanation": "A altura da peça ampliada é 144 × 7/4 = 252 cm. Dividindo por 100, obtêm-se 2,52 m.",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 15, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11746,
+    "subject": "Direito Constitucional",
+    "topic": "Controle de constitucionalidade",
+    "prompt": "O Conselho Federal da OAB questiona em ação direta uma lei estadual perante a Constituição Federal. Qual consequência processual está correta?",
+    "options": [
+      "A competência originária é do STJ.",
+      "A OAB não está entre os legitimados.",
+      "O STF julga a ação e a decisão definitiva de mérito tem eficácia geral e vincula os demais órgãos judiciais e a Administração.",
+      "A ação direta federal só pode ter como objeto lei federal.",
+      "A decisão vincula apenas o Legislativo estadual."
+    ],
+    "correctIndex": 2,
+    "explanation": "A Constituição inclui o Conselho Federal da OAB no rol de legitimados e atribui ao STF o julgamento de ADI federal contra lei ou ato normativo estadual. A decisão definitiva de mérito produz eficácia contra todos e efeito vinculante nos limites constitucionais.",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 22, p. 6 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "CF/1988, arts. 102, I, “a”, e § 2º, e 103, VII."
+  },
+  {
+    "id": 11747,
+    "subject": "Direito Administrativo",
+    "topic": "Licitações e contratos administrativos",
+    "prompt": "Qual afirmação sobre a instrução de uma contratação direta regida pela Lei nº 14.133/2021 está incorreta?",
+    "options": [
+      "O processo pode ser de dispensa ou inexigibilidade.",
+      "A razão da escolha do contratado integra o processo.",
+      "A estimativa de despesa e a justificativa de preço são automaticamente dispensadas.",
+      "A autorização da autoridade competente integra a instrução.",
+      "A instrução inclui demonstração de compatibilidade orçamentária."
+    ],
+    "correctIndex": 2,
+    "explanation": "O art. 72 exige estimativa de despesa e justificativa de preço. Também exige razão da escolha, demonstração de compatibilidade orçamentária e autorização da autoridade competente.",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 29, p. 8 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "Lei nº 14.133/2021, art. 72, II, IV, VI, VII e VIII."
+  },
+  {
+    "id": 11748,
+    "subject": "Informática",
+    "topic": "Segurança da informação",
+    "prompt": "Ao classificar campos de um cadastro, qual deles constitui dado pessoal sensível, de acordo com a LGPD?",
+    "options": [
+      "Número de protocolo isolado e sem associação a titular.",
+      "Informação sobre tratamento de saúde vinculada a pessoa identificada.",
+      "Código genérico de um município.",
+      "Total agregado de atendimentos que não permite identificar pessoas.",
+      "Horário de funcionamento da repartição."
+    ],
+    "correctIndex": 1,
+    "explanation": "A LGPD inclui dados de saúde vinculados a pessoa natural entre os dados sensíveis. Uma informação agregada que não identifica nem torna alguém identificável não é dado pessoal apenas por ser usada no mesmo sistema.",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 31, p. 8 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "Lei nº 13.709/2018, art. 5º, I, II e III."
+  },
+  {
+    "id": 11749,
+    "subject": "Direito Administrativo",
+    "topic": "Serviços e bens públicos",
+    "prompt": "Quais modalidades a legislação prevê para licitar concessões comuns de serviço público e as modalidades patrocinada e administrativa de parceria público-privada?",
+    "options": [
+      "Concurso ou leilão.",
+      "Apenas concorrência.",
+      "Apenas diálogo competitivo.",
+      "Pregão ou concorrência.",
+      "Concorrência ou diálogo competitivo."
+    ],
+    "correctIndex": 4,
+    "explanation": "Tanto a lei geral de concessões quanto a lei de PPP admitem concorrência ou diálogo competitivo. Pregão, leilão e concurso não são as modalidades previstas nessas disposições.",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 33, p. 8 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "Lei nº 8.987/1995, art. 2º, II e III. Lei nº 11.079/2004, art. 10, caput."
+  },
+  {
+    "id": 11750,
+    "subject": "Português",
+    "topic": "Ortografia e acentuação",
+    "prompt": "Qual frase contém erro na grafia de uma forma de “porquê”?",
+    "options": [
+      "O atalho por que passamos estava fechado.",
+      "Ainda não descobrimos porque a sessão atrasou.",
+      "A reunião foi cancelada por quê?",
+      "Ninguém explicou o porquê do adiamento.",
+      "Ela chegou cedo porque recebeu o aviso."
+    ],
+    "correctIndex": 1,
+    "explanation": "Na interrogação indireta, escreve-se “por que” em duas palavras. Em “Ainda não descobrimos por que a sessão atrasou”, a expressão equivale a “por qual motivo”.",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 2, p. 3 · adaptação comentada, gabarito definitivo da banca"
+  },
+  {
+    "id": 11751,
+    "subject": "Raciocínio Lógico",
+    "topic": "Análise combinatória e probabilidade",
+    "prompt": "Uma coleção tem dez selos distintos. Um conjunto de exposição contém sete deles, sem que a ordem importe. Quantos conjuntos diferentes podem ser montados?",
+    "options": [
+      "30.",
+      "70.",
+      "90.",
+      "120.",
+      "720."
+    ],
+    "correctIndex": 3,
+    "explanation": "Escolher sete selos equivale a escolher os três excluídos. São C(10,3) = 10 × 9 × 8 ÷ 6 = 120 conjuntos.",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 26, p. 6 · adaptação comentada, gabarito definitivo da banca"
+  },
+  {
+    "id": 11752,
+    "subject": "Raciocínio Lógico",
+    "topic": "Análise combinatória e probabilidade",
+    "prompt": "De uma caixa com 12 cartões, cinco marcados e sete sem marca, retiram-se dois ao acaso, sem reposição. Sabendo que o segundo não tem marca, qual é a probabilidade de o primeiro ser marcado?",
+    "options": [
+      "5/12.",
+      "7/12.",
+      "7/11.",
+      "5/7.",
+      "5/11."
+    ],
+    "correctIndex": 4,
+    "explanation": "Condicionado ao segundo cartão ser um dos sete sem marca, o primeiro tem chance uniforme de ser um dos outros 11 cartões. Cinco deles são marcados, dando probabilidade 5/11.",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 30, p. 6 · adaptação comentada, gabarito definitivo da banca"
+  },
+  {
+    "id": 11753,
+    "subject": "Direito Administrativo",
+    "topic": "Transparência e acesso à informação",
+    "prompt": "Um órgão federal negou acesso a documento e o recurso à Controladoria-Geral da União foi desprovido. Qual instância o regulamento prevê para o recurso seguinte?",
+    "options": [
+      "Conselho Nacional de Justiça.",
+      "Tribunal de Contas da União.",
+      "Superior Tribunal de Justiça.",
+      "Gabinete de Segurança Institucional.",
+      "Comissão Mista de Reavaliação de Informações."
+    ],
+    "correctIndex": 4,
+    "explanation": "O regulamento federal prevê recurso à Comissão Mista de Reavaliação de Informações, no prazo de dez dias da ciência da decisão da CGU.",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 38, p. 8 · adaptação comentada, gabarito definitivo da banca",
+    "legalReference": "Decreto nº 7.724/2012, art. 24."
+  },
+  {
+    "id": 11754,
+    "subject": "Informática",
+    "topic": "Redes, Internet e Intranet",
+    "prompt": "Qual situação o Marco Civil da Internet admite excepcionalmente como fundamento para priorizar tráfego de dados?",
+    "options": [
+      "A empresa deseja privilegiar qualquer aplicativo de sua propriedade.",
+      "O provedor recebe pagamento para atrasar pacotes de um concorrente.",
+      "É preciso dar prioridade a serviços de emergência.",
+      "O conteúdo tem baixo interesse comercial para o provedor.",
+      "O pacote usa aplicação diferente daquela do provedor."
+    ],
+    "correctIndex": 2,
+    "explanation": "A regra é tratamento isonômico dos pacotes. A lei limita a discriminação ou degradação a requisitos técnicos indispensáveis à prestação adequada dos serviços e à priorização de serviços de emergência.",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 40, p. 9 · adaptação comentada, gabarito definitivo da banca",
+    "legalReference": "Lei nº 12.965/2014, art. 9º, caput e § 1º."
+  },
+  {
+    "id": 11755,
+    "subject": "Ética",
+    "topic": "Conflitos de interesses e integridade",
+    "prompt": "Qual medida é coerente com um programa de integridade que pretende reduzir conflitos entre interesses privados e atribuições de agentes públicos?",
+    "options": [
+      "Orientar sobre atividades privadas paralelas e aplicar a quarentena quando prevista para o agente.",
+      "Limitar formações a quem acaba de tomar posse.",
+      "Substituir a prevenção por punição após o dano.",
+      "Tratar mentoria e formação profissional como incompatíveis com integridade.",
+      "Impedir orientações setoriais sobre riscos específicos."
+    ],
+    "correctIndex": 0,
+    "explanation": "Conflitos podem ser prevenidos com orientação sobre atividades privadas e restrições proporcionais à função. A lei federal também prevê, para os agentes abrangidos e nas hipóteses legais, impedimentos após o desligamento.",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 1, tipo 1 · questão 14, p. 7 · adaptação comentada, gabarito definitivo da banca",
+    "legalReference": "Lei nº 12.813/2013, arts. 4º a 6º."
+  },
+  {
+    "id": 11756,
+    "subject": "Ética",
+    "topic": "Deveres do servidor",
+    "prompt": "Uma servidora usa inteligência artificial para resumir informações antes de decidir um pedido. Qual prática preserva sua responsabilidade funcional?",
+    "options": [
+      "Transferir à ferramenta a autoria da decisão.",
+      "Adotar automaticamente qualquer sugestão de alta confiança.",
+      "Conferir as informações e assumir a responsabilidade pela decisão.",
+      "Dispensar a leitura dos autos quando o resumo estiver claro.",
+      "Substituir o fundamento jurídico pela indicação do modelo usado."
+    ],
+    "correctIndex": 2,
+    "explanation": "O uso de uma ferramenta de apoio não transfere a responsabilidade do agente. Cabe à servidora conferir os dados e responder pela decisão que praticar.",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 1, tipo 1 · questão 30, p. 11 · adaptação comentada, gabarito definitivo da banca",
+    "legalReference": "Decreto nº 1.171/1994, anexo, XIV, “r”, como referência de diligência funcional."
+  },
+  {
+    "id": 11757,
+    "subject": "Direito Previdenciário",
+    "topic": "Serviço social e reabilitação profissional",
+    "prompt": "Uma contribuinte individual recebe benefício por incapacidade temporária após acidente doméstico. A perícia conclui que ela não recuperará a capacidade para a ocupação habitual, mas pode exercer outra atividade. Como deve ser tratada a convocação para reabilitação profissional?",
+    "options": [
+      "É indevida porque a segurada não é empregada.",
+      "Importa conversão imediata do benefício em aposentadoria.",
+      "É facultativa da mesma forma que uma intervenção cirúrgica.",
+      "Pode ser obrigatória e busca habilitá-la para outra atividade que garanta subsistência.",
+      "Só pode ocorrer se o acidente tiver nexo com o trabalho."
+    ],
+    "correctIndex": 3,
+    "explanation": "A reabilitação prescrita pelo INSS deve ser observada nos termos legais e pode encaminhar a segurada para atividade diversa. Cirurgia e transfusão são expressamente facultativas. A categoria de contribuinte individual e a origem doméstica do acidente não impedem a reabilitação.",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 1, tipo 1 · questão 76, p. 23 · adaptação comentada, gabarito definitivo da banca",
+    "legalReference": "Lei nº 8.213/1991, arts. 62 e 101."
+  },
+  {
+    "id": 11758,
+    "subject": "Direito Previdenciário",
+    "topic": "Acidente de Trabalho",
+    "prompt": "Um empregado se afasta por doença incapacitante após anos de exposição a um agente nocivo. Qual elemento pode caracterizar a doença como relacionada ao trabalho?",
+    "options": [
+      "A insalubridade formal do posto, por si só.",
+      "A comprovação do nexo causal entre a exposição ocupacional e a doença incapacitante.",
+      "A passagem automática de 36 meses desde a contratação.",
+      "A obrigatoriedade de o empregador custear a remuneração durante todo o afastamento.",
+      "A existência indispensável de nexo técnico epidemiológico, sem admitir outra prova."
+    ],
+    "correctIndex": 1,
+    "explanation": "A relação causal demonstrada entre o trabalho e a doença permite a caracterização nos termos legais. O nexo técnico epidemiológico é uma via de identificação, sem excluir outras formas de comprovação. Durante a incapacidade temporária, o auxílio-acidente não substitui o benefício temporário.",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 1, tipo 1 · questão 78, p. 23 · adaptação comentada, gabarito definitivo da banca",
+    "legalReference": "Lei nº 8.213/1991, arts. 19, 20 e 21-A."
+  },
+  {
+    "id": 11759,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios por incapacidade",
+    "prompt": "Um empregado com doença cardíaca prévia sofre agravamento incapacitante por 45 dias durante um acidente ligado ao trabalho. A perícia reconhece que o evento ocupacional contribuiu diretamente para o agravamento. Qual benefício corresponde ao quadro temporário?",
+    "options": [
+      "Auxílio-acidente desde o primeiro dia do afastamento.",
+      "Benefício por incapacidade temporária acidentário.",
+      "Benefício por incapacidade temporária comum, em razão da doença prévia.",
+      "Aposentadoria por incapacidade permanente comum.",
+      "Aposentadoria por incapacidade permanente acidentária."
+    ],
+    "correctIndex": 1,
+    "explanation": "A causa ocupacional pode concorrer com fatores anteriores. Reconhecido o nexo e sendo temporária a incapacidade, o benefício correspondente é o temporário de natureza acidentária.",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 1, tipo 1 · questão 81, p. 24 · adaptação comentada, gabarito definitivo da banca",
+    "legalReference": "Lei nº 8.213/1991, arts. 21, I, e 59."
+  },
+  {
+    "id": 11760,
+    "subject": "Português",
+    "topic": "Reescrita de frases",
+    "prompt": "Qual opção reescreve, com correção e o mesmo sentido, “Os laudos permitem reabrir as análises antes que o prazo termine”?",
+    "options": [
+      "Os laudos permitem que seja reaberto as análises antes do fim do prazo.",
+      "Os laudos permitem que se reabra as análises antes que o prazo termine.",
+      "Os laudos permitem que as análises sejam reabertas antes que o prazo termine.",
+      "Os laudos permitem que as análises seja reabertas antes do fim do prazo.",
+      "Os laudos permitem que as análises serão reabertas antes do fim do prazo."
+    ],
+    "correctIndex": 2,
+    "explanation": "“As análises” é o sujeito paciente plural da construção passiva. Por isso se escreve “sejam reabertas”, com concordância de número e gênero. A forma “se reabra as análises” também falha na concordância.",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 8, tipo 1 · questão 10, p. 5 · adaptação comentada, gabarito definitivo da banca"
+  },
+  {
+    "id": 11761,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "prompt": "Leia “Rita procurou onde apoiar a pasta. A cadeira estava vazia. Pôs a pasta no assento e ligou para o setor”. Qual par registra duas ações sucessivas efetivamente realizadas por Rita no último período?",
+    "options": [
+      "procurou e apoiar.",
+      "estava e vazia.",
+      "pôs e ligou.",
+      "apoiar e estava.",
+      "procurou e estava."
+    ],
+    "correctIndex": 2,
+    "explanation": "Primeiro Rita pôs a pasta na cadeira. Depois ligou para o setor. “Apoiar” aparece como propósito da procura e “estava” descreve o estado da cadeira.",
+    "source": "FGV · Provas 2026 · TJRJ, Técnico de Atividade Judiciária, tipo 1 · questão 8, p. 4 · adaptação comentada, gabarito definitivo da banca"
+  },
+  {
+    "id": 11762,
+    "subject": "Direito Administrativo",
+    "topic": "Controle e improbidade administrativa",
+    "prompt": "Uma empresa combinou propostas para frustrar a competição de uma licitação municipal. Para fins da Lei Anticorrupção, em quais esferas a conduta pode ser enquadrada como ato lesivo praticado pela pessoa jurídica?",
+    "options": [
+      "Apenas criminal.",
+      "Apenas administrativa.",
+      "Administrativa e civil, nos termos da lei.",
+      "Apenas disciplinar, se houver servidor envolvido.",
+      "Apenas trabalhista."
+    ],
+    "correctIndex": 2,
+    "explanation": "Fraudar a competição por combinação ou ajuste constitui ato lesivo previsto na lei. A pessoa jurídica pode responder objetivamente nas esferas administrativa e civil por atos praticados em seu interesse ou benefício.",
+    "source": "FGV · Provas 2026 · TJRJ, Técnico de Atividade Judiciária, tipo 1 · questão 30, p. 7 · adaptação comentada, gabarito definitivo da banca",
+    "legalReference": "Lei nº 12.846/2013, arts. 1º, 2º e 5º, IV, “a”."
+  },
+  {
+    "id": 11763,
+    "subject": "Raciocínio Lógico",
+    "topic": "Análise combinatória e probabilidade",
+    "prompt": "Seis servidores precisam ser distribuídos em dois grupos identificados de três pessoas. Lia e Rui devem ficar em grupos distintos. Quantas distribuições são possíveis?",
+    "options": [
+      "4.",
+      "6.",
+      "10.",
+      "12.",
+      "20."
+    ],
+    "correctIndex": 3,
+    "explanation": "Há dois modos de escolher o grupo de Lia, o que fixa o de Rui. Entre os quatro restantes, escolhem-se dois para acompanhar Lia. O total é 2 × C(4,2) = 12.",
+    "source": "FGV · Provas 2026 · ALE-RO, Assistente Legislativo sem especialidade, tipo 1 · questão 15, p. 5 · adaptação comentada, gabarito definitivo da banca"
+  },
+  {
+    "id": 11764,
+    "subject": "Raciocínio Lógico",
+    "topic": "Análise combinatória e probabilidade",
+    "prompt": "Uma urna contém 12 cartas. Cada uma das duas cores tem seis cartas, numeradas de 1 a 6. Sorteiam-se duas sem reposição. Qual a probabilidade de que tenham a mesma cor ou o mesmo número?",
+    "options": [
+      "1/6.",
+      "5/12.",
+      "5/11.",
+      "7/11.",
+      "6/11."
+    ],
+    "correctIndex": 4,
+    "explanation": "Fixada a primeira carta, restam cinco cartas de sua cor e uma de outra cor com o mesmo número. Os dois conjuntos são disjuntos. Portanto há seis casos favoráveis entre 11.",
+    "source": "FGV · Provas 2026 · ALE-RO, Assistente Legislativo sem especialidade, tipo 1 · questão 18, p. 5 · adaptação comentada, gabarito definitivo da banca"
+  },
+  {
+    "id": 11765,
+    "subject": "Informática",
+    "topic": "Editores de texto e planilhas",
+    "prompt": "No Excel em português, A2 contém 2026, B2 contém “REQ” e C2 contém o número 37. Qual fórmula produz “2026-REQ-00037”?",
+    "options": [
+      "=A2&B2&C2",
+      "=CONCATENAR(A2;\"-\";B2;\"-\";TEXTO(C2;\"00000\"))",
+      "=A2&\"-\"&B2&\"-\"&C2",
+      "=CONCATENAR(A2;B2;TEXTO(C2;\"00000\"))",
+      "=TEXTO(C2;\"00000\")&\"-\"&B2&\"-\"&A2"
+    ],
+    "correctIndex": 1,
+    "explanation": "TEXTO com a máscara “00000” produz cinco dígitos, inclusive os zeros à esquerda. CONCATENAR insere os hífens e mantém ano, tipo e sequência na ordem pedida.",
+    "source": "FGV · Provas 2026 · ALE-RO, Assistente Legislativo sem especialidade, tipo 1 · questão 23, p. 6 · adaptação comentada, gabarito definitivo da banca"
+  },
+  {
+    "id": 11766,
+    "subject": "Informática",
+    "topic": "Editores de texto e planilhas",
+    "prompt": "Um relatório no Google Planilhas precisa mostrar como quatro unidades dividiram a totalidade do orçamento mensal. Qual tipo de gráfico apresenta diretamente as participações como partes de um todo?",
+    "options": [
+      "Linhas.",
+      "Dispersão.",
+      "Pizza.",
+      "Histograma.",
+      "Área temporal."
+    ],
+    "correctIndex": 2,
+    "explanation": "As fatias de uma pizza representam parcelas de um único total. É uma visualização adequada quando as categorias são mutuamente exclusivas e, juntas, completam o orçamento.",
+    "source": "FGV · Provas 2026 · ALE-RO, Assistente Legislativo sem especialidade, tipo 1 · questão 24, p. 6 · adaptação comentada, gabarito definitivo da banca"
+  },
+  {
+    "id": 11767,
+    "subject": "Direito Previdenciário",
+    "topic": "Lei Orgânica da Assistência Social (LOAS)",
+    "prompt": "Um município vai distribuir as unidades do SUAS de modo a aproximar os serviços das pessoas e considerar onde se concentram riscos e vulnerabilidades. Que base de organização deve orientar a localização dessas unidades?",
+    "options": [
+      "A contribuição individual dos usuários.",
+      "A ocupação profissional declarada.",
+      "O território.",
+      "A ordem de abertura dos cadastros.",
+      "A arrecadação tributária por pessoa."
+    ],
+    "correctIndex": 2,
+    "explanation": "O SUAS organiza suas ações no território. Isso permite aproximar os serviços da população e considerar os riscos e vulnerabilidades locais ao planejar a rede.",
+    "source": "Cesgranrio · Provas 2024 · CPNU, bloco 5, prova 13, gabarito 1 · questão 29, p. 10 · adaptação comentada, gabarito definitivo da banca",
+    "legalReference": "Lei nº 8.742/1993, art. 6º, § 1º."
+  },
+  {
+    "id": 11768,
+    "subject": "Direito Previdenciário",
+    "topic": "Regime Próprio de Previdência Social",
+    "prompt": "Uma servidora municipal titular de cargo efetivo e vinculada ao RPPS ficou permanentemente incapaz para o cargo que ocupa. Constatou-se que a readaptação é inviável. Qual prestação previdenciária se aplica?",
+    "options": [
+      "Auxílio-acidente.",
+      "Licença sem vencimentos.",
+      "Aposentadoria por incapacidade permanente.",
+      "Benefício de Prestação Continuada automático.",
+      "Pensão por morte."
+    ],
+    "correctIndex": 2,
+    "explanation": "A incapacidade permanente para o cargo e a inviabilidade de readaptação são requisitos constitucionais da aposentadoria por incapacidade permanente do servidor vinculado a RPPS.",
+    "source": "Vunesp · Provas 2026 · RioPretoPrev, Agente Previdenciário, prova 001 · questão 49, p. 14 · adaptação comentada, gabarito publicado e resolução revisada",
+    "legalReference": "CF/1988, art. 40, § 1º, I."
+  },
+  {
+    "id": 11769,
+    "subject": "Direito Previdenciário",
+    "topic": "Regime Próprio de Previdência Social",
+    "prompt": "Qual dos vínculos abaixo pode, por si, gerar filiação ao RPPS municipal gerido pelo RioPretoPrev e proteção por pensão por morte a seus dependentes?",
+    "options": [
+      "Mandato de vereador sem cargo efetivo.",
+      "Cargo exclusivamente em comissão no município.",
+      "Cargo efetivo de juiz estadual.",
+      "Cargo efetivo do município sujeito ao RPPS local.",
+      "Emprego em comércio da cidade."
+    ],
+    "correctIndex": 3,
+    "explanation": "O RPPS local abrange titulares dos cargos efetivos municipais a ele vinculados. O mandato eletivo e o cargo exclusivamente em comissão, por si sós, não geram filiação ao RPPS.",
+    "source": "Vunesp · Provas 2026 · RioPretoPrev, Agente Previdenciário, prova 001 · questão 50, p. 14 · adaptação comentada, gabarito publicado e resolução revisada",
+    "legalReference": "CF/1988, art. 40, caput e § 13. RioPretoPrev, Regras de Benefícios."
+  },
+  {
+    "id": 11770,
+    "subject": "Direito Previdenciário",
+    "topic": "Contribuições previdenciárias",
+    "prompt": "No RPPS, uma pensão foi dividida entre três dependentes. Em que momento se considera o valor do benefício para aplicar a contribuição previdenciária eventualmente devida?",
+    "options": [
+      "Depois de selecionar apenas a cota de maior valor.",
+      "Depois de aplicar um limite autônomo a cada dependente.",
+      "Após excluir do cálculo todas as cotas exceto a do cônjuge.",
+      "Antes da divisão em cotas, tomando o benefício como um todo e observando o limite de incidência aplicável.",
+      "Após somá-lo à remuneração de todos os dependentes."
+    ],
+    "correctIndex": 3,
+    "explanation": "A Portaria determina que a incidência seja apurada sobre o benefício antes da divisão em cotas. Isso não afasta o limite constitucional de incidência aplicável no caso concreto.",
+    "source": "Instituto AOCP · Provas 2025 · Paraná Previdência, Técnico Administrativo, tipo 01 · questão 31, p. 10 · adaptação comentada, gabarito publicado e resolução revisada",
+    "legalReference": "Portaria MTP nº 1.467/2022, art. 12, IV, “d”. CF/1988, arts. 40, § 18, e 149, § 1º-A."
+  },
+  {
+    "id": 11771,
+    "subject": "Direito Previdenciário",
+    "topic": "Arrecadação e recolhimento",
+    "prompt": "Em parcelamento ordinário de débitos previdenciários do ente com a unidade gestora do RPPS, qual é o vencimento máximo da primeira prestação do acordo?",
+    "options": [
+      "No mesmo dia da assinatura.",
+      "No último dia útil do mês subsequente ao da assinatura.",
+      "No último dia útil do segundo mês subsequente.",
+      "Em 90 dias corridos após a assinatura.",
+      "Na data da próxima avaliação atuarial."
+    ],
+    "correctIndex": 1,
+    "explanation": "A Portaria fixa o último dia útil do mês seguinte ao da assinatura como limite para o vencimento da primeira prestação no parcelamento ordinário.",
+    "source": "Instituto AOCP · Provas 2025 · Paraná Previdência, Técnico Administrativo, tipo 01 · questão 32, p. 11 · adaptação comentada, gabarito publicado e resolução revisada",
+    "legalReference": "Portaria MTP nº 1.467/2022, art. 14, IV."
+  },
+  {
+    "id": 11772,
+    "subject": "Direito Previdenciário",
+    "topic": "Seguridade Social: origem, evolução e princípios",
+    "prompt": "Um modelo histórico de proteção condiciona o acesso ao seguro à contribuição anterior, relaciona prestações ao histórico contributivo e é financiado principalmente por empregados e empregadores. Qual é a denominação clássica desse modelo?",
+    "options": [
+      "Fordista.",
+      "Beveridgiano.",
+      "Taylorista.",
+      "Bismarckiano.",
+      "Keynesiano."
+    ],
+    "correctIndex": 3,
+    "explanation": "O modelo bismarckiano, originado na Alemanha do século XIX, organiza a proteção como seguro social contributivo. No Brasil, a Lei Eloy Chaves instituiu caixas de aposentadoria e pensões para empresas ferroviárias.",
+    "source": "Cesgranrio · Provas 2024 · CPNU, bloco 5, prova 13, gabarito 1 · questão 27, p. 9 · adaptação comentada, gabarito definitivo da banca",
+    "legalReference": "Decreto nº 4.682/1923, como referência histórica brasileira."
+  },
+  {
+    "id": 11773,
+    "subject": "Português",
+    "topic": "Sintaxe e classes de palavras",
+    "prompt": "Em “Os setores teriam suprimentos de sobra para o plantão”, qual é a classe gramatical da palavra “sobra”, considerada separadamente da expressão em que aparece?",
+    "options": [
+      "Verbo.",
+      "Advérbio.",
+      "Pronome.",
+      "Substantivo.",
+      "Preposição."
+    ],
+    "correctIndex": 3,
+    "explanation": "“Sobra” é um substantivo na expressão “de sobra”, na qual designa quantidade excedente. A classe da palavra isolada é diferente da função da expressão inteira.",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 9, p. 3 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11774,
+    "subject": "Direito Constitucional",
+    "topic": "Poderes da República e processo legislativo",
+    "prompt": "Três pessoas disputam vaga em um Tribunal Regional do Trabalho pelo quinto constitucional. Lara, advogada, tem 34 anos e 11 de atividade profissional. Bia, advogada, tem 46 anos e 9 de atividade. Hugo, membro do Ministério Público do Trabalho, tem 67 anos e 21 de carreira. Lara e Bia têm notório saber jurídico e reputação ilibada. Quem satisfaz os requisitos de idade, origem e tempo informados para essa vaga?",
+    "options": [
+      "Apenas Lara.",
+      "Apenas Bia.",
+      "Lara e Hugo.",
+      "Apenas Hugo.",
+      "Bia e Hugo."
+    ],
+    "correctIndex": 2,
+    "explanation": "A idade deve ser superior a 30 e inferior a 70 anos. No quinto constitucional, exige-se mais de dez anos de atividade profissional ou de efetivo exercício, conforme a origem. Lara e Hugo atendem aos requisitos examinados. Bia não tem mais de dez anos de atividade.",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 31, p. 8 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "Constituição Federal, arts. 94 e 115."
+  },
+  {
+    "id": 11775,
+    "subject": "Direito Administrativo",
+    "topic": "Serviços e bens públicos",
+    "prompt": "Em gestão associada de serviço público, entes federativos formalizam as obrigações de prestação já autorizadas em consórcio público ou convênio de cooperação. Qual instrumento a Lei nº 11.107/2005 prevê para constituir essas obrigações, observadas as restrições setoriais?",
+    "options": [
+      "Contrato de eficiência.",
+      "Contrato de rateio.",
+      "Termo de fomento.",
+      "Acordo de cooperação com entidade privada.",
+      "Contrato de programa."
+    ],
+    "correctIndex": 4,
+    "explanation": "O contrato de programa constitui e regula obrigações assumidas na prestação de serviços públicos em gestão associada. O contrato de rateio disciplina a entrega de recursos ao consórcio. Restrições legais específicas podem vedar o instrumento em determinados setores.",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 37, p. 9 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "Lei nº 11.107/2005, arts. 8º e 13."
+  },
+  {
+    "id": 11776,
+    "subject": "Raciocínio Lógico",
+    "topic": "Razões, proporções e médias",
+    "prompt": "Duas pessoas saem da mesma praça. A primeira anda 160 m ao norte, 70 m a oeste, 110 m ao sul e 270 m a leste. A segunda anda 40 m ao sul, 350 m a leste e 90 m ao norte. Qual é a distância em linha reta entre as duas ao final?",
+    "options": [
+      "50 m.",
+      "100 m.",
+      "120 m.",
+      "150 m.",
+      "200 m."
+    ],
+    "correctIndex": 3,
+    "explanation": "Os deslocamentos verticais líquidos são ambos de 50 m ao norte. Na horizontal, a primeira está 200 m a leste e a segunda, 350 m. A distância entre elas é 150 m.",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 14, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada"
+  },
+  {
+    "id": 11777,
+    "subject": "Direito Administrativo",
+    "topic": "Serviços e bens públicos",
+    "prompt": "Uma organização da sociedade civil propõe à prefeitura um projeto de inclusão digital. O plano de trabalho parte da organização e exige transferência de recursos públicos. Qual instrumento é apropriado, em tese, nos termos do Marco Regulatório das Organizações da Sociedade Civil?",
+    "options": [
+      "Termo de colaboração.",
+      "Acordo de cooperação.",
+      "Ata de registro de preços.",
+      "Contrato de programa.",
+      "Termo de fomento."
+    ],
+    "correctIndex": 4,
+    "explanation": "Com transferência de recursos e iniciativa da organização, o instrumento é o termo de fomento. O termo de colaboração é usado quando o plano parte da Administração. O acordo de cooperação não envolve transferência de recursos financeiros.",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 32, p. 8 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "legalReference": "Lei nº 13.019/2014, art. 2º, VII, VIII e VIII-A."
+  },
+  {
+    "id": 11778,
+    "subject": "Raciocínio Lógico",
+    "topic": "Lógica de argumentação e diagramas lógicos",
+    "prompt": "Um gestor verificou que duas unidades que receberam computadores novos ficaram abaixo da meta. Concluiu, a partir desses dois casos, que investimentos em equipamentos jamais melhoram a produtividade. Qual é o defeito central da conclusão?",
+    "options": [
+      "Adota a conclusão como premissa.",
+      "Generaliza a partir de uma amostra insuficiente.",
+      "Apresenta proposições formalmente contraditórias.",
+      "Demonstra uma causa necessária.",
+      "Tem forma válida de contraposição."
+    ],
+    "correctIndex": 1,
+    "explanation": "Dois casos insuficientes para representar todas as unidades não sustentam uma conclusão universal. Também seria necessário considerar outros fatores que afetam a produtividade.",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 4, p. 3 · adaptação comentada, gabarito definitivo da banca"
+  },
+  {
+    "id": 11779,
+    "subject": "Raciocínio Lógico",
+    "topic": "Aritmética, equações e sequências",
+    "prompt": "Um sistema começa com 1.350 documentos já digitalizados. Uma rotina acrescenta 45 documentos a cada minuto, a taxa constante. Nas condições dadas, qual expressão descreve o total D após t minutos?",
+    "options": [
+      "D=45t.",
+      "D=45t−1.350.",
+      "D=1.350+45t.",
+      "D=1.350−45t.",
+      "D=1.350t+45."
+    ],
+    "correctIndex": 2,
+    "explanation": "A função é afim. O total inicial é o termo constante, 1.350, e cada minuto acrescenta 45 documentos, representados por 45t.",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 25, p. 6 · adaptação comentada, gabarito definitivo da banca"
+  },
+  {
+    "id": 11780,
+    "subject": "Direito Previdenciário",
+    "topic": "Contribuições previdenciárias",
+    "prompt": "Uma pessoa recebe duas aposentadorias legalmente acumuladas, uma do RGPS e outra do RPPS federal. Qual afirmação descreve a contribuição incidente sobre esses proventos?",
+    "options": [
+      "Pode incidir sobre a parcela tributável da aposentadoria do RPPS federal, sem incidir sobre a aposentadoria do RGPS.",
+      "Incide necessariamente sobre o total de cada aposentadoria.",
+      "Incide apenas sobre a aposentadoria do RGPS.",
+      "As duas aposentadorias tornam-se integralmente tributáveis por serem acumuladas.",
+      "A acumulação isenta automaticamente os proventos do RPPS."
+    ],
+    "correctIndex": 0,
+    "explanation": "A Constituição exclui contribuição previdenciária sobre aposentadorias e pensões do RGPS. Já os proventos do RPPS podem ser alcançados na parcela sujeita à contribuição, conforme o limite constitucional aplicável. A acumulação lícita não altera a natureza de cada regime.",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 1, tipo 1 · questão 37, p. 13 · adaptação comentada, gabarito definitivo da banca",
+    "legalReference": "CF/1988, arts. 40, § 18, e 195, II."
+  },
+  {
+    "id": 11781,
+    "subject": "Português",
+    "topic": "Morfologia e formação de palavras",
+    "prompt": "Em qual frase o verbo no infinitivo exerce função verbal sem ter sido substantivado?",
+    "options": [
+      "O tocar dos sinos anunciava a abertura.",
+      "Seu caminhar chamou a atenção do grupo.",
+      "O escrever diário melhorou a prática da equipe.",
+      "Ouviu um cantar distante ao sair.",
+      "A equipe chegou cedo para organizar o arquivo."
+    ],
+    "correctIndex": 4,
+    "explanation": "Na última frase, “organizar” mantém função verbal e rege o objeto “o arquivo”. Nos outros casos, os infinitivos acompanhados de determinante funcionam como substantivos.",
+    "source": "FGV · Provas 2026 · TJRJ, Técnico de Atividade Judiciária, tipo 1 · questão 12, p. 4 · adaptação comentada, gabarito definitivo da banca"
+  },
+  {
+    "id": 11782,
+    "subject": "Direito Administrativo",
+    "topic": "Poderes administrativos",
+    "prompt": "Qual hipótese atende aos critérios do STF para delegação legal do exercício de poder de polícia a entidade de direito privado?",
+    "options": [
+      "Qualquer concessionária particular que atue em mercado concorrencial.",
+      "Entidade da Administração indireta, com capital majoritariamente público, que preste exclusivamente serviço próprio do Estado em regime não concorrencial.",
+      "Empresa selecionada por credenciamento, independentemente de capital ou função.",
+      "Qualquer sociedade com participação minoritária do Estado.",
+      "Prestadora privada de qualquer serviço, desde que o contrato seja público."
+    ],
+    "correctIndex": 1,
+    "explanation": "O Tema 532 exige delegação por lei, integração à Administração indireta, capital majoritariamente público e prestação exclusiva de serviço público próprio do Estado em regime não concorrencial.",
+    "source": "FGV · Provas 2026 · TJRJ, Técnico de Atividade Judiciária, tipo 1 · questão 33, p. 8 · adaptação comentada, gabarito definitivo da banca",
+    "legalReference": "STF, Tema 532, RE 633.782."
+  },
+  {
+    "id": 11783,
+    "subject": "Direito Constitucional",
+    "topic": "Direitos e deveres individuais e coletivos · Art. 5º",
+    "prompt": "Uma pessoa foi condenada por erro judiciário. Outra permaneceu presa depois de completar a pena fixada. Segundo a Constituição, em quais casos existe dever de indenização pelo Estado?",
+    "options": [
+      "Apenas quando o erro for cometido com dolo.",
+      "Apenas se a pena ultrapassada for inferior a um ano.",
+      "Apenas pela prisão que excedeu a pena.",
+      "Apenas pelo erro judiciário.",
+      "Nos dois casos."
+    ],
+    "correctIndex": 4,
+    "explanation": "A Constituição assegura indenização ao condenado por erro judiciário e a quem ficar preso além do tempo fixado na sentença.",
+    "source": "FGV · Provas 2026 · TJRJ, Técnico de Atividade Judiciária, tipo 1 · questão 37, p. 9 · adaptação comentada, gabarito definitivo da banca",
+    "legalReference": "CF/1988, art. 5º, LXXV."
+  },
+  {
+    "id": 11784,
+    "subject": "Informática",
+    "topic": "Sistemas operacionais · Windows e Linux",
+    "prompt": "Quando a memória RAM fica sob pressão, o sistema operacional pode transferir páginas para um arquivo ou área de troca no SSD. Qual mecanismo de gerenciamento de memória está sendo usado?",
+    "options": [
+      "Cache de instruções da CPU.",
+      "Memória virtual com paginação para armazenamento secundário.",
+      "Memória somente de leitura do firmware.",
+      "Sincronização em armazenamento em nuvem.",
+      "Espelhamento de discos."
+    ],
+    "correctIndex": 1,
+    "explanation": "O espaço de endereçamento virtual pode usar armazenamento secundário para páginas desalojadas da RAM. A recuperação dessas páginas tende a ser mais lenta do que o acesso à RAM.",
+    "source": "FGV · Provas 2026 · ALE-RO, Assistente Legislativo sem especialidade, tipo 1 · questão 20, p. 6 · adaptação comentada, gabarito definitivo da banca"
+  },
+  {
+    "id": 11785,
+    "subject": "Direito Previdenciário",
+    "topic": "Contribuições previdenciárias",
+    "prompt": "Uma professora de Niterói mantém dois cargos efetivos municipais de magistério, licitamente acumulados. Durante o exercício de ambos, como incide a contribuição ao RPPS municipal?",
+    "options": [
+      "Apenas sobre o vínculo mais antigo.",
+      "Somente sobre o cargo de maior remuneração.",
+      "Sobre o segundo vínculo somente se a professora pedir.",
+      "Sobre cada um dos dois vínculos."
+    ],
+    "correctIndex": 3,
+    "explanation": "A filiação e a contribuição obrigatória são consideradas em relação a cada cargo efetivo acumulado licitamente. O recolhimento em apenas um deles não substitui o devido no outro.",
+    "legalReference": "Lei Municipal de Niterói nº 2.288/2005, conforme cobrada na prova. Portaria MTP nº 1.467/2022, art. 3º, § 4º.",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 48, p. 14 · adaptação comentada, gabarito pós-recurso"
+  },
+  {
+    "id": 11786,
+    "subject": "Direito Previdenciário",
+    "topic": "Gestão e controle da Previdência Social",
+    "prompt": "Além das contribuições, qual receita pode financiar o RPPS de Niterói conforme a lei que organiza a autarquia previdenciária?",
+    "options": [
+      "Multas de trânsito arrecadadas em qualquer município.",
+      "Rendimentos de empreendimentos do patrimônio da autarquia.",
+      "Arrecadação de impostos federais incorporada automaticamente.",
+      "Receitas do RPPS estadual transferidas por se tratar de autarquia municipal."
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei municipal inclui rendas de empreendimentos patrimoniais entre as fontes da Niterói Prev. A questão trata da composição das receitas do regime de Niterói.",
+    "legalReference": "Lei Municipal de Niterói nº 2.288/2005, disposições sobre receitas da Niterói Prev.",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 50, p. 15 · adaptação comentada, gabarito pós-recurso"
+  },
+  {
+    "id": 11787,
+    "subject": "Direito Previdenciário",
+    "topic": "Lei Orgânica da Assistência Social (LOAS)",
+    "prompt": "O município quer acompanhar a cobertura do atendimento socioassistencial e avaliar os resultados da própria política de assistência social. De quem é essa atribuição segundo a LOAS?",
+    "options": [
+      "Apenas da União, por meio do órgão nacional do SUAS.",
+      "Apenas do Estado, por meio da secretaria estadual.",
+      "Do município no seu âmbito, sem afastar atribuições avaliativas das outras esferas.",
+      "Exclusivamente das entidades filantrópicas prestadoras de serviços."
+    ],
+    "correctIndex": 2,
+    "explanation": "A LOAS atribui aos municípios o monitoramento e a avaliação da política de assistência social no seu âmbito. A repartição de competências também prevê atribuições de monitoramento em outras esferas.",
+    "legalReference": "Lei nº 8.742/1993, art. 15, VII.",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 62, p. 17 · adaptação comentada, gabarito pós-recurso"
+  },
+  {
+    "id": 11788,
+    "subject": "Direito Previdenciário",
+    "topic": "Financiamento da Seguridade Social",
+    "prompt": "Uma entidade privada sem fins lucrativos celebra convênio para oferecer gratuitamente atividades de saúde. Em relação à imunidade de contribuições à seguridade social, qual conclusão é correta?",
+    "options": [
+      "O convênio concede automaticamente a imunidade recíproca.",
+      "A gratuidade substitui todos os requisitos legais.",
+      "A entidade precisa cumprir os requisitos legais. Parceria e ausência de lucro são insuficientes por si sós.",
+      "A assinatura do convênio equivale à certificação de entidade beneficente."
+    ],
+    "correctIndex": 2,
+    "explanation": "O art. 195, § 7º, protege as entidades beneficentes que atendam às exigências legais. A LC nº 187/2021 disciplina a certificação e os requisitos da imunidade. Convênio ou gratuidade isolados não suprem essas condições.",
+    "legalReference": "CF/1988, art. 195, § 7º. LC nº 187/2021, arts. 1º a 3º.",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 63, p. 18 · adaptação comentada, gabarito pós-recurso"
+  },
+  {
+    "id": 11789,
+    "subject": "Direito Previdenciário",
+    "topic": "Salário de contribuição",
+    "prompt": "Na folha de uma empregada do RGPS constam horas extras, adicional noturno, auxílio-alimentação habitual pago em dinheiro e vale-transporte concedido nos termos da lei. Quais verbas listadas integram o salário de contribuição?",
+    "options": [
+      "Horas extras, adicional noturno e auxílio-alimentação em dinheiro.",
+      "As quatro verbas.",
+      "Horas extras e adicional noturno, apenas.",
+      "Vale-transporte e auxílio-alimentação em dinheiro, apenas."
+    ],
+    "correctIndex": 0,
+    "explanation": "Horas extras e adicional noturno são remuneração do trabalho. A exclusão do auxílio-alimentação pressupõe pagamento fora da forma em dinheiro. O vale-transporte legal está excluído.",
+    "legalReference": "Lei nº 8.212/1991, art. 28, I e § 9º, “f”. CLT, art. 457, § 2º.",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 66, p. 19 · adaptação comentada, gabarito pós-recurso"
+  },
+  {
+    "id": 11790,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios e Serviços do RGPS",
+    "prompt": "Quatro trabalhadores apresentam sequela consolidada que reduz sua capacidade para a atividade habitual. Em qual situação a categoria de filiação é compatível com a concessão de auxílio-acidente pelo RGPS?",
+    "options": [
+      "Servidor titular de cargo efetivo coberto por RPPS, sem trabalho no RGPS.",
+      "Empresária filiada ao RGPS apenas como contribuinte individual.",
+      "Pessoa filiada exclusivamente como segurada facultativa.",
+      "Trabalhador contratado por empresa de trabalho temporário para substituir pessoal permanente."
+    ],
+    "correctIndex": 3,
+    "explanation": "O trabalhador temporário é segurado empregado e está entre as categorias com cobertura de auxílio-acidente. Contribuinte individual e facultativo não integram o rol do benefício.",
+    "legalReference": "Lei nº 8.213/1991, arts. 11, I, “b”, 18, § 1º, e 86.",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 68, p. 19 · adaptação comentada, gabarito pós-recurso"
+  },
+  {
+    "id": 11791,
+    "subject": "Direito Previdenciário",
+    "topic": "Arrecadação e recolhimento",
+    "prompt": "A lei de um ente federativo deve fixar prazo para repasse das contribuições e dos aportes à unidade gestora do RPPS. Qual limite temporal a norma federal estabelece em relação à competência da folha?",
+    "options": [
+      "Último dia útil do segundo mês seguinte.",
+      "Até 90 dias após o encerramento do trimestre.",
+      "Último dia útil do mês seguinte.",
+      "A data escolhida livremente pelo responsável pelo repasse."
+    ],
+    "correctIndex": 2,
+    "explanation": "A Portaria exige que a lei do ente fixe prazo de repasse. O limite é o último dia útil do mês subsequente ao da competência da folha de pagamento.",
+    "legalReference": "Portaria MTP nº 1.467/2022, art. 7º, II.",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 72, p. 20 · adaptação comentada, gabarito pós-recurso"
+  },
+  {
+    "id": 11792,
+    "subject": "Direito Previdenciário",
+    "topic": "Regime Próprio de Previdência Social",
+    "prompt": "Um município pretende extinguir o RPPS e vincular ao RGPS os titulares de cargo efetivo alcançados pela mudança. Qual instrumento deve disciplinar a extinção e a migração?",
+    "options": [
+      "Portaria do prefeito após ouvir os vereadores.",
+      "Deliberação administrativa da unidade gestora.",
+      "Decreto que declare dificuldade de custeio.",
+      "Lei do ente federativo."
+    ],
+    "correctIndex": 3,
+    "explanation": "A extinção do regime próprio e a migração dos segurados exigem lei do ente. A mudança não desonera o município das obrigações relativas a benefícios já concedidos ou com requisitos implementados.",
+    "legalReference": "Lei nº 9.717/1998, art. 10. Portaria MTP nº 1.467/2022, disposições sobre extinção de RPPS.",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 74, p. 20 · adaptação comentada, gabarito pós-recurso"
+  },
+  {
+    "id": 11793,
+    "subject": "Direito Previdenciário",
+    "topic": "Seguridade Social: origem, evolução e princípios",
+    "prompt": "Na redação promulgada em 1988, qual dispositivo previa expressamente atendimento pela previdência mediante contribuição?",
+    "options": [
+      "A regra do art. 40 relativa à aposentadoria dos servidores.",
+      "O dispositivo que define a assistência social.",
+      "O art. 201, relativo à previdência social geral.",
+      "A regra do art. 196 sobre o direito à saúde."
+    ],
+    "correctIndex": 2,
+    "explanation": "O art. 201 original já indicava que os planos de previdência social atenderiam mediante contribuição. O art. 40 original disciplinava a aposentadoria dos servidores e não trazia a mesma formulação expressa. O caráter contributivo dos regimes próprios foi explicitado pela EC nº 20/1998.",
+    "legalReference": "Constituição de 1988, redação original dos arts. 40 e 201. EC nº 20/1998, art. 1º.",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Técnico Previdenciário, tipo 1 branca · questão 76, p. 20 · adaptação comentada, gabarito pós-recurso"
   }
 ]

@@ -1,5 +1,20 @@
 # Histórico de versões
 
+## 3.0.4
+
+- 9 questões comentadas de Direito Previdenciário, adaptadas das provas de Analista e Técnico Previdenciário da Niterói Prev (Instituto Consulplan, 2025) com gabarito pós-recurso.
+- O banco passa a 11.314 questões. Em **Buscar questões**, pesquise `Consulplan 2025`.
+
+## 3.0.3
+
+- 62 questões de múltipla escolha adaptadas de provas de 2024 a 2026. FCC e FGV ampliam a cobertura das sete matérias. Cesgranrio, Vunesp e Instituto AOCP complementam Previdenciário.
+- O banco passa a 11.305 questões. Em **Buscar questões**, combine banca e ano, por exemplo `FCC Provas 2024` ou `FGV Provas 2025`.
+
+## 3.0.2
+
+- 59 adaptações comentadas de provas do Cebraspe de 2024 a 2026 nas sete matérias. Cada adaptação identifica a prova de origem e usa o gabarito definitivo. O banco passa a 11.243 questões.
+- Em **Buscar questões**, pesquise `Cebraspe Provas 2024`, `Cebraspe Provas 2025` ou `Cebraspe Provas 2026`. Acrescente a matéria para refinar a busca.
+
 ## 3.0.1
 
 - Três questões inéditas de Previdenciário importadas dos módulos B e C de Eduardo Tanaka, com gabarito comentado. Banco com 11.184 questões.
