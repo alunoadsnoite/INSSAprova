@@ -1,11 +1,11 @@
 package com.inssaprova.app.ui
 
 import android.content.Context
+import com.inssaprova.app.readEncouragementTypes
 import org.json.JSONObject
 
 private val notebookKey = Regex("(?:merged_)?(favorite|note|reason)_([1-9][0-9]{0,9})")
 private val encouragementLocations = listOf("home", "before", "after", "goal")
-private val encouragementModes = setOf("bible", "motivational", "both", "reformed", "off")
 
 internal data class BackupPreferences(
     val notebook: Map<String, Any>?,
@@ -43,7 +43,7 @@ internal data class BackupPreferences(
             root.put("notebook", notebook)
 
             val prefs = context.getSharedPreferences("study_encouragement", Context.MODE_PRIVATE)
-            val mode = prefs.getString("mode", "both").takeIf { it in encouragementModes } ?: "both"
+            val mode = prefs.getString("mode", "both").takeIf { readEncouragementTypes(it) != null } ?: "both"
             val encouragement = JSONObject().put("mode", mode)
             encouragementLocations.forEach { encouragement.put(it, prefs.getBoolean(it, true)) }
             root.put("encouragement", encouragement)
@@ -62,7 +62,7 @@ internal data class BackupPreferences(
                 }
             } else null
             val prefs = if (root.has("encouragement")) root.getJSONObject("encouragement") else null
-            val mode = prefs?.getString("mode")?.also { require(it in encouragementModes) }
+            val mode = prefs?.getString("mode")?.also { require(readEncouragementTypes(it) != null) }
             val locations = if (prefs == null) emptyMap() else encouragementLocations.associateWith { key ->
                 prefs.get(key) as? Boolean ?: throw IllegalArgumentException("Preferência de exibição inválida")
             }

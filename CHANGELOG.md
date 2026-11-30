@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 3.0.5
+
+- As configurações de incentivo permitem marcar separadamente versículos, mensagens motivacionais e reflexões reformadas. Sem seleção, os incentivos ficam desativados.
+- A atualização e a restauração de backups preservam as preferências de incentivo existentes.
+
 ## 3.0.4
 
 - 9 questões comentadas de Direito Previdenciário, adaptadas das provas de Analista e Técnico Previdenciário da Niterói Prev (Instituto Consulplan, 2025) com gabarito pós-recurso.

@@ -2,10 +2,12 @@
 package com.inssaprova.app
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.inssaprova.app.data.Attempt
 import java.time.LocalDate
@@ -146,6 +148,30 @@ private fun encouragementDate(): LocalDate {
     return date
 }
 
+internal enum class EncouragementType(val key: String, val label: String) {
+    BIBLE("bible", "Versículos bíblicos"),
+    MOTIVATIONAL("motivational", "Mensagens motivacionais"),
+    REFORMED("reformed", "Reflexões cristãs reformadas"),
+}
+
+internal val defaultEncouragementTypes = setOf(EncouragementType.BIBLE, EncouragementType.MOTIVATIONAL)
+
+internal fun readEncouragementTypes(mode: String?): Set<EncouragementType>? = when (mode) {
+    "both" -> defaultEncouragementTypes
+    "off" -> emptySet()
+    null -> null
+    else -> {
+        val keys = mode.split("+")
+        EncouragementType.entries.filter { it.key in keys }.toSet().takeIf { it.size == keys.size }
+    }
+}
+
+internal fun Set<EncouragementType>.encouragementMode(): String = when (this) {
+    emptySet<EncouragementType>() -> "off"
+    defaultEncouragementTypes -> "both"
+    else -> EncouragementType.entries.filter { it in this }.joinToString("+") { it.key }
+}
+
 @Composable
 internal fun EncouragementCard(
     place: String,
@@ -155,9 +181,8 @@ internal fun EncouragementCard(
     val prefs = remember(context) {
         context.getSharedPreferences("study_encouragement", 0)
     }
-    val mode = prefs.getString("mode", "both") ?: "both"
-
-    if (mode == "off" || !prefs.getBoolean(place, true)) return
+    val selected = readEncouragementTypes(prefs.getString("mode", null)) ?: defaultEncouragementTypes
+    if (selected.isEmpty() || !prefs.getBoolean(place, true)) return
 
     val date = encouragementDate()
     val offset = when (place) {
@@ -167,28 +192,21 @@ internal fun EncouragementCard(
         else -> 0L
     }
     val day = date.toEpochDay() + offset
-    val biblical = mode == "bible" ||
-        (mode == "both" && Math.floorMod(day, 2L) == 0L)
-
-    val reflection = if (mode == "reformed") {
-        reformedReflections[Math.floorMod(day, reformedReflections.size.toLong()).toInt()]
+    val types = EncouragementType.entries.filter { it in selected }
+    val count = types.size.toLong()
+    val type = types[Math.floorMod(day, count).toInt()]
+    val index = Math.floorDiv(day, count)
+    val biblical = type == EncouragementType.BIBLE
+    val reflection = if (type == EncouragementType.REFORMED) {
+        reformedReflections[Math.floorMod(index, reformedReflections.size.toLong()).toInt()]
     } else {
         null
     }
     val message = if (reflection != null) {
         reflection.message
-    } else if (biblical) {
-        val index = if (mode == "both")
-            Math.floorDiv(day, 2L) else day
-        bibleMessages[
-            Math.floorMod(index, bibleMessages.size.toLong()).toInt()
-        ]
     } else {
-        val index = if (mode == "both")
-            Math.floorDiv(day, 2L) else day
-        motivationalMessages[
-            Math.floorMod(index, motivationalMessages.size.toLong()).toInt()
-        ]
+        val messages = if (biblical) bibleMessages else motivationalMessages
+        messages[Math.floorMod(index, messages.size.toLong()).toInt()]
     }
 
     Card(
@@ -279,28 +297,26 @@ internal fun EncouragementSettings() {
     val prefs = remember(context) {
         context.getSharedPreferences("study_encouragement", 0)
     }
-    var mode by remember {
-        mutableStateOf(prefs.getString("mode", "both") ?: "both")
+    var selected by remember {
+        mutableStateOf(readEncouragementTypes(prefs.getString("mode", null)) ?: defaultEncouragementTypes)
     }
 
-    listOf(
-        "bible" to "Versículos bíblicos",
-        "motivational" to "Mensagens motivacionais",
-        "both" to "Ambos",
-        "reformed" to "Reflexões cristãs reformadas",
-        "off" to "Desativadas"
-    ).forEach { (value, label) ->
+    EncouragementType.entries.forEach { type ->
+        val checked = type in selected
         Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(
+                value = checked,
+                role = Role.Checkbox,
+                onValueChange = { enabled ->
+                    selected = if (enabled) selected + type else selected - type
+                    prefs.edit().putString("mode", selected.encouragementMode()).apply()
+                }
+            ),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
-            RadioButton(
-                selected = mode == value,
-                onClick = {
-                    mode = value
-                    prefs.edit().putString("mode", value).apply()
-                }
-            )
-            Text(label)
+            Checkbox(checked = checked, onCheckedChange = null)
+            Text(type.label)
         }
     }
 
@@ -321,7 +337,7 @@ internal fun EncouragementSettings() {
         ) {
             Checkbox(
                 checked = checked,
-                enabled = mode != "off",
+                enabled = selected.isNotEmpty(),
                 onCheckedChange = {
                     checked = it
                     prefs.edit().putBoolean(key, it).apply()
