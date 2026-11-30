@@ -26,6 +26,7 @@ data class StudySession(
     val finished: Boolean = false,
     @ColumnInfo(defaultValue = "0") val basicItems: Int = 0,
     @ColumnInfo(defaultValue = "'[]'") val flaggedPositions: String = "[]",
+    val examElapsedMillis: Long? = null,
 ) {
     internal val isRandomQuestion get() = title == RANDOM_QUESTION_TITLE
     val isExam get() = deadlineMillis != null

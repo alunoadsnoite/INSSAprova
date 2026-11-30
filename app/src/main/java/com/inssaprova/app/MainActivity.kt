@@ -528,10 +528,33 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                             examQuestions, exam = true, fullExam = true)
                                     },
                                 ) { Text("Simulado completo · 120 itens") }
-                                if (catalog.updatedQuestions.isNotEmpty()) {
-                                    OutlinedButton(onClick = {
-                                        setup = SessionSource("Atualizações previdenciárias", catalog.updatedQuestions)
-                                    }) { Text("Atualizações previdenciárias · ${catalog.updatedQuestions.size}") }
+                                var showUpdates by rememberSaveable { mutableStateOf(false) }
+                                OutlinedButton(
+                                    onClick = { showUpdates = !showUpdates },
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) { Text("Atualizações previdenciárias") }
+                                if (showUpdates) {
+                                    if (catalog.updatedQuestions.isNotEmpty()) {
+                                        TextButton(onClick = {
+                                            setup = SessionSource("Treino de atualizações", catalog.updatedQuestions)
+                                        }) { Text("Praticar seleção anterior · ${catalog.updatedQuestions.size}") }
+                                    }
+                                    com.inssaprova.app.ui.previdenciarioUpdates.forEach { update ->
+                                        val pool = catalog.updateGroups[update].orEmpty()
+                                        OutlinedButton(
+                                            enabled = pool.isNotEmpty(),
+                                            modifier = Modifier.fillMaxWidth(),
+                                            onClick = { setup = SessionSource(update.title, pool) },
+                                        ) {
+                                            Column {
+                                                Text(update.title)
+                                                Text(
+                                                    "${update.reference} · ${update.priority} · ${pool.size} questões",
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
                                 if (recentCebraspeQuestions.isNotEmpty()) {
                                     OutlinedButton(onClick = {
@@ -1006,7 +1029,7 @@ private fun HistoryBackupControls(vm: StudyViewModel) {
             }
         }
     }
-    Text("Backup offline do histórico, tema, gamificação, meta diária, data da prova e duração do Pomodoro. XP, conquistas e revisões são recalculados. Sessões não são exportadas.")
+    Text("Backup offline do histórico, última sessão, favoritos, anotações e preferências. XP, conquistas e revisões são recalculados. O prazo de simulados em andamento continua a contar.")
     OutlinedButton(enabled = !busy && pending == null, modifier = Modifier.fillMaxWidth(), onClick = {
         export.launch("INSSAprova-historico-${System.currentTimeMillis()}.json")
     }) { Text("Exportar backup") }
@@ -1018,8 +1041,8 @@ private fun HistoryBackupControls(vm: StudyViewModel) {
     pending?.let { backup ->
         AlertDialog(
             onDismissRequest = { pending = null },
-            title = { Text("Restaurar histórico?") },
-            text = { Text("O arquivo contém ${backup.second} tentativas. O histórico atual e a última sessão serão substituídos. As preferências presentes no arquivo também serão restauradas. Exporte um backup atual antes de continuar. Finalize qualquer sessão em andamento.") },
+            title = { Text("Restaurar backup?") },
+            text = { Text("O arquivo contém ${backup.second} tentativas. O histórico atual e a última sessão serão substituídos. Os favoritos, as anotações e as preferências presentes no arquivo também serão restaurados. Exporte uma cópia atual e finalize qualquer sessão em andamento antes de continuar.") },
             dismissButton = { TextButton(onClick = { pending = null }) { Text("Cancelar") } },
             confirmButton = {
                 TextButton(onClick = {

@@ -97,8 +97,14 @@ class SessionTest {
         val full = storage.loadSession()!!
         assertEquals(BASIC_ITEMS, full.basicItems)
         assertEquals(fullIds, full.questionIds())
+        val expectedErrors = (3..47).toList()
+        for (id in expectedErrors) {
+            val position = id - 1
+            repo.move(full.runId, storage.loadSession()!!.position, position)
+            repo.choose(full.runId, position, first.copy(id = id), 1)
+        }
         repo.setFlag(full.runId, 119, true)
-        repo.move(full.runId, 0, 119)
+        repo.move(full.runId, storage.loadSession()!!.position, 119)
         val resumed = StudyRepository(context).session.first()!!
         assertEquals(119, resumed.position)
         assertEquals(setOf(119), resumed.flags())
@@ -107,6 +113,62 @@ class SessionTest {
         repo.complete(full.runId)
         assertTrue(storage.loadSession()!!.finished)
         assertTrue(storage.loadSession()!!.flags().isEmpty())
-        assertEquals(6, repo.attempts.first().size)
+        val finished = storage.loadSession()!!
+        assertTrue(requireNotNull(finished.examElapsedMillis) in 0 until FULL_EXAM_MINUTES * 60_000L)
+        assertEquals(6 + expectedErrors.size, repo.attempts.first().size)
+
+        repo.startExamErrorReview(exam.runId)
+        assertEquals(full.runId, storage.loadSession()!!.runId)
+        repo.startExamErrorReview(full.runId)
+        val review = storage.loadSession()!!
+        assertFalse(review.isExam)
+        assertEquals(expectedErrors, review.questionIds())
+        assertTrue(review.answers().all { it == null })
+        assertEquals(6 + expectedErrors.size, repo.attempts.first().size)
+        repo.startExamErrorReview(full.runId)
+        assertEquals(review.runId, storage.loadSession()!!.runId)
+
+        repo.start("Simulado completo", fullIds, FULL_EXAM_MINUTES, 1, -1, true, fullExam = true)
+        val expiring = storage.loadSession()!!
+        storage.saveSession(expiring.copy(deadlineMillis = System.currentTimeMillis() - 10_000L))
+        repo.expire(expiring.runId)
+        assertEquals(FULL_EXAM_MINUTES * 60_000L, storage.loadSession()!!.examElapsedMillis)
+        repo.startExamErrorReview(expiring.runId)
+        assertEquals(expiring.runId, storage.loadSession()!!.runId)
+
+        repo.start("Simulado completo", fullIds, FULL_EXAM_MINUTES, 1, -1, true, fullExam = true)
+        val backupExam = storage.loadSession()!!
+        repo.setFlag(backupExam.runId, 1, true)
+        repo.choose(backupExam.runId, 0, first, 0)
+        repo.move(backupExam.runId, 0, 1)
+        val expectedSession = storage.loadSession()!!
+        val beforeRestore = repo.attempts.first()
+        val backup = repo.exportHistory()
+        assertEquals(beforeRestore.size, repo.validateHistory(backup))
+        assertTrue(runCatching { repo.restoreHistory(backup) }.isFailure)
+        assertEquals(expectedSession, storage.loadSession())
+        repo.complete(backupExam.runId)
+
+        val invalid = org.json.JSONObject(backup).apply {
+            getJSONObject("session").getJSONArray("choices").put(0, 7)
+        }.toString()
+        val localSession = storage.loadSession()
+        val localAttempts = repo.attempts.first()
+        assertTrue(runCatching { repo.restoreHistory(invalid) }.isFailure)
+        assertEquals(localSession, storage.loadSession())
+        assertEquals(localAttempts, repo.attempts.first())
+
+        repo.restoreHistory(backup)
+        assertEquals(expectedSession, storage.loadSession())
+        assertEquals(beforeRestore, repo.attempts.first())
+        repo.complete(backupExam.runId)
+
+        val legacyBackup = org.json.JSONObject(backup).apply {
+            put("version", 1)
+            remove("session")
+        }.toString()
+        repo.restoreHistory(legacyBackup)
+        assertNull(storage.loadSession())
+        assertEquals(beforeRestore, repo.attempts.first())
     }
 }

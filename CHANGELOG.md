@@ -1,5 +1,34 @@
 # Histórico de versões
 
+## 3.0.1
+
+- Três questões inéditas de Previdenciário importadas dos módulos B e C de Eduardo Tanaka, com gabarito comentado. Banco com 11.184 questões.
+
+## 3.0.0
+
+- O backup offline inclui a última sessão, respostas, marcações, favoritos, anotações e preferências de incentivo.
+- A restauração aceita arquivos antigos e valida as referências às questões antes de substituir o histórico.
+- O banco contém 11.181 questões. A versão mantém os identificadores das questões e os vínculos com o histórico.
+
+## 2.9.0
+
+- O resultado do simulado completo inclui tempo utilizado, nota líquida e desempenho por assunto e bloco.
+- O botão Refazer erros inicia um treino sem limite de tempo com todos os itens errados do simulado concluído.
+- A atualização preserva itens, respostas, marcações e histórico de estudo. O tempo é registrado em simulados finalizados a partir desta versão.
+
+## 2.8.0
+
+- O plano diário prioriza erros cometidos com alta confiança, revisões vencidas e assuntos recorrentes nas provas de Técnico do Seguro Social.
+- O progresso diário conta questões distintas. A fila evita repetir questões respondidas no mesmo dia e alterna as matérias de conhecimentos básicos.
+- 30 questões autorais de compreensão e interpretação de textos, dez por dificuldade. O banco passa a 11.181 questões.
+
+## 2.7.0
+
+- Banco com 11.151 questões ativas e 128 novos itens autorais com gabarito comentado.
+- Atualizações previdenciárias organizadas em 14 subgrupos para prática. Os subgrupos reutilizam as questões dos assuntos existentes.
+- Praticar questões oferece o filtro Difícil quando há itens nesse nível e reconhece as marcações históricas “Básica” e “Média”.
+- Configurações de incentivo incluem reflexões reformadas com atribuição e acesso à fonte.
+
 ## 2.6.0
 
 - Resumos teóricos com leitura offline e registro de confiança ao responder questões.

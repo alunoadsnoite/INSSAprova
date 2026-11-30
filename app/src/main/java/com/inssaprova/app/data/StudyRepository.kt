@@ -8,6 +8,7 @@ import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
+import org.json.JSONObject
 
 class StudyRepository(private val context: Context) {
     private val db = StudyDatabase.get(context)
@@ -20,33 +21,37 @@ class StudyRepository(private val context: Context) {
         db.withTransaction {
             val entries = JSONArray()
             dao.backupAttempts().forEach { attempt ->
-                entries.put(org.json.JSONObject()
+                entries.put(JSONObject()
                     .put("id", attempt.id)
                     .put("questionId", attempt.questionId)
                     .put("selectedIndex", attempt.selectedIndex)
                     .put("correct", attempt.correct)
                     .put("createdAt", attempt.createdAt)
-                    .put("durationMillis", attempt.durationMillis ?: org.json.JSONObject.NULL)
-                    .put("confidence", attempt.confidence ?: org.json.JSONObject.NULL))
+                    .put("durationMillis", attempt.durationMillis ?: JSONObject.NULL)
+                    .put("confidence", attempt.confidence ?: JSONObject.NULL))
             }
-            org.json.JSONObject()
+            JSONObject()
                 .put("format", "INSSAprova-history")
-                .put("version", 1)
+                .put("version", 2)
+                .put("session", dao.loadSession()?.toBackupJson() ?: JSONObject.NULL)
                 .put("exportedAt", System.currentTimeMillis())
                 .put("attempts", entries)
                 .toString()
         }
     }
 
-    private fun parseHistory(raw: String): List<Attempt> {
+    private data class HistoryBackup(val attempts: List<Attempt>, val session: StudySession?)
+
+    private fun parseHistory(raw: String): HistoryBackup {
         require(raw.length <= 32_000_000)
-        val root = org.json.JSONObject(raw)
+        val root = JSONObject(raw)
         require(root.getString("format") == "INSSAprova-history")
-        require(root.getInt("version") == 1)
+        val version = root.getInt("version")
+        require(version in 1..2)
         val entries = root.getJSONArray("attempts")
         require(entries.length() <= 200_000)
         val ids = hashSetOf<Long>()
-        return List(entries.length()) { index ->
+        val attempts = List(entries.length()) { index ->
             val item = entries.getJSONObject(index)
             Attempt(
                 id = item.getLong("id"),
@@ -63,29 +68,40 @@ class StudyRepository(private val context: Context) {
                 require(it.questionId > 0 && it.selectedIndex >= 0 && it.createdAt > 0)
             }
         }
+        val session = if (version == 2 && !root.isNull("session")) {
+            sessionFromBackup(root.getJSONObject("session"))
+        } else null
+        return HistoryBackup(attempts, session)
+    }
+
+    private suspend fun validateBackup(backup: HistoryBackup) {
+        val sessionIds = backup.session?.questionIds().orEmpty()
+        val questions = (backup.attempts.map { it.questionId } + sessionIds).distinct().chunked(500)
+            .flatMap { dao.findQuestions(it) }.associateBy { it.id }
+        backup.attempts.forEach { attempt ->
+            require(attempt.selectedIndex in requireNotNull(questions[attempt.questionId]).options.indices)
+        }
+        sessionIds.zip(backup.session?.answers().orEmpty()).forEach { (id, answer) ->
+            val question = requireNotNull(questions[id])
+            require(answer == null || answer in question.options.indices)
+        }
     }
 
     suspend fun validateHistory(raw: String): Int = withContext(Dispatchers.IO) {
-        val attempts = parseHistory(raw)
-        db.withTransaction {
-            val questions = attempts.map { it.questionId }.distinct().chunked(500)
-                .flatMap { dao.findQuestions(it) }.associateBy { it.id }
-            attempts.forEach { attempt ->
-                val question = requireNotNull(questions[attempt.questionId])
-                require(attempt.selectedIndex in question.options.indices)
-            }
-        }
-        attempts.size
+        val backup = parseHistory(raw)
+        db.withTransaction { validateBackup(backup) }
+        backup.attempts.size
     }
 
     suspend fun restoreHistory(raw: String) = withContext(Dispatchers.IO) {
-        val attempts = parseHistory(raw)
+        val backup = parseHistory(raw)
         db.withTransaction {
-            validateHistory(raw)
+            validateBackup(backup)
             require(dao.loadSession()?.finished != false) { "Finalize a sessão atual antes de restaurar." }
             dao.clearAttempts()
             dao.clearSession()
-            attempts.chunked(500).forEach { dao.addAttempts(it) }
+            backup.attempts.chunked(500).forEach { dao.addAttempts(it) }
+            backup.session?.let { dao.saveSession(it) }
         }
     }
 
@@ -151,17 +167,42 @@ class StudyRepository(private val context: Context) {
                 if (isExpired(previous)) finish(previous)
                 else if (!replace) return@withTransaction
             }
-            dao.saveSession(
-                StudySession(
-                    runId = UUID.randomUUID().toString(), title = title,
-                    questionOrder = JSONArray(ids).toString(),
-                    choices = JSONArray(List(ids.size) { null }).toString(),
-                    deadlineMillis = minutes?.let { System.currentTimeMillis() + it * 60_000L },
-                    correctPoints = correct, wrongPoints = wrong,
-                    basicItems = if (fullExam) BASIC_ITEMS else 0,
-                )
-            )
+            saveNewSession(title, ids, minutes, correct, wrong, if (fullExam) BASIC_ITEMS else 0)
         }
+
+    internal suspend fun startExamErrorReview(runId: String) = db.withTransaction {
+        val exam = dao.loadSession() ?: return@withTransaction
+        if (exam.runId != runId || !exam.finished || !exam.isExam || exam.basicItems == 0) return@withTransaction
+
+        val ids = exam.questionIds()
+        val byId = dao.findQuestions(ids).associateBy { it.id }
+        val errors = ids.zip(exam.answers()).mapNotNull { (id, answer) ->
+            id.takeIf { answer != null && answer != byId.getValue(id).correctIndex }
+        }
+        if (errors.isNotEmpty()) saveNewSession("Revisão dos erros do simulado", errors, null, 1, -1)
+    }
+
+    private suspend fun saveNewSession(
+        title: String,
+        ids: List<Int>,
+        minutes: Int?,
+        correct: Int,
+        wrong: Int,
+        basicItems: Int = 0,
+    ) {
+        dao.saveSession(
+            StudySession(
+                runId = UUID.randomUUID().toString(),
+                title = title,
+                questionOrder = JSONArray(ids).toString(),
+                choices = JSONArray(List(ids.size) { null }).toString(),
+                deadlineMillis = minutes?.let { System.currentTimeMillis() + it * 60_000L },
+                correctPoints = correct,
+                wrongPoints = wrong,
+                basicItems = basicItems,
+            )
+        )
+    }
 
     suspend fun choose(runId: String, position: Int, question: Question, index: Int?, durationMillis: Long? = null, confidence: Int? = null) = db.withTransaction {
         val current = active(runId) ?: return@withTransaction
@@ -220,6 +261,10 @@ class StudyRepository(private val context: Context) {
     }
 
     private suspend fun finish(current: StudySession) {
+        val elapsed = current.deadlineMillis?.takeIf { current.basicItems > 0 }?.let { deadline ->
+            val duration = FULL_EXAM_MINUTES * 60_000L
+            (System.currentTimeMillis() - (deadline - duration)).coerceIn(0L, duration)
+        }
         if (current.isExam) {
             val ids = current.questionIds()
             val byId = dao.findQuestions(ids).associateBy { it.id }
@@ -227,7 +272,7 @@ class StudyRepository(private val context: Context) {
                 index?.let { byId.getValue(ids[i]).attempt(it) }
             })
         }
-        dao.saveSession(current.copy(finished = true))
+        dao.saveSession(current.copy(finished = true, examElapsedMillis = elapsed))
     }
 
     private fun isExpired(session: StudySession) =

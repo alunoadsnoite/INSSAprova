@@ -66,7 +66,7 @@ class PrevidenciarioTopicMigrationTest {
         personal.edit().putBoolean("favorite_1", true).commit()
 
         val db = Room.databaseBuilder(context, StudyDatabase::class.java, name)
-            .addMigrations(StudyDatabase.unifyPrevidenciarioTopics, StudyDatabase.archiveQuestionVariants).build()
+            .addMigrations(StudyDatabase.unifyPrevidenciarioTopics, StudyDatabase.archiveQuestionVariants, StudyDatabase.addExamElapsedTime).build()
         try {
             val dao = db.dao()
             val questions = dao.questions().first()
@@ -88,6 +88,7 @@ class PrevidenciarioTopicMigrationTest {
             assertEquals(2, questionXpMultiplier(favorite))
             assertEquals(listOf(1, 2), dao.loadSession()?.questionIds())
             assertEquals(listOf(1, null), dao.loadSession()?.answers())
+            assertEquals(null, dao.loadSession()?.examElapsedMillis)
             assertEquals(261, dao.bankVersion())
         } finally {
             db.close()

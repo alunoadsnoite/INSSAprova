@@ -109,6 +109,31 @@ private val motivationalMessages = listOf(
     "Termine o dia sabendo o que aprendeu."
 )
 
+private data class ReformedReflection(val message: String, val author: String, val source: String)
+
+private val reformedReflections = listOf(
+    ReformedReflection(
+        "Ore pelo trabalho que está em suas mãos. As tarefas pequenas também podem ser entregues a Deus.",
+        "Charles Spurgeon",
+        "https://www.spurgeon.org/sermons/established-work",
+    ),
+    ReformedReflection(
+        "Considere como suas habilidades podem servir ao próximo no trabalho para o qual Deus o chama.",
+        "R. C. Sproul",
+        "https://learn.ligonier.org/articles/gods-will-and-your-job",
+    ),
+    ReformedReflection(
+        "Dedique a Cristo o trabalho que você tem diante de si e deixe que suas boas ações honrem a Deus.",
+        "John Piper",
+        "https://www.desiringgod.org/articles/lord-focused-living-at-work",
+    ),
+    ReformedReflection(
+        "Use com cuidado o tempo que recebeu. Reserve parte dele para atividades que enriquecem a vida.",
+        "R. C. Sproul",
+        "https://www.ligonier.org/posts/productivity-simple-tricks",
+    ),
+)
+
 @Composable
 private fun encouragementDate(): LocalDate {
     var date by remember { mutableStateOf(LocalDate.now()) }
@@ -145,7 +170,14 @@ internal fun EncouragementCard(
     val biblical = mode == "bible" ||
         (mode == "both" && Math.floorMod(day, 2L) == 0L)
 
-    val message = if (biblical) {
+    val reflection = if (mode == "reformed") {
+        reformedReflections[Math.floorMod(day, reformedReflections.size.toLong()).toInt()]
+    } else {
+        null
+    }
+    val message = if (reflection != null) {
+        reflection.message
+    } else if (biblical) {
         val index = if (mode == "both")
             Math.floorDiv(day, 2L) else day
         bibleMessages[
@@ -172,6 +204,7 @@ internal fun EncouragementCard(
             Text(
                 when {
                     place == "goal" -> "Meta diária conquistada!"
+                    reflection != null -> "Reflexão cristã reformada"
                     biblical -> "Palavra de incentivo"
                     else -> "Mensagem de incentivo"
                 },
@@ -181,7 +214,13 @@ internal fun EncouragementCard(
                 if (biblical) message.substringAfter("|") else message,
                 style = MaterialTheme.typography.bodyMedium
             )
-            if (biblical) {
+            if (reflection != null) {
+                val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+                Text("${reflection.author} · Paráfrase", style = MaterialTheme.typography.bodySmall)
+                TextButton(onClick = { uriHandler.openUri(reflection.source) }) {
+                    Text("Consultar fonte")
+                }
+            } else if (biblical) {
                 Text(
                     message.substringBefore("|") + " · Paráfrase",
                     style = MaterialTheme.typography.bodySmall
@@ -248,6 +287,7 @@ internal fun EncouragementSettings() {
         "bible" to "Versículos bíblicos",
         "motivational" to "Mensagens motivacionais",
         "both" to "Ambos",
+        "reformed" to "Reflexões cristãs reformadas",
         "off" to "Desativadas"
     ).forEach { (value, label) ->
         Row(

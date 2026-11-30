@@ -43,13 +43,16 @@ internal class QuestionCatalog(allQuestions: List<Question>) {
         .filter { it.advancedNotebookTopic == null && trainingLevel(it.source) == null }
         .groupBy { previdenciarioTopic(it.subject) ?: generalTopic }
     val authorQuestions = questions.filter {
-        it.source.startsWith("Banco autoral INSS Aprova · Nível difícil · ") || trainingLevel(it.source) != null
+        it.source.startsWith("Banco autoral INSS Aprova · ") || trainingLevel(it.source) != null
     }
     val updatedQuestions = byDiscipline[Discipline.PREVIDENCIARIO].orEmpty().filter { question ->
         trainingLevel(question.source) != null && listOf(
             "15.371/2026", "15.415/2026", "188/2025", "15.108/2025", "15.156/2025",
         ).any { it in question.explanation }
     }
+    val updateGroups = questions.mapNotNull { question ->
+        previdenciarioUpdates.firstOrNull { it.matches(question) }?.let { it to question }
+    }.groupBy({ it.first }, { it.second })
     val recentCebraspeQuestions = questions.filter {
         it.sourceType == QuestionSource.CEBRASPE && it.source.contains("INSS · Curso de Formação,")
     }

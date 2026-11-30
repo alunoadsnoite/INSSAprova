@@ -13,6 +13,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -44,6 +46,7 @@ internal data class SessionSource(
     val fullExam: Boolean = false,
     val ordered: Boolean = false,
     val previousQuestions: List<Question> = emptyList(),
+    val fixedSize: Int? = null,
 )
 
 @Composable
@@ -87,7 +90,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
     var points by rememberSaveable { mutableIntStateOf(1) }
     var penalty by rememberSaveable { mutableIntStateOf(-1) }
     var confirm by rememberSaveable { mutableStateOf(false) }
-    val amount = if (source.fullExam) FULL_EXAM_ITEMS else count.coerceAtMost(selectedPool.size)
+    val amount = if (source.fullExam) FULL_EXAM_ITEMS else (source.fixedSize ?: count).coerceAtMost(selectedPool.size)
     val duration = if (source.fullExam) FULL_EXAM_MINUTES else minutes.takeIf { source.exam }
 
     TextButton(onClick = onCancel) { Text("Voltar") }
@@ -100,15 +103,24 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
             label = { Text("Só Caderno avançado") })
     }
     if (!source.exam && !source.ordered) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("Fácil", "Médio").filter { it in levelPools }.forEach { option ->
-                FilterChip(
-                    selected = level == option,
-                    onClick = { advancedOnly = false; level = if (level == option) null else option },
-                    label = { Text("$option · ${levelPools[option].orEmpty().size}") },
-                )
+        (listOf("Todos") + listOf("Fácil", "Médio", "Difícil").filter { it in levelPools })
+            .chunked(2).forEach { options ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    options.forEach { option ->
+                        val difficulty = option.takeUnless { it == "Todos" }
+                        FilterChip(
+                            selected = !advancedOnly && level == difficulty,
+                            onClick = {
+                                advancedOnly = false
+                                level = difficulty
+                            },
+                            label = {
+                                Text(if (difficulty == null) option else "$option · ${levelPools[option].orEmpty().size}")
+                            },
+                        )
+                    }
+                }
             }
-        }
     }
     if (source.exam && !source.fullExam) {
         Text("Disciplina", style = MaterialTheme.typography.titleMedium)
@@ -179,7 +191,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
         )
     }
     Spacer(Modifier.height(12.dp))
-    if (pool.size > 1 && !source.fullExam) {
+    if (pool.size > 1 && !source.fullExam && source.fixedSize == null) {
         Text("Questões por sessão")
         val sizes = when {
             source.exam -> listOf(10, 20, 30, 60, 120)
@@ -204,7 +216,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
         NumberOptions(listOf(-2, -1, 0), penalty, { it.toString() }) { penalty = it }
         Text("Itens em branco valem 0. O gabarito aparece ao entregar ou quando o tempo acabar.")
     } else {
-        Text(if (source.ordered) "As questões seguem a ordem de prioridade da revisão."
+        Text(if (source.ordered) "As questões seguem a ordem da fila."
             else "As questões são embaralhadas. Você pode retomar a sessão depois.")
     }
     Spacer(Modifier.height(12.dp))
@@ -712,6 +724,7 @@ internal fun SessionContent(
     var showMap by rememberSaveable(session.runId) { mutableStateOf(false) }
     var confirmFinish by rememberSaveable(session.runId) { mutableStateOf(false) }
     var reviewPosition by rememberSaveable(session.runId) { mutableIntStateOf(-1) }
+    var showTopics by rememberSaveable(session.runId) { mutableStateOf(false) }
     val position = if (session.finished && reviewPosition >= 0) reviewPosition else session.position
     val question = bank[ids[position]]
     LaunchedEffect(reviewPosition) { if (session.finished) scroll.scrollTo(0) }
@@ -723,26 +736,37 @@ internal fun SessionContent(
         }
     }
     if (session.finished && reviewPosition < 0 && !session.isRandomQuestion) {
-        val score = remember(session, bank) {
-            ids.indices.count { answers[it] != null && answers[it] == bank[ids[it]]?.correctIndex }
+        val result = remember(session, bank) {
+            val loaded = ids.mapNotNull(bank::get)
+            if (loaded.size == ids.size) examResult(session, loaded, answers) else null
         }
-        val empty = answers.count { it == null }
-        val wrong = ids.size - score - empty
+        if (result == null) {
+            Text("Carregando a sessão…")
+            return
+        }
         Text(if (session.isExam) "Resultado do simulado" else "Sessão concluída", style = MaterialTheme.typography.headlineSmall)
         Text(session.title)
-        Text("Acertos: $score · Erros: $wrong · Em branco: $empty")
+        val score = result.overall
+        Text("Acertos: ${score.correct} · Erros: ${score.wrong} · Em branco: ${score.blank}")
         if (session.isExam) {
-            Text("Nota líquida: ${score * session.correctPoints + wrong * session.wrongPoints}")
+            Text("Nota líquida: ${score.net}", style = MaterialTheme.typography.titleMedium)
             if (session.basicItems > 0) {
-                for ((label, block) in listOf(
-                    "Conhecimentos básicos" to (0 until session.basicItems),
-                    "Conhecimentos específicos" to (session.basicItems until ids.size),
-                )) {
-                    val unanswered = block.count { answers[it] == null }
-                    val correct = block.count { answers[it] != null && answers[it] == bank[ids[it]]?.correctIndex }
-                    val errors = block.count() - correct - unanswered
-                    Text("$label · ${correct - errors} pontos líquidos")
-                    Text("$correct acertos · $errors erros · $unanswered em branco")
+                Text(session.examElapsedMillis?.let { "Tempo utilizado: ${examElapsedLabel(it)}" }
+                    ?: "Tempo utilizado indisponível para este simulado.")
+                ExamScoreSummary("Conhecimentos básicos", requireNotNull(result.basic))
+                ExamScoreSummary("Conhecimentos específicos", requireNotNull(result.specific))
+                if (score.wrong > 0) {
+                    Button(onClick = { vm.reviewExamErrors(session) }) {
+                        Text("Refazer erros · ${score.wrong}")
+                    }
+                }
+                OutlinedButton(onClick = { showTopics = !showTopics }) {
+                    Text(if (showTopics) "Ocultar desempenho por assunto" else "Ver desempenho por assunto")
+                }
+                if (showTopics) {
+                    result.topics.forEach { topic ->
+                        ExamScoreSummary("${topic.discipline.label} · ${topic.topic}", topic.score)
+                    }
                 }
             }
             TextButton(onClick = { showMap = true }) { Text("Mapa de itens") }
@@ -935,6 +959,17 @@ internal fun SessionContent(
     }
 }
 
+private fun examElapsedLabel(elapsedMillis: Long): String {
+    val seconds = elapsedMillis / 1_000
+    return String.format(Locale.ROOT, "%02d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60)
+}
+
+@Composable
+private fun ExamScoreSummary(label: String, score: ExamScore) {
+    Text(label, style = MaterialTheme.typography.titleSmall)
+    Text("${score.correct} acertos · ${score.wrong} erros · ${score.blank} em branco · ${score.net} pontos líquidos")
+}
+
 @Composable
 private fun ExamMap(
     answers: List<Int?>, flags: Set<Int>, current: Int, basicItems: Int,
@@ -953,13 +988,24 @@ private fun ExamMap(
                     for (row in block.chunked(3)) {
                         Row(Modifier.fillMaxWidth()) {
                             for (index in row) {
-                                val status = if (answers[index] == null) "—" else "✓"
+                                val answered = answers[index] != null
+                                val marked = index in flags
+                                val status = if (answered) "✓" else "—"
+                                val description = buildString {
+                                    append("Questão ${index + 1}, ")
+                                    append(if (answered) "respondida" else "em branco")
+                                    if (marked) append(", marcada")
+                                    if (index == current) append(", questão atual")
+                                }
                                 TextButton(
                                     modifier = Modifier.weight(1f),
                                     enabled = index != current,
                                     onClick = { onSelect(index) },
                                 ) {
-                                    Text("${index + 1} $status${if (index in flags) "★" else ""}")
+                                    Text(
+                                        "${index + 1} $status${if (marked) "★" else ""}",
+                                        modifier = Modifier.clearAndSetSemantics { contentDescription = description },
+                                    )
                                 }
                             }
                         }

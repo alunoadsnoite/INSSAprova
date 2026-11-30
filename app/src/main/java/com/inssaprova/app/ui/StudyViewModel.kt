@@ -111,6 +111,10 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
             )
         }
 
+    internal fun reviewExamErrors(session: StudySession) = runOperation {
+        repository.startExamErrorReview(session.runId)
+    }
+
     fun choose(s: StudySession, question: Question, index: Int?, durationMillis: Long? = null, confidence: Int? = null) =
         runOperation { repository.choose(s.runId, s.position, question, index, durationMillis, confidence) }
 
@@ -133,7 +137,9 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
         preferences.put("appFont", app.getSharedPreferences("study_fonts", 0).getInt("app", 100))
         preferences.put("questionFont", app.getSharedPreferences("study_fonts", 0).getInt("question", 100))
         root.put("preferences", preferences)
+        BackupPreferences.addTo(root, app)
         val raw = root.toString()
+        require(raw.length <= 32_000_000)
         val resolver = getApplication<Application>().contentResolver
         requireNotNull(resolver.openOutputStream(uri, "wt")).bufferedWriter(Charsets.UTF_8).use { it.write(raw) }
     }
@@ -151,12 +157,13 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
             }
             result.toString()
         }
-        validatedPreferences(raw)
+        val root = org.json.JSONObject(raw)
+        validatedPreferences(root)
+        BackupPreferences.from(root)
         raw to repository.validateHistory(raw)
     }
 
-    private fun validatedPreferences(raw: String): org.json.JSONObject? {
-        val root = org.json.JSONObject(raw)
+    private fun validatedPreferences(root: org.json.JSONObject): org.json.JSONObject? {
         if (!root.has("preferences")) return null
         val p = root.getJSONObject("preferences")
         require(ThemeMode.entries.any { it.name == p.getString("theme") })
@@ -170,10 +177,13 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     internal suspend fun restoreHistory(raw: String) = kotlinx.coroutines.withContext(Dispatchers.IO) {
-        val p = validatedPreferences(raw)
+        val root = org.json.JSONObject(raw)
+        val p = validatedPreferences(root)
+        val extraPreferences = BackupPreferences.from(root)
         repository.restoreHistory(raw)
         val app = getApplication<Application>()
         app.getSharedPreferences("study_session_xp", 0).edit().clear().apply()
+        extraPreferences.restore(app)
         if (p != null) {
             val fonts = app.getSharedPreferences("study_fonts", 0).edit()
             if (p.has("appFont")) fonts.putInt("app", p.getInt("appFont"))

@@ -16,26 +16,24 @@ internal fun AdaptiveStudyPlanCard(
     goal: Int,
     onPractice: (SessionSource) -> Unit
 ) {
-    val todayStart = java.util.Calendar.getInstance().apply {
-        set(java.util.Calendar.HOUR_OF_DAY, 0)
-        set(java.util.Calendar.MINUTE, 0)
-        set(java.util.Calendar.SECOND, 0)
-        set(java.util.Calendar.MILLISECOND, 0)
-    }.timeInMillis
-
-    val answered = remember(attempts, todayStart) {
-        attempts.count { it.createdAt >= todayStart }
+    var refreshTime by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            kotlinx.coroutines.delay(30_000)
+            refreshTime = System.currentTimeMillis()
+        }
     }
-
+    val now = maxOf(refreshTime, remember(attempts) { System.currentTimeMillis() })
+    val zone = java.time.ZoneId.systemDefault()
+    val todayStart = java.time.Instant.ofEpochMilli(now).atZone(zone)
+        .toLocalDate().atStartOfDay(zone).toInstant().toEpochMilli()
+    val answered = remember(attempts, todayStart, now) {
+        attempts.asSequence().filter { it.createdAt in todayStart..now }
+            .map { it.questionId }.distinct().count()
+    }
     val remaining = (goal - answered).coerceAtLeast(0)
-
-    val plan = remember(
-        questions, attempts, schedule, remaining
-    ) {
-        createAdaptiveStudyPlan(
-            questions, attempts, schedule,
-            remaining, System.currentTimeMillis()
-        )
+    val plan = remember(questions, attempts, schedule, remaining.coerceAtMost(40), now, todayStart) {
+        createAdaptiveStudyPlan(questions, attempts, schedule, remaining.coerceAtMost(40), now, todayStart)
     }
 
     Card(Modifier.fillMaxWidth()) {
@@ -62,10 +60,20 @@ internal fun AdaptiveStudyPlanCard(
                 Text("Plano diário concluído!")
             } else {
                 Text("Faltam $remaining questões")
+                if (remaining > 40) Text("Cada sessão inclui até 40 questões.")
 
                 PlanItem("Previdenciário", plan.specific.size)
                 PlanItem("Conhecimentos básicos", plan.basic.size)
-                PlanItem("Revisão de erros", plan.review.size)
+                PlanItem("Revisões prioritárias", plan.review.size)
+                if (plan.dueCount > 0) Text("${plan.dueCount} revisões vencidas na fila")
+                if (plan.confidentErrorCount > 0) Text("${plan.confidentErrorCount} erros com alta confiança na fila")
+                if (plan.specific.isNotEmpty() || plan.basic.isNotEmpty()) {
+                    Text(
+                        "Assuntos recorrentes nas provas de 2012, 2016 e 2022 recebem prioridade junto com seu desempenho.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                if (plan.total == 0) Text("Sem outras questões disponíveis para hoje.")
 
                 Button(
                     enabled = plan.total > 0,
@@ -75,7 +83,8 @@ internal fun AdaptiveStudyPlanCard(
                             SessionSource(
                                 "Meu plano de estudo",
                                 plan.pool,
-                                ordered = true
+                                ordered = true,
+                                fixedSize = plan.total,
                             )
                         )
                     }

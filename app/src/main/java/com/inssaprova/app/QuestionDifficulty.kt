@@ -8,8 +8,8 @@ internal fun questionDifficulty(question: Question): String? {
 
     if (!explicit.isNullOrEmpty()) {
         return when (explicit.lowercase()) {
-            "fácil", "facil" -> "Fácil"
-            "médio", "medio" -> "Médio"
+            "fácil", "facil", "básica", "basica" -> "Fácil"
+            "médio", "medio", "média", "media" -> "Médio"
             "difícil", "dificil" -> "Difícil"
             else -> null
         }

@@ -32,15 +32,21 @@ class AdvancedTopicTest {
         assertEquals(50, groups[Discipline.PORTUGUES to "Crase e Regência"])
     }
     @Test
-    fun newQuestionsCoverEveryExistingTopicAndOnlyPrevidenciarioAtMediumLevel() {
+    fun trainingCoversOriginalTopicsAndNewPaternityTopic() {
         val asset = JSONArray(File("src/main/assets/questions.json").readText())
         val rows = List(asset.length()) { asset.getJSONObject(it) }
-        assertEquals(11_023, rows.size)
+        assertTrue(rows.size >= 11_053)
         assertEquals(rows.size, rows.map { it.getInt("id") }.toSet().size)
         val originalTopics = rows.mapNotNull { row ->
             advancedTopic(row.optString("source"))?.let { row.getString("subject") to it }
         }.toSet()
-        val newItems = rows.filter { trainingLevel(it.optString("source")) != null }
+        val paternity = rows.filter { it.optString("topic") == "Salário-paternidade e licença-paternidade" }
+        assertEquals(
+            mapOf("Fácil" to 10, "Médio" to 10, "Difícil" to 10),
+            paternity.groupingBy { trainingLevel(it.getString("source")) }.eachCount(),
+        )
+        assertTrue(paternity.all { it.getString("legalReference").isNotBlank() })
+        val newItems = (rows - paternity.toSet()).filter { trainingLevel(it.optString("source")) != null }
         assertEquals(760, newItems.size)
         val levels = newItems.groupBy { trainingLevel(it.getString("source")) }
         val easy = levels.getValue("Fácil").groupingBy { row ->

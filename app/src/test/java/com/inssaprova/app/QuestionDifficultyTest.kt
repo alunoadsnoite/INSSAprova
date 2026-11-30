@@ -23,6 +23,16 @@ class QuestionDifficultyTest {
     }
 
     @Test
+    fun recognizesLegacyAndAuthorTrainingLabels() {
+        assertEquals("Fácil", questionDifficulty(question(1, "Básica")))
+        assertEquals("Médio", questionDifficulty(question(2, "Média")))
+        assertEquals(
+            "Difícil",
+            questionDifficulty(question(3, null).copy(source = "${TRAINING_PREFIX}Difícil · Tema")),
+        )
+    }
+
+    @Test
     fun preservesUnclassifiedQuestions() {
         assertNull(questionDifficulty(question(1, null)))
     }

@@ -144544,5 +144544,2357 @@
     "topic": "Arrecadação e recolhimento",
     "legalReference": "Lei 10.666/2003, art. 4º; Lei 8.212/1991, art. 30, I e II.",
     "id": 11487
+  },
+  {
+    "id": 11488,
+    "subject": "Direito Previdenciário",
+    "prompt": "O direito à licença-paternidade consta do rol constitucional de direitos dos trabalhadores urbanos e rurais.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O inciso XIX inclui a licença-paternidade e remete sua disciplina à lei.",
+    "source": "Treino autoral INSS Aprova · Fácil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Fácil",
+    "legalReference": "CF, art. 7º, XIX"
+  },
+  {
+    "id": 11489,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em novembro de 2026, o prazo geral de licença-paternidade de empregado celetista fora do Programa Empresa Cidadã é de 15 dias consecutivos por nascimento.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O prazo geral aplicável ao nascimento nessa data é de cinco dias consecutivos.",
+    "source": "Treino autoral INSS Aprova · Fácil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Fácil",
+    "legalReference": "ADCT, art. 10, § 1º, e CLT, art. 473, III, na redação vigente em novembro de 2026"
+  },
+  {
+    "id": 11490,
+    "subject": "Direito Previdenciário",
+    "prompt": "Afastar-se do emprego para cuidar do filho e receber uma prestação do RGPS são efeitos jurídicos de naturezas distintas na Lei nº 15.371/2026.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A licença regula a ausência no trabalho. O salário-paternidade é a prestação previdenciária instituída pela mesma lei.",
+    "source": "Treino autoral INSS Aprova · Fácil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Fácil",
+    "legalReference": "Lei nº 15.371/2026, arts. 1º, 2º e 8º"
+  },
+  {
+    "id": 11491,
+    "subject": "Direito Previdenciário",
+    "prompt": "O PL 3.935/2008 ainda aguarda votação para que exista uma lei aprovada sobre o salário-paternidade.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Câmara registra a transformação da proposição na Lei nº 15.371/2026, que fixou sua vigência para 1º de janeiro de 2027.",
+    "source": "Treino autoral INSS Aprova · Fácil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Fácil",
+    "legalReference": "Tramitação oficial do PL 3.935/2008 e Lei nº 15.371/2026, art. 14"
+  },
+  {
+    "id": 11492,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, a obtenção de guarda judicial de adolescente para adoção pode dar direito à licença-paternidade do empregado.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A guarda judicial para fins de adoção de criança ou adolescente é um dos fatos que geram a licença.",
+    "source": "Treino autoral INSS Aprova · Fácil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Fácil",
+    "legalReference": "Lei nº 15.371/2026, art. 2º"
+  },
+  {
+    "id": 11493,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, o empregado em licença-paternidade pode trabalhar remuneradamente para um segundo empregador.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A vedação abrange qualquer atividade remunerada no período de afastamento.",
+    "source": "Treino autoral INSS Aprova · Fácil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Fácil",
+    "legalReference": "Lei nº 15.371/2026, art. 2º, § 2º"
+  },
+  {
+    "id": 11494,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, o parto antecipado autoriza o afastamento imediato do empregado.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O empregado deve avisar com a maior brevidade possível e apresentar o comprovante posteriormente.",
+    "source": "Treino autoral INSS Aprova · Fácil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Fácil",
+    "legalReference": "Lei nº 15.371/2026, art. 3º, § 2º"
+  },
+  {
+    "id": 11495,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, a proteção contra dispensa sem justa causa acaba no último dia da licença-paternidade.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A proteção se estende até um mês após o término da licença.",
+    "source": "Treino autoral INSS Aprova · Fácil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Fácil",
+    "legalReference": "Lei nº 15.371/2026, art. 4º"
+  },
+  {
+    "id": 11496,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, a renda mensal de referência do salário-paternidade do empregado doméstico corresponde ao seu último salário de contribuição.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O pagamento é direto pela Previdência Social e proporcional à duração do benefício.",
+    "source": "Treino autoral INSS Aprova · Fácil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Fácil",
+    "legalReference": "Lei nº 8.213/1991, art. 73-E, I, acrescentado pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11497,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, havendo salário-maternidade pelo nascimento de uma criança, fica vedado manter simultaneamente o salário-paternidade devido pelo mesmo nascimento.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei permite a manutenção simultânea das duas prestações referentes à mesma criança.",
+    "source": "Treino autoral INSS Aprova · Fácil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Fácil",
+    "legalReference": "Lei nº 8.213/1991, art. 73-F, acrescentado pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11498,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em novembro de 2026, um empregado de empresa aderente ao Programa Empresa Cidadã, que cumpra os requisitos da prorrogação por nascimento, pode ter vinte dias de licença ao somar o prazo geral ao adicional.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Somam-se cinco dias do prazo geral a quinze dias do Programa.",
+    "source": "Treino autoral INSS Aprova · Médio · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Médio",
+    "legalReference": "ADCT, art. 10, § 1º, e Lei nº 11.770/2008, art. 1º, II"
+  },
+  {
+    "id": 11499,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em novembro de 2026, empregador aderente ao Programa Empresa Cidadã e empregado elegível podem combinar a conversão dos quinze dias de prorrogação em pagamento, permitindo trabalho remunerado durante o período.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Lei nº 11.770/2008 proíbe atividade remunerada durante a prorrogação e exige que a criança fique sob os cuidados dos beneficiários.",
+    "source": "Treino autoral INSS Aprova · Médio · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Médio",
+    "legalReference": "Lei nº 11.770/2008, arts. 1º e 4º"
+  },
+  {
+    "id": 11500,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, a comunicação do período previsto ao empregador, na gravidez com parto estimado, deve vir acompanhada de atestado médico com a data provável do parto.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A comunicação serve à gestão da escala, tem antecedência mínima de trinta dias na regra geral e exige o atestado nesse caso.",
+    "source": "Treino autoral INSS Aprova · Médio · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Médio",
+    "legalReference": "Lei nº 15.371/2026, art. 3º, caput e § 1º, I"
+  },
+  {
+    "id": 11501,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, quem obtém guarda judicial para adoção de adolescente precisa esperar o registro definitivo da adoção para documentar o pedido de salário-paternidade.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O termo de guarda judicial para fins de adoção é documento previsto para pagamento, nos termos do regulamento.",
+    "source": "Treino autoral INSS Aprova · Médio · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Médio",
+    "legalReference": "Lei nº 8.213/1991, art. 73-A, § 2º, acrescentado pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11502,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, um trabalhador avulso com direito ao salário-paternidade recebe diretamente da Previdência Social, ainda que sua renda mensal de referência siga o critério da remuneração integral.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A remuneração integral é a base, proporcional à duração, e o avulso integra as hipóteses de pagamento direto.",
+    "source": "Treino autoral INSS Aprova · Médio · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Médio",
+    "legalReference": "Lei nº 8.213/1991, art. 73-D, caput e § 3º, acrescentado pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11503,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, o segurado especial que não contribui facultativamente tem o salário-paternidade calculado com base na receita bruta das últimas vendas da produção.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei adota o salário mínimo como renda mensal de referência, com proporcionalidade à duração.",
+    "source": "Treino autoral INSS Aprova · Médio · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Médio",
+    "legalReference": "Lei nº 8.213/1991, art. 73-E, caput e II, acrescentado pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11504,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, a previsão de vinte dias básicos em 2029 depende da verificação de meta fiscal nos termos legais.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O inciso III prevê o prazo de vinte dias e os §§ 1º e 2º condicionam sua efetivação ao resultado fiscal especificado.",
+    "source": "Treino autoral INSS Aprova · Médio · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Médio",
+    "legalReference": "Lei nº 15.371/2026, art. 11, III e §§ 1º e 2º"
+  },
+  {
+    "id": 11505,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, após complicações ligadas ao parto, se o recém-nascido tiver alta antes da segurada, o prazo do salário-paternidade volta a correr na primeira alta.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Quando segurada e recém-nascido têm altas em datas distintas, o marco é a última delas.",
+    "source": "Treino autoral INSS Aprova · Médio · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Médio",
+    "legalReference": "Lei nº 8.213/1991, art. 73-G, acrescentado pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11506,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, adotar uma criança com deficiência é hipótese de acréscimo de um terço ao período de licença previsto na própria lei.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O acréscimo do art. 12 se refere ao período de licença nos casos de nascimento ou adoção de criança ou adolescente com deficiência.",
+    "source": "Treino autoral INSS Aprova · Médio · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Médio",
+    "legalReference": "Lei nº 15.371/2026, art. 12"
+  },
+  {
+    "id": 11507,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei nº 15.371/2026, apenas o Poder Judiciário pode suspender o salário-paternidade quando houver elementos concretos de abandono material da criança sob responsabilidade do pai.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei prevê ato administrativo ou judicial, nos termos da disciplina do Poder Executivo.",
+    "source": "Treino autoral INSS Aprova · Médio · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Médio",
+    "legalReference": "Lei nº 8.213/1991, art. 73-H, acrescentado pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11508,
+    "subject": "Direito Previdenciário",
+    "prompt": "Dois empregados adotam conjuntamente uma criança após a entrada em vigor da Lei nº 15.371/2026. Preenchidos os requisitos, a CLT com a nova redação admite atribuir uma licença-maternidade a um adotante e uma licença-paternidade ao outro.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A adoção conjunta comporta uma licença de cada tipo, com vedação de conceder o mesmo tipo a mais de um adotante.",
+    "source": "Treino autoral INSS Aprova · Difícil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Difícil",
+    "legalReference": "CLT, art. 392-A, § 5º, com redação dada pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11509,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sob a Lei nº 15.371/2026, pai empregado que obtém sozinho guarda judicial para adoção de adolescente tem duração especial de licença, mas o salário-paternidade continua necessariamente limitado ao prazo básico.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A guarda judicial para adoção apenas pelo pai atrai a equivalência de duração também no benefício previdenciário.",
+    "source": "Treino autoral INSS Aprova · Difícil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Difícil",
+    "legalReference": "CLT, art. 392-D, e Lei nº 8.213/1991, art. 73-B, § 3º, introduzidos pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11510,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sob a Lei nº 15.371/2026, se o empregado comunicou o afastamento previsto na forma legal e uma rescisão anterior ao início frustrou o gozo da licença, aplica-se indenização em dobro do período definido no caput do art. 4º.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O parágrafo único trata da rescisão entre a comunicação e o início do gozo e remete à extensão do período de proteção definido no caput.",
+    "source": "Treino autoral INSS Aprova · Difícil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Difícil",
+    "legalReference": "Lei nº 15.371/2026, art. 4º, caput e parágrafo único"
+  },
+  {
+    "id": 11511,
+    "subject": "Direito Previdenciário",
+    "prompt": "Após a vigência da Lei nº 15.371/2026, empregado de MEI que preencha os requisitos do salário-paternidade deve recebê-lo do próprio MEI, assim como ordinariamente ocorre com o empregado de empresa.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O empregado do MEI é exceção expressa à forma ordinária de pagamento pela empresa. A Previdência Social paga diretamente.",
+    "source": "Treino autoral INSS Aprova · Difícil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Difícil",
+    "legalReference": "Lei nº 8.213/1991, art. 73-D, §§ 1º e 3º, acrescentado pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11512,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sob a Lei nº 15.371/2026, desempregado que conserva a qualidade de segurado e satisfaz os demais requisitos tem a renda mensal de referência calculada pela mesma fórmula legal aplicável ao contribuinte individual, com garantia do piso proporcional.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O § 1º remete ao inciso III, que usa um doze avos da soma dos últimos doze salários de contribuição em até quinze meses. O piso é proporcional à duração.",
+    "source": "Treino autoral INSS Aprova · Difícil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Difícil",
+    "legalReference": "Lei nº 8.213/1991, art. 73-E, III e §§ 1º e 2º, acrescentado pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11513,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sob a Lei nº 15.371/2026, a pessoa segurada que assume legalmente a responsabilidade parental após a morte do titular pode requerer o benefício derivado a qualquer tempo nos trinta dias posteriores ao fim previsto do benefício originário.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O requerimento deve ser feito até o último dia do prazo previsto para o término do benefício originário.",
+    "source": "Treino autoral INSS Aprova · Difícil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Difícil",
+    "legalReference": "Lei nº 8.213/1991, art. 71-B, § 1º, com redação dada pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11514,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sob a Lei nº 15.371/2026, se a pessoa que assume legalmente a responsabilidade parental se enquadra no art. 71-B e concorrem os direitos ao salário-maternidade e ao salário-paternidade em razão do mesmo evento, o critério expresso é o maior valor.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A regra especial do benefício derivado resolve essa concorrência pelo valor mais alto.",
+    "source": "Treino autoral INSS Aprova · Difícil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Difícil",
+    "legalReference": "Lei nº 8.213/1991, art. 71-B, § 4º, com redação dada pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11515,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sob a Lei nº 15.371/2026, para o auxílio-reclusão ser devido aos dependentes do segurado recolhido em regime fechado, é irrelevante que ele esteja recebendo salário-paternidade.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A redação dada ao art. 80 põe o salário-paternidade entre as prestações cujo gozo impede o auxílio-reclusão aos dependentes.",
+    "source": "Treino autoral INSS Aprova · Difícil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Difícil",
+    "legalReference": "Lei nº 8.213/1991, art. 80, com redação dada pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11516,
+    "subject": "Direito Previdenciário",
+    "prompt": "Após a entrada em vigor da Lei nº 15.371/2026, o empregado que pretende emendar férias à licença e é surpreendido por parto antecipado fica dispensado da antecedência mínima legal para manifestar essa intenção.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A antecedência para comunicar a intenção de emendar férias é dispensada no parto antecipado.",
+    "source": "Treino autoral INSS Aprova · Difícil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Difícil",
+    "legalReference": "CLT, art. 134, §§ 4º e 5º, acrescentados pela Lei nº 15.371/2026"
+  },
+  {
+    "id": 11517,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sob a Lei nº 15.371/2026, se o prazo básico de vinte dias for adiado porque a meta fiscal do segundo ano não foi cumprida, sua aplicação começa no primeiro exercício seguinte àquele em que se apurar o cumprimento da meta.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei adia a aplicação para o segundo exercício financeiro seguinte àquele em que se verificar o cumprimento.",
+    "source": "Treino autoral INSS Aprova · Difícil · Salário-paternidade e licença-paternidade",
+    "topic": "Salário-paternidade e licença-paternidade",
+    "difficulty": "Difícil",
+    "legalReference": "Lei nº 15.371/2026, art. 11, § 2º"
+  },
+  {
+    "id": 11518,
+    "subject": "Direito Previdenciário",
+    "prompt": "Após a Lei nº 15.327/2026, uma associação pode descontar sua mensalidade diretamente do benefício administrado pelo INSS se apresentar autorização expressa do titular.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei veda o desconto de mensalidade associativa nesses benefícios mesmo com autorização expressa.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "topic": "Benefícios e Serviços do RGPS",
+    "difficulty": "Fácil",
+    "legalReference": "Lei nº 15.327/2026"
+  },
+  {
+    "id": 11519,
+    "subject": "Direito Previdenciário",
+    "prompt": "Quando se verifica desconto indevido relativo ao pagamento de crédito consignado em benefício administrado pelo INSS, a Lei nº 15.327/2026 assegura ao lesado a devolução integral do valor, sem prejuízo das sanções cabíveis.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A devolução integral prevista pela lei abrange tanto o desconto indevido de mensalidade associativa quanto o referente a crédito consignado.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "topic": "Benefícios e Serviços do RGPS",
+    "difficulty": "Médio",
+    "legalReference": "Lei nº 15.327/2026, art. 2º"
+  },
+  {
+    "id": 11520,
+    "subject": "Direito Previdenciário",
+    "prompt": "Para programa federal de transferência de renda que utilize o Cadastro Único, a Lei nº 15.077/2024 prevê prazo máximo de atualização de 24 meses para concessão ou manutenção do pagamento, observado o ato regulamentar.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei fixa esse intervalo máximo para o cadastro utilizado pelo programa, com disciplina da atualização e das notificações.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "topic": "Lei Orgânica da Assistência Social (LOAS)",
+    "difficulty": "Médio",
+    "legalReference": "Lei nº 15.077/2024, art. 2º"
+  },
+  {
+    "id": 11521,
+    "subject": "Direito Previdenciário",
+    "prompt": "Segundo a Portaria DIRBEN/INSS nº 1.347/2026, um pedido de benefício sujeito à verificação biométrica deve ser imediatamente tratado como desistência se a consulta inicial não localizar biometria do requerente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nos casos sujeitos à exigência, cabe oportunizar a regularização antes de tratar o pedido como desistência.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "topic": "Processo administrativo previdenciário",
+    "difficulty": "Médio",
+    "legalReference": "Portaria DIRBEN/INSS nº 1.347/2026"
+  },
+  {
+    "id": 11522,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Lei nº 15.265/2025 fixou em trinta dias um limite de duração para o auxílio por incapacidade temporária por análise documental que jamais pode ser excepcionalizado por ato do Poder Executivo federal.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei admite excepcionalização justificada por prazo determinado. Trinta dias é o limite legal de referência, sujeito a essa autorização.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "topic": "Benefícios por incapacidade",
+    "difficulty": "Difícil",
+    "legalReference": "Lei nº 15.265/2025 e Lei nº 8.213/1991, art. 60, §§ 11-F a 11-I"
+  },
+  {
+    "id": 11523,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Lei nº 15.363/2026 dispensou toda a indenização necessária à contagem recíproca de período rural anterior à obrigatoriedade da filiação à Previdência Social.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A alteração afasta a multa nas hipóteses que disciplina. Ela não extingue, por si, o principal da indenização exigível.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "topic": "Contagem Recíproca",
+    "difficulty": "Difícil",
+    "legalReference": "Lei nº 15.363/2026, arts. 1º e 2º"
+  },
+  {
+    "id": 11524,
+    "subject": "Direito Previdenciário",
+    "prompt": "O benefício de afastamento protetivo regulamentado pela Portaria Conjunta MPS/INSS nº 48/2026 é reservado à segurada empregada, excluindo as demais categorias do RGPS mesmo quando a trabalhadora é afastada por decisão judicial.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A portaria abrange seguradas de qualquer categoria do RGPS, observados o afastamento do trabalho por decisão judicial na jurisdição criminal e os demais requisitos.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "topic": "Benefícios e Serviços do RGPS",
+    "difficulty": "Médio",
+    "legalReference": "Portaria Conjunta MPS/INSS nº 48/2026"
+  },
+  {
+    "id": 11525,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Portaria Conjunta PRES/INSS/SRGPS/MPS nº 66/2026 disciplina provisoriamente o instrumento de avaliação da pessoa com deficiência para o auxílio-reclusão e a pensão por morte, até a aprovação de instrumento específico.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O ato tem escopo sobre esses dois requerimentos e explicita a finalidade transitória do instrumento.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "topic": "Pensão por morte e auxílio-reclusão",
+    "difficulty": "Difícil",
+    "legalReference": "Portaria Conjunta PRES/INSS/SRGPS/MPS nº 66/2026"
+  },
+  {
+    "id": 11527,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios e Serviços do RGPS",
+    "difficulty": "Fácil",
+    "prompt": "Se houver fraude em desconto indevido em benefício administrado pelo INSS, a ocorrência deve ser comunicada ao Ministério Público.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei determina a comunicação ao Ministério Público para as providências cabíveis.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.327/2026, art. 2º, parágrafo único"
+  },
+  {
+    "id": 11528,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios e Serviços do RGPS",
+    "difficulty": "Fácil",
+    "prompt": "A proibição de desconto associativo em benefício do INSS alcança apenas mensalidades e deixa livres contribuições destinadas a sindicatos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A vedação também abrange contribuições e outros valores destinados a sindicatos e às demais entidades apontadas na lei.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.327/2026 e Lei nº 8.213/1991, art. 115, § 8º"
+  },
+  {
+    "id": 11529,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios e Serviços do RGPS",
+    "difficulty": "Médio",
+    "prompt": "Uma entidade associativa notificada de irregularidade ainda não comunicada, sem restituição em andamento na publicação da Lei nº 15.327/2026, tem noventa dias para devolver o valor atualizado.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O prazo legal é de trinta dias, contado da notificação na hipótese descrita.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.327/2026, art. 3º, caput e § 3º"
+  },
+  {
+    "id": 11530,
+    "subject": "Direito Previdenciário",
+    "topic": "Lei Orgânica da Assistência Social (LOAS)",
+    "difficulty": "Fácil",
+    "prompt": "O CadÚnico pode ter as informações socioeconômicas e territoriais das famílias conferidas em outras bases de dados.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A LOAS prevê expressamente essa checagem, conforme ato do Poder Executivo federal.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.077/2024, art. 6º, e LOAS, art. 6º-F, § 6º"
+  },
+  {
+    "id": 11531,
+    "subject": "Direito Previdenciário",
+    "topic": "Lei Orgânica da Assistência Social (LOAS)",
+    "difficulty": "Fácil",
+    "prompt": "A concessão judicial do BPC à pessoa com deficiência fica, por sua natureza, fora da exigência legal de avaliação.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A LOAS sujeita tanto a concessão judicial quanto a administrativa à avaliação regulamentada.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.077/2024, art. 6º, e LOAS, art. 20, § 2º-A"
+  },
+  {
+    "id": 11532,
+    "subject": "Direito Previdenciário",
+    "topic": "Lei Orgânica da Assistência Social (LOAS)",
+    "difficulty": "Fácil",
+    "prompt": "Os órgãos federais devem disponibilizar, na forma regulamentar, os dados de que dispõem necessários à verificação dos requisitos do BPC.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A obrigação legal abrange a concessão, a manutenção e a revisão do benefício.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.077/2024, art. 6º, e LOAS, art. 35, § 2º"
+  },
+  {
+    "id": 11533,
+    "subject": "Direito Previdenciário",
+    "topic": "Lei Orgânica da Assistência Social (LOAS)",
+    "difficulty": "Médio",
+    "prompt": "Enquanto o instrumento geral de avaliação da deficiência estiver pendente de regulamentação, o registro do CID no sistema de concessão do BPC pode ser omitido para preservar o sigilo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A regra transitória exige o registro do CID e, cumulativamente, a preservação do sigilo.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.077/2024, art. 6º, e LOAS, art. 40-B"
+  },
+  {
+    "id": 11534,
+    "subject": "Direito Previdenciário",
+    "topic": "Salário-maternidade e salário-família",
+    "difficulty": "Fácil",
+    "prompt": "A Lei nº 15.222/2025 alterou tanto a CLT, quanto à licença, como a Lei de Benefícios, quanto à prestação previdenciária.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Os arts. 1º e 2º modificam diplomas distintos para disciplinar os respectivos direitos.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.222/2025, arts. 1º e 2º"
+  },
+  {
+    "id": 11535,
+    "subject": "Direito Previdenciário",
+    "topic": "Salário-maternidade e salário-família",
+    "difficulty": "Fácil",
+    "prompt": "O prazo da Lei nº 15.415/2026 abrange indistintamente o salário-maternidade pago diretamente pela Previdência Social e o que é antecipado pelo empregador na regra geral.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O art. 73-A delimita expressamente o prazo legal ao benefício pago diretamente pela Previdência Social.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.415/2026, art. 1º"
+  },
+  {
+    "id": 11536,
+    "subject": "Direito Previdenciário",
+    "topic": "Salário-maternidade e salário-família",
+    "difficulty": "Fácil",
+    "prompt": "O pagamento provisório de salário-maternidade por atraso administrativo ainda é sujeito à verificação posterior dos requisitos legais.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A concessão provisória permite o pagamento enquanto a análise de requisitos segue pendente.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.415/2026 e Lei nº 8.213/1991, art. 73-A, § 1º"
+  },
+  {
+    "id": 11537,
+    "subject": "Direito Previdenciário",
+    "topic": "Salário-maternidade e salário-família",
+    "difficulty": "Médio",
+    "prompt": "O recém-nascido de Célia permanece internado vinte dias por causa comprovadamente estranha ao parto. A duração dessa internação, por si só, autoriza a extensão do salário-maternidade pela Lei nº 15.222/2025.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A duração superior a duas semanas e o nexo entre as complicações médicas e o parto são requisitos cumulativos. O caso cumpre apenas o requisito de duração.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.222/2025 e Lei nº 8.213/1991, art. 71, § 3º"
+  },
+  {
+    "id": 11538,
+    "subject": "Direito Previdenciário",
+    "topic": "Salário-maternidade e salário-família",
+    "difficulty": "Médio",
+    "prompt": "Se a análise final indicar que a beneficiária não preenchia requisito do salário-maternidade concedido provisoriamente por atraso, a prestação cessa. A má-fé comprovada autoriza cobrar o que foi recebido provisoriamente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei distingue o fim dos pagamentos da recuperação dos valores anteriores. A repetição exige má-fé comprovada.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.415/2026 e Lei nº 8.213/1991, art. 73-A, §§ 2º e 3º"
+  },
+  {
+    "id": 11539,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios por incapacidade",
+    "difficulty": "Fácil",
+    "prompt": "A Lei nº 15.157/2025 inclui a doença de Parkinson entre as hipóteses expressas de dispensa da avaliação indicada no art. 43, § 4º, da Lei de Benefícios.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A doença de Parkinson aparece no rol expresso do § 5º do art. 43.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.157/2025 e Lei nº 8.213/1991, art. 43, § 5º"
+  },
+  {
+    "id": 11540,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios por incapacidade",
+    "difficulty": "Fácil",
+    "prompt": "Na perícia médica de segurado com síndrome da imunodeficiência adquirida, a Lei nº 15.157/2025 deixa inteiramente facultativa a participação de especialista em infectologia.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei exige pelo menos um médico dessa especialidade na perícia descrita.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.157/2025 e Lei nº 8.213/1991, art. 60, § 16"
+  },
+  {
+    "id": 11541,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios por incapacidade",
+    "difficulty": "Fácil",
+    "prompt": "A esclerose lateral amiotrófica está entre as hipóteses expressas de dispensa da avaliação prevista no art. 60, § 10, da Lei de Benefícios.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A inclusão é expressa no § 15, referente à avaliação prevista naquele artigo.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.157/2025 e Lei nº 8.213/1991, art. 60, §§ 10 e 15"
+  },
+  {
+    "id": 11542,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios por incapacidade",
+    "difficulty": "Médio",
+    "prompt": "O segurado cuja aposentadoria por incapacidade permanente foi concedida judicialmente fica fora da dispensa introduzida pelo art. 43, § 6º, ainda que a perícia tenha constatado incapacidade irreversível.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O § 6º inclui concessões judiciais e administrativas, ressalvada suspeita fundamentada de fraude ou erro.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.157/2025 e Lei nº 8.213/1991, art. 43, § 6º"
+  },
+  {
+    "id": 11543,
+    "subject": "Direito Previdenciário",
+    "topic": "Lei Orgânica da Assistência Social (LOAS)",
+    "difficulty": "Médio",
+    "prompt": "A Lei nº 15.157/2025 usa um rol expresso de doenças para certa avaliação de segurados do RGPS, mas, na dispensa periódica do BPC prevista no art. 21, § 5º, usa a natureza do impedimento.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Para o BPC, a dispensa decorre de impedimento permanente, irreversível ou irrecuperável, ressalvada suspeita fundamentada de fraude ou erro. O rol de doenças referido pertence à Lei de Benefícios do RGPS.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.157/2025, arts. 1º e 2º, Lei nº 8.213/1991, arts. 43, § 5º, e 60, § 15, e LOAS, art. 21, § 5º"
+  },
+  {
+    "id": 11544,
+    "subject": "Direito Previdenciário",
+    "topic": "Processo administrativo previdenciário",
+    "difficulty": "Fácil",
+    "prompt": "A Portaria DIRBEN/INSS nº 1.347/2026 permite usar a biometria do procurador como substituta da biometria do requerente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O ato veda expressamente usar a informação biométrica do procurador para esse fim.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Portaria DIRBEN/INSS nº 1.347/2026, art. 3º, parágrafo único"
+  },
+  {
+    "id": 11545,
+    "subject": "Direito Previdenciário",
+    "topic": "Processo administrativo previdenciário",
+    "difficulty": "Fácil",
+    "prompt": "Pedido de pensão por morte está entre as hipóteses de dispensa de registro biométrico indicadas na Portaria DIRBEN/INSS nº 1.347/2026.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O inciso VI do art. 4º inclui expressamente quem requer pensão por morte.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Portaria DIRBEN/INSS nº 1.347/2026, art. 4º, VI, c"
+  },
+  {
+    "id": 11546,
+    "subject": "Direito Previdenciário",
+    "topic": "Processo administrativo previdenciário",
+    "difficulty": "Fácil",
+    "prompt": "Para a Portaria DIRBEN/INSS nº 1.347/2026, apenas a base da Carteira de Identidade Nacional consta entre as bases oficiais de comprovação.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O art. 3º também enumera Título Eleitoral e CNH. O uso deve observar o cronograma aplicável.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Portaria DIRBEN/INSS nº 1.347/2026, art. 3º"
+  },
+  {
+    "id": 11547,
+    "subject": "Direito Previdenciário",
+    "topic": "Processo administrativo previdenciário",
+    "difficulty": "Médio",
+    "prompt": "O requerente que demonstra residência no exterior por declaração de representação consular brasileira pode enquadrar-se na dispensa de biometria da Portaria DIRBEN/INSS nº 1.347/2026.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A declaração consular está entre os meios aceitos de comprovar a residência no exterior para essa dispensa.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Portaria DIRBEN/INSS nº 1.347/2026, art. 4º, III, a"
+  },
+  {
+    "id": 11548,
+    "subject": "Direito Previdenciário",
+    "topic": "Dependentes",
+    "difficulty": "Fácil",
+    "prompt": "A Lei nº 15.108/2025 alterou o dispositivo da Lei de Benefícios que trata dos dependentes do segurado do RGPS.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A alteração recaiu sobre o art. 16, § 2º, que disciplina hipóteses de equiparação a filho. A mudança não criou categoria de segurado.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.108/2025, art. 1º"
+  },
+  {
+    "id": 11549,
+    "subject": "Direito Previdenciário",
+    "topic": "Dependentes",
+    "difficulty": "Fácil",
+    "prompt": "A Lei nº 15.108/2025 retirou o enteado do dispositivo que passou a prever a equiparação do menor sob guarda judicial.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O dispositivo continua a incluir enteado e menor tutelado, acrescidos do menor sob guarda judicial.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.108/2025 e Lei nº 8.213/1991, art. 16, § 2º"
+  },
+  {
+    "id": 11550,
+    "subject": "Direito Previdenciário",
+    "topic": "Dependentes",
+    "difficulty": "Fácil",
+    "prompt": "A Lei nº 15.108/2025 concedeu prazo de seis meses entre a publicação e sua entrada em vigor.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O art. 2º fixou vigência na data da publicação, em 14 de março de 2025.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.108/2025, art. 2º"
+  },
+  {
+    "id": 11551,
+    "subject": "Direito Previdenciário",
+    "topic": "Dependentes",
+    "difficulty": "Médio",
+    "prompt": "Para aplicar a redação dada pela Lei nº 15.108/2025 a uma pensão, o INSS pode examinar a condição do menor sob guarda judicial mesmo sem sentença de adoção.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A equiparação sob guarda judicial constitui hipótese própria. Continuam aplicáveis a declaração e a insuficiência de condições para o sustento e a educação.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.108/2025 e Lei nº 8.213/1991, art. 16, § 2º"
+  },
+  {
+    "id": 11552,
+    "subject": "Direito Previdenciário",
+    "topic": "Dependentes",
+    "difficulty": "Médio",
+    "prompt": "Confirmada a equiparação a filho de menor sob guarda judicial, a mãe do segurado pode ser habilitada com ele na mesma classe, desde que ela demonstre dependência econômica.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O menor equiparado a filho integra a primeira classe. A existência de dependente dessa classe exclui os pais, que estão na segunda.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.108/2025 e Lei nº 8.213/1991, art. 16, I e II, §§ 1º e 2º"
+  },
+  {
+    "id": 11553,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios por incapacidade",
+    "difficulty": "Fácil",
+    "prompt": "A análise documental é expressamente prevista como modalidade de exame para a concessão do auxílio por incapacidade temporária, conforme situações e requisitos de regulamento.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Lei nº 15.265/2025 incluiu essa modalidade ao lado da telemedicina no dispositivo sobre exame médico-pericial.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.265/2025 e Lei nº 8.213/1991, art. 60, § 11-A"
+  },
+  {
+    "id": 11554,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios por incapacidade",
+    "difficulty": "Fácil",
+    "prompt": "A Lei nº 15.265/2025 estabeleceu no texto legal o prazo padrão de cento e vinte dias para auxílio por incapacidade temporária concedido por análise documental.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O § 11-F prevê trinta dias como limite legal de referência, sujeito à exceção autorizada no § 11-I.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.265/2025 e Lei nº 8.213/1991, art. 60, §§ 11-F e 11-I"
+  },
+  {
+    "id": 11555,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios por incapacidade",
+    "difficulty": "Fácil",
+    "prompt": "Quando a incapacidade não é reconhecida pelo Atestmed, a regulamentação de novembro de 2026 prevê dez dias para solicitar uma segunda análise.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O INSS informa o prazo de dez dias para a segunda análise nos casos de não reconhecimento da incapacidade por análise documental.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.265/2025 e Portaria Conjunta MPS/INSS nº 54/2026"
+  },
+  {
+    "id": 11556,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios por incapacidade",
+    "difficulty": "Médio",
+    "prompt": "Fora de eventual excepcionalização aplicável, um auxílio por incapacidade temporária que demande duração superior ao limite da análise documental pode ser submetido a perícia por telemedicina.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O § 11-G prevê perícia presencial ou com telemedicina para benefício de duração superior ao prazo do § 11-F.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.265/2025 e Lei nº 8.213/1991, art. 60, §§ 11-F, 11-G e 11-I"
+  },
+  {
+    "id": 11557,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios por incapacidade",
+    "difficulty": "Médio",
+    "prompt": "A lei veda estabelecer durações máximas diferentes da análise documental para categorias distintas de segurados.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei permite prazo máximo diferenciado por categoria, observado o limite legal de referência.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.265/2025 e Lei nº 8.213/1991, art. 60, § 11-H"
+  },
+  {
+    "id": 11558,
+    "subject": "Direito Previdenciário",
+    "topic": "Contagem Recíproca",
+    "difficulty": "Fácil",
+    "prompt": "A Lei nº 15.363/2026 alterou a Lei de Custeio e a Lei de Benefícios para tratar da multa na contagem recíproca.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Os dispositivos alterados foram o art. 45-A da Lei nº 8.212/1991 e o art. 96 da Lei nº 8.213/1991.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.363/2026, arts. 1º e 2º"
+  },
+  {
+    "id": 11559,
+    "subject": "Direito Previdenciário",
+    "topic": "Contagem Recíproca",
+    "difficulty": "Fácil",
+    "prompt": "A Lei nº 15.363/2026 exigiu um ano de espera entre a publicação e a sua entrada em vigor.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A lei entrou em vigor na data de publicação, por expressa previsão do art. 3º.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.363/2026, art. 3º"
+  },
+  {
+    "id": 11560,
+    "subject": "Direito Previdenciário",
+    "topic": "Contagem Recíproca",
+    "difficulty": "Fácil",
+    "prompt": "Para a exceção à multa introduzida no art. 96 da Lei de Benefícios, a época da prestação do serviço importa.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O novo § 2º se refere ao serviço prestado antes da obrigatoriedade de filiação.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.363/2026 e Lei nº 8.213/1991, art. 96, § 2º"
+  },
+  {
+    "id": 11561,
+    "subject": "Direito Previdenciário",
+    "topic": "Contagem Recíproca",
+    "difficulty": "Médio",
+    "prompt": "Para aplicar o novo § 4º do art. 45-A a produtor rural, basta que a atividade rural tenha ocorrido antes da publicação da Lei nº 15.363/2026.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O marco do dispositivo é a obrigatoriedade da filiação previdenciária, além das categorias rurais expressamente indicadas. A publicação da nova lei não substitui esse marco.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.363/2026 e Lei nº 8.212/1991, art. 45-A, § 4º"
+  },
+  {
+    "id": 11562,
+    "subject": "Direito Previdenciário",
+    "topic": "Contagem Recíproca",
+    "difficulty": "Médio",
+    "prompt": "A dispensa de multa introduzida na contagem recíproca não autoriza aproveitar o mesmo tempo de serviço para conceder duas aposentadorias em regimes distintos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A dispensa trata do encargo sobre o período. Permanece a vedação de contar, em um sistema, tempo usado para aposentadoria no outro.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.363/2026 e Lei nº 8.213/1991, art. 96, III e § 2º"
+  },
+  {
+    "id": 11563,
+    "subject": "Direito Previdenciário",
+    "topic": "Aposentadorias e regras de transição",
+    "difficulty": "Fácil",
+    "prompt": "Na regra de pontos do RGPS, as frações de idade e de tempo de contribuição entram no cálculo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A EC 103/2019 determina sua inclusão e prevê apuração em dias para a soma.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "EC 103/2019, art. 15, II e § 2º"
+  },
+  {
+    "id": 11564,
+    "subject": "Direito Previdenciário",
+    "topic": "Aposentadorias e regras de transição",
+    "difficulty": "Fácil",
+    "prompt": "O patamar final de pontos da regra geral do art. 15 é de 105 tanto para mulheres como para homens.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O limite feminino é de 100 pontos e o masculino é de 105.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "EC 103/2019, art. 15, § 1º"
+  },
+  {
+    "id": 11565,
+    "subject": "Direito Previdenciário",
+    "topic": "Aposentadorias e regras de transição",
+    "difficulty": "Fácil",
+    "prompt": "Na transição do pedágio de 100% do RGPS, o tempo adicional corresponde ao que faltava para alcançar o tempo mínimo de contribuição na entrada em vigor da reforma.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O art. 20 fixa um período adicional igual ao tempo faltante na data da entrada em vigor. Os demais requisitos também precisam ser cumpridos.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "EC 103/2019, art. 20, IV"
+  },
+  {
+    "id": 11566,
+    "subject": "Direito Previdenciário",
+    "topic": "Aposentadorias e regras de transição",
+    "difficulty": "Médio",
+    "prompt": "Marina, filiada antes da Reforma e sem direito adquirido na data da EC 103/2019, tinha exatamente 28 anos de contribuição naquela data. Ela ingressa na regra do pedágio de 50% só por ter atingido os 28 anos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A regra exige mais de 28 anos de contribuição para a mulher na entrada em vigor. A igualdade exata não basta para ingressar nessa transição.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "EC 103/2019, art. 17, caput"
+  },
+  {
+    "id": 11567,
+    "subject": "Direito Previdenciário",
+    "topic": "Aposentadorias e regras de transição",
+    "difficulty": "Médio",
+    "prompt": "Um professor de ensino superior não pode contar apenas esse magistério para obter a redução especial da regra de pontos do art. 15, § 3º.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O dispositivo restringe essa contagem ao magistério na educação infantil e no ensino fundamental e médio.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "EC 103/2019, art. 15, § 3º"
+  },
+  {
+    "id": 11568,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios e Serviços do RGPS",
+    "difficulty": "Fácil",
+    "prompt": "A dispensa de carência do Benefício de Afastamento Protetivo convive com a exigência de qualidade de segurada.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Carência e qualidade de segurada são requisitos distintos. A portaria dispensa a primeira, mas exige a segunda.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Portaria Conjunta MPS/INSS nº 48/2026"
+  },
+  {
+    "id": 11569,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios e Serviços do RGPS",
+    "difficulty": "Fácil",
+    "prompt": "Para receber o Benefício de Afastamento Protetivo é sempre necessário passar por exame médico-pericial do INSS.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A avaliação médico-pericial é dispensada. O afastamento protetivo decorre de decisão judicial.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Portaria Conjunta MPS/INSS nº 48/2026"
+  },
+  {
+    "id": 11570,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios e Serviços do RGPS",
+    "difficulty": "Fácil",
+    "prompt": "A segurada pode requerer o Benefício de Afastamento Protetivo administrativamente, sem ajuizar uma ação específica de concessão contra o INSS.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A segurada pode usar os canais do INSS e apresentar a decisão judicial que determina o afastamento.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Portaria Conjunta MPS/INSS nº 48/2026"
+  },
+  {
+    "id": 11571,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios e Serviços do RGPS",
+    "difficulty": "Médio",
+    "prompt": "No afastamento protetivo de empregada doméstica, os quinze primeiros dias são pagos pelo empregador doméstico exatamente como na regra aplicável à segurada empregada.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Para a doméstica o INSS custeia o benefício desde o início do afastamento. Os quinze dias a cargo do empregador valem para a segurada empregada na hipótese própria.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Portaria Conjunta MPS/INSS nº 48/2026"
+  },
+  {
+    "id": 11572,
+    "subject": "Direito Previdenciário",
+    "topic": "Pensão especial · Zika",
+    "difficulty": "Fácil",
+    "prompt": "A regra de prorrogação do salário-maternidade por nascimento de criança com a síndrome congênita associada ao vírus Zika tem fundamento distinto da extensão decorrente de internação superior a duas semanas ligada ao parto.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A primeira tem por fundamento a deficiência permanente decorrente da síndrome, nos termos do art. 71, § 2º. A outra disciplina a internação qualificada em parágrafo próprio.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.156/2025 e Lei nº 8.213/1991, art. 71, §§ 2º e 3º"
+  },
+  {
+    "id": 11573,
+    "subject": "Direito Previdenciário",
+    "topic": "Pensão especial · Zika",
+    "difficulty": "Fácil",
+    "prompt": "A simples infecção materna pelo vírus Zika, com criança sem a deficiência descrita em lei, garante automaticamente a extensão do salário-maternidade.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A hipótese legal exige deficiência permanente decorrente da síndrome congênita na criança. O diagnóstico materno isolado não basta.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.156/2025 e Lei nº 8.213/1991, art. 71, § 2º"
+  },
+  {
+    "id": 11574,
+    "subject": "Direito Previdenciário",
+    "topic": "Pensão especial · Zika",
+    "difficulty": "Fácil",
+    "prompt": "A Lei nº 15.156/2025 trata a extensão de salário-maternidade relacionada ao vírus Zika em dispositivos próprios da Lei de Benefícios, além de disciplinar separadamente a pensão especial.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A extensão recai sobre a prestação temporária prevista nos arts. 71 e 71-A. A pensão especial tem titular e regime próprios no art. 2º da lei nova.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.156/2025, arts. 2º e 6º"
+  },
+  {
+    "id": 11575,
+    "subject": "Direito Previdenciário",
+    "topic": "Pensão especial · Zika",
+    "difficulty": "Médio",
+    "prompt": "Fábio obteve a guarda judicial para adoção e já tem direito ao salário-maternidade dessa modalidade. Para a prorrogação relativa ao vírus Zika, exige-se ainda que a mãe biológica da criança tenha recebido antes a mesma prorrogação.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O direito relativo à guarda judicial é examinado segundo o art. 71-A, § 3º, que não condiciona a extensão ao recebimento anterior pela mãe biológica.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.156/2025 e Lei nº 8.213/1991, art. 71-A, § 3º"
+  },
+  {
+    "id": 11576,
+    "subject": "Direito Previdenciário",
+    "topic": "Pensão especial · Zika",
+    "difficulty": "Médio",
+    "prompt": "No salário-maternidade prorrogado em razão de síndrome congênita associada ao vírus Zika, o adicional temporal é aplicado sobre a duração da prestação previdenciária, sem alterar, por si, a data de início da pensão especial da criança.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A pensão especial é devida do protocolo de seu próprio requerimento. A extensão do salário-maternidade diz respeito a outro benefício.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.156/2025, arts. 2º, § 1º, e 6º"
+  },
+  {
+    "id": 11577,
+    "subject": "Direito Previdenciário",
+    "topic": "Pensão por morte e auxílio-reclusão",
+    "difficulty": "Fácil",
+    "prompt": "A Perícia Médica Federal tem competência para fixar a data provável de início da deficiência nos procedimentos abrangidos pela Portaria Conjunta nº 66/2026.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A portaria atribui à Perícia Médica Federal a fixação dessa data.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Portaria Conjunta PRES/INSS/SRGPS/MPS nº 66/2026, art. 2º"
+  },
+  {
+    "id": 11578,
+    "subject": "Direito Previdenciário",
+    "topic": "Pensão por morte e auxílio-reclusão",
+    "difficulty": "Fácil",
+    "prompt": "A Portaria Conjunta nº 66/2026 restringe o instrumento de avaliação aos dependentes com deficiência física grave, excluindo expressamente a deficiência intelectual.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O ato inclui expressamente deficiência intelectual ou mental e deficiência grave.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Portaria Conjunta PRES/INSS/SRGPS/MPS nº 66/2026, art. 1º"
+  },
+  {
+    "id": 11579,
+    "subject": "Direito Previdenciário",
+    "topic": "Pensão por morte e auxílio-reclusão",
+    "difficulty": "Fácil",
+    "prompt": "A Portaria Conjunta nº 66/2026 fixou expressamente 22 de julho de 2026 para sua entrada em vigor.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O art. 4º estabelece essa data, posterior à publicação de 15 de julho.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Portaria Conjunta PRES/INSS/SRGPS/MPS nº 66/2026, art. 4º"
+  },
+  {
+    "id": 11580,
+    "subject": "Direito Previdenciário",
+    "topic": "Pensão por morte e auxílio-reclusão",
+    "difficulty": "Médio",
+    "prompt": "Na avaliação de dependente com deficiência para pensão por morte, o Serviço Social do INSS define sozinho o tipo de impedimento, cabendo à Perícia Médica Federal apenas informar a data.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O tipo de impedimento ou grau é definido pela Perícia Médica Federal em conjunto com o Serviço Social do INSS.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Portaria Conjunta PRES/INSS/SRGPS/MPS nº 66/2026, art. 2º"
+  },
+  {
+    "id": 11581,
+    "subject": "Direito Previdenciário",
+    "topic": "Pensão por morte e auxílio-reclusão",
+    "difficulty": "Médio",
+    "prompt": "No auxílio-reclusão, o fluxo de avaliação da deficiência pode aproveitar procedimentos internos previstos para a LC nº 142/2013 no que couber, com ajustes segundo a espécie de benefício.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A portaria admite aproveitar os fluxos internos de avaliação, observadas as adequações exigidas pelas espécies em questão.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Portaria Conjunta PRES/INSS/SRGPS/MPS nº 66/2026, art. 3º"
+  },
+  {
+    "id": 11582,
+    "subject": "Direito Previdenciário",
+    "topic": "Segurados Obrigatórios e Facultativos",
+    "difficulty": "Fácil",
+    "prompt": "A Lei nº 15.072/2024 modificou dispositivos de custeio e de benefícios para tratar do segurado especial associado a cooperativa.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O tema foi disciplinado em alterações paralelas dos arts. 12 da Lei nº 8.212/1991 e 11 da Lei nº 8.213/1991.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.072/2024, arts. 1º a 3º"
+  },
+  {
+    "id": 11583,
+    "subject": "Direito Previdenciário",
+    "topic": "Segurados Obrigatórios e Facultativos",
+    "difficulty": "Fácil",
+    "prompt": "A Lei nº 15.072/2024 inclui expressamente a cooperativa de trabalho na ressalva que preserva, pela associação, a condição de segurado especial.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O texto exclui a cooperativa de trabalho dessa ressalva.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.072/2024 e Lei nº 8.213/1991, art. 11, § 8º, VI"
+  },
+  {
+    "id": 11584,
+    "subject": "Direito Previdenciário",
+    "topic": "Segurados Obrigatórios e Facultativos",
+    "difficulty": "Fácil",
+    "prompt": "A atuação da cooperativa ligada à atividade do segurado especial pode estar prevista no objeto social ou em autorização da autoridade competente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A lei admite essas formas de caracterização do vínculo entre a atuação da cooperativa e as atividades legalmente indicadas.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.072/2024 e Lei nº 8.213/1991, art. 11, § 8º, VI, a"
+  },
+  {
+    "id": 11585,
+    "subject": "Direito Previdenciário",
+    "topic": "Segurados Obrigatórios e Facultativos",
+    "difficulty": "Médio",
+    "prompt": "Uma produtora exerce mandato remunerado em cooperativa elegível, em regime integral de trabalho, embora sem exclusividade. Pela Lei nº 15.072/2024, a ausência de exclusividade basta para enquadrar o mandato na nova exceção.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A nova exceção exige que a atividade remunerada derivada de mandato não se dê em dedicação exclusiva nem em regime integral de trabalho.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.072/2024 e Lei nº 8.213/1991, art. 11, § 9º, V, b, 1"
+  },
+  {
+    "id": 11586,
+    "subject": "Direito Previdenciário",
+    "topic": "Segurados Obrigatórios e Facultativos",
+    "difficulty": "Médio",
+    "prompt": "Ao examinar a exceção da Lei nº 15.072/2024 para renda de mandato eletivo em cooperativa, deve-se verificar o vínculo da atuação da entidade às atividades previstas para o segurado especial, além das condições do mandato.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O vínculo consta do próprio dispositivo sobre a renda de mandato. Avaliá-lo faz parte do enquadramento, junto às exigências sobre a entidade, o mandato e a regulamentação.",
+    "source": "Banco autoral INSS Aprova · Atualizações previdenciárias",
+    "legalReference": "Lei nº 15.072/2024 e Lei nº 8.213/1991, art. 11, § 9º, V, b, 1"
+  },
+  {
+    "id": 11601,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Fácil",
+    "prompt": "Uma biblioteca reservou 15% dos 240 lugares a visitantes. Foram reservados 36 lugares.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O total reservado é 240 × 0,15 = 36.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11602,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Fácil",
+    "prompt": "Em uma fila de 50 pessoas, 18 pediram revisão e todas as demais pediram orientação. A orientação foi solicitada por 36% da fila.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A revisão corresponde a 18 ÷ 50 = 36%. A orientação corresponde ao complemento, 64%.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11603,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Fácil",
+    "prompt": "Se todos os requerimentos digitais são numerados e existem 57 requerimentos digitais, o total de requerimentos numerados é de pelo menos 57.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O conjunto dos digitais está contido no dos numerados. A inclusão dá o limite inferior de 57.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11604,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Fácil",
+    "prompt": "Em 44 prontuários, 12 têm exemplar em papel e arquivo digital. O número de prontuários fora da interseção desses dois conjuntos é 32.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Os prontuários que não estão simultaneamente nos dois formatos são 44 − 12 = 32.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11605,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Fácil",
+    "prompt": "Uma loja reduz de R$ 160 para R$ 120 o preço de um item. A redução percentual em relação ao preço inicial é de 40%.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A redução de R$ 40 corresponde a 40 ÷ 160 = 25% do preço inicial.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11606,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Fácil",
+    "prompt": "Entre 80 formulários, 30 têm assinatura digital. Considerando apenas esse universo, o complemento do conjunto de formulários com assinatura digital tem 50 elementos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O complemento inclui todos os demais formulários. São 80 − 30 = 50.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11607,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Fácil",
+    "prompt": "O percentual de presença em um treinamento passou de 60% para 70%. A diferença entre essas taxas foi de 10% da taxa inicial.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A diferença foi de 10 pontos percentuais. Em relação a 60%, o aumento foi de aproximadamente 16,7%.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11608,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Fácil",
+    "prompt": "Os grupos de pessoas atendidas na sexta-feira e no sábado são disjuntos quando uma mesma pessoa foi atendida nos dois dias.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Essa pessoa pertence à interseção. Conjuntos disjuntos têm interseção vazia.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11609,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Fácil",
+    "prompt": "Em um lote com 25 fichas azuis e 75 brancas, as fichas azuis representam um quarto do lote.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O total é 100. A fração das azuis é 25/100, equivalente a 1/4.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11610,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Fácil",
+    "prompt": "De 200 páginas, 5% estão rasuradas e foram retiradas. Restaram 185 páginas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Foram retiradas 10 páginas. Restaram 190.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11611,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Médio",
+    "prompt": "Num festival, 54 ingressos permitem acesso à oficina A, 38 à oficina B e 16 às duas. Há 76 ingressos que dão acesso a pelo menos uma das oficinas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A união tem 54 + 38 − 16 = 76, pois os ingressos com acesso duplo entraram duas vezes na soma inicial.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11612,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Médio",
+    "prompt": "Uma cooperativa reduz um custo de R$ 500 em 20% e depois eleva o novo custo em 20%. O custo volta a R$ 500.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Após a redução, o custo é R$ 400. A elevação é R$ 80, resultando em R$ 480.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11613,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Médio",
+    "prompt": "Um serviço cobra R$ 207 depois de acréscimo de 15% sobre o preço de tabela. Antes do acréscimo, o preço era R$ 180.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O novo preço equivale a 1,15 vez o preço de tabela. Assim, 207 ÷ 1,15 = 180.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11614,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Médio",
+    "prompt": "Um setor resolveu 3 de 5 chamados de manhã e 36 de 40 à tarde. A taxa conjunta de resolução foi de 75%.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A taxa conjunta é 39/45, cerca de 86,7%. A média simples de 60% e 90% ignora os tamanhos diferentes dos turnos.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11615,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Médio",
+    "prompt": "Em um grupo de 100 pessoas, 64 leem jornal e 48 leem revista. Pelo menos 12 pessoas leem ambos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A soma de 112 excede em 12 o número total de pessoas. A interseção precisa absorver ao menos esse excesso.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11616,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Médio",
+    "prompt": "Em uma caixa com 40 amostras, duas estão contaminadas. Se uma amostra limpa for retirada, o percentual de contaminação entre as restantes diminui.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O numerador continua sendo 2. Com o denominador reduzido de 40 para 39, a proporção aumenta.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11617,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Médio",
+    "prompt": "Uma máquina descarta 4% das peças processadas. Um lote produziu 576 peças aproveitáveis. O total processado foi 600.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "As 576 aproveitáveis correspondem a 96% do total. Dividir 576 por 0,96 dá 600.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11618,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Médio",
+    "prompt": "Entre 70 objetos identificados, 41 têm selo dourado e 37 têm selo prateado. É possível que os 70 tenham exatamente um desses selos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Se cada objeto tivesse só um, a soma dos tamanhos das duas classes seria 70. A soma é 78, o que exige sobreposição.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11619,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Médio",
+    "prompt": "Em uma turma, 80% dos inscritos compareceram. Entre os presentes, um quarto entregou o trabalho. Os que entregaram representam 20% dos inscritos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Aplica-se 1/4 aos 80% que compareceram. O produto é 0,20.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11620,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Médio",
+    "prompt": "Um acervo de 500 itens aumentou para 600. Para voltar de 600 a 500, seria preciso uma redução de 20% em relação ao acervo ampliado.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A base da redução é 600. Retirar 100 representa 1/6 dessa base, ou aproximadamente 16,7%.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11621,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Difícil",
+    "prompt": "Em 200 cadastros, 90 usam o canal A, 80 o B e 65 o C. As interseções A–B, A–C e B–C têm 30, 25 e 20 cadastros, já incluídos os 10 presentes nos três canais. Há 30 cadastros em nenhum canal.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A união é 90 + 80 + 65 − 30 − 25 − 20 + 10 = 170. O complemento tem 30.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11622,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Difícil",
+    "prompt": "Em 120 inscrições, 73 pertencem ao conjunto A e 65 ao B. O número máximo possível de inscrições que pertencem a exatamente um desses conjuntos é 100.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A interseção mínima é 73 + 65 − 120 = 18. O máximo em exatamente um é 138 − 2 × 18 = 102.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11623,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Difícil",
+    "prompt": "Um orçamento distribui 40% da verba ao projeto Alfa e o restante a Beta. Se o orçamento total aumenta 25% e a participação de Alfa cai a 32%, o valor de Alfa permanece igual.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Alfa passa a receber 0,32 × 1,25 = 0,40 da base original.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11624,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Difícil",
+    "prompt": "O índice de erro de dois setores antes da mudança era de 4% e 12%, respectivamente. Após a mudança caiu a 3% e 11%. Logo, a taxa combinada também necessariamente caiu.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Os pesos dos setores podem mudar. Com 90% dos casos no primeiro setor antes, a taxa é 4,8%. Com 90% no segundo depois, sobe para 10,2%.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11625,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Difícil",
+    "prompt": "Em uma base, 40% dos documentos são digitais. Desses, 30% não têm validação. Entre os físicos, 10% não têm validação. Entre os documentos sem validação, dois terços são digitais.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Por 100 documentos, são 12 digitais e 6 físicos sem validação. A parcela digital nesse grupo é 12/18.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11626,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Difícil",
+    "prompt": "Três conjuntos A, B e C têm interseções dois a dois com, respectivamente, 11, 13 e 17 elementos. Se 5 elementos pertencem aos três, 36 pertencem a exatamente dois.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A soma 41 conta cada elemento triplo três vezes, e o alvo exige excluí-los completamente. O resultado é 41 − 15 = 26.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11627,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Difícil",
+    "prompt": "Uma empresa cobra 10% de taxa sobre o valor final da venda. Para que o vendedor receba R$ 90 líquidos, a venda precisa ser de R$ 100.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O líquido é 90% do preço final. A equação 0,90 × preço = 90 dá o preço de R$ 100.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11628,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Difícil",
+    "prompt": "Se o número de sócios cresce 25% e o número de visitantes cai 25%, mantendo-se os dois grupos disjuntos, o total pode permanecer igual apenas se originalmente havia 25% mais visitantes que sócios.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A compensação exige que 25% do número de sócios seja igual a 25% do número de visitantes. Os grupos precisavam ter o mesmo tamanho.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11629,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Difícil",
+    "prompt": "Em uma lista de 150 pedidos, 30% são urgentes, 40% vieram do canal digital e um terço dos urgentes veio do canal digital. Entre os pedidos digitais, um quarto é urgente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Há 45 urgentes e 60 digitais. A interseção tem 15, ou 15/60 dos digitais.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11630,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "difficulty": "Difícil",
+    "prompt": "Um grupo de entrevistas tem proporção inicial de 20% de respostas incompletas. Após substituir 16 das incompletas por completas, sem variar o total, a proporção cai para 12%. O grupo contém 150 entrevistas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A quantidade substituída representa 8 pontos percentuais do total. A equação 0,08 × N = 16 dá 200 entrevistas.",
+    "source": "Banco autoral INSS Aprova · Porcentagem e operações com conjuntos"
+  },
+  {
+    "id": 11631,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Fácil",
+    "prompt": "A horta do bairro abre aos sábados. Em dias chuvosos, a entrega das cestas é transferida para o galpão.\n\nO texto distingue o dia habitual de abertura do local usado para a entrega em caso de chuva.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O sábado é a informação sobre a abertura. O galpão é o local da entrega na situação indicada.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11632,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Fácil",
+    "prompt": "A biblioteca recolheu os livros de julho para restaurá-los. O empréstimo de revistas continuou normalmente.\n\nSegundo o texto, a restauração interrompeu também o empréstimo de revistas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O texto afirma explicitamente que esse empréstimo continuou.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11633,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Fácil",
+    "prompt": "O museu dispensou o ingresso de crianças, mas exigiu a presença de um adulto responsável.\n\nA entrada gratuita para crianças está sujeita à condição de acompanhamento.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A gratuidade convive com a exigência que aparece após “mas”.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11634,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Fácil",
+    "prompt": "No boletim, a direção informou que ainda aguardava a assinatura do contrato. Por isso, a data da mudança seria divulgada depois.\n\nO boletim já informa o dia em que ocorrerá a mudança.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O dia será divulgado posteriormente. A assinatura ainda está pendente.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11635,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Fácil",
+    "prompt": "Primeiro o técnico desligou a máquina. Depois de conferir os cabos, religou o equipamento.\n\nA conferência dos cabos ocorreu entre o desligamento e o religamento.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A ordem apresentada é desligar, conferir e religar.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11636,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Fácil",
+    "prompt": "A unidade atende moradores por telefone, chat ou presencialmente. O agendamento é exigido somente na modalidade presencial.\n\nQualquer escolha de canal exige agendamento.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "“Somente” restringe a exigência ao atendimento presencial.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11637,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Fácil",
+    "prompt": "Os voluntários ampliaram o horário da aula porque muitos participantes chegavam depois do trabalho.\n\nO horário foi ampliado em razão da rotina de trabalho dos participantes.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A oração introduzida por “porque” indica a razão da ampliação.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11638,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Fácil",
+    "prompt": "O mapa foi feito para visitantes que nunca tinham andado pela reserva; por isso, destacava pontos de referência visíveis da trilha.\n\nOs pontos de referência foram destacados para atrair especialistas em cartografia.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O texto explicita que o mapa orienta visitantes sem experiência na reserva.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11639,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Fácil",
+    "prompt": "O informativo recomenda ficar na calçada durante a passagem da procissão. Para atravessar, os pedestres devem aguardar a liberação da via.\n\nEntre suas finalidades, o informativo busca orientar a circulação de pedestres.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "As instruções dizem onde permanecer e em que condição atravessar.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11640,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Fácil",
+    "prompt": "A mostra tem entrada livre às quartas-feiras. Nos demais dias, a bilheteria abre às nove.\n\nDe acordo com o aviso, a bilheteria cobra ingresso em todos os dias da semana.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A entrada é livre às quartas. A informação sobre os outros dias não desfaz essa exceção.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11641,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Médio",
+    "prompt": "O posto recebeu o dobro de solicitações do mês anterior. Sem transferir nem cancelar pedidos, concluiu o mês com fila menor que a inicial.\n\nO texto é compatível com a conclusão de que o posto solucionou mais solicitações do que recebeu no mês.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A fila final é a inicial mais as entradas, menos as saídas. Se diminuiu por conclusão de solicitações, as saídas superaram as entradas. O dobro se refere ao volume recebido.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11642,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Médio",
+    "prompt": "A pesquisadora localizou cartas de quatro dos vinte moradores que deixaram a vila. Em duas das cartas, encontrou relatos sobre a seca.\n\nO resultado permite afirmar que metade dos moradores que deixaram a vila mencionou a seca.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A proporção de duas cartas em quatro é do material localizado, e não do conjunto de vinte moradores.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11643,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Médio",
+    "prompt": "A recepção foi instalada junto ao elevador. Isso encurtou o percurso de quem vem pela entrada acessível, embora tenha aumentado o de quem chega pela escada.\n\nA mudança produziu efeitos diferentes conforme o ponto de chegada.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Os percursos foram encurtado para um grupo e alongado para o outro. O texto não atribui o mesmo efeito aos dois.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11644,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Médio",
+    "prompt": "A equipe terminou a coleta às dezessete horas. Quando o arquivo foi enviado, o laboratório já havia encerrado o expediente.\n\nO texto assegura que a coleta terminou depois do encerramento do laboratório.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O envio foi posterior ao encerramento. O instante da coleta não pode ser ordenado em relação ao encerramento apenas com essas informações.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11645,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Médio",
+    "prompt": "A nova sala tem o mesmo número de lugares da anterior. Com as mesas mais espaçadas, porém, a circulação ficou mais fácil.\n\nA melhora mencionada decorre de uma mudança na disposição das mesas, sem ampliação da capacidade.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O texto contrapõe o número de lugares mantido ao efeito positivo das mesas mais espaçadas.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11646,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Médio",
+    "prompt": "“Achamos três exemplares da espécie durante a visita, todos perto do córrego”, diz o diário de campo.\n\nA anotação basta para localizar todos os exemplares da espécie que vivem na região.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O registro descreve o que foi encontrado em uma visita. Ele não equivale a um inventário completo da população.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11647,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Médio",
+    "prompt": "Na primeira oficina, o instrutor ofereceu apenas modelos prontos. Na segunda, levou folhas em branco para que os alunos fizessem projetos próprios.\n\nA mudança indica maior liberdade de criação na segunda atividade.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A passagem de modelos prontos a projetos próprios sustenta essa inferência.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11648,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Médio",
+    "prompt": "O abrigo abre novas vagas sempre que recebe doações de cobertores. Nesta semana, porém, abriu vagas antes de receber uma nova doação.\n\nO caso da semana contradiz logicamente a afirmação de que toda doação de cobertores desencadeia abertura de vagas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A afirmação liga doação a abertura. Ela não diz que toda abertura decorra de uma doação.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11649,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Médio",
+    "prompt": "No comunicado do condomínio, lê-se que bicicletas podem permanecer no pátio durante a reforma, desde que não bloqueiem a saída de emergência.\n\nA autorização é temporária e depende de manter a saída desobstruída.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "“Durante a reforma” limita a duração, e “desde que” introduz a condição.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11650,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Médio",
+    "prompt": "O projeto foi aprovado com duas ressalvas técnicas. O relator recomendou nova inspeção quando as medidas corretivas estivessem concluídas.\n\nO relato informa que a nova inspeção já aconteceu.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A inspeção figura como recomendação futura vinculada à conclusão das medidas.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11651,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Difícil",
+    "prompt": "O consumo por morador caiu no trimestre. A administração, contudo, informou que o gasto de água do condomínio subiu. Durante o período, novos blocos foram ocupados.\n\nAs duas tendências podem coexistir mesmo que “gasto” seja entendido como volume consumido.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Média por morador e total são medidas diferentes. Um aumento no número de moradores pode elevar o total apesar da queda na média.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11652,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Difícil",
+    "prompt": "O ensaio chama de “relógio coletivo” o sino da fábrica, pois ele marcava o início das aulas e até a hora em que o comércio abria. O texto acrescenta que, depois do fechamento da fábrica, cada instituição refez seu horário.\n\nA expressão “relógio coletivo” explica a presença de um equipamento público cujo mostrador era consultado pelas instituições.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A passagem descreve o sino como referência comum de tempo. A expressão caracteriza seu papel social e não implica um relógio com mostrador.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11653,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Difícil",
+    "prompt": "O arquivo digital inclui todos os jornais preservados no acervo municipal, exceto os que aguardam restauro. Alguns jornais restaurados têm páginas ilegíveis, também digitalizadas.\n\nUma página digitalizada pode ser ilegível sem contrariar os critérios de inclusão descritos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O recorte exclui os jornais que aguardam restauro. Ele não exige legibilidade das páginas incluídas.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11654,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Difícil",
+    "prompt": "O relatório atribui ao novo sistema uma redução de atrasos nos balcões que o adotaram. Nos demais balcões, a comparação foi inviável por falta de registros completos.\n\nO relatório conclui que os demais balcões tiveram aumento de atrasos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A falta de registros impediu a comparação. A redução observada em um grupo não determina a direção da mudança no outro.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11655,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Difícil",
+    "prompt": "A operadora informa que a taxa de conclusão foi maior entre os usuários que escolheram apoio por telefone. A nota acrescenta que esses usuários já tinham, em média, mais experiência na plataforma.\n\nO texto apresenta um fator que impede atribuir, com base apenas nessa comparação, toda a diferença ao apoio telefônico.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A experiência prévia distingue os grupos e pode explicar parte da diferença. A comparação isolada não separa seu efeito do apoio.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11656,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Difícil",
+    "prompt": "“Quando fecharam o portão, todos os expositores já tinham saído”, anotou Clara. Sua colega, ainda no recinto, guardava material da organização.\n\nA presença da colega torna contraditória a anotação de Clara, mesmo que ela não fosse expositora.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O quantificador “todos” recai sobre os expositores. A colega da organização pode permanecer fora desse conjunto.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11657,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Difícil",
+    "prompt": "O artigo cita relatos de inverno para mostrar que o problema se agravava nessa estação. Logo depois, reproduz uma carta de verão do mesmo período, na qual já se registra o problema.\n\nA carta de verão é compatível com a tese de agravamento no inverno.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Agravamento supõe aumento de intensidade e é compatível com ocorrência prévia em outra estação.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11658,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Difícil",
+    "prompt": "No debate sobre a enchente, um comerciante disse que o alarme falhou. O relatório da defesa civil transcreveu a fala e, em seguida, registrou que ainda não havia concluído a análise dos equipamentos.\n\nAo transcrever a fala do comerciante, a defesa civil assume como conclusão técnica a falha do alarme.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A transcrição atribui a avaliação ao comerciante. O relatório preserva a própria posição como inconclusiva.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11659,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Difícil",
+    "prompt": "A autora critica o critério que mede o sucesso de uma praça só pelo total de visitas. Ela usa como exemplo uma praça vazia ao meio-dia por falta de sombra e cheia ao fim da tarde.\n\nO exemplo sustenta que a contagem diária pode ocultar problemas de uso em certos horários.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Picos no fim da tarde podem elevar o total e esconder a baixa ocupação no período menos confortável.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11660,
+    "subject": "Português",
+    "topic": "Compreensão e interpretação de textos",
+    "difficulty": "Difícil",
+    "prompt": "Em defesa da feira, o editorial admite que os caminhões aumentaram o ruído na praça. Sustenta, porém, que mudar o horário das entregas resolveria o principal conflito sem deslocar a feira.\n\nAo admitir o aumento do ruído, o editorial abandona a defesa da permanência da feira na praça.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A concessão reconhece um problema. A conclusão defende resolver a causa do ruído por outra medida e conservar a feira na praça.",
+    "source": "Banco autoral INSS Aprova · Compreensão e interpretação de textos"
+  },
+  {
+    "id": 11661,
+    "subject": "Direito Previdenciário",
+    "topic": "Regime Geral de Previdência Social (RGPS)",
+    "prompt": "O RGPS assegura proteção tanto ao segurado quanto a seus dependentes, garantindo-lhes a prestação de benefícios em caso de incapacidade, morte e outras situações previstas em lei.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O RGPS protege duas classes de beneficiários: segurados e dependentes. Os benefícios por incapacidade são destinados ao segurado, enquanto a pensão por morte é devida aos dependentes que preencham os requisitos legais. O enunciado descreve a abrangência do regime, sem atribuir cada benefício indistintamente às duas classes.",
+    "source": "CESPE/Cebraspe · INSS · Curso de Formação, 3ª turma (2025), item 16 · Eduardo Tanaka, Módulo B, questão 9B, p. 2 · gabarito do material",
+    "legalReference": "Constituição Federal, art. 201, I e V. Lei nº 8.213/1991, arts. 10 e 18."
+  },
+  {
+    "id": 11662,
+    "subject": "Direito Previdenciário",
+    "topic": "Salário de contribuição",
+    "prompt": "Suponha que um servidor da administração pública federal, abrangido pelo regime próprio de previdência social (RPPS), exerça cargo administrativo e acumule a função de professor universitário em uma universidade privada, com compatibilidade de horário. Nesse caso, mesmo que o salário do servidor público federal ultrapasse o limite máximo do salário de contribuição (teto do INSS), esse segurado estará obrigado a contribuir para o regime geral de previdência social (RGPS).",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O cargo efetivo continua vinculado ao RPPS. A docência remunerada na instituição privada gera filiação obrigatória ao RGPS em relação a esse vínculo. O teto do RGPS limita o salário de contribuição nesse regime. A remuneração recebida pelo cargo vinculado ao RPPS não entra nessa base nem dispensa a contribuição pela atividade privada.",
+    "source": "CESPE/Cebraspe · Polícia Federal, Contador (2025), item 84 · Eduardo Tanaka, Módulo B, questão 10B, pp. 2–3 · gabarito definitivo da banca",
+    "legalReference": "Lei nº 8.213/1991, art. 12, § 1º. Lei nº 8.212/1991, art. 28, I e § 5º."
+  },
+  {
+    "id": 11663,
+    "subject": "Direito Previdenciário",
+    "topic": "Segurados Obrigatórios e Facultativos",
+    "prompt": "À luz das Instruções Normativas n.º 1.234/2012 e n.º 2.110/2022 da Receita Federal do Brasil, julgue o item subsequente. O estagiário será considerado segurado obrigatório do Regime Geral de Previdência Social se não for observado o requisito de celebração de termo de compromisso entre o educando, a parte concedente do estágio e a instituição de ensino e cumprimento de todas as obrigações nele contidas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O estágio regular exige termo de compromisso firmado pelo estudante, pela parte concedente e pela instituição de ensino. A falta do termo ou o descumprimento de suas obrigações caracteriza vínculo de emprego com a parte concedente para fins trabalhistas e previdenciários. Nesse caso, o estagiário é segurado obrigatório do RGPS na categoria de empregado.",
+    "source": "CESPE/Cebraspe · TRF da 6ª Região, Analista Judiciário — Contabilidade (2025), item 88 · Eduardo Tanaka, Módulo C, questão 3C, p. 1 · gabarito definitivo da banca",
+    "legalReference": "Lei nº 11.788/2008, art. 3º, II e § 2º. Decreto nº 3.048/1999, art. 9º, I, h."
   }
 ]
