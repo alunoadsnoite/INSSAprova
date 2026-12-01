@@ -1,3 +1,15 @@
+## 3.0.6 - 2026-12-01
+
+- Correção da responsividade dos mapas mentais.
+- Controles compactos de zoom e restauração.
+- Visualização em tela cheia.
+- Otimização do consumo de memória das imagens.
+- Tratamento de falhas no carregamento dos mapas.
+- Integração de 300 novas questões autorais.
+- Banco integrado com 11.614 questões.
+- Plano adaptativo de 210 dias.
+- Preservação do histórico e progresso.
+
 ## 2.6.0-alpha.3
 
 - Adiciona 300 questões autorais comentadas: 180 Previdenciário, 45 Português e 15 de cada uma das outras cinco disciplinas; 100 por dificuldade.

@@ -20,6 +20,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -104,43 +106,214 @@ private fun MindMaps(subject: String, selected: String?, onSelect: (String) -> U
 @Composable
 private fun MindMapViewer(map: MindMapPage) {
     val context = LocalContext.current
-    var bitmap by remember(map.asset) { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
-    LaunchedEffect(map.asset) {
-        val result = withContext(Dispatchers.IO) {
-            context.assets.open("maps/${map.asset}").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
-        }
-        bitmap = result
+    var bitmap by remember(map.asset) {
+        mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null)
     }
+    var failed by remember(map.asset) { mutableStateOf(false) }
+    var retry by remember(map.asset) { mutableIntStateOf(0) }
+    var fullscreen by rememberSaveable(map.asset) { mutableStateOf(false) }
     var zoom by remember(map.asset) { mutableFloatStateOf(1f) }
     var offset by remember(map.asset) { mutableStateOf(Offset.Zero) }
-    Text(map.title, style = MaterialTheme.typography.titleMedium)
-    if (map.correction.isNotBlank()) {
-        Text(map.correction, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-    }
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        OutlinedButton(enabled = zoom > 1f, onClick = { zoom = (zoom / 1.5f).coerceAtLeast(1f); offset = Offset.Zero }) { Text("Reduzir") }
-        OutlinedButton(enabled = zoom < 6f, onClick = { zoom = (zoom * 1.5f).coerceAtMost(6f) }) { Text("Ampliar") }
-        TextButton(enabled = zoom > 1f, onClick = { zoom = 1f; offset = Offset.Zero }) { Text("Restaurar") }
-    }
-    Box(
-        Modifier.fillMaxSize().clipToBounds().pointerInput(map.asset) {
-            detectTransformGestures { _, pan, factor, _ ->
-                zoom = (zoom * factor).coerceIn(1f, 6f)
-                val maxX = size.width * (zoom - 1f) / 2f
-                val maxY = size.height * (zoom - 1f) / 2f
-                offset = Offset((offset.x + pan.x).coerceIn(-maxX, maxX), (offset.y + pan.y).coerceIn(-maxY, maxY))
+
+    LaunchedEffect(map.asset, retry) {
+        failed = false
+        bitmap = null
+
+        bitmap = withContext(Dispatchers.IO) {
+            try {
+                val path = "maps/${map.asset}"
+                val bounds = BitmapFactory.Options().apply {
+                    inJustDecodeBounds = true
+                }
+
+                context.assets.open(path).use {
+                    BitmapFactory.decodeStream(it, null, bounds)
+                }
+
+                var sample = 1
+                val limit = 4096
+
+                while (
+                    bounds.outWidth / sample > limit ||
+                    bounds.outHeight / sample > limit
+                ) {
+                    sample *= 2
+                }
+
+                val options = BitmapFactory.Options().apply {
+                    inSampleSize = sample
+                    inPreferredConfig = android.graphics.Bitmap.Config.ARGB_8888
+                }
+
+                context.assets.open(path).use {
+                    BitmapFactory.decodeStream(it, null, options)?.asImageBitmap()
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                android.util.Log.e("MindMapViewer", "Falha ao carregar mapa", e)
+                null
+            } catch (e: OutOfMemoryError) {
+                android.util.Log.e("MindMapViewer", "Memoria insuficiente", e)
+                null
             }
-        },
-        contentAlignment = Alignment.Center
-    ) {
-        val graphic = bitmap
-        if (graphic == null) CircularProgressIndicator()
-        else Image(graphic, map.title, Modifier.fillMaxSize().graphicsLayer {
-            scaleX = zoom
-            scaleY = zoom
-            translationX = offset.x
-            translationY = offset.y
-        }, contentScale = ContentScale.Fit)
+        }
+
+        failed = bitmap == null
+    }
+
+    val viewer: @Composable () -> Unit = {
+        Column(
+            Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                map.title,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 2,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+            )
+
+            if (map.correction.isNotBlank()) {
+                Text(
+                    map.correction,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(
+                    enabled = zoom > 1f,
+                    onClick = {
+                        zoom = (zoom / 1.5f).coerceAtLeast(1f)
+                        offset = Offset.Zero
+                    }
+                ) {
+                    Text(
+                        "−",
+                        modifier = Modifier.semantics {
+                            contentDescription = "Reduzir"
+                        },
+                        style = MaterialTheme.typography.headlineSmall
+                    )
+                }
+
+                IconButton(
+                    enabled = zoom < 6f,
+                    onClick = {
+                        zoom = (zoom * 1.5f).coerceAtMost(6f)
+                    }
+                ) {
+                    Text(
+                        "+",
+                        modifier = Modifier.semantics {
+                            contentDescription = "Ampliar"
+                        },
+                        style = MaterialTheme.typography.headlineSmall
+                    )
+                }
+
+                IconButton(
+                    enabled = zoom > 1f,
+                    onClick = {
+                        zoom = 1f
+                        offset = Offset.Zero
+                    }
+                ) {
+                    Text(
+                        "↺",
+                        modifier = Modifier.semantics {
+                            contentDescription = "Restaurar"
+                        },
+                        style = MaterialTheme.typography.headlineSmall
+                    )
+                }
+
+                IconButton(
+                    onClick = { fullscreen = !fullscreen }
+                ) {
+                    Text(
+                        if (fullscreen) "×" else "⛶",
+                        modifier = Modifier.semantics {
+                            contentDescription = if (fullscreen)
+                                "Sair da tela cheia" else "Tela cheia"
+                        },
+                        style = MaterialTheme.typography.headlineSmall
+                    )
+                }
+            }
+
+            Box(
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .clipToBounds()
+                    .pointerInput(map.asset) {
+                        detectTransformGestures { _, pan, factor, _ ->
+                            zoom = (zoom * factor).coerceIn(1f, 6f)
+                            val maxX = size.width * (zoom - 1f) / 2f
+                            val maxY = size.height * (zoom - 1f) / 2f
+
+                            offset = Offset(
+                                (offset.x + pan.x).coerceIn(-maxX, maxX),
+                                (offset.y + pan.y).coerceIn(-maxY, maxY)
+                            )
+                        }
+                    },
+                contentAlignment = Alignment.Center
+            ) {
+                val graphic = bitmap
+
+                when {
+                    failed -> Column(
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text("Não foi possível carregar o mapa.")
+                        TextButton(onClick = { retry++ }) {
+                            Text("Tentar novamente")
+                        }
+                    }
+
+                    graphic == null -> CircularProgressIndicator()
+
+                    else -> Image(
+                        graphic,
+                        map.title,
+                        Modifier.fillMaxSize().graphicsLayer {
+                            scaleX = zoom
+                            scaleY = zoom
+                            translationX = offset.x
+                            translationY = offset.y
+                        },
+                        contentScale = ContentScale.Fit
+                    )
+                }
+            }
+        }
+    }
+
+    if (fullscreen) {
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { fullscreen = false },
+            properties = androidx.compose.ui.window.DialogProperties(
+                usePlatformDefaultWidth = false
+            )
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxSize()
+            ) {
+                Box(Modifier.padding(8.dp)) {
+                    viewer()
+                }
+            }
+        }
+    } else {
+        viewer()
     }
 }
 
