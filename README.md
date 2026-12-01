@@ -1,5 +1,13 @@
 # INSSAprova — aplicativo Android de estudos offline para o concurso do INSS
 
+[![Baixar APK](https://img.shields.io/badge/Baixar_APK-2.6.0--alpha.3-008577?style=for-the-badge&logo=android)](https://github.com/alunoadsnoite/INSSAprova/releases/download/v2.6.0-alpha.3/INSSAprova-2.6.0-alpha.3.apk)
+
+**Android 8 ou superior · Versão de testes · 2.6.0-alpha.3**
+
+[Detalhes e arquivos da versão](https://github.com/alunoadsnoite/INSSAprova/releases/tag/v2.6.0-alpha.3). Como o repositório é privado, entre na sua conta do GitHub para baixar. Instale sobre a versão anterior, sem desinstalar.
+
+Novidades: 300 questões autorais, filtro Difícil e plano opcional de 210 dias. Ative em **Configurações → Planejamento da prova → Iniciar plano de 210 dias**. A data será identificada como estimativa editável.
+
 App de estudos offline para o INSS, desenvolvido com Kotlin, Jetpack Compose e Room. Projeto independente, sem vínculo com o INSS ou com o Governo Federal.
 
 ## O que o aplicativo oferece

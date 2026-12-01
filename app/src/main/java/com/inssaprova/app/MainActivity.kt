@@ -70,7 +70,27 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     var effectsMode by remember { mutableStateOf(effectsPrefs.getString("mode", null)?.takeIf { it in listOf("focus", "balanced", "full") } ?: if (effectsPrefs.getBoolean("animations", true)) "balanced" else "focus") }
     val effectsEnabled = effectsMode != "focus"
     val missionPrefs = remember(context) { context.getSharedPreferences("study_missions", android.content.Context.MODE_PRIVATE) }
-    var dailyGoal by remember { mutableIntStateOf(missionPrefs.getInt("daily_goal", 10).coerceAtLeast(1)) }
+    var manualDailyGoal by remember { mutableIntStateOf(missionPrefs.getInt("daily_goal", 10).coerceAtLeast(1)) }
+    val planningPrefs = remember(context) { context.getSharedPreferences("study_planning", 0) }
+    var planningRevision by remember { mutableIntStateOf(0) }
+    var planToday by remember { mutableStateOf(java.time.LocalDate.now()) }
+    DisposableEffect(planningPrefs) {
+        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> planningRevision++ }
+        planningPrefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { planningPrefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+    LaunchedEffect(Unit) {
+        while (true) { planToday = java.time.LocalDate.now(); delay(30000) }
+    }
+    val dailyGoal = remember(planningRevision, planToday, manualDailyGoal) {
+        val exam = planningPrefs.getLong("exam_date", 0L)
+        if (planningPrefs.getBoolean("progressive_goal", false) && exam != 0L) {
+            preparationTarget(
+                java.time.LocalDate.ofEpochDay(planningPrefs.getLong("plan_start", planToday.toEpochDay())),
+                java.time.LocalDate.ofEpochDay(exam), planToday
+            ).daily.takeIf { it > 0 } ?: manualDailyGoal
+        } else manualDailyGoal
+    }
     val themeMode by vm.themeMode.collectAsStateWithLifecycle()
     val darkTheme = when (themeMode) {
         ThemeMode.LIGHT -> false
@@ -786,7 +806,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         Spacer(Modifier.height(12.dp))
                         SettingsGroup("Metas de estudo") {
                             DailyGoalSettings(dailyGoal) { goal ->
-        dailyGoal = goal
+        manualDailyGoal = goal
+        planningPrefs.edit().putBoolean("progressive_goal", false).apply()
         missionPrefs.edit().putInt("daily_goal", goal).apply()
     }
                             Text("Meta semanal: estudar em 5 dos últimos 7 dias.")
@@ -1418,6 +1439,8 @@ private fun ProductivityCalendar(attempts: List<com.inssaprova.app.data.Attempt>
 private fun StudyPlanningCard(attempts: List<com.inssaprova.app.data.Attempt>) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val prefs = remember(context) { context.getSharedPreferences("study_planning", android.content.Context.MODE_PRIVATE) }
+    var progressive by remember { mutableStateOf(prefs.getBoolean("progressive_goal", false)) }
+    var estimated by remember { mutableStateOf(prefs.getBoolean("exam_estimated", true)) }
     var examDate by remember { mutableLongStateOf(prefs.getLong("exam_date", 0L)) }
     val today = java.time.LocalDate.now()
     val studied = remember(attempts) { attempts.map { java.time.Instant.ofEpochMilli(it.createdAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate() }.distinct().sorted() }
@@ -1441,8 +1464,43 @@ private fun StudyPlanningCard(attempts: List<com.inssaprova.app.data.Attempt>) {
                 val date = java.time.LocalDate.ofEpochDay(examDate)
                 val remaining = java.time.temporal.ChronoUnit.DAYS.between(today, date)
                 Text(when { remaining > 0 -> "$remaining dias até a prova"; remaining == 0L -> "Hoje é o dia da prova"; else -> "Data da prova já passou" }, style = MaterialTheme.typography.headlineSmall)
-                Text(date.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+                Text(date.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")) + if (estimated) " · Estimativa, sem confirmação oficial" else " · Data informada pelo usuário")
             } else Text("Defina a data da sua prova.")
+            Button(onClick = {
+                examDate = today.plusDays(210).toEpochDay()
+                progressive = true
+                estimated = true
+                prefs.edit().putLong("exam_date", examDate)
+                    .putLong("plan_start", today.toEpochDay())
+                    .putBoolean("exam_estimated", true)
+                    .putBoolean("progressive_goal", true).apply()
+            }) { Text("Iniciar plano de 210 dias") }
+            Text("30 questões/dia por 30 dias; depois 50; nos últimos 60 dias, 60. Total de referência: 10.500 resoluções, incluindo revisões.", style = MaterialTheme.typography.bodySmall)
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Text("Meta progressiva", Modifier.weight(1f))
+                Switch(checked = progressive, enabled = examDate > today.toEpochDay(), onCheckedChange = {
+                    progressive = it
+                    val edit = prefs.edit().putBoolean("progressive_goal", it)
+                    if (!prefs.contains("plan_start")) edit.putLong("plan_start", today.toEpochDay())
+                    edit.apply()
+                })
+            }
+            if (examDate != 0L) {
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Text("Data estimada", Modifier.weight(1f))
+                    Switch(checked = estimated, onCheckedChange = {
+                        estimated = it
+                        prefs.edit().putBoolean("exam_estimated", it).apply()
+                    })
+                }
+                if (progressive) {
+                    val start = java.time.LocalDate.ofEpochDay(prefs.getLong("plan_start", today.toEpochDay()))
+                    val target = preparationTarget(start, java.time.LocalDate.ofEpochDay(examDate), today)
+                    Text("Meta de hoje: ${target.daily} questões · Aproximadamente 60% de Previdenciário")
+                    Text("Projeção desde o início: ${projectedResolutions(start, java.time.LocalDate.ofEpochDay(examDate))} resoluções")
+                }
+            }
+            Text("Dias perdidos não acumulam carga para amanhã. A meta manual desativa a progressão. O volume não garante classificação.", style = MaterialTheme.typography.bodySmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = {
                     val initial = if (examDate == 0L) today else java.time.LocalDate.ofEpochDay(examDate)
@@ -1451,7 +1509,7 @@ private fun StudyPlanningCard(attempts: List<com.inssaprova.app.data.Attempt>) {
                         prefs.edit().putLong("exam_date", examDate).apply()
                     }, initial.year, initial.monthValue - 1, initial.dayOfMonth).show()
                 }) { Text("Definir prova") }
-                if (examDate != 0L) TextButton(onClick = { examDate = 0L; prefs.edit().remove("exam_date").apply() }) { Text("Limpar") }
+                if (examDate != 0L) TextButton(onClick = { examDate = 0L; progressive = false; prefs.edit().remove("exam_date").putBoolean("progressive_goal", false).apply() }) { Text("Limpar") }
             }
         }
     }
@@ -1919,7 +1977,7 @@ private fun HomeDailyOverview(
                 Modifier.padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Text("Reta final")
+                Text(if (prefs.getBoolean("exam_estimated", true)) "Prova estimada" else "Sua prova")
                 if (date == 0L) {
                     Text("Definir prova")
                 } else {

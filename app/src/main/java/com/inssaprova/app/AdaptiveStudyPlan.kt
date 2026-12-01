@@ -89,7 +89,11 @@ internal fun createAdaptiveStudyPlan(
             .thenBy { it.id }
     )
 
-    val specificTarget = minOf((target * 0.60 + 0.5).toInt(), target - review.size)
+    val specificReviews = review.count {
+        disciplineFor(it.subject) == Discipline.PREVIDENCIARIO
+    }
+    val specificTarget = ((target * 0.60 + 0.5).toInt() - specificReviews)
+        .coerceIn(0, target - review.size)
     val (specificPool, basicPool) = available.partition { disciplineFor(it.subject) == Discipline.PREVIDENCIARIO }
     val specificCount = minOf(specificTarget, specificPool.size)
     val basicTarget = target - review.size - specificCount

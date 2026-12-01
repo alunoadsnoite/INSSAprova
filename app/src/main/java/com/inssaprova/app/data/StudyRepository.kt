@@ -113,7 +113,8 @@ class StudyRepository(private val context: Context) {
             val targetIds = aliases.mapTo(hashSetOf()) { it.targetId }
             val targets = mutableMapOf<Int, Question>()
             dao.archiveBank()
-            JsonReader(context.assets.open("questions.json").bufferedReader()).use { reader ->
+            for (asset in listOf("questions.json", "questions_autoral_210.json")) {
+            JsonReader(context.assets.open(asset).bufferedReader()).use { reader ->
                 reader.beginArray()
                 val batch = ArrayList<Question>(200)
                 while (reader.hasNext()) {
@@ -125,6 +126,7 @@ class StudyRepository(private val context: Context) {
                 }
                 reader.endArray()
                 if (batch.isNotEmpty()) seedActiveQuestions(batch, targetIds, targets)
+            }
             }
             val legacyRows = aliases.map { it.restore(targets.getValue(it.targetId)) }
             val existing = dao.findQuestions(legacyRows.map { it.id }).associateBy { it.id }

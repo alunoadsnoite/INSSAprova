@@ -1,3 +1,12 @@
+## 2.6.0-alpha.3
+
+- Adiciona 300 questões autorais comentadas: 180 Previdenciário, 45 Português e 15 de cada uma das outras cinco disciplinas; 100 por dificuldade.
+- Plano opcional de 210 dias com metas progressivas de 30/50/60, data estimada editável e manutenção da meta manual.
+- Inclui revisões dentro da proporção aproximada de 60% de Previdenciário; alinha contagem diária de questões distintas.
+- Expõe dificuldade Difícil no treino e no caderno de erros.
+- Publica APK com certificado original e download direto no README.
+- Mantém o banco original e os IDs anteriores; a carga do suplemento ocorre na mesma transação de atualização, sem apagar histórico.
+
 # Histórico de versões
 
 ## 3.0.5
