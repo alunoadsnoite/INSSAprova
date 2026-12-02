@@ -25,7 +25,11 @@ class QuestionOptionsConverter {
 }
 
 @Entity(tableName = "question_bank")
-data class QuestionBank(@PrimaryKey val slot: Int = 1, val version: Int)
+data class QuestionBank(
+    @PrimaryKey val slot: Int = 1,
+    val version: Int,
+    val remoteVersion: String? = null
+)
 
 @Entity(tableName = "questions")
 data class Question(
@@ -67,6 +71,9 @@ interface StudyDao {
     @Query("SELECT * FROM study_session WHERE slot = 1") fun session(): Flow<StudySession?>
     @Query("SELECT * FROM study_session WHERE slot = 1") suspend fun loadSession(): StudySession?
     @Query("SELECT version FROM question_bank WHERE slot = 1") suspend fun bankVersion(): Int?
+    @Query("SELECT remoteVersion FROM question_bank WHERE slot = 1")
+    suspend fun remoteBankVersion(): String?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveBankVersion(bank: QuestionBank)
     @Query("UPDATE questions SET active = 0, canonicalId = NULL WHERE active = 1 OR canonicalId IS NOT NULL")
     suspend fun archiveBank()
@@ -86,7 +93,7 @@ interface StudyDao {
 }
 
 @TypeConverters(QuestionOptionsConverter::class)
-@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 12, exportSchema = true)
+@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 13, exportSchema = true)
 abstract class StudyDatabase : RoomDatabase() {
     abstract fun dao(): StudyDao
 
@@ -201,6 +208,17 @@ abstract class StudyDatabase : RoomDatabase() {
         }
 
 
+
+        internal val addRemoteBankVersion = object : Migration(12, 13) {
+            override fun migrate(
+                db: androidx.sqlite.db.SupportSQLiteDatabase
+            ) {
+                db.execSQL(
+                    "ALTER TABLE question_bank ADD COLUMN remoteVersion TEXT"
+                )
+            }
+        }
+
         internal val uniqueAttemptSyncId = object : Migration(11, 12) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("UPDATE attempts SET syncId = lower(hex(randomblob(16))) WHERE syncId = ''")
@@ -217,7 +235,7 @@ abstract class StudyDatabase : RoomDatabase() {
 
         fun get(context: Context): StudyDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, StudyDatabase::class.java, "study.db")
-                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration, addQuestionMetadata, addConfidence, unifyPrevidenciarioTopics, archiveQuestionVariants, addExamElapsedTime, addAttemptSyncId, uniqueAttemptSyncId)
+                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration, addQuestionMetadata, addConfidence, unifyPrevidenciarioTopics, archiveQuestionVariants, addExamElapsedTime, addAttemptSyncId, uniqueAttemptSyncId, addRemoteBankVersion)
                 .build()
                 .also { instance = it }
         }

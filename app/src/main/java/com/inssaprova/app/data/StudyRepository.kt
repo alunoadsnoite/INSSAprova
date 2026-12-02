@@ -114,18 +114,40 @@ class StudyRepository(private val context: Context) {
     }
 
 
-    suspend fun initialize() = withContext(Dispatchers.IO) {
-        if (dao.bankVersion() == null) {
-            synchronizeQuestionBank()
+    suspend fun initialize() =
+        withContext(Dispatchers.IO) {
+
+            try {
+                synchronizeQuestionBank()
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (dao.bankVersion() == null) {
+                    throw e
+                }
+
+                android.util.Log.w(
+                    "QuestionSync",
+                    "Mantendo banco local.",
+                    e
+                )
+            }
         }
-    }
 
     suspend fun synchronizeQuestionBank() =
         withContext(Dispatchers.IO) {
 
-            val downloaded = QuestionSyncService().download(
-                QuestionBankConfig.VERSION,
-                QuestionBankConfig.TOTAL
+            val service = QuestionSyncService()
+            val remote = service.remoteVersion()
+
+            if (dao.remoteBankVersion() == remote.version) {
+                return@withContext remote.total
+            }
+
+            val downloaded = service.download(
+                remote.version,
+                remote.total,
+                remote.packCount
             )
 
             val aliases = context.assets
@@ -174,7 +196,8 @@ class StudyRepository(private val context: Context) {
 
                 dao.saveBankVersion(
                     QuestionBank(
-                        version = BuildConfig.VERSION_CODE
+                        version = BuildConfig.VERSION_CODE,
+                        remoteVersion = remote.version
                     )
                 )
             }

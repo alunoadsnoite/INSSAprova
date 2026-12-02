@@ -9,14 +9,62 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.StringReader
 
+internal data class RemoteQuestionBank(
+    val version: String,
+    val total: Int,
+    val packCount: Int
+)
+
 internal class QuestionSyncService {
 
     private val auth = FirebaseAuth.getInstance()
     private val firestore = FirebaseFirestore.getInstance()
 
+
+    suspend fun remoteVersion(): RemoteQuestionBank =
+        withContext(Dispatchers.IO) {
+
+            val user = requireNotNull(auth.currentUser)
+            require(user.isEmailVerified)
+
+            val document = firestore
+                .collection("config")
+                .document("questionBank")
+                .get(Source.SERVER)
+                .await()
+
+            require(auth.currentUser?.uid == user.uid)
+            require(document.exists()) {
+                "Versão remota indisponível."
+            }
+
+            val version = requireNotNull(
+                document.getString("version")
+            )
+
+            val total = requireNotNull(
+                document.getLong("total")
+            )
+
+            val packCount = requireNotNull(
+                document.getLong("packCount")
+            )
+
+            require(version.matches(Regex("[a-f0-9]{64}")))
+            require(total in 1L..100000L)
+            require(packCount in 1L..total)
+
+            RemoteQuestionBank(
+                version,
+                total.toInt(),
+                packCount.toInt()
+            )
+        }
+
     suspend fun download(
         version: String,
-        expectedTotal: Int
+        expectedTotal: Int,
+        expectedPackCount: Int? = null
     ): List<Question> = withContext(Dispatchers.IO) {
 
         require(version.matches(Regex("[a-f0-9]{64}")))
@@ -35,12 +83,35 @@ internal class QuestionSyncService {
             "Banco de questões indisponível."
         }
 
+        
+        if (expectedPackCount != null) {
+            require(snapshot.size() == expectedPackCount) {
+                "Quantidade de pacotes incompatível."
+            }
+        }
+
+        val packIndices = hashSetOf<Long>()
+
         val questions = mutableListOf<Question>()
         val ids = hashSetOf<Int>()
 
         for (document in snapshot.documents) {
 
             require(auth.currentUser?.uid == user.uid)
+
+            
+            val index = requireNotNull(
+                document.getLong("index")
+            )
+
+            require(index >= 0)
+            require(packIndices.add(index)) {
+                "Pacote duplicado."
+            }
+
+            if (expectedPackCount != null) {
+                require(index < expectedPackCount.toLong())
+            }
 
             val json = requireNotNull(
                 document.getString("questionsJSON")
