@@ -113,38 +113,12 @@ class StudyRepository(private val context: Context) {
         }
     }
 
+
     suspend fun initialize() = withContext(Dispatchers.IO) {
-        db.withTransaction {
-            if (dao.bankVersion() == BuildConfig.VERSION_CODE) return@withTransaction
-            val aliases = context.assets.open("question-aliases.json").bufferedReader()
-                .use { readQuestionAliases(it.readText()) }
-            val targetIds = aliases.mapTo(hashSetOf()) { it.targetId }
-            val targets = mutableMapOf<Int, Question>()
-            dao.archiveBank()
-            for (asset in listOf("questions.json", "questions_autoral_210.json")) {
-            JsonReader(context.assets.open(asset).bufferedReader()).use { reader ->
-                reader.beginArray()
-                val batch = ArrayList<Question>(200)
-                while (reader.hasNext()) {
-                    batch.add(reader.readQuestion())
-                    if (batch.size == 200) {
-                        seedActiveQuestions(batch, targetIds, targets)
-                        batch.clear()
-                    }
-                }
-                reader.endArray()
-                if (batch.isNotEmpty()) seedActiveQuestions(batch, targetIds, targets)
-            }
-            }
-            val legacyRows = aliases.map { it.restore(targets.getValue(it.targetId)) }
-            val existing = dao.findQuestions(legacyRows.map { it.id }).associateBy { it.id }
-            dao.seed(legacyRows.filter { row ->
-                existing[row.id]?.let(row::hasSameContent) != false
-            })
-            dao.saveBankVersion(QuestionBank(version = BuildConfig.VERSION_CODE))
+        if (dao.bankVersion() == null) {
+            synchronizeQuestionBank()
         }
     }
-
 
     suspend fun synchronizeQuestionBank() =
         withContext(Dispatchers.IO) {
