@@ -19,7 +19,7 @@ internal fun CommercialAccessGate(
 ) {
     val context = LocalContext.current
     val auth = remember { FirebaseAuth.getInstance() }
-    val service = remember { CommercialAccessService() }
+    val service = remember { CommercialAccessService(context.applicationContext) }
 
     var uid by remember {
         mutableStateOf(auth.currentUser?.uid)
