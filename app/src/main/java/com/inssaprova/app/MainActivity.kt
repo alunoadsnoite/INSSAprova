@@ -55,7 +55,7 @@ private val teal = Color(0xFF006D77)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { StudyApp() }
+        setContent { CommercialAccessGate { StudyApp() } }
     }
 }
 

@@ -145,6 +145,69 @@ class StudyRepository(private val context: Context) {
         }
     }
 
+
+    suspend fun synchronizeQuestionBank() =
+        withContext(Dispatchers.IO) {
+
+            val downloaded = QuestionSyncService().download(
+                QuestionBankConfig.VERSION,
+                QuestionBankConfig.TOTAL
+            )
+
+            val aliases = context.assets
+                .open("question-aliases.json")
+                .bufferedReader()
+                .use { readQuestionAliases(it.readText()) }
+
+            val targetIds = aliases.mapTo(hashSetOf()) {
+                it.targetId
+            }
+
+            val downloadedIds = downloaded.mapTo(hashSetOf()) {
+                it.id
+            }
+
+            require(downloadedIds.containsAll(targetIds)) {
+                "Banco incompatível com o histórico."
+            }
+
+            val targets = mutableMapOf<Int, Question>()
+
+            db.withTransaction {
+
+                dao.archiveBank()
+
+                downloaded.chunked(200).forEach { batch ->
+                    seedActiveQuestions(
+                        batch, targetIds, targets
+                    )
+                }
+
+                val legacyRows = aliases.map {
+                    it.restore(targets.getValue(it.targetId))
+                }
+
+                legacyRows.chunked(200).forEach { batch ->
+                    val existing = dao.findQuestions(
+                        batch.map { it.id }
+                    ).associateBy { it.id }
+
+                    dao.seed(batch.filter { row ->
+                        existing[row.id]
+                            ?.let(row::hasSameContent) != false
+                    })
+                }
+
+                dao.saveBankVersion(
+                    QuestionBank(
+                        version = BuildConfig.VERSION_CODE
+                    )
+                )
+            }
+
+            downloaded.size
+        }
+
     private suspend fun seedActiveQuestions(
         batch: List<Question>,
         targetIds: Set<Int>,

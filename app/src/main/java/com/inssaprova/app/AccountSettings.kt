@@ -16,6 +16,7 @@ import com.google.firebase.auth.GoogleAuthProvider
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.CancellationException
 import com.inssaprova.app.data.ProgressSyncService
+import com.inssaprova.app.data.StudyRepository
 
 @Composable
 fun AccountSettings() {
@@ -200,6 +201,60 @@ fun AccountSettings() {
                 }
             }
 
+
+
+            HorizontalDivider()
+
+            Text(
+                "Banco de questões",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            Text("Atualize as questões pelo banco centralizado.")
+
+            Button(
+                enabled = !loading &&
+                    !StudyAccount.accountMismatch(context),
+                modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    loading = true
+                    message = "Baixando banco de questões..."
+
+                    scope.launch {
+                        try {
+                            val total = StudyRepository(
+                                context.applicationContext
+                            ).synchronizeQuestionBank()
+
+                            message = "Banco atualizado com sucesso. " +
+                                "$total questões sincronizadas."
+
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            android.util.Log.e(
+                                "QuestionSync",
+                                "Falha na sincronização", e
+                            )
+                            message = "Falha ao atualizar o banco. " +
+                                "Seus dados locais foram preservados."
+                        } finally {
+                            loading = false
+                        }
+                    }
+                }
+            ) {
+                Text(
+                    if (loading) "Aguarde..."
+                    else "Sincronizar banco de questões"
+                )
+            }
+
+            if (loading) {
+                LinearProgressIndicator(
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
 
             OutlinedButton(
                 enabled = !loading,
