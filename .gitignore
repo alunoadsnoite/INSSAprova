@@ -8,3 +8,5 @@ local.properties
 # Banco com material licenciado para uso pessoal
 /app/src/personal/assets/questions.json
 .venv-legislation/
+
+/app/google-services.json

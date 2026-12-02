@@ -25,22 +25,30 @@ jobs:
         with:
           packages: 'platforms;android-35 build-tools;35.0.0'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Configure Firebase
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          set -euo pipefail
+          test -n "$GOOGLE_SERVICES_JSON"
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+
       - name: Validate and build release
         run: ./gradlew --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleRelease
       - name: Sign release and publish on GitHub
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.tag }}
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          : "${KEYSTORE_BASE64:?Configure ANDROID_KEYSTORE_BASE64}"
-          : "${KEYSTORE_PASSWORD:?Configure ANDROID_KEYSTORE_PASSWORD}"
-          : "${KEY_ALIAS:?Configure ANDROID_KEY_ALIAS}"
-          : "${KEY_PASSWORD:?Configure ANDROID_KEY_PASSWORD}"
+          : "${KEYSTORE_BASE64:?Configure KEYSTORE_BASE64}"
+          : "${KEYSTORE_PASSWORD:?Configure KEYSTORE_PASSWORD}"
+          : "${KEY_ALIAS:?Configure KEY_ALIAS}"
+          : "${KEY_PASSWORD:?Configure KEY_PASSWORD}"
           keystore="$(mktemp)"
           trap 'rm -f "$keystore"' EXIT
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
@@ -54,7 +62,8 @@ jobs:
           "$tool_dir/apksigner" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
             --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
             --out "$apk" "$RUNNER_TEMP/aligned.apk"
-          "$tool_dir/apksigner" verify "$apk"
+          "$tool_dir/apksigner" verify --verbose --print-certs "$apk" | tee "$RUNNER_TEMP/cert.txt"
+          grep -iF 'Signer #1 certificate SHA-256 digest: 7a12dd994b7a0b308a21dcb99a545f4f5b51a227bef05a00fb601716b0101b81' "$RUNNER_TEMP/cert.txt"
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "$apk"
           else
