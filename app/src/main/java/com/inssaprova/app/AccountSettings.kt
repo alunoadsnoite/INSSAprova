@@ -178,7 +178,8 @@ fun AccountSettings() {
 
                                     message = "Sincronização concluída. " +
                                         "Enviadas: ${result.uploaded}. " +
-                                        "Recebidas: ${result.downloaded}."
+                                        "Recebidas: ${result.downloaded}. " +
+                                        "Pendentes: ${result.pending}."
                                 } catch (e: CancellationException) {
                                     throw e
                                 } catch (e: Exception) {

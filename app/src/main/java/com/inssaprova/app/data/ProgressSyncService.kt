@@ -12,7 +12,8 @@ import kotlinx.coroutines.sync.withLock
 
 internal data class SyncResult(
     val uploaded: Int,
-    val downloaded: Int
+    val downloaded: Int,
+    val pending: Int = 0
 )
 
 internal class ProgressSyncService(
@@ -127,9 +128,25 @@ internal class ProgressSyncService(
 
         verifyAccount(uid)
 
-        val pendingDownload = remoteAttempts.filter {
+        val candidates = remoteAttempts.filter {
             it.syncId !in localById
         }
+
+        val questions = candidates
+            .map { it.questionId }
+            .distinct()
+            .chunked(400)
+            .flatMap { dao.findQuestions(it) }
+            .associateBy { it.id }
+
+        val pendingDownload = candidates.filter { attempt ->
+            val question = questions[attempt.questionId]
+
+            question != null &&
+                attempt.selectedIndex in question.options.indices
+        }
+
+        val pending = candidates.size - pendingDownload.size
 
         val downloaded = db.withTransaction {
             verifyAccount(uid)
@@ -148,7 +165,8 @@ internal class ProgressSyncService(
 
         SyncResult(
             uploaded = uploaded,
-            downloaded = downloaded
+            downloaded = downloaded,
+            pending = pending
         )
     }
 }
