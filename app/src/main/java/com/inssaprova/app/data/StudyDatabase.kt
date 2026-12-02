@@ -46,7 +46,7 @@ data class Question(
     val canonicalId: Int? = null,
 )
 
-@Entity(tableName = "attempts", indices = [Index("questionId")])
+@Entity(tableName = "attempts", indices = [Index("questionId"), Index(value = ["syncId"], unique = true)])
 data class Attempt(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val questionId: Int,
@@ -55,6 +55,8 @@ data class Attempt(
     val createdAt: Long = System.currentTimeMillis(),
     val durationMillis: Long? = null,
     val confidence: Int? = null,
+    @ColumnInfo(defaultValue = "''")
+    val syncId: String = java.util.UUID.randomUUID().toString()
 )
 
 @Dao
@@ -71,13 +73,20 @@ interface StudyDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun seed(questions: List<Question>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveSession(session: StudySession)
     @Insert suspend fun addAttempts(attempts: List<Attempt>)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun importSyncedAttempts(attempts: List<Attempt>): List<Long>
+
+    @Query("SELECT * FROM attempts WHERE syncId = :syncId LIMIT 1")
+    suspend fun findAttemptBySyncId(syncId: String): Attempt?
+
     @Query("SELECT * FROM attempts ORDER BY id") suspend fun backupAttempts(): List<Attempt>
     @Query("DELETE FROM attempts") suspend fun clearAttempts()
     @Query("DELETE FROM study_session") suspend fun clearSession()
 }
 
 @TypeConverters(QuestionOptionsConverter::class)
-@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 10, exportSchema = true)
+@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 12, exportSchema = true)
 abstract class StudyDatabase : RoomDatabase() {
     abstract fun dao(): StudyDao
 
@@ -173,15 +182,42 @@ abstract class StudyDatabase : RoomDatabase() {
             }
         }
 
+
+        internal val addAttemptSyncId = object : Migration(10, 11) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE attempts ADD COLUMN syncId TEXT NOT NULL DEFAULT ''"
+                )
+                db.execSQL(
+                    "UPDATE attempts SET syncId = lower(hex(randomblob(16))) WHERE syncId = ''"
+                )
+            }
+        }
+
         internal val addExamElapsedTime = object : Migration(9, 10) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE study_session ADD COLUMN examElapsedMillis INTEGER")
             }
         }
 
+
+        internal val uniqueAttemptSyncId = object : Migration(11, 12) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("UPDATE attempts SET syncId = lower(hex(randomblob(16))) WHERE syncId = ''")
+                db.execSQL("""
+                    UPDATE attempts
+                    SET syncId = lower(hex(randomblob(16)))
+                    WHERE id NOT IN (
+                        SELECT MIN(id) FROM attempts GROUP BY syncId
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_attempts_syncId ON attempts(syncId)")
+            }
+        }
+
         fun get(context: Context): StudyDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, StudyDatabase::class.java, "study.db")
-                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration, addQuestionMetadata, addConfidence, unifyPrevidenciarioTopics, archiveQuestionVariants, addExamElapsedTime)
+                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration, addQuestionMetadata, addConfidence, unifyPrevidenciarioTopics, archiveQuestionVariants, addExamElapsedTime, addAttemptSyncId, uniqueAttemptSyncId)
                 .build()
                 .also { instance = it }
         }
