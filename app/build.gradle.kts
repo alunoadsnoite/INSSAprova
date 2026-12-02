@@ -25,6 +25,13 @@ android {
     }
 
     buildTypes {
+        create("synctest") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".synctest"
+            versionNameSuffix = "-synctest"
+            matchingFallbacks += listOf("debug")
+        }
+
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))

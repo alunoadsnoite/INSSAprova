@@ -50,7 +50,29 @@ fun AccountSettings() {
                         loading = true
                         message = ""
                         try {
-                            val option = GetGoogleIdOption.Builder()
+                            
+if (BuildConfig.BUILD_TYPE == "synctest") {
+    val provider = com.google.firebase.auth.OAuthProvider
+        .newBuilder("google.com")
+        .build()
+
+    auth.startActivityForSignInWithProvider(
+        context as android.app.Activity,
+        provider
+    ).addOnCompleteListener { task ->
+        loading = false
+        message = if (task.isSuccessful)
+            "Conta de teste conectada."
+        else
+            "Falha no login de teste: " +
+                task.exception?.message.orEmpty()
+    }
+
+    return@launch
+}
+
+val option = GetGoogleIdOption.Builder()
+
                                 .setFilterByAuthorizedAccounts(false)
                                 .setServerClientId(
                                     context.getString(R.string.default_web_client_id)

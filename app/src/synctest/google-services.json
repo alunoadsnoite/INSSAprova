@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "123456789",
+    "project_id": "demo-inssaprovaweb",
+    "storage_bucket": "demo-inssaprovaweb.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:123456789:android:abcdef1234567890",
+        "android_client_info": {
+          "package_name": "com.inssaprova.app.synctest"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "123456789-demo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "demo-api-key"
+        }
+      ]
+    }
+  ],
+  "configuration_version": "1"
+}
