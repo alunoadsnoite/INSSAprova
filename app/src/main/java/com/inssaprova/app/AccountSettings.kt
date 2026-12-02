@@ -89,7 +89,73 @@ fun AccountSettings() {
         } else {
             Text("Conta conectada")
             Text(user?.email.orEmpty())
-            Text("Sincronização de progresso em preparação.")
+            
+            val linkedUid = StudyAccount.linkedUid(context)
+
+            when {
+                StudyAccount.accountMismatch(context) -> {
+                    Text(
+                        "Este histórico está vinculado a outra conta.",
+                        color = MaterialTheme.colorScheme.error
+                    )
+                    Text("Conta vinculada: " +
+                        StudyAccount.linkedEmail(context).orEmpty())
+                    Text("Sincronização bloqueada.")
+                }
+
+                linkedUid == null -> {
+                    var confirmLink by remember { mutableStateOf(false) }
+
+                    Text("Seu histórico ainda não está vinculado.")
+
+                    Button(
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = { confirmLink = true }
+                    ) {
+                        Text("Vincular histórico à conta")
+                    }
+
+                    if (confirmLink) {
+                        AlertDialog(
+                            onDismissRequest = { confirmLink = false },
+                            title = { Text("Vincular histórico?") },
+                            text = {
+                                Text(
+                                    "Você autoriza vincular seu progresso local à conta " +
+                                    user?.email.orEmpty() + "?"
+                                )
+                            },
+                            confirmButton = {
+                                TextButton(onClick = {
+                                    confirmLink = false
+                                    message = if (
+                                        StudyAccount.linkCurrentAccount(context)
+                                    ) {
+                                        "Histórico vinculado com sucesso."
+                                    } else {
+                                        "Não foi possível vincular o histórico."
+                                    }
+                                }) {
+                                    Text("Autorizar")
+                                }
+                            },
+                            dismissButton = {
+                                TextButton(onClick = {
+                                    confirmLink = false
+                                }) {
+                                    Text("Cancelar")
+                                }
+                            }
+                        )
+                    }
+                }
+
+                else -> {
+                    Text("Histórico vinculado à conta Google.")
+                    Text("Sincronização em preparação.")
+                }
+            }
+
 
             OutlinedButton(
                 modifier = Modifier.fillMaxWidth(),
