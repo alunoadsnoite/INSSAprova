@@ -23,6 +23,7 @@ class StudyRepository(private val context: Context) {
             dao.backupAttempts().forEach { attempt ->
                 entries.put(JSONObject()
                     .put("id", attempt.id)
+                    .put("syncId", attempt.syncId)
                     .put("questionId", attempt.questionId)
                     .put("selectedIndex", attempt.selectedIndex)
                     .put("correct", attempt.correct)
@@ -32,7 +33,7 @@ class StudyRepository(private val context: Context) {
             }
             JSONObject()
                 .put("format", "INSSAprova-history")
-                .put("version", 2)
+                .put("version", 3)
                 .put("session", dao.loadSession()?.toBackupJson() ?: JSONObject.NULL)
                 .put("exportedAt", System.currentTimeMillis())
                 .put("attempts", entries)
@@ -47,14 +48,20 @@ class StudyRepository(private val context: Context) {
         val root = JSONObject(raw)
         require(root.getString("format") == "INSSAprova-history")
         val version = root.getInt("version")
-        require(version in 1..2)
+        require(version in 1..3)
         val entries = root.getJSONArray("attempts")
         require(entries.length() <= 200_000)
         val ids = hashSetOf<Long>()
+        val syncIds = hashSetOf<String>()
         val attempts = List(entries.length()) { index ->
             val item = entries.getJSONObject(index)
             Attempt(
                 id = item.getLong("id"),
+                syncId = if (version >= 3) {
+                    item.getString("syncId").also {
+                        require(it.matches(Regex("^[a-f0-9-]{32,36}$")))
+                    }
+                } else UUID.randomUUID().toString(),
                 questionId = item.getInt("questionId"),
                 selectedIndex = item.getInt("selectedIndex"),
                 correct = item.getBoolean("correct"),
@@ -65,10 +72,11 @@ class StudyRepository(private val context: Context) {
                     else item.getInt("confidence").also { require(it in 1..3) },
             ).also {
                 require(it.id > 0 && ids.add(it.id))
+                require(syncIds.add(it.syncId))
                 require(it.questionId > 0 && it.selectedIndex >= 0 && it.createdAt > 0)
             }
         }
-        val session = if (version == 2 && !root.isNull("session")) {
+        val session = if (version >= 2 && !root.isNull("session")) {
             sessionFromBackup(root.getJSONObject("session"))
         } else null
         return HistoryBackup(attempts, session)
