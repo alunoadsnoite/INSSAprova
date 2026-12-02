@@ -14,6 +14,8 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
+import com.inssaprova.app.data.ProgressSyncService
 
 @Composable
 fun AccountSettings() {
@@ -72,10 +74,18 @@ fun AccountSettings() {
                                 GoogleAuthProvider.getCredential(token, null)
                             ).addOnCompleteListener { task ->
                                 loading = false
-                                message = if (task.isSuccessful)
-                                    "Conta conectada com sucesso."
-                                else
-                                    "Falha na autenticação."
+                                message = when {
+                                    !task.isSuccessful ->
+                                        "Falha na autenticação."
+
+                                    StudyAccount.accountMismatch(context) -> {
+                                        auth.signOut()
+                                        "Utilize a conta Google vinculada ao histórico."
+                                    }
+
+                                    else ->
+                                        "Conta conectada com sucesso."
+                                }
                             }
                         } catch (e: Exception) {
                             loading = false
@@ -152,12 +162,46 @@ fun AccountSettings() {
 
                 else -> {
                     Text("Histórico vinculado à conta Google.")
-                    Text("Sincronização em preparação.")
+                    
+                    Button(
+                        enabled = !loading,
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = {
+                            scope.launch {
+                                loading = true
+                                message = "Sincronizando histórico..."
+
+                                try {
+                                    val result = ProgressSyncService(
+                                        context.applicationContext
+                                    ).synchronize()
+
+                                    message = "Sincronização concluída. " +
+                                        "Enviadas: ${result.uploaded}. " +
+                                        "Recebidas: ${result.downloaded}."
+                                } catch (e: CancellationException) {
+                                    throw e
+                                } catch (e: Exception) {
+                                    message = "Não foi possível sincronizar. " +
+                                        "Seu histórico local foi preservado."
+                                } finally {
+                                    loading = false
+                                }
+                            }
+                        }
+                    ) {
+                        Text(
+                            if (loading) "Sincronizando..."
+                            else "Sincronizar agora"
+                        )
+                    }
+
                 }
             }
 
 
             OutlinedButton(
+                enabled = !loading,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
                     auth.signOut()
