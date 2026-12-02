@@ -1,0 +1,116 @@
+package com.inssaprova.app
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.credentials.CredentialManager
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.ClearCredentialStateRequest
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.GoogleAuthProvider
+import kotlinx.coroutines.launch
+
+@Composable
+fun AccountSettings() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val auth = remember { FirebaseAuth.getInstance() }
+    val manager = remember { CredentialManager.create(context) }
+
+    var user by remember { mutableStateOf(auth.currentUser) }
+    var loading by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf("") }
+
+    DisposableEffect(auth) {
+        val listener = FirebaseAuth.AuthStateListener {
+            user = it.currentUser
+        }
+        auth.addAuthStateListener(listener)
+        onDispose { auth.removeAuthStateListener(listener) }
+    }
+
+    Column(
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        if (user == null) {
+            Text("Conecte sua conta Google para preparar a sincronização com o INSSAprovaWeb.")
+
+            Button(
+                enabled = !loading,
+                modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    scope.launch {
+                        loading = true
+                        message = ""
+                        try {
+                            val option = GetGoogleIdOption.Builder()
+                                .setFilterByAuthorizedAccounts(false)
+                                .setServerClientId(
+                                    context.getString(R.string.default_web_client_id)
+                                )
+                                .build()
+
+                            val request = GetCredentialRequest.Builder()
+                                .addCredentialOption(option)
+                                .build()
+
+                            val result = manager.getCredential(
+                                context = context,
+                                request = request
+                            )
+
+                            val token = GoogleIdTokenCredential
+                                .createFrom(result.credential.data)
+                                .idToken
+
+                            auth.signInWithCredential(
+                                GoogleAuthProvider.getCredential(token, null)
+                            ).addOnCompleteListener { task ->
+                                loading = false
+                                message = if (task.isSuccessful)
+                                    "Conta conectada com sucesso."
+                                else
+                                    "Falha na autenticação."
+                            }
+                        } catch (e: Exception) {
+                            loading = false
+                            message = "Não foi possível conectar a conta."
+                        }
+                    }
+                }
+            ) {
+                Text(if (loading) "Conectando..." else "Entrar com Google")
+            }
+        } else {
+            Text("Conta conectada")
+            Text(user?.email.orEmpty())
+            Text("Sincronização de progresso em preparação.")
+
+            OutlinedButton(
+                modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    auth.signOut()
+                    scope.launch {
+                        runCatching {
+                            manager.clearCredentialState(
+                                ClearCredentialStateRequest()
+                            )
+                        }
+                    }
+                    message = "Conta desconectada."
+                }
+            ) {
+                Text("Sair da conta")
+            }
+        }
+
+        if (message.isNotBlank()) {
+            Text(message)
+        }
+    }
+}

@@ -740,6 +740,9 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                     }
                     5 -> {
                         Text("Configurações", style = MaterialTheme.typography.headlineSmall)
+                        SettingsGroup("Conta e sincronização") {
+                            AccountSettings()
+                        }
                         SettingsGroup("Aparência e acessibilidade") {
                             AppSettings(themeMode, vm::setTheme)
                             HorizontalDivider()
