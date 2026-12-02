@@ -169,6 +169,15 @@ class SessionTest {
         }.toString()
         repo.restoreHistory(legacyBackup)
         assertNull(storage.loadSession())
-        assertEquals(beforeRestore, repo.attempts.first())
+        val restoredLegacy = repo.attempts.first()
+        assertEquals(
+            beforeRestore.map { it.copy(syncId = "") },
+            restoredLegacy.map { it.copy(syncId = "") }
+        )
+        assertTrue(restoredLegacy.all { it.syncId.isNotBlank() })
+        assertEquals(
+            restoredLegacy.size,
+            restoredLegacy.map { it.syncId }.toSet().size
+        )
     }
 }

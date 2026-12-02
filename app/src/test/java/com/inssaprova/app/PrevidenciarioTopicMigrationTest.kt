@@ -66,11 +66,17 @@ class PrevidenciarioTopicMigrationTest {
         personal.edit().putBoolean("favorite_1", true).commit()
 
         val db = Room.databaseBuilder(context, StudyDatabase::class.java, name)
-            .addMigrations(StudyDatabase.unifyPrevidenciarioTopics, StudyDatabase.archiveQuestionVariants, StudyDatabase.addExamElapsedTime).build()
+            .addMigrations(StudyDatabase.unifyPrevidenciarioTopics, StudyDatabase.archiveQuestionVariants, StudyDatabase.addExamElapsedTime,
+                StudyDatabase.addAttemptSyncId,
+                StudyDatabase.uniqueAttemptSyncId).build()
         try {
             val dao = db.dao()
             val questions = dao.questions().first()
             val attempts = dao.attempts().first()
+            assertEquals(2, attempts.size)
+            assertTrue(attempts.all { it.syncId.isNotBlank() })
+            assertEquals(2, attempts.map { it.syncId }.toSet().size)
+
             assertEquals(listOf(1, 2, 3, 4, 5), questions.map { it.id })
             assertTrue(questions.none { it.active })
             assertEquals(listOf("Acidente de Trabalho", "Acidente de Trabalho", "Acidente de Trabalho",
