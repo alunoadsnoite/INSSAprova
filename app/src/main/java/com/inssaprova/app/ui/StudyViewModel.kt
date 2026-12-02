@@ -180,6 +180,14 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
         val root = org.json.JSONObject(raw)
         val p = validatedPreferences(root)
         val extraPreferences = BackupPreferences.from(root)
+        check(
+            com.inssaprova.app.StudyAccount.linkedUid(
+                getApplication<Application>()
+            ) == null
+        ) {
+            "A restauração está temporariamente indisponível para históricos vinculados."
+        }
+
         repository.restoreHistory(raw)
         val app = getApplication<Application>()
         app.getSharedPreferences("study_session_xp", 0).edit().clear().apply()
