@@ -612,7 +612,10 @@ internal fun ErrorNotebook(
         }
     }
     val topics = remember(questions, records, discipline) {
-        questions.filter { it.id in records && (discipline == null || disciplineFor(it.subject) == discipline) }.mapNotNull { it.topic }.distinct().sorted()
+        questions.filter { it.id in records && (discipline == null || disciplineFor(it.subject) == discipline) }
+            .mapNotNull { it.topic }
+            .distinct()
+            .sortedWith(studyTopicComparator(discipline))
     }
     Box {
         OutlinedButton(onClick = { topicMenu = true }) { Text(topicFilter.ifEmpty { "Todos os tópicos" }) }
@@ -716,11 +719,39 @@ internal fun SessionContent(
     scroll: ScrollState,
     questionElapsed: Long = 0L,
     onNextRandom: () -> Unit,
+    onReviewCard: (Question) -> Unit,
     onHome: () -> Unit,
 ) {
     val ids = remember(session.questionOrder) { session.questionIds() }
     val answers = remember(session.choices) { session.answers() }
     val flags = remember(session.flaggedPositions) { session.flags() }
+    val context = LocalContext.current
+    val examPreferences = remember(context) {
+        context.getSharedPreferences("exam_confidence", android.content.Context.MODE_PRIVATE)
+    }
+    val examConfidence = remember(session.runId) {
+        androidx.compose.runtime.mutableStateMapOf<Int, Int>().apply {
+            if (examPreferences.getString("run", null) == session.runId) {
+                ids.indices.forEach { index ->
+                    examPreferences.getInt(index.toString(), 0).takeIf { it in 1..3 }?.let { put(index, it) }
+                }
+            }
+        }
+    }
+    fun saveExamConfidence(index: Int, value: Int?) {
+        val editor = examPreferences.edit()
+        if (examPreferences.getString("run", null) != session.runId) {
+            editor.clear().putString("run", session.runId)
+        }
+        if (value == null) {
+            examConfidence.remove(index)
+            editor.remove(index.toString())
+        } else {
+            examConfidence[index] = value
+            editor.putInt(index.toString(), value)
+        }
+        editor.apply()
+    }
     var showMap by rememberSaveable(session.runId) { mutableStateOf(false) }
     var confirmFinish by rememberSaveable(session.runId) { mutableStateOf(false) }
     var reviewPosition by rememberSaveable(session.runId) { mutableIntStateOf(-1) }
@@ -753,8 +784,20 @@ internal fun SessionContent(
             if (session.basicItems > 0) {
                 Text(session.examElapsedMillis?.let { "Tempo utilizado: ${examElapsedLabel(it)}" }
                     ?: "Tempo utilizado indisponível para este simulado.")
-                ExamScoreSummary("Conhecimentos básicos", requireNotNull(result.basic))
-                ExamScoreSummary("Conhecimentos específicos", requireNotNull(result.specific))
+                val basic = requireNotNull(result.basic)
+                val specific = requireNotNull(result.specific)
+                ExamScoreSummary("Conhecimentos básicos", basic)
+                ExamScoreSummary("Conhecimentos específicos", specific)
+                Text("Mínimos eliminatórios · INSS 2022", style = MaterialTheme.typography.titleSmall)
+                val thresholds = listOf(
+                    Triple("Básicos", basic.net, 10),
+                    Triple("Específicos", specific.net, 21),
+                    Triple("Total", score.net, 36),
+                )
+                thresholds.forEach { (label, net, minimum) ->
+                    val status = if (net >= minimum) "atingido" else "abaixo do mínimo"
+                    Text("$label: $net / $minimum · $status")
+                }
                 if (score.wrong > 0) {
                     Button(onClick = { vm.reviewExamErrors(session) }) {
                         Text("Refazer erros · ${score.wrong}")
@@ -768,6 +811,15 @@ internal fun SessionContent(
                         ExamScoreSummary("${topic.discipline.label} · ${topic.topic}", topic.score)
                     }
                 }
+            }
+            val confidentErrors = ids.indices.filter { index ->
+                val correctIndex = bank[ids[index]]?.correctIndex
+                val marked = answers.getOrNull(index)
+                examConfidence[index] == 3 && marked != null && correctIndex != null && marked != correctIndex
+            }
+            if (confidentErrors.isNotEmpty()) {
+                Text("Erros com alta confiança: ${confidentErrors.size}")
+                TextButton(onClick = { reviewPosition = confidentErrors.first() }) { Text("Ver primeiro erro com confiança alta") }
             }
             TextButton(onClick = { showMap = true }) { Text("Mapa de itens") }
         }
@@ -789,7 +841,8 @@ internal fun SessionContent(
     }
 
     val answeredCount = answers.count { it != null }
-    var explanationExpanded by rememberSaveable(session.runId, position) { mutableStateOf(false) }
+    val isPrevidenciario = disciplineFor(question.subject) == Discipline.PREVIDENCIARIO
+    var explanationExpanded by rememberSaveable(session.runId, position) { mutableStateOf(isPrevidenciario) }
 
     key(position, session.finished) {
         Text(session.title, style = MaterialTheme.typography.titleMedium)
@@ -830,7 +883,8 @@ internal fun SessionContent(
         Spacer(Modifier.height(12.dp))
         Text(question.prompt)
         Spacer(Modifier.height(8.dp))
-        if (!session.isExam && canAnswer) {
+        if (canAnswer) {
+            val selectedConfidence = if (session.isExam) examConfidence[position] else confidence
             Text(
                 "Qual sua confiança? (opcional)",
                 style = MaterialTheme.typography.labelMedium
@@ -841,10 +895,10 @@ internal fun SessionContent(
             ) {
                 AnswerConfidence.entries.reversed().forEach { level ->
                     androidx.compose.material3.FilterChip(
-                        selected = confidence == level.value,
+                        selected = selectedConfidence == level.value,
                         onClick = {
-                            confidence = if (confidence == level.value)
-                                null else level.value
+                            val value = if (selectedConfidence == level.value) null else level.value
+                            if (session.isExam) saveExamConfidence(position, value) else confidence = value
                         },
                         label = { Text(level.label) },
                         modifier = Modifier.weight(1f)
@@ -904,6 +958,9 @@ internal fun SessionContent(
                 if (explanationExpanded) Text(question.explanation)
             }
             QuestionEditorialInfo(question)
+            if (answer != null && answer != question.correctIndex) {
+                TextButton(onClick = { onReviewCard(question) }) { Text("Revisar este erro em flashcard") }
+            }
         }
         when {
             session.isRandomQuestion -> if (answer != null) {
@@ -1026,10 +1083,25 @@ private fun QuestionEditorialInfo(question: Question) {
     }
     Text("Origem · $origin", style = MaterialTheme.typography.labelMedium)
     Text(question.source, style = MaterialTheme.typography.bodySmall)
-    editorialReview(question.id)?.let { review ->
+    val review = editorialReview(question.id)
+    val reference = review?.reference ?: question.legalReference?.takeIf { it.isNotBlank() }
+    if (review != null) {
+        Text("Regra decisiva", style = MaterialTheme.typography.titleSmall)
         Text(review.decisivePoint, style = MaterialTheme.typography.bodySmall)
-        Text("Referência · ${review.reference}", style = MaterialTheme.typography.bodySmall)
         Text("Conferida em ${review.checkedOn}", style = MaterialTheme.typography.bodySmall)
+    }
+    if (reference != null) Text("Referência · $reference", style = MaterialTheme.typography.bodySmall)
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    officialLegislationLinks(reference).forEach { (label, url) ->
+        TextButton(onClick = { uriHandler.openUri(url) }) { Text("Consultar $label") }
+    }
+    if (question.sourceType == QuestionSource.CEBRASPE &&
+        disciplineFor(question.subject) == Discipline.PREVIDENCIARIO
+    ) {
+        Text(
+            "Gabarito registrado para o item. Para estudar a regra vigente, confira a redação e a data de vigência da norma.",
+            style = MaterialTheme.typography.bodySmall,
+        )
     }
     val context = LocalContext.current
     val email = stringResource(R.string.developer_email)
@@ -1145,9 +1217,9 @@ private class PerformanceResults(questions: List<Question>, attempts: List<Attem
     val attemptCount = attempts.size
     val overall = PerformanceSummary("Todas as matérias", attempts, questions.size)
     val disciplines = Discipline.entries.associateWith { summary(it.label, byDiscipline[it].orEmpty()) }
-    val topics = byDiscipline.mapValues { (_, pool) ->
+    val topics = byDiscipline.mapValues { (discipline, pool) ->
         pool.groupBy { it.topic ?: generalTopic }
-            .toSortedMap(java.text.Collator.getInstance(Locale.forLanguageTag("pt-BR")))
+            .toSortedMap(studyTopicComparator(discipline))
             .map { (name, scoped) -> summary(name, scoped) }
     }
     val mostMissed = attempts.asSequence().filter { !it.correct }.groupingBy { it.questionId }.eachCount()
