@@ -83,7 +83,7 @@ class QuestionBankMigration15Test {
         val db = Room.databaseBuilder(context, StudyDatabase::class.java, name)
             .addMigrations(StudyDatabase.addIncrementalProgressSync,
                 StudyDatabase.addEtapa6PedagogicalFeatures,
-                StudyDatabase.addProgressDocumentCursor)
+                StudyDatabase.addProgressDocumentCursor, StudyDatabase.addProgressRecovery)
             .build()
         try {
             // Verificar que as novas tabelas existem
@@ -114,6 +114,11 @@ class QuestionBankMigration15Test {
             assertEquals("user-1", savedState!!.uid)
             assertEquals(5, savedState!!.pendingCount)
             assertEquals("123", savedState.lastSyncedDocumentId)
+            assertNull(savedState.recoveryDocumentId)
+            assertEquals(listOf("sync-old"), db.dao().unconfirmedProgress("user-1").map { it.syncId })
+            db.dao().confirmProgress(listOf(ProgressReceipt("user-1", "sync-old")))
+            assertTrue(db.dao().unconfirmedProgress("user-1").isEmpty())
+            assertEquals(listOf("sync-old"), db.dao().unconfirmedProgress("user-2").map { it.syncId })
 
             // Isolamento por UID
             assertNull(db.dao().progressSyncState("user-2"))
@@ -193,7 +198,7 @@ class QuestionBankMigration15Test {
                 StudyDatabase.addIncrementalQuestionBankSync,
                 StudyDatabase.addIncrementalProgressSync,
                     StudyDatabase.addEtapa6PedagogicalFeatures,
-                    StudyDatabase.addProgressDocumentCursor
+                    StudyDatabase.addProgressDocumentCursor, StudyDatabase.addProgressRecovery
             )
             .build()
         try {

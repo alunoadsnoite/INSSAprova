@@ -82,7 +82,7 @@ class QuestionBankMigration14Test {
         val db = Room.databaseBuilder(context, StudyDatabase::class.java, name)
             .addMigrations(StudyDatabase.addIncrementalProgressSync,
                 StudyDatabase.addEtapa6PedagogicalFeatures,
-                StudyDatabase.addProgressDocumentCursor)
+                StudyDatabase.addProgressDocumentCursor, StudyDatabase.addProgressRecovery)
             .build()
         try {
             // Verificar que as novas tabelas foram criadas

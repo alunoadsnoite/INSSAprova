@@ -73,7 +73,7 @@ class PrevidenciarioTopicMigrationTest {
                 StudyDatabase.addIncrementalQuestionBankSync,
                 StudyDatabase.addIncrementalProgressSync,
                     StudyDatabase.addEtapa6PedagogicalFeatures,
-                    StudyDatabase.addProgressDocumentCursor).build()
+                    StudyDatabase.addProgressDocumentCursor, StudyDatabase.addProgressRecovery).build()
         try {
             val dao = db.dao()
             val questions = dao.questions().first()

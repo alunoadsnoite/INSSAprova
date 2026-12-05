@@ -3,6 +3,7 @@ package com.inssaprova.app.data
 import android.content.Context
 import androidx.room.withTransaction
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreException
 import com.google.firebase.firestore.Query
@@ -187,12 +188,13 @@ internal class ProgressSyncService(
             // Estratégia de cursor composta:
             val lastCursor = state.lastSyncedAt
             val allRemoteSyncIds = mutableSetOf<String>()
-            val allRemoteAttempts = mutableListOf<Attempt>()
+            val allRemoteAttempts = mutableMapOf<String, Attempt>()
+            var recoveryDocumentId = state.recoveryDocumentId
             var lastRemoteCreatedAt = lastCursor
             var lastRemoteDocumentId = state.lastSyncedDocumentId
             val ordered = collection.whereGreaterThanOrEqualTo("createdAt", lastCursor)
                 .orderBy("createdAt", Query.Direction.ASCENDING)
-                .orderBy(com.google.firebase.firestore.FieldPath.documentId(), Query.Direction.ASCENDING)
+                .orderBy(FieldPath.documentId(), Query.Direction.ASCENDING)
                 .limit(DOWNLOAD_PAGE_SIZE)
             var nextPage = lastRemoteDocumentId?.let { ordered.startAfter(lastCursor, it) } ?: ordered
 
@@ -201,10 +203,10 @@ internal class ProgressSyncService(
                 verifyAccount(uid)
                 if (docs.isEmpty()) break
                 for (doc in docs) {
+                    allRemoteSyncIds.add(doc.id)
                     val data = doc.data ?: continue
                     runCatching { attemptFromPayload(doc.id, data) }.getOrNull()?.let { attempt ->
-                        allRemoteAttempts.add(attempt)
-                        allRemoteSyncIds.add(attempt.syncId)
+                        allRemoteAttempts[doc.id] = attempt
                     }
                 }
                 val last = docs.last()
@@ -214,93 +216,25 @@ internal class ProgressSyncService(
                 nextPage = ordered.startAfter(last)
             }
 
-            // Consulta adicional A: documentos onde o campo createdAt está
-            // explicitamente nulo. Essa consulta não cobre campos ausentes.
-            if (state.lastSyncedAt > 0) {
-                val nullTimestampSnapshot = collection
-                    .whereEqualTo("createdAt", null)
-                    .orderBy("__name__", Query.Direction.ASCENDING)
-                    .limit(DOWNLOAD_PAGE_SIZE)
-                    .get(Source.SERVER)
-                    .await()
-
-                verifyAccount(uid)
-
-                for (@Suppress("LABEL_ON_FOR") doc in nullTimestampSnapshot.documents) {
-                    val data = doc.data ?: continue
-                    try {
-                        val attempt = attemptFromPayload(doc.id, data)
-                        if (!allRemoteSyncIds.contains(attempt.syncId)) {
-                            allRemoteAttempts.add(attempt)
-                            allRemoteSyncIds.add(attempt.syncId)
-                        }
-                    } catch (_: Exception) {
-                        // Documento inválido: ignora e continua
-                    }
-                }
-            }
-
-            // Consulta adicional B: documentos inseridos posteriormente com
-            // timestamps anteriores ao cursor (registros atrasados). Eles não
-            // aparecem na consulta createdAt >= cursor. Buscamos os mais
-            // recentes entre os que têm createdAt < cursor.
-            if (state.lastSyncedAt > 0) {
-                val delayedSnapshot = collection
-                    .whereLessThan("createdAt", lastCursor)
-                    .orderBy("createdAt", Query.Direction.DESCENDING)
-                    .limit(DOWNLOAD_PAGE_SIZE)
-                    .get(Source.SERVER)
-                    .await()
-
-                verifyAccount(uid)
-
-                for (@Suppress("LABEL_ON_FOR") doc in delayedSnapshot.documents) {
-                    val data = doc.data ?: continue
-                    try {
-                        val attempt = attemptFromPayload(doc.id, data)
-                        if (!allRemoteSyncIds.contains(attempt.syncId)) {
-                            allRemoteAttempts.add(attempt)
-                            allRemoteSyncIds.add(attempt.syncId)
-                        }
-                    } catch (_: Exception) {
-                        // Documento inválido: ignora e continua
-                    }
-                }
-            }
-
-            // --- Passo 2: Upload apenas de tentativas locais não enviadas ---
-            val localAttempts = dao.backupAttempts()
-            val pendingUpload = localAttempts.filter { it.syncId !in allRemoteSyncIds }
-
-            var uploaded = 0
-            pendingUpload.chunked(UPLOAD_BATCH_SIZE).forEach { chunk ->
-                verifyAccount(uid)
-
-                val batch = firestore.batch()
-                chunk.forEach { attempt ->
-                    // set() com merge() é seguro aqui porque filtramos apenas
-                    // tentativas cujo syncId NÃO existe no remoto (Passo 1),
-                    // então não há risco de sobrescrever documentos existentes.
-                    batch.set(
-                        collection.document(attempt.syncId),
-                        payload(attempt),
-                        com.google.firebase.firestore.SetOptions.merge(),
-                    )
-                }
-                batch.commit().await()
-                uploaded += chunk.size
-
-                // Operações concluídas são removidas da fila apenas após
-                // confirmação remota bem-sucedida.
-                chunk.forEach { attempt ->
-                    dao.deletePendingProgressOperation(attempt.syncId)
+            // Uma página por sincronização, independente da data informada pelo cliente.
+            // O cursor retorna ao início ao terminar a coleção, permitindo recuperar chegadas tardias.
+            val recovery = collection.orderBy(FieldPath.documentId()).limit(DOWNLOAD_PAGE_SIZE)
+            val recoveryPage = (recoveryDocumentId?.let { recovery.startAfter(it) } ?: recovery)
+                .get(Source.SERVER).await().documents
+            verifyAccount(uid)
+            recoveryDocumentId = if (recoveryPage.size == DOWNLOAD_PAGE_SIZE.toInt()) recoveryPage.last().id else null
+            for (doc in recoveryPage) {
+                if (!allRemoteSyncIds.add(doc.id)) continue
+                val data = doc.data ?: continue
+                runCatching { attemptFromPayload(doc.id, data) }.getOrNull()?.let { attempt ->
+                    allRemoteAttempts[doc.id] = attempt
                 }
             }
 
             // --- Passo 3: Download incremental de tentativas remotas ---
             verifyAccount(uid)
 
-            val candidateQuestionIds = allRemoteAttempts.map { it.questionId }.distinct()
+            val candidateQuestionIds = allRemoteAttempts.values.map { it.questionId }.distinct()
             val questionsById = mutableMapOf<Int, Question>()
             candidateQuestionIds.chunked(DOWNLOAD_PAGE_SIZE.toInt()).forEach { chunk ->
                 dao.findQuestions(chunk).forEach { q ->
@@ -308,7 +242,7 @@ internal class ProgressSyncService(
                 }
             }
 
-            val pendingDownload = allRemoteAttempts.filter { attempt ->
+            val pendingDownload = allRemoteAttempts.values.filter { attempt ->
                 val question = questionsById[attempt.questionId]
                 question != null && attempt.selectedIndex in question.options.indices
             }
@@ -318,18 +252,45 @@ internal class ProgressSyncService(
             // Importar downloads com OnConflictStrategy.IGNORE (idempotente).
             // Tentativas históricas são imutáveis: não sobrescrevemos registros locais existentes.
             val downloaded = db.withTransaction {
+                dao.confirmProgress(allRemoteSyncIds.map { ProgressReceipt(uid, it) })
                 var count = 0
                 pendingDownload.chunked(DOWNLOAD_PAGE_SIZE.toInt()).forEach { chunk ->
                     val imported = dao.importSyncedAttempts(chunk)
                     count += imported.count { it != -1L }
                 }
+                dao.saveProgressSyncState(state.copy(
+                    lastSyncedAt = lastRemoteCreatedAt,
+                    lastSyncedDocumentId = lastRemoteDocumentId,
+                    recoveryDocumentId = recoveryDocumentId,
+                ))
                 count
+            }
+
+            var uploaded = 0
+            val local = dao.unconfirmedProgress(uid)
+            local.chunked(30).forEach { chunk ->
+                verifyAccount(uid)
+                val existing = collection.whereIn(FieldPath.documentId(), chunk.map { it.syncId })
+                    .get(Source.SERVER).await().documents.mapTo(hashSetOf()) { it.id }
+                verifyAccount(uid)
+                val missing = chunk.filter { it.syncId !in existing }
+                if (missing.isNotEmpty()) {
+                    val batch = firestore.batch()
+                    missing.forEach { attempt -> batch.set(collection.document(attempt.syncId), payload(attempt)) }
+                    batch.commit().await()
+                    uploaded += missing.size
+                }
+                db.withTransaction {
+                    dao.confirmProgress(chunk.map { ProgressReceipt(uid, it.syncId) })
+                    chunk.forEach { dao.deletePendingProgressOperation(it.syncId) }
+                }
             }
 
             // O cursor usa a última posição da consulta principal, inclusive após o limite.
             val newState = state.copy(
                 lastSyncedAt = lastRemoteCreatedAt,
                 lastSyncedDocumentId = lastRemoteDocumentId,
+                recoveryDocumentId = recoveryDocumentId,
                 lastSyncAt = System.currentTimeMillis(),
                 pendingCount = pendingCount,
                 lastStatus = "SUCCESS",
@@ -349,9 +310,8 @@ internal class ProgressSyncService(
             quotaExhausted = e.code == FirebaseFirestoreException.Code.RESOURCE_EXHAUSTED
             nextRetryAfter = computeBackoff(1, quotaExhausted)
 
-            // Não atualizamos o cursor em caso de erro. Operações pendentes são
-            // preservadas na fila local para retomada posterior.
-            val newState = state.copy(
+            // Se o download já foi confirmado no Room, preserve sua posição.
+            val newState = (dao.progressSyncState(uid) ?: state).copy(
                 lastSyncAt = System.currentTimeMillis(),
                 lastStatus = "FAILED",
                 lastError = when {

@@ -115,11 +115,15 @@ data class ProgressSyncState(
     @PrimaryKey val uid: String,
     val lastSyncedAt: Long = 0L,
     val lastSyncedDocumentId: String? = null,
+    val recoveryDocumentId: String? = null,
     val lastSyncAt: Long = 0L,
     val pendingCount: Int = 0,
     val lastStatus: String = "IDLE",
     val lastError: String? = null,
 )
+
+@Entity(tableName = "progress_receipt", primaryKeys = ["uid", "syncId"])
+data class ProgressReceipt(val uid: String, val syncId: String)
 
 @Entity(tableName = "pending_progress_operation")
 data class PendingProgressOperation(
@@ -204,6 +208,18 @@ interface StudyDao {
     suspend fun archivePack(packId: String)
 
     // --- Sincronização incremental de progresso (Etapa 2C) ---
+
+    @Query("""
+        SELECT attempts.* FROM attempts
+        WHERE NOT EXISTS (
+            SELECT 1 FROM progress_receipt WHERE uid = :uid AND syncId = attempts.syncId
+        )
+        ORDER BY attempts.id
+    """)
+    suspend fun unconfirmedProgress(uid: String): List<Attempt>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun confirmProgress(receipts: List<ProgressReceipt>)
 
     @Query("SELECT * FROM progress_sync_state WHERE uid = :uid")
     suspend fun progressSyncState(uid: String): ProgressSyncState?
@@ -340,6 +356,7 @@ interface StudyDao {
         QuestionPackState::class,
         QuestionPackStaging::class,
         ProgressSyncState::class,
+        ProgressReceipt::class,
         PendingProgressOperation::class,
         // Etapa 6 - Melhorias Pedagógicas
         DailyQuestionEntity::class,
@@ -354,7 +371,7 @@ interface StudyDao {
         PerformanceRecordEntity::class,
         StudyPlanEntity::class,
     ],
-    version = 17,
+    version = 18,
     exportSchema = true,
 )
 abstract class StudyDatabase : RoomDatabase() {
@@ -766,6 +783,17 @@ abstract class StudyDatabase : RoomDatabase() {
             }
         }
 
+        internal val addProgressRecovery = object : Migration(17, 18) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE progress_sync_state ADD COLUMN recoveryDocumentId TEXT")
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS progress_receipt (
+                        uid TEXT NOT NULL, syncId TEXT NOT NULL, PRIMARY KEY(uid, syncId)
+                    )
+                """.trimIndent())
+            }
+        }
+
         internal val uniqueAttemptSyncId = object : Migration(11, 12) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("UPDATE attempts SET syncId = lower(hex(randomblob(16))) WHERE syncId = ''")
@@ -782,7 +810,7 @@ abstract class StudyDatabase : RoomDatabase() {
 
         fun get(context: Context): StudyDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, StudyDatabase::class.java, "study.db")
-                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration, addQuestionMetadata, addConfidence, unifyPrevidenciarioTopics, archiveQuestionVariants, addExamElapsedTime, addAttemptSyncId, uniqueAttemptSyncId, addRemoteBankVersion, addIncrementalQuestionBankSync, addIncrementalProgressSync, addEtapa6PedagogicalFeatures, addProgressDocumentCursor)
+                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration, addQuestionMetadata, addConfidence, unifyPrevidenciarioTopics, archiveQuestionVariants, addExamElapsedTime, addAttemptSyncId, uniqueAttemptSyncId, addRemoteBankVersion, addIncrementalQuestionBankSync, addIncrementalProgressSync, addEtapa6PedagogicalFeatures, addProgressDocumentCursor, addProgressRecovery)
                 .build()
                 .also { instance = it }
         }
