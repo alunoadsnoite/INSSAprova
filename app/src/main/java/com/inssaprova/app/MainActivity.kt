@@ -43,6 +43,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.inssaprova.app.ui.StudyViewModel
 import com.inssaprova.app.legislation.LegislationLibrary
+import com.inssaprova.app.data.RANDOM_QUESTION_TITLE
 import java.text.NumberFormat
 import java.util.Locale
 import kotlinx.coroutines.delay
@@ -62,6 +63,19 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun StudyApp(vm: StudyViewModel = viewModel()) {
     val context = androidx.compose.ui.platform.LocalContext.current
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        var firstStart = true
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_START) {
+                // initialize() already checked on cold start; foreground returns
+                // re-check while the engine still enforces the six-hour window.
+                if (firstStart) firstStart = false else vm.checkQuestionBank()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     val fontPrefs = remember(context) { context.getSharedPreferences("study_fonts", 0) }
     var appFont by remember { mutableIntStateOf(fontPrefs.getInt("app", 100).coerceIn(85, 150)) }
     var questionFont by remember { mutableIntStateOf(fontPrefs.getInt("question", 100).coerceIn(85, 180)) }
@@ -107,6 +121,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var browsingDiscipline by rememberSaveable { mutableStateOf<Discipline?>(null) }
     var studyMaterial by rememberSaveable { mutableStateOf<String?>(null) }
+    var correctionCardId by rememberSaveable { mutableStateOf<Int?>(null) }
     var theoryFullScreen by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(tab, studyMaterial) {
@@ -116,7 +131,6 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
     }
     var searching by rememberSaveable { mutableStateOf(false) }
     var reviewingErrors by rememberSaveable { mutableStateOf(false) }
-    var confirmRandomReplacement by rememberSaveable { mutableStateOf<String?>(null) }
     var setup by remember { mutableStateOf<SessionSource?>(null) }
 
     val bank = catalog.byId
@@ -349,7 +363,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         .forEach { (i, name, symbol) ->
                             NavigationBarItem(
         selected = tab == i || (i == 6 && tab in listOf(3, 4, 7)) || (i == 0 && tab == 8),
-        onClick = { studyMaterial = null; tab = i },
+        onClick = { correctionCardId = null; studyMaterial = null; tab = i },
         icon = { StudyLineIcon(symbol, if (tab == i || (i == 6 && tab in listOf(3, 4, 7)) || (i == 0 && tab == 8))
             MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant) },
                                 label = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) })
@@ -368,10 +382,13 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         when {
                             source != null -> {
                                 EncouragementCard("before")
-                                SessionSetup(source, activeSession?.finished == false, { setup = null }) {
+                                SessionSetup(source, activeSession?.finished == false, { setup = null }, attempts) {
                                     pool, size, minutes, correct, wrong, replace ->
-                                val cebraspe = source.title.startsWith("Modo Cebraspe")
-                                vm.start(source.title, pool, size, minutes, if (cebraspe) 1 else correct, if (cebraspe) -1 else wrong, replace, source.ordered, source.fullExam)
+                                if (source.title == RANDOM_QUESTION_TITLE) {
+                                    vm.startRandomQuestion(pool, activeSession, replace)
+                                } else {
+                                    vm.start(source.title, pool, size, minutes, correct, wrong, replace, source.ordered, source.fullExam)
+                                }
                                 setup = null
                                 tab = 1
                             }
@@ -381,6 +398,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             }
                             studyMaterial != null -> StudyMaterials(
                                 showMaps = studyMaterial == "maps",
+                                reviewQuestions = latestMistakes(attempts, bank),
                                 onBack = { studyMaterial = null }
                             )
                             reviewingErrors -> ErrorNotebook(
@@ -396,7 +414,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 val olderIds = remember(previousPrevidenciarioTopics) {
                                     previousPrevidenciarioTopics.values.flatten().map { it.id }.toSet()
                                 }
-                                GroupedStudyTopics(disciplineQuestions) { title, pool ->
+                                GroupedStudyTopics(currentDiscipline, disciplineQuestions) { title, pool ->
                                     setup = if (currentDiscipline == Discipline.PREVIDENCIARIO) {
                                         val (older, current) = pool.partition { it.id in olderIds }
                                         SessionSource(title, current, previousQuestions = older)
@@ -407,6 +425,34 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             }
                             else -> {
                                 HomeGreeting()
+                                val reviewNow = System.currentTimeMillis()
+                                val reviewPool = schedule.entries.filter { it.value <= reviewNow }
+                                    .sortedBy { it.value }.mapNotNull { bank[it.key] }
+                                val due = reviewPool.size
+                                val today = java.time.LocalDate.now(studyDayZone)
+                                val dayQuestion = remember(questions, today) { questionOfTheDay(questions, today) }
+                                val dayAnswered = dayQuestion != null && attempts.any {
+                                    it.questionId == dayQuestion.id &&
+                                        java.time.Instant.ofEpochMilli(it.createdAt)
+                                            .atZone(studyDayZone).toLocalDate() == today
+                                }
+                                when {
+                                    activeSession?.finished == false -> Button(
+                                        onClick = { tab = 1 },
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) { Text("Continuar estudando") }
+                                    due > 0 -> Button(
+                                        onClick = { setup = SessionSource("Revisão espaçada", reviewPool, ordered = true) },
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) { Text("Revisar hoje · $due") }
+                                    dayQuestion != null -> Button(
+                                        onClick = { setup = SessionSource("Questão do dia", listOf(dayQuestion)) },
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) { Text(if (dayAnswered) "Questão do dia · respondida" else "Questão do dia") }
+                                }
+                                if (activeSession?.finished == true) {
+                                    TextButton(onClick = { tab = 1 }) { Text("Ver última sessão") }
+                                }
                                 EncouragementCard("home")
                                 Spacer(Modifier.height(8.dp))
                                 HomeExperienceCard(totalExperience)
@@ -414,17 +460,6 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 HomeDailyOverview(attempts, dailyGoal) { tab = 7 }
                                 DailyGoalEncouragement(attempts, dailyGoal)
                                 Spacer(Modifier.height(8.dp))
-                                if (activeSession != null) {
-                                    Button(
-                                        onClick = { tab = 1 },
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        Text(if (activeSession.finished)
-                                            "Ver última sessão"
-                                        else "Continuar estudando")
-                                    }
-                                    Spacer(Modifier.height(8.dp))
-                                }
                                 DailyDiscipline(byDiscipline, attempts) {
                                     browsingDiscipline = it
                                 }
@@ -436,25 +471,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                                 Text("Aplicativo independente. Sem vínculo com o INSS ou com o Governo Federal.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 Spacer(Modifier.height(12.dp))
-                                if (confirmRandomReplacement != null && activeSession?.runId == confirmRandomReplacement) {
-                                    AlertDialog(
-                                        onDismissRequest = { confirmRandomReplacement = null },
-                                        title = { Text("Substituir sessão em andamento?") },
-                                        text = { Text("O progresso da sessão atual será descartado. As tentativas já registradas ficam no histórico.") },
-                                        confirmButton = {
-                                            TextButton(onClick = {
-                                                confirmRandomReplacement = null
-                                                vm.startRandomQuestion(questions, activeSession, replace = true)
-                                                tab = 1
-                                            }) { Text("Sortear questão") }
-                                        },
-                                        dismissButton = {
-                                            TextButton(onClick = { confirmRandomReplacement = null }) { Text("Cancelar") }
-                                        },
-                                    )
-                                }
-                                val reviewNow = System.currentTimeMillis()
-                                val due = schedule.count { (id, time) -> time <= reviewNow && id in bank }
+
                                 Text("Acesso rápido", style = MaterialTheme.typography.titleMedium)
                                 Spacer(Modifier.height(8.dp))
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -485,22 +502,17 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         HomeShortcut(label = "Meu plano de estudo", symbol = "calendar", modifier = Modifier.weight(1f), onClick = { tab = 8 })
                                     }
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        HomeShortcut(label = "Revisar hoje · $due", symbol = "refresh", modifier = Modifier.weight(1f), enabled = due > 0, onClick = {
-                                            val now = System.currentTimeMillis()
-                                            val pool = schedule.entries.filter { it.value <= now }.sortedBy { it.value }.mapNotNull { bank[it.key] }
-                                            setup = SessionSource("Revisão espaçada", pool, ordered = true)
-                                        })
                                         HomeShortcut(label = "Caderno de erros", symbol = "error", modifier = Modifier.weight(1f), onClick = { tab = 3 })
+                                        HomeShortcut(
+                                            label = if (dayAnswered) "Questão do dia · respondida" else "Questão do dia",
+                                            symbol = "calendar", modifier = Modifier.weight(1f), enabled = dayQuestion != null,
+                                        ) { dayQuestion?.let { setup = SessionSource("Questão do dia", listOf(it)) } }
                                     }
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 HomeShortcut(label = "Questão aleatória", symbol = "shuffle", modifier = Modifier.weight(1f), enabled = questions.isNotEmpty(), onClick = {
                                     when {
-                                        activeSession?.finished != false -> {
-                                            vm.startRandomQuestion(questions, activeSession)
-                                            tab = 1
-                                        }
-                                        activeSession.isRandomQuestion -> tab = 1
-                                        else -> confirmRandomReplacement = activeSession.runId
+                                        activeSession?.finished == false && activeSession.isRandomQuestion -> tab = 1
+                                        else -> setup = SessionSource(RANDOM_QUESTION_TITLE, questions, fixedSize = 1)
                                     }
                                 })
 
@@ -512,17 +524,6 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     Text(if (showMissions) "Ocultar missões e desafios" else "Missões e desafios · Ver tudo")
                                 }
                                 if (showMissions) {
-                                if (questions.isNotEmpty()) {
-                                    val dayQuestion = questions[Math.floorMod(java.time.LocalDate.now().toEpochDay(), questions.size.toLong()).toInt()]
-                                    Card(Modifier.fillMaxWidth()) {
-                                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            Text("Questão do dia", style = MaterialTheme.typography.titleMedium)
-                                            Text(if (attempts.any { it.questionId == dayQuestion.id && java.time.Instant.ofEpochMilli(it.createdAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate() == java.time.LocalDate.now() }) "Respondida hoje" else "Uma nova oportunidade de praticar.")
-                                            Button(onClick = { setup = SessionSource("Questão do dia", listOf(dayQuestion)) }, modifier = Modifier.fillMaxWidth()) { Text("Responder") }
-                                        }
-                                    }
-                                    Spacer(Modifier.height(12.dp))
-                                }
                                 if (competitiveStart > 0L) {
                                     CompetitivePanel(attempts, competitiveStart,
                                         onPractice = { setup = SessionSource("Desafio competitivo", questions) },
@@ -629,7 +630,12 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         SessionContent(
                             activeSession, bank, remaining, vm, scroll,
                             questionElapsed = questionElapsed,
-                            onNextRandom = { vm.startRandomQuestion(questions, activeSession) },
+                            onReviewCard = { question ->
+                                correctionCardId = question.id
+                                studyMaterial = "cards"
+                                tab = 6
+                            },
+                            onNextRandom = { vm.nextRandomQuestion(questions, activeSession) },
                         ) {
                             browsingDiscipline = null
                             reviewingErrors = false
@@ -698,7 +704,15 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                     } else if (studyMaterial != null) {
                         StudyMaterials(
                             showMaps = studyMaterial == "maps",
-                            onBack = { studyMaterial = null }
+                            reviewQuestions = latestMistakes(attempts, bank),
+                            correctionQuestion = correctionCardId?.let(bank::get),
+                            onBack = {
+                                studyMaterial = null
+                                if (correctionCardId != null) {
+                                    correctionCardId = null
+                                    tab = 1
+                                }
+                            }
                         )
                     } else {
                         StudyCenter(
@@ -1185,7 +1199,13 @@ private fun AdaptiveDiagnosis(
         unifiedPrevidenciarioTopic(savedTopic) ?: savedTopic
     } else savedTopic
     var topicExpanded by remember { mutableStateOf(false) }
-    val topics = disciplines.filterKeys { selectedDiscipline == null || it.name == selectedDiscipline }.values.flatten().mapNotNull { it.topic?.trim()?.takeIf { topic -> topic.isNotEmpty() } }.distinct().sorted()
+    val discipline = Discipline.entries.firstOrNull { it.name == selectedDiscipline }
+    val topics = remember(disciplines, discipline) {
+        disciplines.filterKeys { discipline == null || it == discipline }.values.flatten()
+            .mapNotNull { it.topic?.trim()?.takeIf(String::isNotEmpty) }
+            .distinct()
+            .sortedWith(studyTopicComparator(discipline))
+    }
     val recent = remember(attempts, period) {
         val cutoff = System.currentTimeMillis() - period * 86_400_000L
         attempts.filter { period == 0 || it.createdAt >= cutoff }
@@ -1613,12 +1633,13 @@ private fun CompetitivePanel(
 
 @Composable
 private fun GroupedStudyTopics(
+    discipline: Discipline,
     questions: List<com.inssaprova.app.data.Question>,
     onSelect: (String, List<com.inssaprova.app.data.Question>) -> Unit
 ) {
-    val groups = remember(questions) {
+    val groups = remember(discipline, questions) {
         questions.groupBy { it.topic ?: it.subject }
-            .toSortedMap(java.text.Collator.getInstance(Locale.forLanguageTag("pt-BR")))
+            .toSortedMap(studyTopicComparator(discipline))
     }
     Text("Estude por assunto", style = MaterialTheme.typography.titleLarge)
     groups.forEach { (title, pool) ->

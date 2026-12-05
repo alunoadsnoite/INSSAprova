@@ -12,6 +12,7 @@ junit = "4.13.2"
 robolectric = "4.17"
 androidx-junit = "1.2.0"
 androidx-runner = "1.6.2"
+work = "2.10.0"
 
 [libraries]
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose" }
@@ -31,6 +32,7 @@ coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", vers
 junit = { module = "junit:junit", version.ref = "junit" }
 
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+work-runtime = { module = "androidx.work:work-runtime", version.ref = "work" }
 androidx-junit = { module = "androidx.test.ext:junit", version.ref = "androidx-junit" }
 androidx-runner = { module = "androidx.test:runner", version.ref = "androidx-runner" }
 

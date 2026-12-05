@@ -2,6 +2,7 @@ package com.inssaprova.app.data
 
 import android.content.Context
 import android.util.JsonReader
+import com.google.firebase.auth.FirebaseAuth
 import com.inssaprova.app.BuildConfig
 import androidx.room.withTransaction
 import java.util.UUID
@@ -29,7 +30,8 @@ class StudyRepository(private val context: Context) {
                     .put("correct", attempt.correct)
                     .put("createdAt", attempt.createdAt)
                     .put("durationMillis", attempt.durationMillis ?: JSONObject.NULL)
-                    .put("confidence", attempt.confidence ?: JSONObject.NULL))
+                    .put("confidence", attempt.confidence ?: JSONObject.NULL)
+                    .put("questionCorrectIndex", attempt.questionCorrectIndex ?: JSONObject.NULL))
             }
             JSONObject()
                 .put("format", "INSSAprova-history")
@@ -70,6 +72,8 @@ class StudyRepository(private val context: Context) {
                     else item.getLong("durationMillis").also { require(it >= 0L) },
                 confidence = if (item.isNull("confidence")) null
                     else item.getInt("confidence").also { require(it in 1..3) },
+                questionCorrectIndex = if (item.isNull("questionCorrectIndex")) null
+                    else item.getInt("questionCorrectIndex").also { require(it in 0..9) },
             ).also {
                 require(it.id > 0 && ids.add(it.id))
                 require(syncIds.add(it.syncId))
@@ -113,19 +117,20 @@ class StudyRepository(private val context: Context) {
         }
     }
 
-
     suspend fun initialize() =
         withContext(Dispatchers.IO) {
+            QuestionSyncStatusStore.publish(
+                QuestionSyncStatusStore.fromState(dao.syncState())
+            )
+            QuestionBankSyncScheduler.ensurePeriodic(context)
 
+            val hadBank = dao.bankVersion() != null
             try {
-                synchronizeQuestionBank()
+                checkQuestionBank(force = false)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
-                if (dao.bankVersion() == null) {
-                    throw e
-                }
-
+                if (!hadBank) throw e
                 android.util.Log.w(
                     "QuestionSync",
                     "Mantendo banco local.",
@@ -134,91 +139,52 @@ class StudyRepository(private val context: Context) {
             }
         }
 
-    suspend fun synchronizeQuestionBank() =
+    internal suspend fun checkQuestionBank(force: Boolean = false, manual: Boolean = false): QuestionSyncResult =
         withContext(Dispatchers.IO) {
-
-            val service = QuestionSyncService()
-            val remote = service.remoteVersion()
-
-            if (dao.remoteBankVersion() == remote.version) {
-                return@withContext remote.total
-            }
-
-            val downloaded = service.download(
-                remote.version,
-                remote.total,
-                remote.packCount
+            val access = com.inssaprova.app.CommercialAccessService(context).verify(
+                force = false,
             )
-
-            val aliases = context.assets
-                .open("question-aliases.json")
-                .bufferedReader()
-                .use { readQuestionAliases(it.readText()) }
-
-            val targetIds = aliases.mapTo(hashSetOf()) {
-                it.targetId
-            }
-
-            val downloadedIds = downloaded.mapTo(hashSetOf()) {
-                it.id
-            }
-
-            require(downloadedIds.containsAll(targetIds)) {
-                "Banco incompatível com o histórico."
-            }
-
-            val targets = mutableMapOf<Int, Question>()
-
-            db.withTransaction {
-
-                dao.archiveBank()
-
-                downloaded.chunked(200).forEach { batch ->
-                    seedActiveQuestions(
-                        batch, targetIds, targets
-                    )
+            val result = if (access != com.inssaprova.app.CommercialAccess.AUTHORIZED) {
+                QuestionSyncResult(QuestionSyncOutcome.SKIPPED)
+            } else {
+                questionBankSyncEngine(context).sync(
+                    force = force || manual,
+                    manual = manual,
+                ).also { outcome ->
+                    if (outcome.outcome == QuestionSyncOutcome.FAILED && outcome.transient) {
+                        QuestionBankSyncScheduler.enqueueRetry(context)
+                    }
                 }
-
-                val legacyRows = aliases.map {
-                    it.restore(targets.getValue(it.targetId))
-                }
-
-                legacyRows.chunked(200).forEach { batch ->
-                    val existing = dao.findQuestions(
-                        batch.map { it.id }
-                    ).associateBy { it.id }
-
-                    dao.seed(batch.filter { row ->
-                        existing[row.id]
-                            ?.let(row::hasSameContent) != false
-                    })
-                }
-
-                dao.saveBankVersion(
-                    QuestionBank(
-                        version = BuildConfig.VERSION_CODE,
-                        remoteVersion = remote.version
-                    )
-                )
             }
-
-            downloaded.size
+            result
         }
 
-    private suspend fun seedActiveQuestions(
-        batch: List<Question>,
-        targetIds: Set<Int>,
-        targets: MutableMap<Int, Question>,
-    ) {
-        val existing = dao.findQuestions(batch.flatMap { listOf(it.id, it.alternateBankId) })
-            .associateBy { it.id }
-        val compatible = batch.map { question ->
-            question.withCompatibleId(existing).also {
-                if (question.id in targetIds) targets[question.id] = it
-            }
+    suspend fun synchronizeQuestionBank(manual: Boolean = true): Int =
+        withContext(Dispatchers.IO) {
+            checkQuestionBank(force = manual, manual = manual)
+            dao.syncState()?.totalQuestions ?: dao.activeQuestionCount()
         }
-        dao.seed(compatible)
+
+    internal suspend fun applyDeferredQuestionBank() = withContext(Dispatchers.IO) {
+        val state = dao.syncState()
+        if (state?.lastStatus == QuestionSyncPhase.DEFERRED.name ||
+            dao.stagingPacks().isNotEmpty()
+        ) {
+            checkQuestionBank(force = true)
+        }
     }
+
+    internal suspend fun syncProgress(manual: Boolean = true): SyncResult =
+        withContext(Dispatchers.IO) {
+            val uid = requireNotNull(FirebaseAuth.getInstance().currentUser?.uid)
+            val service = ProgressSyncService(context)
+            val result = service.synchronizeWithRetry(manual = manual)
+            ProgressSyncStatusStore.publish(getProgressSyncStatus(uid))
+            result
+        }
+
+    internal suspend fun getProgressSyncStatus(uid: String): ProgressSyncStatus =
+        ProgressSyncStatusStore.fromState(dao.progressSyncState(uid))
 
     suspend fun start(title: String, ids: List<Int>, minutes: Int?, correct: Int, wrong: Int, replace: Boolean,
         expectedRunId: String? = null,
@@ -229,7 +195,7 @@ class StudyRepository(private val context: Context) {
             if (fullExam) {
                 require(ids.size == FULL_EXAM_ITEMS && minutes == FULL_EXAM_MINUTES && correct == 1 && wrong == -1)
             } else {
-                require(ids.size in 1..40)
+                require(ids.size in 1..(if (minutes != null) FULL_EXAM_ITEMS else 40))
             }
             val previous = dao.loadSession()
             if (expectedRunId != null && previous?.runId != expectedRunId) return@withTransaction
@@ -350,4 +316,427 @@ class StudyRepository(private val context: Context) {
 
     private fun Question.attempt(index: Int, durationMillis: Long? = null, confidence: Int? = null) =
         Attempt(questionId = id, selectedIndex = index, correct = index == correctIndex, durationMillis = durationMillis?.coerceAtLeast(0L), confidence = confidence?.takeIf { it in 1..3 })
+
+    // ============================================================
+    // Parte B: Questão do Dia
+    // ============================================================
+
+    internal suspend fun getDailyQuestion(date: String): DailyQuestionEntity? =
+        withContext(Dispatchers.IO) {
+            val existing = dao.dailyQuestion(date)
+            if (existing != null) existing
+            else {
+                val allActive = dao.activeQuestionIds()
+                if (allActive.isEmpty()) null
+                else {
+                    val randomId = allActive.random()
+                    val question = dao.findQuestions(listOf(randomId)).firstOrNull()
+                    if (question != null) {
+                        val entity = DailyQuestionEntity(
+                            date = date,
+                            questionId = question.id,
+                            subject = question.subject,
+                            topic = question.topic ?: "",
+                            prompt = question.prompt,
+                            optionsJson = JSONArray(question.options).toString(),
+                            correctIndex = question.correctIndex,
+                            explanation = question.explanation,
+                            source = question.source,
+                            selectedAt = System.currentTimeMillis(),
+                        )
+                        dao.saveDailyQuestion(entity)
+                        entity
+                    } else null
+                }
+            }
+        }
+
+    internal suspend fun answerDailyQuestion(date: String, selectedIndex: Int): DailyQuestionAnswerEntity =
+        withContext(Dispatchers.IO) {
+            val question = dao.dailyQuestion(date)
+                ?: throw IllegalStateException("Questão do dia não encontrada para $date")
+            val correct = selectedIndex == question.correctIndex
+            val now = System.currentTimeMillis()
+            val entity = DailyQuestionAnswerEntity(
+                date = date,
+                questionId = question.questionId,
+                selectedIndex = selectedIndex,
+                correct = correct,
+                answeredAt = now,
+                timeSpentMillis = null,
+            )
+            dao.saveDailyQuestionAnswer(entity)
+            entity
+        }
+
+    internal suspend fun getDailyQuestionAnswer(date: String): DailyQuestionAnswerEntity? =
+        withContext(Dispatchers.IO) {
+            dao.dailyQuestionAnswer(date)
+        }
+
+    // ============================================================
+    // Parte C: Questão Aleatória
+    // ============================================================
+
+    internal suspend fun getRandomQuestion(uid: String): Question? =
+        withContext(Dispatchers.IO) {
+            val allActive = dao.activeQuestionIds()
+            if (allActive.isEmpty()) null
+            else {
+                val randomId = allActive.random()
+                val question = dao.findQuestions(listOf(randomId)).firstOrNull()
+                if (question != null) {
+                    val history = RandomQuestionHistoryEntity(
+                        uid = uid,
+                        questionId = question.id,
+                        subject = question.subject,
+                        topic = question.topic ?: "",
+                        difficulty = question.difficulty,
+                        answeredAt = System.currentTimeMillis(),
+                        correct = false,
+                    )
+                    dao.saveRandomQuestionHistory(history)
+                    question
+                } else null
+            }
+        }
+
+    internal suspend fun answerRandomQuestion(uid: String, questionId: Int, selectedIndex: Int): Boolean =
+        withContext(Dispatchers.IO) {
+            val question = dao.findQuestions(listOf(questionId)).firstOrNull()
+                ?: return@withContext false
+            val correct = selectedIndex == question.correctIndex
+            val now = System.currentTimeMillis()
+            val histories = dao.randomQuestionHistory(uid)
+            val pending = histories.firstOrNull { it.questionId == questionId && !it.correct && it.answeredAt > 0 }
+            if (pending != null) {
+                dao.saveRandomQuestionHistory(pending.copy(correct = correct))
+            } else {
+                dao.saveRandomQuestionHistory(
+                    RandomQuestionHistoryEntity(
+                        uid = uid,
+                        questionId = questionId,
+                        subject = question.subject,
+                        topic = question.topic ?: "",
+                        difficulty = question.difficulty,
+                        answeredAt = now,
+                        correct = correct,
+                    )
+                )
+            }
+            correct
+        }
+
+    // ============================================================
+    // Parte D: Modo Cebraspe
+    // ============================================================
+
+    internal suspend fun startCebraspeSession(
+        title: String,
+        ids: List<Int>,
+        minutes: Int?,
+        correctPoints: Int,
+        wrongPoints: Int,
+        blankPoints: Int,
+    ) =
+        db.withTransaction {
+            require(ids.distinct().size == ids.size)
+            require(ids.size in 1..FULL_EXAM_ITEMS)
+            val previous = dao.loadSession()
+            if (previous != null && !previous.finished) {
+                if (isExpired(previous)) finish(previous)
+                else return@withTransaction
+            }
+            dao.saveSession(
+                StudySession(
+                    runId = UUID.randomUUID().toString(),
+                    title = title,
+                    questionOrder = JSONArray(ids).toString(),
+                    choices = JSONArray(List(ids.size) { null }).toString(),
+                    deadlineMillis = minutes?.let { System.currentTimeMillis() + it * 60_000L },
+                    correctPoints = correctPoints,
+                    wrongPoints = wrongPoints,
+                    basicItems = 0,
+                )
+            )
+        }
+
+    suspend fun chooseCebraspe(runId: String, position: Int, question: Question, index: Int?, durationMillis: Long? = null, confidence: Int? = null) = db.withTransaction {
+        val current = active(runId) ?: return@withTransaction
+        val ids = current.questionIds()
+        if (position != current.position || ids.getOrNull(position) != question.id) return@withTransaction
+        if (!current.isExam) return@withTransaction
+        val answers = current.answers().toMutableList()
+        answers[position] = index
+        dao.saveSession(current.copy(
+            choices = JSONArray(answers).toString(),
+        ))
+    }
+
+    internal suspend fun completeCebraspe(runId: String): CebraspeResult? =
+        db.withTransaction {
+            val current = active(runId) ?: return@withTransaction null
+            if (!current.isExam) return@withTransaction null
+
+            val ids = current.questionIds()
+            val answers = current.answers()
+            val byId = dao.findQuestions(ids).associateBy { it.id }
+
+            var correctCount = 0
+            var wrongCount = 0
+            var blankCount = 0
+            var netScore = 0
+            var totalTimeMillis = 0L
+
+            ids.forEachIndexed { index, id ->
+                val question = byId[id] ?: return@forEachIndexed
+                val answer = answers[index]
+                when {
+                    answer == null -> blankCount++
+                    answer == question.correctIndex -> {
+                        correctCount++
+                        netScore += current.correctPoints
+                    }
+                    else -> {
+                        wrongCount++
+                        netScore += current.wrongPoints
+                    }
+                }
+            }
+
+            val percentCorrect = if (ids.isEmpty()) 0.0 else (correctCount / ids.size.toDouble()) * 100
+
+            val sessionId = current.runId
+            val cebraspeSession = CebraspeSessionEntity(
+                sessionId = sessionId,
+                uid = "",
+                title = current.title,
+                totalQuestions = ids.size,
+                correctAnswers = correctCount,
+                wrongAnswers = wrongCount,
+                blankAnswers = blankCount,
+                netScore = netScore,
+                percentCorrect = percentCorrect,
+                avgTimePerQuestionMillis = totalTimeMillis / ids.size,
+                startedAt = System.currentTimeMillis(),
+                finishedAt = System.currentTimeMillis(),
+                isFinished = true,
+                rulesJson = "{}",
+            )
+            dao.saveCebraspeSession(cebraspeSession)
+
+            val cebraspeAnswers: List<CebraspeAnswerEntity> = ids.zip(answers).mapNotNull { (id, answer) ->
+                val question = byId[id] ?: return@mapNotNull null
+                CebraspeAnswerEntity(
+                    sessionId = sessionId,
+                    questionId = id,
+                    selectedIndex = answer ?: -1,
+                    correctIndex = question.correctIndex,
+                    isCorrect = answer == question.correctIndex,
+                    isBlank = answer == null,
+                    timeSpentMillis = 0,
+                    answeredAt = System.currentTimeMillis(),
+                )
+            }
+            dao.saveCebraspeAnswers(cebraspeAnswers)
+
+            dao.saveSession(current.copy(finished = true))
+
+            CebraspeResult(
+                sessionId = sessionId,
+                totalQuestions = ids.size,
+                correctAnswers = correctCount,
+                wrongAnswers = wrongCount,
+                blankAnswers = blankCount,
+                netScore = netScore,
+                percentCorrect = percentCorrect,
+            )
+        }
+
+    internal suspend fun getCebraspeSession(sessionId: String): CebraspeSessionEntity? =
+        db.withTransaction {
+            dao.cebraspeSession("", sessionId)
+        }
+
+    internal suspend fun getCebraspeAnswers(sessionId: String): List<CebraspeAnswerEntity> =
+        db.withTransaction {
+            dao.cebraspeAnswers(sessionId)
+        }
+
+    // ============================================================
+    // Parte E: Simulados Personalizados
+    // ============================================================
+
+    internal suspend fun createCustomSimulado(
+        uid: String,
+        title: String,
+        totalQuestions: Int,
+        disciplines: List<String>,
+        subjects: List<String>,
+        difficulties: List<String>,
+        timeLimitMinutes: Int?,
+        isCebraspeModel: Boolean,
+    ): String =
+        withContext(Dispatchers.IO) {
+            val simuladoId = UUID.randomUUID().toString()
+            val simulado = CustomSimuladoEntity(
+                simuladoId = simuladoId,
+                uid = uid,
+                title = title,
+                totalQuestions = totalQuestions,
+                disciplines = JSONArray(disciplines).toString(),
+                subjects = JSONArray(subjects).toString(),
+                difficulties = JSONArray(difficulties).toString(),
+                timeLimitMinutes = timeLimitMinutes,
+                isCebraspeModel = isCebraspeModel,
+                createdAt = System.currentTimeMillis(),
+            )
+            dao.saveCustomSimulado(simulado)
+            simuladoId
+        }
+
+    internal suspend fun getCustomSimulados(uid: String): List<CustomSimuladoEntity> =
+        withContext(Dispatchers.IO) {
+            dao.customSimulados(uid)
+        }
+
+    internal suspend fun getCustomSimulado(uid: String, simuladoId: String): CustomSimuladoEntity? =
+        withContext(Dispatchers.IO) {
+            dao.customSimulado(uid, simuladoId)
+        }
+
+    internal suspend fun saveCustomSimuladoAnswers(simuladoId: String, answers: List<CustomSimuladoAnswerEntity>) =
+        withContext(Dispatchers.IO) {
+            dao.saveCustomSimuladoAnswers(answers)
+        }
+
+    internal suspend fun getCustomSimuladoAnswers(simuladoId: String): List<CustomSimuladoAnswerEntity> =
+        withContext(Dispatchers.IO) {
+            dao.customSimuladoAnswers(simuladoId)
+        }
+
+    // ============================================================
+    // Parte F: Trilhas de Estudo
+    // ============================================================
+
+    internal suspend fun getStudyTrails(uid: String): List<StudyTrailEntity> =
+        withContext(Dispatchers.IO) {
+            dao.studyTrails(uid)
+        }
+
+    internal suspend fun saveStudyTrail(trail: StudyTrailEntity) =
+        withContext(Dispatchers.IO) {
+            dao.saveStudyTrail(trail)
+        }
+
+    // ============================================================
+    // Parte G: Revisão Inteligente / Flashcards
+    // ============================================================
+
+    internal suspend fun getSmartReviews(uid: String): List<SmartReviewEntity> =
+        withContext(Dispatchers.IO) {
+            dao.smartReviews(uid)
+        }
+
+    internal suspend fun saveSmartReview(review: SmartReviewEntity) =
+        withContext(Dispatchers.IO) {
+            dao.saveSmartReview(review)
+        }
+
+    // ============================================================
+    // Parte H: Painel de Desempenho
+    // ============================================================
+
+    internal suspend fun getPerformanceRecords(uid: String): List<PerformanceRecordEntity> =
+        withContext(Dispatchers.IO) {
+            dao.performanceRecords(uid)
+        }
+
+    internal suspend fun savePerformanceRecord(record: PerformanceRecordEntity) =
+        withContext(Dispatchers.IO) {
+            dao.savePerformanceRecord(record)
+        }
+
+    internal suspend fun savePerformanceRecord(
+        uid: String,
+        date: String,
+        questionsAnswered: Int,
+        correctAnswers: Int,
+        wrongAnswers: Int,
+        blankAnswers: Int,
+        netScore: Int,
+        percentCorrect: Double,
+        avgTimePerQuestionMillis: Long,
+        subjectsJson: String?,
+    ) =
+        withContext(Dispatchers.IO) {
+            val record = PerformanceRecordEntity(
+                uid = uid,
+                date = date,
+                questionsAnswered = questionsAnswered,
+                correctAnswers = correctAnswers,
+                wrongAnswers = wrongAnswers,
+                blankAnswers = blankAnswers,
+                netScore = netScore,
+                percentCorrect = percentCorrect,
+                avgTimePerQuestionMillis = avgTimePerQuestionMillis,
+                subjectsJson = subjectsJson,
+                createdAt = System.currentTimeMillis(),
+            )
+            dao.savePerformanceRecord(record)
+        }
+
+    // ============================================================
+    // Parte I: Plano de Estudos
+    // ============================================================
+
+    internal suspend fun getStudyPlan(uid: String): StudyPlanEntity? =
+        withContext(Dispatchers.IO) {
+            dao.studyPlan(uid)
+        }
+
+    internal suspend fun saveStudyPlan(plan: StudyPlanEntity) =
+        withContext(Dispatchers.IO) {
+            dao.saveStudyPlan(plan)
+        }
+
+    internal suspend fun saveStudyPlan(
+        uid: String,
+        startDate: Long,
+        examDate: Long?,
+        daysAvailable: List<String>?,
+        hoursPerDay: Int,
+        blockMinutes: Int,
+        restDays: List<String>?,
+        distributionJson: String?,
+        goalsJson: String?,
+        reviewsJson: String?,
+    ) =
+        withContext(Dispatchers.IO) {
+            val plan = StudyPlanEntity(
+                uid = uid,
+                startDate = startDate,
+                examDate = examDate,
+                daysAvailable = daysAvailable?.let { JSONArray(it).toString() },
+                hoursPerDay = hoursPerDay,
+                blockMinutes = blockMinutes,
+                restDays = restDays?.let { JSONArray(it).toString() },
+                distributionJson = distributionJson,
+                goalsJson = goalsJson,
+                reviewsJson = reviewsJson,
+                createdAt = System.currentTimeMillis(),
+                updatedAt = System.currentTimeMillis(),
+            )
+            dao.saveStudyPlan(plan)
+        }
 }
+
+data class CebraspeResult(
+    val sessionId: String,
+    val totalQuestions: Int,
+    val correctAnswers: Int,
+    val wrongAnswers: Int,
+    val blankAnswers: Int,
+    val netScore: Int,
+    val percentCorrect: Double,
+)

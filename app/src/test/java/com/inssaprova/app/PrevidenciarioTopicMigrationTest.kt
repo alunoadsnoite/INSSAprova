@@ -68,7 +68,12 @@ class PrevidenciarioTopicMigrationTest {
         val db = Room.databaseBuilder(context, StudyDatabase::class.java, name)
             .addMigrations(StudyDatabase.unifyPrevidenciarioTopics, StudyDatabase.archiveQuestionVariants, StudyDatabase.addExamElapsedTime,
                 StudyDatabase.addAttemptSyncId,
-                StudyDatabase.uniqueAttemptSyncId).build()
+                StudyDatabase.uniqueAttemptSyncId,
+                StudyDatabase.addRemoteBankVersion,
+                StudyDatabase.addIncrementalQuestionBankSync,
+                StudyDatabase.addIncrementalProgressSync,
+                    StudyDatabase.addEtapa6PedagogicalFeatures,
+                    StudyDatabase.addProgressDocumentCursor).build()
         try {
             val dao = db.dao()
             val questions = dao.questions().first()

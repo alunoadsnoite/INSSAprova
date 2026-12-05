@@ -1,6 +1,8 @@
 package com.inssaprova.app
 
 import android.graphics.BitmapFactory
+import com.inssaprova.app.data.Attempt
+import com.inssaprova.app.data.Question
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectTransformGestures
@@ -32,17 +34,38 @@ private data class MindMapPage(
     val asset: String,
     val correction: String
 )
-private data class StudyCard(val topic: String, val front: String, val back: String)
+private data class StudyCard(val id: String, val topic: String, val front: String, val back: String)
+
+internal fun latestMistakes(attempts: List<Attempt>, bank: Map<Int, Question>): List<Question> =
+    attempts.sortedByDescending { it.createdAt }.distinctBy { it.questionId }
+        .filterNot { it.correct }.mapNotNull { bank[it.questionId] }
+
+private fun Question.asReviewCard() = StudyCard(
+    "question:$id",
+    topic.orEmpty(),
+    prompt + options.joinToString(separator = "\n", prefix = "\n\n"),
+    listOfNotNull(options.getOrNull(correctIndex), editorialReview(id)?.decisivePoint ?: explanation)
+        .joinToString("\n\n"),
+)
+
+private const val CARD_DAY_MILLIS = 86_400_000L
+private const val CARD_RETRY_MILLIS = 600_000L
+private val cardReviewIntervals = listOf(1, 3, 7, 14, 30)
 
 @Composable
-internal fun StudyMaterials(showMaps: Boolean, onBack: () -> Unit) {
+internal fun StudyMaterials(
+    showMaps: Boolean,
+    reviewQuestions: List<Question> = emptyList(),
+    correctionQuestion: Question? = null,
+    onBack: () -> Unit,
+) {
     var subject by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedMap by rememberSaveable { mutableStateOf<String?>(null) }
     val title = if (showMaps) "Mapas mentais" else "Flashcards"
     val handleBack = {
         when {
             selectedMap != null -> selectedMap = null
-            subject != null -> subject = null
+            correctionQuestion == null && subject != null -> subject = null
             else -> onBack()
         }
     }
@@ -50,14 +73,25 @@ internal fun StudyMaterials(showMaps: Boolean, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TextButton(onClick = handleBack) { Text("Voltar") }
         Text(title, style = MaterialTheme.typography.headlineSmall)
-        if (subject == null) {
+        if (!showMaps && correctionQuestion != null) {
+            CardReview(listOf(correctionQuestion.asReviewCard()))
+        } else if (subject == null) {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (!showMaps && reviewQuestions.isNotEmpty()) {
+                    item {
+                        Card(onClick = { subject = "mistakes" }, modifier = Modifier.fillMaxWidth()) {
+                            Text("Dos meus erros", Modifier.padding(16.dp))
+                        }
+                    }
+                }
                 items(Discipline.entries) { discipline ->
                     Card(onClick = { subject = discipline.name }, modifier = Modifier.fillMaxWidth()) {
                         Text(discipline.label, Modifier.padding(16.dp))
                     }
                 }
             }
+        } else if (subject == "mistakes") {
+            CardReview(reviewQuestions.map { it.asReviewCard() })
         } else {
             Text(Discipline.valueOf(requireNotNull(subject)).label, style = MaterialTheme.typography.titleMedium)
             if (showMaps) MindMaps(requireNotNull(subject), selectedMap) { selectedMap = it }
@@ -327,7 +361,7 @@ private fun StudyCards(subject: String) {
                 context.assets.open("flashcards.tsv").bufferedReader().useLines { lines ->
                     lines.mapNotNull { line ->
                         val parts = line.split('|', limit = 4)
-                        if (parts.size == 4 && parts[0] == subject) StudyCard(parts[1], parts[2], parts[3])
+                        if (parts.size == 4 && parts[0] == subject) StudyCard("asset:${parts[0]}:${parts[1]}:${parts[2]}", parts[1], parts[2], parts[3])
                         else null
                     }.toList()
                 }
@@ -338,16 +372,49 @@ private fun StudyCards(subject: String) {
     val deck = cards
     if (deck == null) { CircularProgressIndicator(); return }
     if (deck.isEmpty()) { Text("Nenhum flashcard disponível nesta matéria."); return }
-    var index by rememberSaveable(subject) { mutableIntStateOf(0) }
-    var revealed by rememberSaveable(subject) { mutableStateOf(false) }
-    val position = index.coerceIn(deck.indices)
-    val card = deck[position]
+    CardReview(deck)
+}
+
+@Composable
+private fun CardReview(deck: List<StudyCard>) {
+    val context = LocalContext.current
+    val preferences = remember(context) {
+        context.getSharedPreferences("flashcard_review", android.content.Context.MODE_PRIVATE)
+    }
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            kotlinx.coroutines.delay(10_000)
+            now = System.currentTimeMillis()
+        }
+    }
+    val due = deck.filter { preferences.getLong("${it.id}:due", 0) <= now }
+    val card = due.firstOrNull()
+    if (card == null) {
+        Text("Revisões em dia")
+        Text("Os cartões reaparecem quando chega a próxima revisão.")
+        return
+    }
+    var revealed by rememberSaveable(card.id) { mutableStateOf(false) }
+
+    fun review(remembered: Boolean) {
+        val stage = if (remembered) {
+            (preferences.getInt("${card.id}:stage", -1) + 1).coerceIn(0, cardReviewIntervals.lastIndex)
+        } else -1
+        val delay = if (remembered) cardReviewIntervals[stage] * CARD_DAY_MILLIS else CARD_RETRY_MILLIS
+        val reviewedAt = System.currentTimeMillis()
+        preferences.edit().putInt("${card.id}:stage", stage)
+            .putLong("${card.id}:due", reviewedAt + delay).apply()
+        revealed = false
+        now = reviewedAt
+    }
+
     LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { Text("Cartão ${position + 1} de ${deck.size}") }
+        item { Text("${due.size} cartões para revisar agora") }
         item {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(card.topic, style = MaterialTheme.typography.labelLarge)
+                    if (card.topic.isNotBlank()) Text(card.topic, style = MaterialTheme.typography.labelLarge)
                     Text(card.front, style = MaterialTheme.typography.titleLarge)
                     if (revealed) {
                         HorizontalDivider()
@@ -356,11 +423,14 @@ private fun StudyCards(subject: String) {
                 }
             }
         }
-        item { Button(onClick = { revealed = !revealed }) { Text(if (revealed) "Ocultar resposta" else "Revelar resposta") } }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(enabled = position > 0, onClick = { index = position - 1; revealed = false }) { Text("Anterior") }
-                OutlinedButton(enabled = position < deck.lastIndex, onClick = { index = position + 1; revealed = false }) { Text("Próximo") }
+            if (revealed) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Button(onClick = { review(true) }) { Text("Lembrei") }
+                    OutlinedButton(onClick = { review(false) }) { Text("Rever em 10 minutos") }
+                }
+            } else {
+                Button(onClick = { revealed = true }) { Text("Revelar resposta") }
             }
         }
     }
