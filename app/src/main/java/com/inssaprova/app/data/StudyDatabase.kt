@@ -42,6 +42,7 @@ data class Attempt(
     val selectedIndex: Int,
     val correct: Boolean,
     val createdAt: Long = System.currentTimeMillis(),
+    val durationMillis: Long? = null,
 )
 
 @Dao
@@ -56,10 +57,13 @@ interface StudyDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun seed(questions: List<Question>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveSession(session: StudySession)
     @Insert suspend fun addAttempts(attempts: List<Attempt>)
+    @Query("SELECT * FROM attempts ORDER BY id") suspend fun backupAttempts(): List<Attempt>
+    @Query("DELETE FROM attempts") suspend fun clearAttempts()
+    @Query("DELETE FROM study_session") suspend fun clearSession()
 }
 
 @TypeConverters(QuestionOptionsConverter::class)
-@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 4, exportSchema = true)
+@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 5, exportSchema = true)
 abstract class StudyDatabase : RoomDatabase() {
     abstract fun dao(): StudyDao
 
@@ -100,9 +104,15 @@ abstract class StudyDatabase : RoomDatabase() {
             }
         }
 
+        private val addAttemptDuration = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE attempts ADD COLUMN durationMillis INTEGER")
+            }
+        }
+
         fun get(context: Context): StudyDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, StudyDatabase::class.java, "study.db")
-                .addMigrations(addSession, addBankMetadata, addExamDetails)
+                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration)
                 .build()
                 .also { instance = it }
         }

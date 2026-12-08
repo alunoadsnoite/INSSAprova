@@ -30,3 +30,30 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Sign APK with original key
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          keystore="$(mktemp)"
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$signer" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out "$RUNNER_TEMP/INSSAprova-signed.apk" app/build/outputs/apk/debug/app-debug.apk
+          "$signer" verify --verbose --print-certs "$RUNNER_TEMP/INSSAprova-signed.apk" | tee "$RUNNER_TEMP/cert.txt"
+          grep -iF 'Signer #1 certificate SHA-256 digest: 7a12dd994b7a0b308a21dcb99a545f4f5b51a227bef05a00fb601716b0101b81' "$RUNNER_TEMP/cert.txt"
+      - name: Upload signed APK
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        uses: actions/upload-artifact@v4
+        with:
+          name: INSSAprova-signed
+          path: ${{ runner.temp }}/INSSAprova-signed.apk
+          if-no-files-found: error
+          retention-days: 30

@@ -60,3 +60,11 @@ internal fun advancedTopic(source: String): String? = when {
 internal fun questionTopic(subject: String, source: String): String? =
     trainingTopic(source) ?: advancedTopic(source) ?: previdenciarioTopic(subject)
         .takeIf { disciplineFor(subject) == Discipline.PREVIDENCIARIO }
+
+
+internal fun questionXpMultiplier(
+    question: Question?
+): Int =
+    if (question != null &&
+        disciplineFor(question.subject) == Discipline.PREVIDENCIARIO
+    ) 2 else 1
