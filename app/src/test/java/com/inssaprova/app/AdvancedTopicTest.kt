@@ -41,24 +41,53 @@ class AdvancedTopicTest {
             advancedTopic(row.optString("source"))?.let { row.getString("subject") to it }
         }.toSet()
         val paternity = rows.filter { it.optString("topic") == "Salário-paternidade e licença-paternidade" }
+        assertEquals(55, paternity.size)
         assertEquals(
-            mapOf("Fácil" to 10, "Médio" to 10, "Difícil" to 10),
+            mapOf("Fácil" to 15, "Médio" to 20, "Difícil" to 20),
             paternity.groupingBy { trainingLevel(it.getString("source")) }.eachCount(),
         )
         assertTrue(paternity.all { it.getString("legalReference").isNotBlank() })
         val newItems = (rows - paternity.toSet()).filter { trainingLevel(it.optString("source")) != null }
-        assertEquals(760, newItems.size)
+        // 3.2.0 added a 25-item training batch to 20 previdenciário topics (5 easy, 10 medium,
+        // 10 hard). The 18 training topics that are not in the advanced catalog must keep
+        // their 5 easy items, while the 65 catalog topics keep 10 (Financiamento also received
+        // the new batch, reaching 15).
+        assertEquals(1_235, newItems.size)
         val levels = newItems.groupBy { trainingLevel(it.getString("source")) }
         val easy = levels.getValue("Fácil").groupingBy { row ->
             val subject = row.getString("subject")
             subject to questionTopic(subject, row.getString("source"))
         }.eachCount()
-        assertEquals(originalTopics, easy.keys)
-        assertEquals(setOf(10), easy.values.toSet())
+        assertEquals(83, easy.keys.size)
+        assertTrue(easy.keys.containsAll(originalTopics))
+        assertEquals(18, (easy.keys - originalTopics).size)
+        val expectedEasyCounts = easy.keys.associateWith { key ->
+            when {
+                key == "Direito Previdenciário" to "Financiamento da Seguridade Social" -> 15
+                key in originalTopics -> 10
+                else -> 5
+            }
+        }
+        assertEquals(expectedEasyCounts, easy)
         val medium = levels.getValue("Médio")
-        assertEquals(110, medium.size)
+        assertEquals(300, medium.size)
         assertTrue(medium.all { disciplineFor(it.getString("subject")) == Discipline.PREVIDENCIARIO })
-        assertEquals(7, medium.groupBy { it.getString("source") }.size)
-        assertTrue(newItems.all { it.getJSONArray("options").toString() == """["Certo","Errado"]""" })
+        assertEquals(26, medium.groupBy { it.getString("source") }.size)
+        val hard = levels.getValue("Difícil")
+        assertEquals(190, hard.size)
+        assertTrue(hard.all { disciplineFor(it.getString("subject")) == Discipline.PREVIDENCIARIO })
+        assertEquals(19, hard.groupBy { it.getString("source") }.size)
+        assertTrue(hard.groupBy { it.getString("source") }.values.all { it.size == 10 })
+        assertTrue(levels.getValue("Fácil").all { row ->
+            val options = row.getJSONArray("options")
+            options.length() == 2 && List(options.length()) { options.getString(it) }.toSet().size == 2
+        })
+        val fourOptionItems = (medium + hard).filter { it.getJSONArray("options").length() == 4 }
+        assertEquals(380, fourOptionItems.size)
+        assertTrue(fourOptionItems.all { row ->
+            val options = row.getJSONArray("options")
+            List(options.length()) { options.getString(it) }.toSet().size == options.length()
+        })
+        assertTrue((medium + hard).all { it.getJSONArray("options").length() in setOf(2, 4) })
     }
 }

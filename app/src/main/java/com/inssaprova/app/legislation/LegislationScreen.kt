@@ -147,8 +147,12 @@ fun LegislationLibrary() {
                     search.isBlank() &&
                     filter == "Todos"
                 ) {
+                    val unavailableCount = documents.count { it.articles.isEmpty() }
+                    if (unavailableCount > 0) {
+                        item { Text("Normas com texto indisponível: $unavailableCount") }
+                    }
                     librarySections.forEach { section ->
-                        val laws = documents.filter { it.group == section }
+                        val laws = documents.filter { it.group == section && it.articles.isNotEmpty() }
                         if (laws.isNotEmpty()) item { Text(section, style = MaterialTheme.typography.titleMedium) }
                         items(laws, key = { it.id }) { law ->
                             Card(
@@ -159,7 +163,7 @@ fun LegislationLibrary() {
                                     Text(law.title, style = MaterialTheme.typography.titleMedium)
                                     Text(law.description)
                                     Text(law.edition)
-                                    if (law.articles.isNotEmpty()) Text("${law.articles.size} artigos offline")
+                                    Text("${law.articles.size} artigos offline")
                                 }
                             }
                         }
@@ -170,7 +174,7 @@ fun LegislationLibrary() {
                             item {
                                 Text(law.title, style = MaterialTheme.typography.titleLarge)
                                 Text(law.edition)
-                                Text("Fonte consultada em ${law.updatedAt.removePrefix("Consulta em ")}")
+                                Text("Data registrada no catálogo: ${law.updatedAt.removePrefix("Consulta em ")}")
                                 TextButton(onClick = { uriHandler.openUri(law.sourceUrl) }) {
                                     Text("Abrir texto na fonte oficial")
                                 }

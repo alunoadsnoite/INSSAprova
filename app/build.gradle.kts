@@ -22,7 +22,7 @@ android {
 
     androidResources {
         ignoreAssetsPattern =
-            "questions.json:questions_autoral_210.json"
+            "questions.json:questions_autoral_210.json:etica-6-1.webp"
     }
 
     buildFeatures {
@@ -33,6 +33,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
@@ -69,6 +70,7 @@ dependencies {
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
     implementation(libs.coroutines)
+    implementation(libs.work.runtime)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     androidTestImplementation(libs.androidx.junit)

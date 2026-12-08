@@ -1,0 +1,3202 @@
+[
+  {
+    "id": 9195,
+    "subject": "Direito Previdenciário",
+    "prompt": "São três os tipos de CAT: inicial; de reabertura; e de comunicação de óbito.",
+    "source": "CESPE/Cebraspe · INSS · Curso de Formação, 3ª turma · 06/04/2025 · item 29",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 9196,
+    "subject": "Direito Previdenciário",
+    "prompt": "A filiação do segurado facultativo ao RGPS decorre automaticamente do exercício de atividade remunerada.",
+    "source": "CESPE/Cebraspe · INSS · Curso de Formação, 4ª turma · 08/02/2026 · item 28",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 9197,
+    "subject": "Direito Previdenciário",
+    "prompt": "É vedado ao INSS iniciar, de ofício, a revisão de benefícios.",
+    "source": "CESPE/Cebraspe · INSS · Curso de Formação, 4ª turma · 08/02/2026 · item 113",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11185,
+    "subject": "Direito Previdenciário",
+    "prompt": "A existência de vários órgãos gestores não satisfaz, por si, o objetivo de diversidade da base de financiamento se uma proposta concentra todas as fontes em uma única contribuição sobre salários.",
+    "source": "Simulado autoral 02 · Estilo CESPE/Cebraspe · item 03, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11186,
+    "subject": "Direito Previdenciário",
+    "prompt": "A garantia previdenciária de preservação do valor real determina que todo benefício seja reajustado para o valor do teto, independentemente de sua renda anterior.",
+    "source": "Simulado autoral 02 · Estilo CESPE/Cebraspe · item 05, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11187,
+    "subject": "Direito Previdenciário",
+    "prompt": "A autonomia do Direito Previdenciário impede utilizar a Constituição e o Direito Tributário para interpretar suas normas de custeio.",
+    "source": "Simulado autoral 02 · Estilo CESPE/Cebraspe · item 06, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11188,
+    "subject": "Direito Previdenciário",
+    "prompt": "Retorno voluntário ao trabalho pelo aposentado por incapacidade permanente mantém a aposentadoria até ele completar pelo menos seis meses na nova atividade.",
+    "source": "Simulado autoral 02 · Estilo CESPE/Cebraspe · item 25, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11189,
+    "subject": "Direito Previdenciário",
+    "prompt": "O Serviço Social deve considerar problemas concretos dos beneficiários e pode atuar coletivamente, em vez de se limitar à leitura de uma relação de documentos.",
+    "source": "Simulado autoral 02 · Estilo CESPE/Cebraspe · item 38, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11190,
+    "subject": "Direito Previdenciário",
+    "prompt": "A inscrição no CadÚnico substitui a prova da deficiência de criança requerente do BPC, bastando que a família esteja cadastrada.",
+    "source": "Simulado autoral 02 · Estilo CESPE/Cebraspe · item 43, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11191,
+    "subject": "Direito Previdenciário",
+    "prompt": "A pensão mensal do Zika prevista em 2025 é necessariamente de R$ 50.000,00 por mês, porque esse é o valor nominal da indenização na mesma lei.",
+    "source": "Simulado autoral 02 · Estilo CESPE/Cebraspe · item 50, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11192,
+    "subject": "Direito Previdenciário",
+    "prompt": "Recolhimento de 5% que seja válido na sua categoria não elimina a necessidade de verificar complementação para a emissão de CTC.",
+    "source": "Simulado autoral 02 · Estilo CESPE/Cebraspe · item 55, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11193,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma aposentadoria do RGPS foi concedida a Luís, que permanece trabalhando como empregado. A Constituição distingue a incidência contributiva sobre essas duas receitas de modo que",
+    "source": "Simulado autoral 02 · Estilo FCC · item 01, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11194,
+    "subject": "Direito Previdenciário",
+    "prompt": "O CNPS possui, pela Lei 8.213/1991, representantes do Governo Federal e da sociedade civil. A composição numérica correta é",
+    "source": "Simulado autoral 02 · Estilo FCC · item 02, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11195,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma política busca ampliar o conjunto de riscos sociais protegidos e o alcance da proteção às pessoas. As dimensões objetiva e subjetiva da universalidade correspondem, respectivamente, a",
+    "source": "Simulado autoral 02 · Estilo FCC · item 03, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11196,
+    "subject": "Direito Previdenciário",
+    "prompt": "A participação de recursos orçamentários no financiamento da Seguridade demonstra que",
+    "source": "Simulado autoral 02 · Estilo FCC · item 04, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11197,
+    "subject": "Direito Previdenciário",
+    "prompt": "A preservação do poder aquisitivo dos benefícios previdenciários encontra fundamento específico no dever constitucional de",
+    "source": "Simulado autoral 02 · Estilo FCC · item 05, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11198,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma dependente pede pensão em 2026 por óbito ocorrido em 2024. A escolha da legislação de concessão deverá observar, como regra,",
+    "source": "Simulado autoral 02 · Estilo FCC · item 06, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11199,
+    "subject": "Direito Previdenciário",
+    "prompt": "Quanto à leitura sistemática de um dispositivo previdenciário, deve o intérprete",
+    "source": "Simulado autoral 02 · Estilo FCC · item 07, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11200,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma IN é modificada validamente por outra IN, permanecendo ambas subordinadas à lei. Dessa situação decorre que",
+    "source": "Simulado autoral 02 · Estilo FCC · item 08, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11201,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma lei expressamente estabelece vigência imediata. Nesse caso, o prazo geral de 45 dias da LINDB",
+    "source": "Simulado autoral 02 · Estilo FCC · item 09, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11202,
+    "subject": "Direito Previdenciário",
+    "prompt": "Marcelo está aposentado pelo RGPS e volta a trabalhar em emprego abrangido pelo regime. Quanto às prestações decorrentes dessa nova atividade, a Lei 8.213 prevê, quando empregado, as exceções de",
+    "source": "Simulado autoral 02 · Estilo FCC · item 10, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11203,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sílvia deixou atividade obrigatória, possui 150 contribuições sem interrupção que tenha causado perda da qualidade e não tem desemprego comprovado para a extensão adicional. O prazo nominal de graça dessa hipótese pode ser de",
+    "source": "Simulado autoral 02 · Estilo FCC · item 11, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11204,
+    "subject": "Direito Previdenciário",
+    "prompt": "Vera deixa de contribuir como facultativa, sem outra hipótese mais favorável de proteção. Seu prazo específico de graça e a natureza da inscrição são",
+    "source": "Simulado autoral 02 · Estilo FCC · item 12, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11205,
+    "subject": "Direito Previdenciário",
+    "prompt": "O segurado retido ou recluso conserva a qualidade, pela hipótese específica legal, até",
+    "source": "Simulado autoral 02 · Estilo FCC · item 13, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11206,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um estudante adulto começa a exercer atividade remunerada abrangida como autônomo. Para enquadramento previdenciário dessa atividade, sua condição estudantil",
+    "source": "Simulado autoral 02 · Estilo FCC · item 14, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11207,
+    "subject": "Direito Previdenciário",
+    "prompt": "Paulo mantém qualidade durante benefício por incapacidade temporária. O fato de não haver recolhimento mensal próprio nesse intervalo",
+    "source": "Simulado autoral 02 · Estilo FCC · item 15, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11208,
+    "subject": "Direito Previdenciário",
+    "prompt": "Tendo perdido a qualidade, um segurado possui quatro contribuições antigas válidas e faz seis novas. Sem dispensa de carência, para benefício por incapacidade que exige 12 contribuições,",
+    "source": "Simulado autoral 02 · Estilo FCC · item 16, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11209,
+    "subject": "Direito Previdenciário",
+    "prompt": "Considere empregado com remuneração mensal de R$ 2.000,00, sem outros vínculos. Em 2026, aplicando 7,5% até R$ 1.621,00 e 9% sobre o restante, a contribuição aproximada é",
+    "source": "Simulado autoral 02 · Estilo FCC · item 17, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11210,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um segurado empregado possui dois vínculos, cada um com remuneração de R$ 5.000,00. Para a base contributiva individual consolidada em 2026, respeitado o teto, considera-se",
+    "source": "Simulado autoral 02 · Estilo FCC · item 18, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11211,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma verba constitui férias indenizadas com respectivo adicional, dentro da exclusão legal. Quanto ao SC,",
+    "source": "Simulado autoral 02 · Estilo FCC · item 19, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11212,
+    "subject": "Direito Previdenciário",
+    "prompt": "Contribuinte individual recolhe pessoalmente a contribuição mensal e o dia 15 não tem expediente bancário. Na regra geral pertinente,",
+    "source": "Simulado autoral 02 · Estilo FCC · item 20, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11213,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um empregador conclui que o uso do eSocial tornou facultativos os descontos e recolhimentos legais. Essa conclusão é",
+    "source": "Simulado autoral 02 · Estilo FCC · item 21, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11214,
+    "subject": "Direito Previdenciário",
+    "prompt": "A remuneração de uma competência posterior à reforma fica abaixo do mínimo, exigindo ajuste para aproveitamento. A Constituição e a EC 103",
+    "source": "Simulado autoral 02 · Estilo FCC · item 22, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11215,
+    "subject": "Direito Previdenciário",
+    "prompt": "Para distinguir salário de contribuição, salário de benefício e renda mensal, a associação correta é",
+    "source": "Simulado autoral 02 · Estilo FCC · item 23, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11216,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma mulher, nova filiada após a reforma e sem hipótese especial, requer aposentadoria programada aos 60 anos com 20 de contribuição. Quanto ao requisito etário geral,",
+    "source": "Simulado autoral 02 · Estilo FCC · item 24, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11217,
+    "subject": "Direito Previdenciário",
+    "prompt": "Homem de 65 anos, com carência e tempo exigidos da transição por idade, deixou de contribuir e perdeu a qualidade. Quanto a essa perda,",
+    "source": "Simulado autoral 02 · Estilo FCC · item 25, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11218,
+    "subject": "Direito Previdenciário",
+    "prompt": "Segurada com qualidade mantida, mas poucas contribuições, sofre acidente de qualquer natureza que causa incapacidade. A carência de benefício por incapacidade, nessa hipótese,",
+    "source": "Simulado autoral 02 · Estilo FCC · item 26, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11219,
+    "subject": "Direito Previdenciário",
+    "prompt": "Aposentadoria por incapacidade permanente decorrente de acidente do trabalho tem média de R$ 3.500,00. Sem adicionais ou outros ajustes, o coeficiente pós-reforma determina",
+    "source": "Simulado autoral 02 · Estilo FCC · item 27, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11220,
+    "subject": "Direito Previdenciário",
+    "prompt": "Aposentado por incapacidade permanente recebe o adicional de 25% pela necessidade de assistência permanente de terceiro. Com sua morte, esse adicional",
+    "source": "Simulado autoral 02 · Estilo FCC · item 28, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11221,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um empregado que preenche os requisitos do auxílio-acidente possui SB de R$ 3.000,00. Pela fórmula de 50%, o benefício corresponde a R$ 1.500,00, abaixo do mínimo de 2026. Essa circunstância",
+    "source": "Simulado autoral 02 · Estilo FCC · item 29, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11222,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em aborto não criminoso comprovado por atestado médico, o salário-maternidade tem, conforme a regra regulamentar específica, duração de",
+    "source": "Simulado autoral 02 · Estilo FCC · item 30, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11223,
+    "subject": "Direito Previdenciário",
+    "prompt": "Para empregada doméstica, a regra legal de valor do salário-maternidade pago diretamente corresponde, assegurado o mínimo,",
+    "source": "Simulado autoral 02 · Estilo FCC · item 31, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11224,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pela Lei 15.222/2025, internação da mãe ou do recém-nascido superior a duas semanas, por complicações médicas relacionadas ao parto, implica salário-maternidade",
+    "source": "Simulado autoral 02 · Estilo FCC · item 32, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11225,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um dependente adulto, sem situação excepcional, requer pensão cem dias após o óbito em 2026. Quanto ao início da prestação, a regra geral do art. 74 aponta",
+    "source": "Simulado autoral 02 · Estilo FCC · item 33, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11226,
+    "subject": "Direito Previdenciário",
+    "prompt": "Viúva de 47 anos, sem invalidez ou deficiência, tinha casamento de um ano; o segurado contribuíra por 30 meses e morreu de causa comum, sem exceção legal aplicável. A duração da pensão é, em regra,",
+    "source": "Simulado autoral 02 · Estilo FCC · item 34, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11227,
+    "subject": "Direito Previdenciário",
+    "prompt": "A pensão pós-reforma tem base de R$ 4.000,00, integralmente abaixo do teto, e dependente inválido habilitado. Na hipótese especial do art. 23, § 2º, o percentual até o teto é",
+    "source": "Simulado autoral 02 · Estilo FCC · item 35, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11228,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um segurado pretende converter em comum tempo especial exercido integralmente em 2022. Quanto à conversão, a EC 103",
+    "source": "Simulado autoral 02 · Estilo FCC · item 36, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11229,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pessoa com deficiência se aposenta por idade com 20 grupos de 12 contribuições. Usando o coeficiente específico da LC 142 e SB de R$ 3.000,00, sem fator favorável ou outro ajuste, a renda será de",
+    "source": "Simulado autoral 02 · Estilo FCC · item 37, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11230,
+    "subject": "Direito Previdenciário",
+    "prompt": "Quanto à carência dos serviços de Serviço Social e reabilitação profissional,",
+    "source": "Simulado autoral 02 · Estilo FCC · item 38, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11231,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Lei 8.213 prevê auxílio para tratamento ou exame fora do domicílio no contexto de",
+    "source": "Simulado autoral 02 · Estilo FCC · item 39, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11232,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma empresa pretende dispensar imotivadamente, em contrato por prazo indeterminado, trabalhador com deficiência abrangido pela disciplina do art. 93. A lei condiciona essa dispensa à",
+    "source": "Simulado autoral 02 · Estilo FCC · item 40, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11233,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma pessoa supõe que estar aposentada exclui qualquer atendimento de reabilitação profissional. Nos termos do art. 90,",
+    "source": "Simulado autoral 02 · Estilo FCC · item 41, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11234,
+    "subject": "Direito Previdenciário",
+    "prompt": "Três integrantes do grupo familiar legal do BPC possuem renda computável total de 0,6 salário mínimo. A renda por pessoa é",
+    "source": "Simulado autoral 02 · Estilo FCC · item 42, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11235,
+    "subject": "Direito Previdenciário",
+    "prompt": "Após a morte de titular de BPC, sua esposa pede para continuar recebendo o mesmo benefício como pensão. O pedido de transmissão",
+    "source": "Simulado autoral 02 · Estilo FCC · item 43, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11236,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pessoa com deficiência beneficiária do BPC é contratada como aprendiz. A LOAS admite recebimento concomitante da remuneração e do BPC por até",
+    "source": "Simulado autoral 02 · Estilo FCC · item 44, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11237,
+    "subject": "Direito Previdenciário",
+    "prompt": "Para análise da deficiência no BPC, a conclusão deve considerar",
+    "source": "Simulado autoral 02 · Estilo FCC · item 45, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11238,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Lei 15.157/2025 exige, na perícia de requerente de BPC com síndrome da imunodeficiência adquirida,",
+    "source": "Simulado autoral 02 · Estilo FCC · item 46, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11239,
+    "subject": "Direito Previdenciário",
+    "prompt": "Quanto ao auxílio-inclusão, a LOAS estabelece que",
+    "source": "Simulado autoral 02 · Estilo FCC · item 47, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11240,
+    "subject": "Direito Previdenciário",
+    "prompt": "A pensão especial por talidomida é reconhecida a partir da causa legal da deficiência. Seu caráter vitalício significa que",
+    "source": "Simulado autoral 02 · Estilo FCC · item 48, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11241,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na pensão especial da Lei 15.156/2025 relacionada ao Zika, o termo inicial previsto no art. 2º, § 1º, é",
+    "source": "Simulado autoral 02 · Estilo FCC · item 49, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11242,
+    "subject": "Direito Previdenciário",
+    "prompt": "A prorrogação de salário-maternidade prevista na Lei 15.156/2025 para nascimento de criança com deficiência permanente decorrente da síndrome congênita associada ao Zika é de",
+    "source": "Simulado autoral 02 · Estilo FCC · item 50, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11243,
+    "subject": "Direito Previdenciário",
+    "prompt": "Durante o seguro-defeso, uma situação de início de atividade remunerada é identificada nos termos da hipótese legal de cancelamento. A providência compatível com o art. 4º é",
+    "source": "Simulado autoral 02 · Estilo FCC · item 51, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11244,
+    "subject": "Direito Previdenciário",
+    "prompt": "Para não confundir as pensões especiais do Zika de 2020 e de 2025, deve o candidato",
+    "source": "Simulado autoral 02 · Estilo FCC · item 52, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11245,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Constituição veda a instituição de novos RPPS. Dessa vedação decorre que",
+    "source": "Simulado autoral 02 · Estilo FCC · item 53, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11246,
+    "subject": "Direito Previdenciário",
+    "prompt": "A contagem recíproca assegurada constitucionalmente abrange",
+    "source": "Simulado autoral 02 · Estilo FCC · item 54, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11247,
+    "subject": "Direito Previdenciário",
+    "prompt": "Servidor deseja usar tempo certificado de um regime em outro e afirma que uma CTC válida dispensa ler a legislação local de aposentadoria. A afirmação é",
+    "source": "Simulado autoral 02 · Estilo FCC · item 55, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11248,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na contagem recíproca, reconhecer tempo no regime de origem",
+    "source": "Simulado autoral 02 · Estilo FCC · item 56, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11249,
+    "subject": "Direito Previdenciário",
+    "prompt": "Mulher abrangida pelo pedágio de 50% tinha, no marco da reforma, um ano faltante para completar o tempo exigido. Quanto a esse faltante e seu adicional, deverá cumprir após o marco",
+    "source": "Simulado autoral 02 · Estilo FCC · item 57, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11250,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em acumulação autorizada sujeita às faixas da EC 103, o benefício secundário vale quatro mínimos. O total devido desse benefício, após a redução por faixas, corresponde a",
+    "source": "Simulado autoral 02 · Estilo FCC · item 58, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11251,
+    "subject": "Direito Previdenciário",
+    "prompt": "A EC 140/2026 permite considerar, para contribuição e efetivo exercício dos agentes abrangidos, o tempo de readaptação",
+    "source": "Simulado autoral 02 · Estilo FCC · item 59, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11252,
+    "subject": "Direito Previdenciário",
+    "prompt": "No processo previdenciário, DER e DIP representam, respectivamente,",
+    "source": "Simulado autoral 02 · Estilo FCC · item 60, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11253,
+    "subject": "Direito Previdenciário",
+    "prompt": "A sociedade civil, com nove membros de um total de 15 no CNPS, não ocupa a maioria dos assentos, pois seis representantes governamentais são numericamente superiores.",
+    "source": "Simulado autoral 03 · Estilo CESPE/Cebraspe · item 03, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11254,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Lei 8.742/1993 é a LOAS, enquanto a Lei 8.213/1991 disciplina os planos de benefícios da Previdência.",
+    "source": "Simulado autoral 03 · Estilo CESPE/Cebraspe · item 06, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11255,
+    "subject": "Direito Previdenciário",
+    "prompt": "Segurado que perdeu a qualidade depois de reunir integralmente requisitos de aposentadoria pode deixar pensão na ressalva do art. 102, § 2º, sem que isso imponha usar para a pensão a legislação da data de aquisição da aposentadoria.",
+    "source": "Simulado autoral 03 · Estilo CESPE/Cebraspe · item 08, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11256,
+    "subject": "Direito Previdenciário",
+    "prompt": "A condição de segurado especial dos membros familiares depende apenas de parentesco, ainda que nunca trabalhem na atividade rural ou pesqueira familiar.",
+    "source": "Simulado autoral 03 · Estilo CESPE/Cebraspe · item 15, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11257,
+    "subject": "Direito Previdenciário",
+    "prompt": "A contribuição de 5% do facultativo de baixa renda depende apenas de ter renda familiar reduzida, sendo irrelevantes renda própria, dedicação ao próprio lar e CadÚnico.",
+    "source": "Simulado autoral 03 · Estilo CESPE/Cebraspe · item 23, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11258,
+    "subject": "Direito Previdenciário",
+    "prompt": "O auxílio-acidente é prestação indenizatória relacionada à redução da capacidade após consolidação das lesões, nas condições legais.",
+    "source": "Simulado autoral 03 · Estilo CESPE/Cebraspe · item 24, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11259,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma pensão comum com sete dependentes possui coeficiente limitado a 100%. Se esse número cai sucessivamente a seis e a cinco, permanece 100%; ao restarem quatro, o coeficiente ordinário passa a 90%, sem hipótese especial.",
+    "source": "Simulado autoral 03 · Estilo CESPE/Cebraspe · item 34, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11260,
+    "subject": "Direito Previdenciário",
+    "prompt": "Serviço Social e reabilitação profissional são serviços previdenciários dispensados de carência.",
+    "source": "Simulado autoral 03 · Estilo CESPE/Cebraspe · item 38, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11261,
+    "subject": "Direito Previdenciário",
+    "prompt": "O dever de participar da reabilitação permite tratar cirurgia e transfusão de sangue como intervenções compulsórias sem consentimento.",
+    "source": "Simulado autoral 03 · Estilo CESPE/Cebraspe · item 41, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11262,
+    "subject": "Direito Previdenciário",
+    "prompt": "A pensão especial do modelo de Zika de 2020 e a do diploma de 2025 têm necessariamente requisitos idênticos e a mesma regra de acumulação com BPC.",
+    "source": "Simulado autoral 03 · Estilo CESPE/Cebraspe · item 50, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11263,
+    "subject": "Direito Previdenciário",
+    "prompt": "Regime A certificou período já consumido em aposentadoria, recolhido originalmente em plano reduzido. Apresentar CTC e oferecer complementação não torna, por si, livre esse mesmo tempo para nova aposentadoria por contagem recíproca em regime B.",
+    "source": "Simulado autoral 03 · Estilo CESPE/Cebraspe · item 54, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11264,
+    "subject": "Direito Previdenciário",
+    "prompt": "A vedação constitucional de novos RPPS extinguiu automaticamente todos os regimes próprios preexistentes na data da reforma.",
+    "source": "Simulado autoral 03 · Estilo CESPE/Cebraspe · item 56, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11265,
+    "subject": "Direito Previdenciário",
+    "prompt": "No art. 24 da EC 103, a redução do benefício secundário é calculada pelo percentual da última faixa sobre todo o seu valor.",
+    "source": "Simulado autoral 03 · Estilo CESPE/Cebraspe · item 58, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11266,
+    "subject": "Direito Previdenciário",
+    "prompt": "O conjunto constitucional que reúne saúde, assistência social e previdência denomina-se",
+    "source": "Simulado autoral 03 · Estilo FCC · item 01, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11267,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em um estudo do CNPS, afirma-se: I. Há 15 membros. II. A sociedade civil ocupa 60% dos assentos. III. Cada um dos três segmentos civis possui 20% do total do conselho. À luz da composição legal, está correto o que se afirma em",
+    "source": "Simulado autoral 03 · Estilo FCC · item 02, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11268,
+    "subject": "Direito Previdenciário",
+    "prompt": "A participação justa nas despesas de financiamento, considerando diferentes condições dos contribuintes, relaciona-se diretamente à",
+    "source": "Simulado autoral 03 · Estilo FCC · item 03, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11269,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um programa oferece atendimento de saúde a pessoa sem histórico contributivo. Esse acesso é",
+    "source": "Simulado autoral 03 · Estilo FCC · item 04, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11270,
+    "subject": "Direito Previdenciário",
+    "prompt": "A administração da Seguridade prevista na Constituição deve ter caráter",
+    "source": "Simulado autoral 03 · Estilo FCC · item 05, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11271,
+    "subject": "Direito Previdenciário",
+    "prompt": "No sistema básico de normas, o Decreto 3.048/1999 é o",
+    "source": "Simulado autoral 03 · Estilo FCC · item 06, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11272,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sérgio completou todos os requisitos de aposentadoria antes da reforma, não a requereu, perdeu a qualidade e faleceu em 2026. Preenchidos os demais requisitos da pensão, a interpretação correta é",
+    "source": "Simulado autoral 03 · Estilo FCC · item 07, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11273,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma lei cria contribuição social do art. 195 e declara vigência imediata. A cláusula",
+    "source": "Simulado autoral 03 · Estilo FCC · item 08, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11274,
+    "subject": "Direito Previdenciário",
+    "prompt": "Ao identificar lacuna, o intérprete propõe criar contribuição por analogia e dispensar outra por equidade, sem autorização legal. Segundo o CTN,",
+    "source": "Simulado autoral 03 · Estilo FCC · item 09, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11275,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pessoa adulta sem atividade remunerada abrangida pode, atendidos os requisitos, contribuir como",
+    "source": "Simulado autoral 03 · Estilo FCC · item 10, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11276,
+    "subject": "Direito Previdenciário",
+    "prompt": "Admite-se que o prazo nominal de graça de um segurado termina em 31/03/2026 e que o vencimento legal da competência imediatamente posterior é 15/05/2026, sem particularidade bancária. Uma incapacidade acidentária começa em 15/05. Quanto à qualidade e à data da perda,",
+    "source": "Simulado autoral 03 · Estilo FCC · item 11, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11277,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em regra, a idade mínima para filiação como facultativo é de",
+    "source": "Simulado autoral 03 · Estilo FCC · item 12, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11278,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em relação ao doméstico e ao facultativo, a assertiva correta é",
+    "source": "Simulado autoral 03 · Estilo FCC · item 13, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11279,
+    "subject": "Direito Previdenciário",
+    "prompt": "Durante recebimento de auxílio-acidente, o segurado supõe que tem manutenção ilimitada da qualidade apenas por receber a indenização. Essa conclusão",
+    "source": "Simulado autoral 03 · Estilo FCC · item 14, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11280,
+    "subject": "Direito Previdenciário",
+    "prompt": "Após perda da qualidade, há dez contribuições antigas aproveitáveis para auxílio-reclusão. Sem dispensa legal, o menor número de novas contribuições necessário para atingir a carência e o requisito de recomposição será de",
+    "source": "Simulado autoral 03 · Estilo FCC · item 15, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11281,
+    "subject": "Direito Previdenciário",
+    "prompt": "A inscrição previdenciária, isoladamente considerada, corresponde ao",
+    "source": "Simulado autoral 03 · Estilo FCC · item 16, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11282,
+    "subject": "Direito Previdenciário",
+    "prompt": "Calcule a contribuição de empregado com R$ 3.500,00 e sem outro vínculo em 2026. Use 7,5% sobre R$ 1.621,00; 9% sobre R$ 1.281,84; 12% sobre R$ 597,16. Arredonde somente o total para centavos. O resultado é",
+    "source": "Simulado autoral 03 · Estilo FCC · item 17, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11283,
+    "subject": "Direito Previdenciário",
+    "prompt": "A fonte constitucional que incide sobre o lucro da empresa integra o financiamento",
+    "source": "Simulado autoral 03 · Estilo FCC · item 18, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11284,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sobre o teto individual de SC e a contribuição patronal ordinária sobre folha, é correto afirmar que",
+    "source": "Simulado autoral 03 · Estilo FCC · item 19, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11285,
+    "subject": "Direito Previdenciário",
+    "prompt": "Três competências distintas do mesmo ano têm contribuições inferiores ao mínimo, cada qual equivalente a 40% da contribuição mínima. Admitido o agrupamento legal e sem outros valores, o conjunto permite formar, em termos aritméticos,",
+    "source": "Simulado autoral 03 · Estilo FCC · item 20, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11286,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma empresa apresenta informações da folha corretamente, mas não recolhe a contribuição devida. O envio da declaração",
+    "source": "Simulado autoral 03 · Estilo FCC · item 21, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11287,
+    "subject": "Direito Previdenciário",
+    "prompt": "O plano reduzido de contribuição válido para facultativo deve ser examinado para uso em CTC porque",
+    "source": "Simulado autoral 03 · Estilo FCC · item 22, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11288,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma trabalhadora recebe 13º de R$ 2.000,00 e salário mensal de R$ 2.000,00. Para aplicar a disciplina de contribuição, deve-se",
+    "source": "Simulado autoral 03 · Estilo FCC · item 23, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11289,
+    "subject": "Direito Previdenciário",
+    "prompt": "A idade geral da nova filiada mulher para aposentadoria programada, sem hipótese especial, é",
+    "source": "Simulado autoral 03 · Estilo FCC · item 24, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11290,
+    "subject": "Direito Previdenciário",
+    "prompt": "Segurado sofre acidente de causa não ocupacional e se torna permanentemente incapaz. O acidente pode dispensar carência, mas",
+    "source": "Simulado autoral 03 · Estilo FCC · item 25, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11291,
+    "subject": "Direito Previdenciário",
+    "prompt": "Homem não aposentado falece em 2026 por causa comum, com média contributiva de R$ 7.000,00 e 28 anos de contribuição. A aposentadoria hipotética por incapacidade permanente segue a fórmula geral. Há três dependentes, sem invalidez ou deficiência especial. A pensão global calculada é",
+    "source": "Simulado autoral 03 · Estilo FCC · item 26, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11292,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma pensão não sujeita à regra especial de invalidez tem base fixa de R$ 6.000,00 e seis dependentes. Um perde a condição, restando cinco. Sem outros ajustes, o percentual global passa de",
+    "source": "Simulado autoral 03 · Estilo FCC · item 27, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11293,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um dependente inválido deixa de integrar pensão de base R$ 5.000,00, restando dois dependentes sem condição especial. Sem outros ajustes, o recálculo ordinário será de",
+    "source": "Simulado autoral 03 · Estilo FCC · item 28, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11294,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um auxílio por incapacidade temporária tem SB de R$ 4.000,00 e média dos 12 últimos SC de R$ 3.200,00. Sem outras particularidades, o resultado da aplicação conjunta das duas regras é",
+    "source": "Simulado autoral 03 · Estilo FCC · item 29, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11295,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma mãe recebe salário-maternidade por 20 dias antes do parto. A internação ligada ao parto, superior a duas semanas, enquadra-se no art. 71, § 3º. Após a alta, a parcela de 120 dias sofrerá o desconto legal do pré-parto. O período restante pós-alta será de",
+    "source": "Simulado autoral 03 · Estilo FCC · item 30, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11296,
+    "subject": "Direito Previdenciário",
+    "prompt": "O auxílio-acidente pode ser devido a empregado que volta ao trabalho com redução consolidada da capacidade porque",
+    "source": "Simulado autoral 03 · Estilo FCC · item 31, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11297,
+    "subject": "Direito Previdenciário",
+    "prompt": "O salário-maternidade de 2026, após a dispensa geral de carência adotada pelo INSS,",
+    "source": "Simulado autoral 03 · Estilo FCC · item 32, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11298,
+    "subject": "Direito Previdenciário",
+    "prompt": "Viúvo de 40 anos, dependente habilitado como cônjuge, casou-se há um ano; o segurado tinha apenas dez contribuições e faleceu em acidente de qualquer natureza. Sem invalidez ou outra particularidade, a duração pela faixa etária será de",
+    "source": "Simulado autoral 03 · Estilo FCC · item 33, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11299,
+    "subject": "Direito Previdenciário",
+    "prompt": "No mesmo óbito, filho de 15 anos e cônjuge adulto requerem pensão, sem situação excepcional, ambos no 120º dia. Quanto à regra geral de início,",
+    "source": "Simulado autoral 03 · Estilo FCC · item 34, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11300,
+    "subject": "Direito Previdenciário",
+    "prompt": "Comprovada efetiva exposição por 20 anos, novo filiado sujeito à regra especial da EC 103 deverá observar a idade correspondente de",
+    "source": "Simulado autoral 03 · Estilo FCC · item 35, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11301,
+    "subject": "Direito Previdenciário",
+    "prompt": "Após perda da qualidade, segurado tem vinte contribuições antigas e completa seis novas. Sobre a carência de incapacidade temporária, sem dispensa,",
+    "source": "Simulado autoral 03 · Estilo FCC · item 36, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11302,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pessoa muda de grau de deficiência durante a vida contributiva e pede aposentadoria pela LC 142. Quanto aos períodos,",
+    "source": "Simulado autoral 03 · Estilo FCC · item 37, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11303,
+    "subject": "Direito Previdenciário",
+    "prompt": "A finalidade de orientar beneficiários sobre direitos e meios de exercê-los é típica do",
+    "source": "Simulado autoral 03 · Estilo FCC · item 38, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11304,
+    "subject": "Direito Previdenciário",
+    "prompt": "A emissão do certificado de reabilitação profissional",
+    "source": "Simulado autoral 03 · Estilo FCC · item 39, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11305,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma empresa tem 1.000 empregados e outra 1.001. Quanto aos percentuais da reserva do art. 93, aplicam-se, respectivamente,",
+    "source": "Simulado autoral 03 · Estilo FCC · item 40, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11306,
+    "subject": "Direito Previdenciário",
+    "prompt": "Cirurgia e transfusão indicadas em contexto previdenciário devem ser tratadas como",
+    "source": "Simulado autoral 03 · Estilo FCC · item 41, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11307,
+    "subject": "Direito Previdenciário",
+    "prompt": "O BPC possui natureza",
+    "source": "Simulado autoral 03 · Estilo FCC · item 42, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11308,
+    "subject": "Direito Previdenciário",
+    "prompt": "O BPC da pessoa com deficiência considera impedimento de longo prazo e barreiras. Um diagnóstico isolado",
+    "source": "Simulado autoral 03 · Estilo FCC · item 43, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11309,
+    "subject": "Direito Previdenciário",
+    "prompt": "Família legal de quatro pessoas tem renda bruta de dois mínimos. Um mínimo é aposentadoria de integrante com 70 anos, enquadrada na exclusão legal; o outro é renda computável. Desconsiderada a aposentadoria, e sem outras exclusões, a renda por pessoa será",
+    "source": "Simulado autoral 03 · Estilo FCC · item 44, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11310,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sobre a possibilidade de meio mínimo por pessoa na análise de BPC, é correto afirmar que",
+    "source": "Simulado autoral 03 · Estilo FCC · item 45, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11311,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma pessoa com deficiência torna-se aprendiz e recebe BPC. A exceção legal de concomitância",
+    "source": "Simulado autoral 03 · Estilo FCC · item 46, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11312,
+    "subject": "Direito Previdenciário",
+    "prompt": "A renda de auxílio-inclusão e a remuneração correspondente de membro familiar, nas condições do art. 26-A, § 3º, são analisadas, para manutenção de BPC anteriormente concedido a outro familiar,",
+    "source": "Simulado autoral 03 · Estilo FCC · item 47, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11313,
+    "subject": "Direito Previdenciário",
+    "prompt": "A pensão especial por talidomida é legalmente",
+    "source": "Simulado autoral 03 · Estilo FCC · item 48, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11314,
+    "subject": "Direito Previdenciário",
+    "prompt": "Quanto à perícia do benefício especial de Zika previsto em 2025, a lei admite laudo de junta",
+    "source": "Simulado autoral 03 · Estilo FCC · item 49, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11315,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma família compara três valores: indenização do Zika de 2025, pensão do modelo de 2020 e pensão do modelo de 2025. A associação correta é",
+    "source": "Simulado autoral 03 · Estilo FCC · item 50, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11316,
+    "subject": "Direito Previdenciário",
+    "prompt": "O seguro-defeso, como modalidade de seguro-desemprego do pescador, tem fonte de pagamento vinculada ao",
+    "source": "Simulado autoral 03 · Estilo FCC · item 51, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11317,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma falsidade relevante é comprovada nas informações do seguro-defeso, apesar de haver registro de pescador regular. O registro",
+    "source": "Simulado autoral 03 · Estilo FCC · item 52, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11318,
+    "subject": "Direito Previdenciário",
+    "prompt": "O ocupante exclusivamente de cargo em comissão pertence, em regra, ao",
+    "source": "Simulado autoral 03 · Estilo FCC · item 53, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11319,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um período já usado em aposentadoria de regime A é apresentado para contagem recíproca em regime B. Na análise, deve-se",
+    "source": "Simulado autoral 03 · Estilo FCC · item 54, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11320,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um contribuinte pede CTC de períodos recolhidos em plano reduzido e de tempo rural reconhecido sob disciplina própria. Para o pedido,",
+    "source": "Simulado autoral 03 · Estilo FCC · item 55, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11321,
+    "subject": "Direito Previdenciário",
+    "prompt": "Regime de origem e instituidor não se confundem porque",
+    "source": "Simulado autoral 03 · Estilo FCC · item 56, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11322,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na transição comum por pontos em 2026, um homem soma 103 pontos, mas tem apenas 34 anos de contribuição. Quanto à regra do art. 15,",
+    "source": "Simulado autoral 03 · Estilo FCC · item 57, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11323,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em acumulação autorizada sujeita ao art. 24, o benefício principal vale cinco mínimos e o secundário, 4,5 mínimos. Aplicadas as faixas ao secundário, o total das duas parcelas será de",
+    "source": "Simulado autoral 03 · Estilo FCC · item 58, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11324,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Lei 15.157 dispensa certas reavaliações médico-periciais periódicas quando constatado impedimento/incapacidade permanente, irreversível ou irrecuperável. Essa dispensa",
+    "source": "Simulado autoral 03 · Estilo FCC · item 59, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11325,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Lei 15.371/2026 foi publicada com vigência fixada para 1º/01/2027. Em 17/10/2026, quanto ao salário-paternidade por ela instituído,",
+    "source": "Simulado autoral 03 · Estilo FCC · item 60, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11326,
+    "subject": "Direito Previdenciário",
+    "prompt": "A uniformidade e equivalência de proteção entre populações urbanas e rurais impede a própria Constituição de prever redução etária para aposentadoria rural.",
+    "source": "Simulado autoral 01 · Estilo CESPE/Cebraspe · item 04, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11327,
+    "subject": "Direito Previdenciário",
+    "prompt": "Mesmo após alterações válidas na IN 128, o servidor do INSS deve aplicar a redação original de 2022 a fatos posteriores, pois instruções normativas não admitem atualização.",
+    "source": "Simulado autoral 01 · Estilo CESPE/Cebraspe · item 09, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11328,
+    "subject": "Direito Previdenciário",
+    "prompt": "Após perder a qualidade, um segurado que já tinha 30 contribuições antigas válidas precisa, em regra, de apenas seis novas para aproveitá-las na carência atual do auxílio-reclusão.",
+    "source": "Simulado autoral 01 · Estilo CESPE/Cebraspe · item 15, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11329,
+    "subject": "Direito Previdenciário",
+    "prompt": "Férias indenizadas e o respectivo adicional legalmente excluídos não recebem o mesmo tratamento contributivo das férias gozadas apenas porque ambas as verbas usam a palavra férias.",
+    "source": "Simulado autoral 01 · Estilo CESPE/Cebraspe · item 19, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11330,
+    "subject": "Direito Previdenciário",
+    "prompt": "O acidente de qualquer natureza pode dispensar a carência dos benefícios por incapacidade, mas não dispensa, por esse único fundamento, a verificação da qualidade de segurado.",
+    "source": "Simulado autoral 01 · Estilo CESPE/Cebraspe · item 28, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11331,
+    "subject": "Direito Previdenciário",
+    "prompt": "O salário-família pode alcançar filho inválido de qualquer idade, observadas as exigências da prestação e o enquadramento do segurado.",
+    "source": "Simulado autoral 01 · Estilo CESPE/Cebraspe · item 34, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11332,
+    "subject": "Direito Previdenciário",
+    "prompt": "Dependentes possuem a mesma garantia incondicionada de prestação obrigatória da reabilitação assegurada aos segurados, sem relação com as possibilidades do órgão.",
+    "source": "Simulado autoral 01 · Estilo CESPE/Cebraspe · item 39, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11333,
+    "subject": "Direito Previdenciário",
+    "prompt": "Empresa com exatamente 1.000 empregados aplica reserva de 5%, porque o limite de 1.000 já pertence à faixa superior do art. 93.",
+    "source": "Simulado autoral 01 · Estilo CESPE/Cebraspe · item 41, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11334,
+    "subject": "Direito Previdenciário",
+    "prompt": "A pensão especial por talidomida se relaciona à deficiência física decorrente da substância, sem ter seu cálculo baseado necessariamente na média contributiva do RGPS.",
+    "source": "Simulado autoral 01 · Estilo CESPE/Cebraspe · item 48, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11335,
+    "subject": "Direito Previdenciário",
+    "prompt": "A pensão especial da Lei 15.156/2025 prevê abono anual, embora o BPC, que pode ser acumulado nas condições legais, não o gere.",
+    "source": "Simulado autoral 01 · Estilo CESPE/Cebraspe · item 50, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11336,
+    "subject": "Direito Previdenciário",
+    "prompt": "A retirada de período já utilizado para aposentadoria não é livremente autorizada apenas por o interessado desejar nova destinação da CTC.",
+    "source": "Simulado autoral 01 · Estilo CESPE/Cebraspe · item 55, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11337,
+    "subject": "Direito Previdenciário",
+    "prompt": "Mulher do RGPS comum, sem regra de professora, que em 2026 possui 30 anos de contribuição e 59 anos e seis meses atinge os requisitos de idade e tempo da transição de idade progressiva, sem que isso dispense outras verificações.",
+    "source": "Simulado autoral 01 · Estilo CESPE/Cebraspe · item 57, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11338,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma norma seleciona situações de necessidade a serem atendidas e direciona prestações a grupos socialmente vulneráveis. Os objetivos constitucionais diretamente associados a essas duas escolhas são",
+    "source": "Simulado autoral 01 · Estilo FCC · item 01, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11339,
+    "subject": "Direito Previdenciário",
+    "prompt": "Considere: I. O SUS exige contribuição individual prévia. II. A assistência é prestada a quem necessitar, sem contribuição prévia. III. O RGPS possui caráter contributivo. Está correto o que se afirma APENAS em",
+    "source": "Simulado autoral 01 · Estilo FCC · item 02, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11340,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma proposta organiza a gestão da Seguridade em órgãos colegiados. A composição que atende ao modelo quadripartite constitucional reúne",
+    "source": "Simulado autoral 01 · Estilo FCC · item 03, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11341,
+    "subject": "Direito Previdenciário",
+    "prompt": "Ao propor aumento de uma prestação assistencial, o legislador deverá observar que",
+    "source": "Simulado autoral 01 · Estilo FCC · item 04, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11342,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na evolução institucional da previdência brasileira, a sequência corretamente associada aos marcos indicados é",
+    "source": "Simulado autoral 01 · Estilo FCC · item 05, p. 2 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11343,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma portaria administrativa exige condição restritiva não prevista na lei de benefício. Para resolver o conflito, deve-se reconhecer que",
+    "source": "Simulado autoral 01 · Estilo FCC · item 06, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11344,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um segurado completou todos os requisitos de uma aposentadoria antes da reforma, mas apresentou o pedido depois dela. Em princípio,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 07, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11345,
+    "subject": "Direito Previdenciário",
+    "prompt": "A respeito da integração da legislação tributária aplicável ao custeio previdenciário, é correto afirmar que",
+    "source": "Simulado autoral 01 · Estilo FCC · item 08, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11346,
+    "subject": "Direito Previdenciário",
+    "prompt": "Lei que institui contribuição social abrangida pelo art. 195 é publicada em novembro e pretende cobrá-la imediatamente. Quanto à anterioridade,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 09, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11347,
+    "subject": "Direito Previdenciário",
+    "prompt": "Clara começou emprego subordinado em atividade abrangida pelo RGPS no dia 3. Seu cadastro foi regularizado pelo empregador no dia 25. A filiação obrigatória ocorreu",
+    "source": "Simulado autoral 01 · Estilo FCC · item 10, p. 3 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11348,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sem exercer atividade remunerada, Lucas, de 19 anos, deseja iniciar contribuição facultativa. O vínculo facultativo será formalizado, nas condições regulamentares,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 11, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11349,
+    "subject": "Direito Previdenciário",
+    "prompt": "Júlia presta serviços pessoais, subordinados e remunerados à mesma família, sem finalidade lucrativa, em sua residência, três dias por semana. Enquadra-se, em regra, como",
+    "source": "Simulado autoral 01 · Estilo FCC · item 12, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11350,
+    "subject": "Direito Previdenciário",
+    "prompt": "Servidor efetivo coberto por RPPS passa também a prestar consultoria privada remunerada como autônomo. Quanto a essa atividade privada,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 13, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11351,
+    "subject": "Direito Previdenciário",
+    "prompt": "Considere que Pedro cessou atividade obrigatória, tem mais de 120 contribuições sem perda da qualidade e comprova desemprego nas condições legais. O prazo de graça dessa hipótese, antes da regra específica da data de perda, pode atingir",
+    "source": "Simulado autoral 01 · Estilo FCC · item 14, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11352,
+    "subject": "Direito Previdenciário",
+    "prompt": "Após perda da qualidade, Ana volta a contribuir e pretende usar 20 contribuições antigas válidas na carência de auxílio por incapacidade temporária. Sem hipótese de dispensa, o mínimo de novas contribuições exigido é",
+    "source": "Simulado autoral 01 · Estilo FCC · item 15, p. 4 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11353,
+    "subject": "Direito Previdenciário",
+    "prompt": "O filho de produtor agropecuário pretende enquadramento como segurado especial apenas por residir com o pai. Além dos demais requisitos legais, é necessário",
+    "source": "Simulado autoral 01 · Estilo FCC · item 16, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11354,
+    "subject": "Direito Previdenciário",
+    "prompt": "Empregado recebe remuneração que alcança mais de uma faixa da tabela previdenciária. O cálculo de sua contribuição deve",
+    "source": "Simulado autoral 01 · Estilo FCC · item 17, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11355,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em 2026, um facultativo no plano normal declara SC de um salário mínimo, R$ 1.621,00. Sua contribuição mensal de 20% corresponde a",
+    "source": "Simulado autoral 01 · Estilo FCC · item 18, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11356,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma empresa sustenta que, por seu empregado atingir o teto do RGPS, a contribuição patronal ordinária sobre a remuneração também deve parar nesse teto. A alegação é",
+    "source": "Simulado autoral 01 · Estilo FCC · item 19, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11357,
+    "subject": "Direito Previdenciário",
+    "prompt": "Quanto ao décimo terceiro salário, assinale a disciplina correta.",
+    "source": "Simulado autoral 01 · Estilo FCC · item 20, p. 5 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11358,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pessoa sem enquadramento como facultativa de baixa renda recolhe 5% do mínimo e pede validação apenas por preferir pagar menos. O pedido",
+    "source": "Simulado autoral 01 · Estilo FCC · item 21, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11359,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sobre a repartição administrativa de atribuições, é correto afirmar que",
+    "source": "Simulado autoral 01 · Estilo FCC · item 22, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11360,
+    "subject": "Direito Previdenciário",
+    "prompt": "Considere os prazos gerais atuais de recolhimento mensal, excluídas hipóteses especiais: empresa; facultativo por conta própria; empregador doméstico no DAE. A sequência correta é",
+    "source": "Simulado autoral 01 · Estilo FCC · item 23, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11361,
+    "subject": "Direito Previdenciário",
+    "prompt": "Rafael já era filiado ao RGPS antes da reforma. Aos 65 anos, comprova 15 anos de contribuição e 180 contribuições de carência. Na transição por idade, em regra,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 24, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11362,
+    "subject": "Direito Previdenciário",
+    "prompt": "No que se refere à carência, assinale o grupo composto apenas por prestações dispensadas desse requisito.",
+    "source": "Simulado autoral 01 · Estilo FCC · item 25, p. 6 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11363,
+    "subject": "Direito Previdenciário",
+    "prompt": "Homem com 27 anos de contribuição, média de R$ 4.000,00 e incapacidade permanente decorrente de doença comum recebe benefício pela fórmula geral pós-reforma, sem hipótese especial. Antes de outros ajustes, a renda calculada será de",
+    "source": "Simulado autoral 01 · Estilo FCC · item 26, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11364,
+    "subject": "Direito Previdenciário",
+    "prompt": "Empregado sofre acidente, consolida lesões com redução da capacidade habitual e retorna a trabalho remunerado. Preenchidos os requisitos do auxílio-acidente,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 28, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11365,
+    "subject": "Direito Previdenciário",
+    "prompt": "A concessão atual do auxílio-reclusão, preenchidos os demais requisitos, destina-se",
+    "source": "Simulado autoral 01 · Estilo FCC · item 29, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11366,
+    "subject": "Direito Previdenciário",
+    "prompt": "Marina, facultativa com filiação e qualidade regularmente constituídas antes do parto, pede salário-maternidade em 2026. A análise atual da carência deverá",
+    "source": "Simulado autoral 01 · Estilo FCC · item 30, p. 7 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11367,
+    "subject": "Direito Previdenciário",
+    "prompt": "Nos termos da Lei 15.415/2026, se o salário-maternidade pago diretamente pela Previdência não for concedido em até 30 dias do requerimento,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 31, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11368,
+    "subject": "Direito Previdenciário",
+    "prompt": "Dois pais empregados de baixa renda preenchem, cada um, os requisitos do salário-família em relação ao mesmo filho. Nessa situação,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 32, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11369,
+    "subject": "Direito Previdenciário",
+    "prompt": "Segurado falece e deixa companheira e mãe. A companheira possui condição de dependente e está habilitada. A mãe, ainda que comprove dependência econômica,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 33, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11370,
+    "subject": "Direito Previdenciário",
+    "prompt": "Após a reforma, uma pensão tem base de R$ 3.000,00 e três dependentes, nenhum com invalidez ou deficiência que atraia regra especial. O valor global inicial, antes de outras verificações, é",
+    "source": "Simulado autoral 01 · Estilo FCC · item 34, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11371,
+    "subject": "Direito Previdenciário",
+    "prompt": "Para óbito em 2026, cônjuge de 36 anos, sem invalidez ou deficiência, tinha união de cinco anos; o segurado havia vertido 30 contribuições. Sem exceção adicional, a duração prevista é de",
+    "source": "Simulado autoral 01 · Estilo FCC · item 35, p. 8 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11372,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na regra aplicável a novo filiado para aposentadoria especial por 25 anos de efetiva exposição, a idade mínima correspondente é de",
+    "source": "Simulado autoral 01 · Estilo FCC · item 36, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11373,
+    "subject": "Direito Previdenciário",
+    "prompt": "Mulher com deficiência moderada busca aposentadoria por tempo pela LC 142/2013. O tempo exigido e a regra do fator previdenciário são, respectivamente,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 37, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11374,
+    "subject": "Direito Previdenciário",
+    "prompt": "No atendimento previdenciário, o Serviço Social deve",
+    "source": "Simulado autoral 01 · Estilo FCC · item 38, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11375,
+    "subject": "Direito Previdenciário",
+    "prompt": "A reabilitação profissional pode incluir",
+    "source": "Simulado autoral 01 · Estilo FCC · item 39, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11376,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma empresa possui 600 empregados. A reserva legal de cargos para reabilitados e pessoas com deficiência habilitadas é, nessa faixa, de",
+    "source": "Simulado autoral 01 · Estilo FCC · item 40, p. 9 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11377,
+    "subject": "Direito Previdenciário",
+    "prompt": "Segurado submetido a processo de reabilitação recebe indicação de cirurgia e transfusão de sangue. Quanto a esses procedimentos,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 41, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11378,
+    "subject": "Direito Previdenciário",
+    "prompt": "José tem 65 anos e nunca contribuiu. Em vulnerabilidade, pede BPC. O tratamento correto é",
+    "source": "Simulado autoral 01 · Estilo FCC · item 42, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11379,
+    "subject": "Direito Previdenciário",
+    "prompt": "Para o BPC, impedimento de longo prazo é aquele que produz efeitos pelo prazo mínimo de",
+    "source": "Simulado autoral 01 · Estilo FCC · item 43, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11380,
+    "subject": "Direito Previdenciário",
+    "prompt": "Para cálculo do BPC, um requerente divide a casa com colega sem parentesco ou vínculo familiar listado na lei. A mera coabitação",
+    "source": "Simulado autoral 01 · Estilo FCC · item 44, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11381,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sobre o critério econômico do BPC, é correto afirmar que",
+    "source": "Simulado autoral 01 · Estilo FCC · item 45, p. 10 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11382,
+    "subject": "Direito Previdenciário",
+    "prompt": "Conforme a alteração da Lei 15.157/2025, beneficiário do BPC com impedimento permanente, irreversível ou irrecuperável",
+    "source": "Simulado autoral 01 · Estilo FCC · item 46, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11383,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pessoa com deficiência moderada, beneficiária de BPC e atendendo aos demais requisitos, inicia atividade obrigatória com remuneração de 1,5 mínimo. Quanto ao auxílio-inclusão,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 47, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11384,
+    "subject": "Direito Previdenciário",
+    "prompt": "O titular da pensão especial por talidomida falece. Sobre essa prestação especial,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 48, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11385,
+    "subject": "Direito Previdenciário",
+    "prompt": "Comparando as leis de pensão por síndrome congênita do Zika, assinale a distinção correta.",
+    "source": "Simulado autoral 01 · Estilo FCC · item 49, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11386,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na Lei 15.156/2025, a indenização por dano moral relacionada ao Zika consiste em",
+    "source": "Simulado autoral 01 · Estilo FCC · item 50, p. 11 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11387,
+    "subject": "Direito Previdenciário",
+    "prompt": "No marco de 17/10/2026, a gestão e concessão do seguro-defeso e sua fonte de custeio são, respectivamente,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 51, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11388,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pescador artesanal recebe seguro-defeso, mas é constatado desrespeito ao período de proibição da pesca. Conforme a lei, a situação",
+    "source": "Simulado autoral 01 · Estilo FCC · item 52, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11389,
+    "subject": "Direito Previdenciário",
+    "prompt": "Empregado público celetista, ocupante exclusivamente de cargo em comissão e servidor efetivo de ente sem RPPS estão, em regra,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 53, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11390,
+    "subject": "Direito Previdenciário",
+    "prompt": "Para usar tempo do RGPS em um RPPS por contagem recíproca, a CTC",
+    "source": "Simulado autoral 01 · Estilo FCC · item 54, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11391,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na compensação previdenciária, regime de origem e regime instituidor correspondem, respectivamente, ao que",
+    "source": "Simulado autoral 01 · Estilo FCC · item 55, p. 12 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11392,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um período de contribuição já utilizado para conceder aposentadoria em um regime",
+    "source": "Simulado autoral 01 · Estilo FCC · item 56, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11393,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na transição por pontos do RGPS comum em 2026, sem regra de professor, exigem-se",
+    "source": "Simulado autoral 01 · Estilo FCC · item 57, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11394,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na regra de pedágio de 100%, um segurado a quem faltavam três anos em 13/11/2019 deverá cumprir, após esse marco, quanto ao tempo faltante e adicional,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 58, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11395,
+    "subject": "Direito Previdenciário",
+    "prompt": "Publicada em março de 2026, a Lei 15.371/2026 instituiu salário-paternidade e fixou sua entrada em vigor em 1º/01/2027. Em 17/10/2026,",
+    "source": "Simulado autoral 01 · Estilo FCC · item 59, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11396,
+    "subject": "Direito Previdenciário",
+    "prompt": "ATUALIZAÇÃO: pela regra constitucional permanente introduzida pela EC 140/2026 no art. 201, § 8º-A, sem aplicar transições, agentes comunitários de saúde e de combate às endemias devem comprovar",
+    "source": "Simulado autoral 01 · Estilo FCC · item 60, p. 13 · referência 17/10/2026",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11409,
+    "subject": "Direito Previdenciário",
+    "prompt": "Acerca das políticas sociais que integram a seguridade social, julgue o próximo item.\nA educação, que passa por ampliações devido à reforma universitária em curso, configura-se como uma das políticas da seguridade social.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 8, p. 2 · CESPE/CEBRASPE – MPU – Analista · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11410,
+    "subject": "Direito Previdenciário",
+    "prompt": "No que se refere à seguridade social no Brasil, julgue o item seguinte. A Lei Eloy Chaves, que criou em cada uma das empresas de estradas de ferro existentes no país uma caixa de aposentadoria e pensões para os respectivos empregados, foi o primeiro ato normativo a tratar de seguridade social no Brasil.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 15, p. 4 · CESPE/CEBRASPE – INSS – Técnico do Seguro Social · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11411,
+    "subject": "Direito Previdenciário",
+    "prompt": "O Instituto Nacional do Seguro Social, autarquia federal atualmente vinculada ao Ministério da Previdência Social, surgiu, em 1990, como resultado da fusão do Instituto Nacional de Assistência Médica da Previdência Social (INAMPS) e o Instituto de Administração Financeira da Previdência e Assistência Social (IAPAS).",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 32, p. 8 · CESPE/CEBRASPE – INSS – Técnico do Seguro Social · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11412,
+    "subject": "Direito Previdenciário",
+    "prompt": "Acerca da seguridade social no Brasil, de sua evolução histórica e de seus princípios, julgue o item a seguir. A Lei Eloy Chaves, de 1923, foi um marco na legislação previdenciária no Brasil, pois unificou os diversos institutos de aposentadoria e criou o INPS.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 35, p. 9 · CESPE/CEBRASPE – DPU – Defensor Público Federal · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11414,
+    "subject": "Direito Previdenciário",
+    "prompt": "Julgue o item seguinte, relativos à seguridade social e ao regime geral de previdência social.\nA saúde e a assistência social integram a seguridade social e são prestadas, independentemente de contribuição, nos casos legais; já a previdência social apresenta caráter contributivo.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 52, p. 13 · CESPE/CEBRASPE – TCE-PA – Auditor · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11417,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Seguridade Social encontra-se inserida no título da Ordem Social da Constituição Federal e tem entre seus objetivos:",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 68, p. 17 · FCC – Técnico do Seguro Social – INSS · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11419,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um dos objetivos da seguridade social é a universalidade da cobertura e do atendimento, meta cumprida em relação à assistência social e à saúde, mas não à previdência.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 70, p. 18 · CESPE/CEBRASPE - INSS – Técnico do Seguro Social · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11420,
+    "subject": "Direito Previdenciário",
+    "prompt": "A seguridade social obedecerá a diversos princípios, tais como a vedação à seletividade na prestação dos serviços e à redutibilidade do valor nominal dos benefícios.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 74, p. 19 · CESPE/CEBRASPE – INSS – Técnico do Seguro Social · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11421,
+    "subject": "Direito Previdenciário",
+    "prompt": "Julgue os itens a seguir, relativos a objetivos balizadores para o poder público na organização da seguridade social.\nI. Diversidade da base de financiamento.\nII. Equidade na forma de participação no custeio.\nIII. Irredutibilidade do valor dos benefícios.\nAssinale a opção correta.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 79, p. 20 · CESPE/CEBRASPE – APEX Brasil – Administração · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11422,
+    "subject": "Direito Previdenciário",
+    "prompt": "O princípio democrático exige a necessidade de envolvimento de diversos segmentos na administração do sistema de seguridade, de forma que sua gestão deve contar com a participação dos trabalhadores, dos empregadores, dos aposentados e do governo.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 82, p. 21 · CESPE/CEBRASPE – INSS – Técnico do Seguro Social – 2022 · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11423,
+    "subject": "Direito Previdenciário",
+    "prompt": "João, especialista em gestão pública, foi consultado pela deputada federal Maria em relação ao modelo de gestão a ser adotado na seguridade social, o que iria subsidiar a elaboração de uma proposição legislativa que pretendia apresentar.\nFoi corretamente informado a Maria que a referida gestão:",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 83, p. 21 · FGV - 2024 - TRF - 1ª REGIÃO - Analista Judiciário · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11424,
+    "subject": "Direito Previdenciário",
+    "prompt": "As propostas orçamentárias anuais ou plurianuais da seguridade social são elaboradas por comissão formada necessariamente por representantes das áreas da saúde, da previdência social e da assistência social.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 98, p. 25 · CESPE/CEBRASPE – INSS – Técnico do Seguro Social · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11425,
+    "subject": "Direito Previdenciário",
+    "prompt": "Raquel, estudante de Direito, em uma aula de Direito Previdenciário, recebeu a explicação do seu professor que a Constituição Federal de 1988 prevê que nenhum benefício ou serviço da seguridade social poderá ser criado, majorado ou estendido sem a correspondente fonte de custeio total.\nNesse sentido, regra constitucional explicada refere-se à",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 108, p. 27 · FGV - 2024 - AL-TO - Analista Legislativo · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11426,
+    "subject": "Direito Previdenciário",
+    "prompt": "Suponha que o Executivo federal tenha editado um decreto para regular matéria referente à criação de um novo benefício previdenciário e ao aumento da contribuição para arcar com o custeio do benefício criado. Nesse caso, tanto o segurado pode exigir a imediata concessão do benefício instituído quanto a previdência pode exigir o imediato pagamento da alíquota majorada.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 109, p. 28 · CESPE/CEBRASPE – INSS (Guarulhos) – Técnico do Seguro Social - 2022 · gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11427,
+    "subject": "Direito Previdenciário",
+    "prompt": "As igrejas e os templos de qualquer culto são isentos de contribuições para a seguridade social.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 112, p. 28 · CESPE/CEBRASPE – INSS (Guarulhos) – Técnico do Seguro Social · gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11428,
+    "subject": "Direito Previdenciário",
+    "prompt": "A seguridade social será financiada por toda a sociedade, de forma direta e indireta, nos termos da lei, mediante recursos provenientes dos orçamentos da União, dos Estados, do Distrito Federal e dos Municípios e das contribuições sociais especificadas pela Constituição Federal. A esse respeito, é correto afirmar que",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 114, p. 29 · VUNESP - IPRESB-SP - Analista de Processos  Previdenciários · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11431,
+    "subject": "Direito Previdenciário",
+    "prompt": "As atividades de saúde são de relevância pública e sua organização obedecerá diversos princípios reitores, entre os quais o acesso universal; a descentralização, com direção única em cada esfera; e a participação da iniciativa privada na assistência à saúde, desde que obedecidos os princípios constitucionais.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 136, p. 34 · CESPE/CEBRASPE – INSS – Técnico do Seguro Social – 2022 · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11432,
+    "subject": "Direito Previdenciário",
+    "prompt": "A Constituição Federal é considerada uma fonte formal primária do direito previdenciário brasileiro.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 145, p. 37 · CESPE/CEBRASPE – INSS (Guarulhos) – Técnico do Seguro Social · gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11433,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em relação às fontes do direito previdenciário:",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 156, p. 39 · FCC – Técnico do Seguro Social – INSS – 2012 · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11434,
+    "subject": "Direito Previdenciário",
+    "prompt": "O princípio da territorialidade vige no âmbito do direito previdenciário, razão por que é vedada a aplicação da norma brasileira desse ramo do direito fora do território nacional.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 161, p. 41 · CESPE/CEBRASPE – INSS – Técnico do Seguro Social – 2022 · gabarito no slide",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11435,
+    "subject": "Direito Previdenciário",
+    "prompt": "Com relação ao conteúdo e à autonomia da legislação previdenciária, julgue o item abaixo. Lei complementar editada pela União poderá autorizar os estados e o DF a legislar sobre questões específicas relacionadas à seguridade social.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 166, p. 42 · CESPE/CEBRASPE – INSS – Técnico do Seguro Social – 2016 · gabarito no slide",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11436,
+    "subject": "Direito Previdenciário",
+    "prompt": "A interpretação da legislação previdenciária deve observar",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 178, p. 45 · FCC – Técnico do Seguro Social – INSS – 2012 · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11437,
+    "subject": "Direito Previdenciário",
+    "prompt": "Caso haja lacuna na legislação, o intérprete poderá valer-se de analogia, costumes e princípios gerais do direito como instrumentos integrativos para resolver questões referentes a matéria previdenciária.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 179, p. 45 · CESPE/CEBRASPE – INSS (Guarulhos) – Técnico do Seguro Social - 2022 · gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11438,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em relação à Previdência Social no Brasil, conforme legislação vigente, é INCORRETO afirmar:",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 190, p. 48 · FCC – Procurador de Contas – TCE-CE · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11441,
+    "subject": "Direito Previdenciário",
+    "prompt": "O servidor público estadual efetivo vinculado a RPPS poderá se filiar ao RGPS na condição de segurado facultativo.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 207, p. 52 · CESPE/CEBRASPE – INSS – Técnico do Seguro Social - modificada · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11444,
+    "subject": "Direito Previdenciário",
+    "prompt": "Será segurado obrigatório, na qualidade de contribuinte individual, o brasileiro contratado no Brasil para trabalhar como empregado em empresa domiciliada no exterior, cuja maioria do capital votante pertença a empresa brasileira de capital nacional.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 235, p. 59 · CESPE/CEBRASPE – INSS – Técnico do Seguro Social · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11445,
+    "subject": "Direito Previdenciário",
+    "prompt": "É considerado segurado obrigatório o exercente de mandato eletivo federal, estadual ou municipal, desde que não vinculado a regime próprio de previdência social (RPPS).",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 247, p. 62 · CESPE/CEBRASPE – INSS – Técnico do Seguro Social – 2022 · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11450,
+    "subject": "Direito Previdenciário",
+    "prompt": "Suponha que Matilde, moradora no interior da Amazônia, utilizando-se de embarcação de pequeno porte, faça da pesca artesanal seu principal meio de vida. Nesse caso hipotético, para se filiar ao RGPS, Matilde poderá fazer a sua inscrição como segurada facultativa.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 282, p. 71 · CESPE/CEBRASPE – INSS (Guarulhos) – Técnico do Seguro Social - 2022 · gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11452,
+    "subject": "Direito Previdenciário",
+    "prompt": "Claudionor tem uma pequena lavoura de feijão em seu sítio e exerce sua atividade rural apenas com o auxílio da família. Dos seus filhos, somente Aparecida trabalha fora do sítio. Embora ajude diariamente na manutenção da plantação, Aparecida também exerce atividade remunerada no grupo escolar próximo à propriedade da família. Nessa situação, Claudionor e toda a sua família são segurados especiais da previdência social.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 306, p. 77 · CESPE/CEBRASPE – INSS – Técnico do Seguro Social · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11453,
+    "subject": "Direito Previdenciário",
+    "prompt": "Pastor evangélico que atue exclusivamente em sua atividade religiosa é considerado segurado facultativo do RGPS.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 317, p. 80 · CESPE/CEBRASPE – INSS – Técnico do Seguro Social · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11456,
+    "subject": "Direito Previdenciário",
+    "prompt": "O servidor público municipal detentor de cargo efetivo, ainda que não amparado por regime próprio de previdência social, está excluído do RGPS.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 359, p. 90 · CESPE/CEBRASPE – PGE-ES – Procurador do Estado · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11457,
+    "subject": "Direito Previdenciário",
+    "prompt": "Presentes os pressupostos da filiação, é admitida a inscrição post mortem de segurado contribuinte individual e de segurado facultativo, mas não é admitida a inscrição post mortem de segurado especial.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 382, p. 96 · CESPE/CEBRASPE – INSS (Guarulhos) – Técnico do Seguro Social · gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11468,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma professora do ensino fundamental de âmbito municipal, que esteja amparada por regime próprio de previdência e ministre aulas particulares em sua residência, estará dispensada de recolher contribuições ao INSS quanto à remuneração que receba proveniente da atividade de professora particular.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 520, p. 130 · CESPE/CEBRASPE – Analista – INSS · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11469,
+    "subject": "Direito Previdenciário",
+    "prompt": "Considere as seguintes hipóteses: I.Segurado especial. II. Microempreendedor individual – MEI, de que trata a LC 123/2006, que optou plano simplificado de inclusão previdenciária. III. Segurado facultativo sem renda própria que se dedique exclusivamente ao trabalho doméstico no âmbito de sua residência, desde que pertencente à família de baixa renda. IV. Empregador doméstico. As alíquotas de contribuição e a base de cálculo para o custeio e financiamento da seguridade social em relação as hipóteses citadas acima são correta e respectivamente:",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 564, p. 141 · FCC – Procurador Autárquico – adaptada · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11471,
+    "subject": "Direito Previdenciário",
+    "prompt": "Considerando que as empresas Todos- os-Santos Indústria e Comércio, Soteropolitano Hotel de Turismo e o Banco MMC, que atuam como indústria de transformação, hotelaria e banco comercial, com graus de risco grave, médio e leve, respectivamente, é certo dizer que sua contribuição para Seguridade Social e para financiamento do benefício da aposentadoria especial, previstas no artigo 22, I e II, da Lei no 8.212/91 (somente em relação aos segurados empregados), será, respectivamente, de",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 600, p. 150 · FCC – TRT-BA – Analista Judiciário · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11475,
+    "subject": "Direito Previdenciário",
+    "prompt": "Sobre o sistema de custeio e financiamento da Seguridade Social no Brasil, nos termos da doutrina e da legislação pertinente, é INCORRETO afirmar:",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 658, p. 165 · FCC – TCE-CE – Auditor · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11480,
+    "subject": "Direito Previdenciário",
+    "prompt": "José exerce a atividade de garçom, na qualidade de empregado do Restaurante X, e recebeu no mês de dezembro, além do salário mensal, o décimo terceiro salário, gorjetas, vale-refeição, de acordo com o programa do Ministério do Trabalho, horas extras, vale-transporte, na forma da legislação própria, férias indenizadas e respectivo adicional constitucional. Nessa situação, integram o salário de contribuição de José",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 708, p. 177 · FCC – Técnico do Seguro Social – INSS · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11481,
+    "subject": "Direito Previdenciário",
+    "prompt": "A respeito do salário de contribuição, conforme estabelecido pela Lei nº 8.212/1991, é correto afirmar:",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 719, p. 180 · FCC – Juiz do Trabalho – TRT 1ª Região – adaptada · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11485,
+    "subject": "Direito Previdenciário",
+    "prompt": "Integra o salário-de-contribuição, devendo incidir as contribuições previdenciárias:",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 750, p. 188 · FCC – TRT-RJ – Juiz do Trabalho · resolução comentada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11486,
+    "subject": "Direito Previdenciário",
+    "prompt": "Os valores do salário de contribuição e dos benefícios de prestação continuada da previdência social são reajustados na mesma época e nos mesmos índices.",
+    "source": "Eduardo Tanaka · Slides Playlist 2026 · slide 754, p. 189 · CESPE/CEBRASPE – INSS (Guarulhos) – Técnico do Seguro Social · gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11661,
+    "subject": "Direito Previdenciário",
+    "prompt": "O RGPS assegura proteção tanto ao segurado quanto a seus dependentes, garantindo-lhes a prestação de benefícios em caso de incapacidade, morte e outras situações previstas em lei.",
+    "source": "CESPE/Cebraspe · INSS · Curso de Formação, 3ª turma (2025), item 16 · Eduardo Tanaka, Módulo B, questão 9B, p. 2 · gabarito do material",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11662,
+    "subject": "Direito Previdenciário",
+    "prompt": "Suponha que um servidor da administração pública federal, abrangido pelo regime próprio de previdência social (RPPS), exerça cargo administrativo e acumule a função de professor universitário em uma universidade privada, com compatibilidade de horário. Nesse caso, mesmo que o salário do servidor público federal ultrapasse o limite máximo do salário de contribuição (teto do INSS), esse segurado estará obrigado a contribuir para o regime geral de previdência social (RGPS).",
+    "source": "CESPE/Cebraspe · Polícia Federal, Contador (2025), item 84 · Eduardo Tanaka, Módulo B, questão 10B, pp. 2–3 · gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11663,
+    "subject": "Direito Previdenciário",
+    "prompt": "À luz das Instruções Normativas n.º 1.234/2012 e n.º 2.110/2022 da Receita Federal do Brasil, julgue o item subsequente. O estagiário será considerado segurado obrigatório do Regime Geral de Previdência Social se não for observado o requisito de celebração de termo de compromisso entre o educando, a parte concedente do estágio e a instituição de ensino e cumprimento de todas as obrigações nele contidas.",
+    "source": "CESPE/Cebraspe · TRF da 6ª Região, Analista Judiciário — Contabilidade (2025), item 88 · Eduardo Tanaka, Módulo C, questão 3C, p. 1 · gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11664,
+    "subject": "Português",
+    "prompt": "Em “Os analistas compararam as duas projeções. No cenário pessimista, porém, elas convergiam”, o pronome “elas” retoma “as duas projeções”.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 2, p. 1 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11665,
+    "subject": "Português",
+    "prompt": "Em “Os relatórios úteis ficaram ao lado da bússola”, as palavras “relatórios”, “úteis” e “bússola” recebem acento pela mesma regra.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 8, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11666,
+    "subject": "Português",
+    "prompt": "Em “Ao fim do plantão, Helena voltou à recepção, rouca e exausta”, o segmento “rouca e exausta” é adjunto adverbial de modo.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 12, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11667,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Considere as premissas “O pedido vai para triagem ou não entra na pauta” e “O pedido não vai para triagem”. É inválida a conclusão de que o pedido entra na pauta.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 15, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11668,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Uma equipe concluiu 115, 125, 140 e 120 análises de janeiro a abril, respectivamente. Se a média mensal de janeiro a maio excedeu 150, então a equipe concluiu pelo menos 251 análises em maio.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 18, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11669,
+    "subject": "Direito Constitucional",
+    "prompt": "É inconstitucional atribuir ao Ministério Público a consultoria jurídica permanente de uma autarquia, ainda que a atribuição esteja prevista em lei.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 19, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11670,
+    "subject": "Direito Constitucional",
+    "prompt": "A Defensoria Pública estadual integra a hierarquia do governador, a quem cabe formular, com exclusividade, a proposta orçamentária da instituição.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 20, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11671,
+    "subject": "Direito Constitucional",
+    "prompt": "Os municípios estão sujeitos tanto à vedação de recusar fé a documentos públicos quanto à de criar preferências entre si.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 21, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11672,
+    "subject": "Ética",
+    "prompt": "Em uma unidade de compras, alternar periodicamente o servidor responsável pela conferência, mesmo com capacitação e registro das atividades, necessariamente enfraquece a prevenção a fraudes.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 32, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11673,
+    "subject": "Ética",
+    "prompt": "Uma servidora que recebe de moradores propostas para melhorar o agendamento e as encaminha à área responsável, dentro de suas atribuições, atua de acordo com o dever ético de atender e aperfeiçoar a comunicação com o público.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 33, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11674,
+    "subject": "Direito Administrativo",
+    "prompt": "Para financiar uma obra estadual de interesse recíproco, a União transfere recursos por meio de instituição financeira oficial que atua como sua mandatária. Essa forma de transferência corresponde à figura do contrato de repasse.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 42, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11675,
+    "subject": "Direito Administrativo",
+    "prompt": "A continuidade de uma frota institucional padronizada pode justificar, formalmente, a indicação de marca ou modelo em licitação para adquirir bens.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 38, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11676,
+    "subject": "Direito Administrativo",
+    "prompt": "Duas empresas participam juntas de uma licitação, por meio de consórcio. A responsabilidade solidária entre elas pelas obrigações do consórcio alcança tanto a etapa licitatória quanto a execução contratual.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 39, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11677,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na revisão da segregação da massa do RPPS de Alagoas, a transferência de segurados e beneficiários do Fundo Financeiro para o Fundo Previdenciário em Capitalização exige estudo atuarial prévio que demonstre a viabilidade financeira e atuarial.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 44, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11678,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em um RPPS, ainda que os responsáveis pelo investimento tenham contribuído para causar prejuízo por aplicação irregular de recursos previdenciários, é vedado responsabilizá-los solidariamente pelo ressarcimento.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 49, p. 4 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11679,
+    "subject": "Informática",
+    "prompt": "Os formatos nativos padrão de documentos de texto do Microsoft Word e do LibreOffice Writer são idênticos, pois ambos os editores conseguem abrir arquivos do outro pacote.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 43, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11680,
+    "subject": "Informática",
+    "prompt": "Com um AutoFiltro ativo em uma tabela do Excel, é obrigatório limpar o filtro antes de poder classificar as linhas pelos valores de uma coluna.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 45, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11681,
+    "subject": "Informática",
+    "prompt": "Em um Linux sem mecanismo de atualização a quente, instalar um pacote que contém uma nova versão do kernel basta para que essa versão substitua imediatamente o kernel em execução, sem reinicialização.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 48, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11682,
+    "subject": "Informática",
+    "prompt": "Para usar o AutoFiltro do Excel em uma coluna com nomes de municípios, é preciso primeiro converter cada nome em um código numérico.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 50, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11683,
+    "subject": "Português",
+    "prompt": "A frase “Porém, serão necessárias mais duas perícias para que a equipe emita o parecer” mantém a correção gramatical se “serão necessárias” for substituído por “será necessário”.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 5, p. 1 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11684,
+    "subject": "Português",
+    "prompt": "Em “No ambulatório, realizou-se uma auditoria”, a substituição de “realizou-se” por “foi realizado” preserva a correção gramatical.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 13, p. 1 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11685,
+    "subject": "Português",
+    "prompt": "Na pergunta “Que recurso lhe proporciona mais autonomia no trabalho?”, é possível trocar “lhe” por “o” sem alterar a regência de “proporciona”.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 18, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11686,
+    "subject": "Raciocínio Lógico",
+    "prompt": "“Se a inspeção foi concluída e o relatório foi assinado, então o processo foi encerrado” é equivalente a “Se o processo não foi encerrado, então a inspeção não foi concluída ou o relatório não foi assinado”.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 22, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11687,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Se o parecer não foi assinado, a proposição “Se o parecer foi assinado e o protocolo foi emitido, então a análise terminou” é verdadeira quaisquer que sejam os valores das outras proposições simples.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 25, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11688,
+    "subject": "Direito Constitucional",
+    "prompt": "Ao formular suas relações internacionais, o Brasil observa, entre seus princípios constitucionais, a concessão de asilo político e o repúdio ao racismo e ao terrorismo.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 24, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11689,
+    "subject": "Ética",
+    "prompt": "Costumes e normas de conduta podem mudar com a época e a sociedade, ao passo que a reflexão ética examina se as obrigações podem ser justificadas por razões que ultrapassem o costume local.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 31, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11690,
+    "subject": "Ética",
+    "prompt": "No exercício da função pública, o zelo pela preservação dos bens coletivos é uma aplicação do dever de probidade.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 35, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11691,
+    "subject": "Direito Administrativo",
+    "prompt": "A omissão de prestar contas nunca pode configurar improbidade administrativa, ainda que o agente tenha condições de cumprir o dever e deixe de fazê-lo para esconder irregularidades.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · cargo 4, conhecimentos específicos · item 54 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11692,
+    "subject": "Direito Administrativo",
+    "prompt": "Em um processo administrativo federal, eventual falta sanável na documentação apresentada exige orientação ao interessado. A Administração não pode recusar o recebimento dos documentos sem fundamentar a recusa.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · cargo 4, conhecimentos específicos · item 59 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11693,
+    "subject": "Direito Previdenciário",
+    "prompt": "Viola o princípio da igualdade a cláusula de previdência complementar que reduz o valor da complementação de aposentadoria da participante pelo fato de a regra de contribuição aplicável às mulheres exigir menos tempo.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · cargo 4, conhecimentos específicos · item 69 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11694,
+    "subject": "Informática",
+    "prompt": "No Excel, a fórmula =Resumo!B2 pode ser inserida em outra aba do mesmo arquivo para buscar o valor de B2 na planilha Resumo.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 44, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11695,
+    "subject": "Informática",
+    "prompt": "Em uma distribuição Linux que usa APT ou YUM, o gerenciador de pacotes pode instalar atualizações de segurança dos repositórios oficiais configurados.",
+    "source": "CESPE/Cebraspe · Provas 2026 · UDESC (29/03/2026) · CG2 · item 49, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11696,
+    "subject": "Ética",
+    "prompt": "Em reunião reservada com fornecedores, um gestor considera que o simples fato de a reunião estar fechada ao público basta para afastar qualquer repercussão ética das declarações que fizer sobre a atuação de seu órgão.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 34, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11697,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma servidora acumula licitamente dois cargos efetivos e se afasta dos dois para assumir um cargo em comissão. Para continuar computando o tempo de contribuição nos dois vínculos do RPPS, é necessário recolher a contribuição incidente sobre a base de cada cargo efetivo.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · cargo 4, conhecimentos específicos · item 118 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11698,
+    "subject": "Direito Constitucional",
+    "prompt": "Demonstrado que uma greve de servidores foi provocada pelo atraso ilícito e reiterado dos salários pelo ente público, é incabível descontar dos vencimentos os dias parados.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · cargo 4, conhecimentos específicos · item 66 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11699,
+    "subject": "Informática",
+    "prompt": "Uma caixa postal configurada com IMAP pode manter as mensagens no servidor, permitindo que dois dispositivos consultem a mesma caixa e sincronizem estados como a marcação de leitura.",
+    "source": "CESPE/Cebraspe · Provas 2026 · ALPREV (27/09/2026) · CB2 · item 30, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11700,
+    "subject": "Português",
+    "prompt": "No trecho “Já conhecia os dois fiscais; trabalhavam na minha seção”, é possível substituir o ponto e vírgula por ponto final, iniciando “trabalhavam” com maiúscula, sem alterar o sentido nem comprometer a correção gramatical.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Justiça Eleitoral unificada (08/12/2024) · CB5, cargo 19 · item 11, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11701,
+    "subject": "Português",
+    "prompt": "Em “Eram sete horas quando cheguei. Havia quatro pessoas na sala”, as formas “eram” e “havia” são impessoais.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Justiça Eleitoral unificada (08/12/2024) · CB5, cargo 19 · item 16, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11702,
+    "subject": "Direito Administrativo",
+    "prompt": "Se uma licitação realizada há oito meses ficou sem interessados, é possível dispensar nova licitação para contratar o mesmo objeto, desde que o novo procedimento preserve todas as condições do edital anterior.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Justiça Eleitoral unificada (08/12/2024) · CB5, cargo 19 · item 34, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11703,
+    "subject": "Direito Administrativo",
+    "prompt": "O Judiciário federal deve manter sistema de controle interno integrado ao dos demais Poderes, inclusive para avaliar resultados da gestão de recursos públicos aplicados por entidades privadas.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Justiça Eleitoral unificada (08/12/2024) · CB5, cargo 19 · item 37, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11704,
+    "subject": "Direito Constitucional",
+    "prompt": "Um servidor do Judiciário pode receber delegação para praticar atos de mero expediente e de administração, desde que esses atos não tenham conteúdo decisório.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Justiça Eleitoral unificada (08/12/2024) · CB5, cargo 19 · item 47, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11705,
+    "subject": "Direito Constitucional",
+    "prompt": "A Defensoria Pública somente pode defender direitos por meio de processo judicial.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Justiça Eleitoral unificada (08/12/2024) · CB5, cargo 19 · item 48, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11706,
+    "subject": "Direito Previdenciário",
+    "prompt": "Em condições ordinárias de custeio de um RPPS, a contribuição normal total do ente federativo não pode ser inferior à dos servidores ativos nem superior ao dobro dela.",
+    "source": "CESPE/Cebraspe · Provas 2024 · PGE-PR (17/11/2024) · Procurador · questão 21, alternativa D · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11707,
+    "subject": "Direito Previdenciário",
+    "prompt": "A aplicação do novo regime de previdência complementar a um servidor já ingressado no serviço público até a data da publicação do ato de instituição do regime depende de opção prévia e expressa.",
+    "source": "CESPE/Cebraspe · Provas 2024 · PGE-PR (17/11/2024) · Procurador · questão 23, alternativa B · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11708,
+    "subject": "Informática",
+    "prompt": "É possível inserir em um slide do PowerPoint uma planilha incorporada do Excel e editar suas células a partir da apresentação.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Prefeitura de Mossoró (28/07/2024) · CB2 · item 23, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11709,
+    "subject": "Informática",
+    "prompt": "Na reutilização de slides do PowerPoint, o usuário pode escolher manter a formatação da apresentação de origem ou adotar a da apresentação de destino.",
+    "source": "CESPE/Cebraspe · Provas 2024 · Prefeitura de Mossoró (28/07/2024) · CB2 · item 25, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11710,
+    "subject": "Ética",
+    "prompt": "O alcance do Código de Ética federal exclui os funcionários de entidades paraestatais de sua incidência em qualquer situação.",
+    "source": "CESPE/Cebraspe · Provas 2024 · CNPq (14/01/2024) · CG1 · item 15, p. 1 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11711,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Um conjunto reúne seis propostas, duas das quais têm prioridade. O número de maneiras de selecionar três propostas com, no máximo, uma prioritária é maior que 15.",
+    "source": "CESPE/Cebraspe · Provas 2024 · CNPq (14/01/2024) · CG1 · item 23, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11712,
+    "subject": "Português",
+    "prompt": "Em “Uma falha difícil de perceber é a que ocorre no cadastro”, a retirada de “é a que” altera a estrutura sintática, mas mantém a correção e a coerência da frase.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 15, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11713,
+    "subject": "Português",
+    "prompt": "Em “O órgão ampliou o atendimento remoto, modalidade que reduz deslocamentos”, pode-se substituir a vírgula por travessão sem alterar o sentido nem comprometer a correção.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 16, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11714,
+    "subject": "Raciocínio Lógico",
+    "prompt": "De 60 pessoas, 17 usam o atendimento presencial e 53 usam o digital. Pelo menos dez pessoas usam os dois canais.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 26, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11715,
+    "subject": "Ética",
+    "prompt": "Para um agente público federal abrangido pela Lei de Conflito de Interesses, prestar consultoria esporádica a empresa fiscalizada pelo ente ao qual se vincula configura conflito durante o exercício do cargo.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 36, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11716,
+    "subject": "Informática",
+    "prompt": "No Windows 10, o comando Win+Tab abre um painel voltado a listar processos em segundo plano e o consumo de recursos de cada processo.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 43, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11717,
+    "subject": "Informática",
+    "prompt": "No Explorador de Arquivos do Windows 10, é possível habilitar tanto a exibição de extensões de arquivo quanto a de itens ocultos.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 47, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11718,
+    "subject": "Direito Constitucional",
+    "prompt": "Ao enumerar atribuições dos ministros de Estado, a Constituição reserva ao presidente da República a expedição de instruções para executar leis, decretos e regulamentos.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · cargo 15, conhecimentos específicos · item 53, p. 1 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11719,
+    "subject": "Direito Administrativo",
+    "prompt": "No controle externo federal, o TCU pode fiscalizar as contas nacionais de uma empresa supranacional da qual a União participe indiretamente, observados os termos do tratado constitutivo.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · cargo 15, conhecimentos específicos · item 62, p. 1 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11720,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma empresa sujeita à contribuição previdenciária sobre a receita bruta pode usar a EFD-Reinf tanto para informar a receita destinada à apuração dessa contribuição quanto para registrar os salários pagos em decorrência do vínculo de emprego.",
+    "source": "CESPE/Cebraspe · Provas 2025 · TRF6 (19/01/2025) · cargo 6, conhecimentos específicos · item 86 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11721,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Considere “Se o balcão abrir, o sistema funcionar e a equipe estiver completa, então o atendimento começará mesmo que a impressora esteja indisponível”. Tratando cada uma das cinco afirmações simples como independente, a tabela-verdade tem mais de 30 linhas.",
+    "source": "CESPE/Cebraspe · Provas 2024 · CNPq (14/01/2024) · CG1 · item 20, p. 2 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11722,
+    "subject": "Direito Administrativo",
+    "prompt": "O agente que dolosamente permite a locação de imóvel público por valor inferior ao de mercado, com perda patrimonial efetiva e comprovada, comete improbidade necessariamente enquadrada como enriquecimento ilícito.",
+    "source": "CESPE/Cebraspe · Provas 2025 · PF Administrativo (29/06/2025) · CB2, cargo 15 · item 39, p. 3 · adaptação com gabarito definitivo",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11723,
+    "subject": "Português",
+    "prompt": "No comentário “Sua autoindulgência o levava a desculpar erros que ele censurava nos colegas”, “autoindulgência” equivale a",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 3, p. 2 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11724,
+    "subject": "Português",
+    "prompt": "Em “A reunião precisou ser adiada, porquanto o laudo ainda não havia chegado”, a oração iniciada por “porquanto” apresenta",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 6, p. 3 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11725,
+    "subject": "Português",
+    "prompt": "Em “As atas em que foram registradas as decisões estão no arquivo”, a expressão “em que” pode ser corretamente substituída por",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 10, p. 3 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11726,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Um ciclista parte às 7h40 a 15 km/h. Às 7h52, outra pessoa sai do mesmo ponto pelo mesmo caminho a 25 km/h. Mantidas as velocidades, a que horas ocorre o encontro?",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 11, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11727,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Quatro equipes finalizaram, juntas, 34 análises. Cada equipe finalizou uma quantidade inteira e diferente das demais. Qual é o maior valor possível para a quantidade da equipe que menos produziu?",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 12, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11728,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Duas equipes começam juntas a digitalizar um acervo. Cada equipe recebe metade do total, sem redistribuição posterior. A primeira digitaliza 240 documentos por dia e conclui sua metade em 15 dias. A segunda digitaliza 180 por dia. Em quantos dias o acervo estará completo?",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 13, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11729,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Um arquivo contém 74 fichas. Cada ficha foi classificada em um de 18 códigos possíveis. Qual é o maior número que se pode garantir para a quantidade de fichas em pelo menos um código?",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 14, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11730,
+    "subject": "Direito Constitucional",
+    "prompt": "Para uma vaga do quinto constitucional em um TRF, Luísa é advogada com 13 anos de atividade profissional, notório saber jurídico e reputação ilibada. Caio é membro do Ministério Público com 12 anos de carreira. Qual descrição do procedimento está correta, considerados os requisitos de carreira informados?",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 27, p. 7 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11731,
+    "subject": "Direito Administrativo",
+    "prompt": "A execução de uma prestação determinada durante a obra exigiria, em regra, um termo aditivo prévio. A Administração demonstrou que precisa antecipar os efeitos da alteração. Qual prazo máximo tem para formalizar o aditivo nessa hipótese?",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 28, p. 8 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11732,
+    "subject": "Direito Previdenciário",
+    "prompt": "Considere três bases previdenciárias sob a Constituição: remuneração paga pela empresa a prestador pessoa física sem vínculo, contribuição do segurado sobre seu salário de contribuição e pensão paga pelo RGPS. Qual combinação é constitucionalmente correta?",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 50, p. 13 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11733,
+    "subject": "Direito Previdenciário",
+    "prompt": "Qual opção descreve corretamente um critério que a Lei nº 8.213/1991 aplica tanto ao filho quanto ao irmão do segurado, observada a classe de cada um?",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 53, p. 14 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11734,
+    "subject": "Português",
+    "prompt": "No comentário “O episódio termina com uma história água-com-açúcar que logo se esquece”, a expressão “água-com-açúcar” qualifica a história como",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 7, p. 3 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11735,
+    "subject": "Raciocínio Lógico",
+    "prompt": "A soma de três inteiros positivos é 116. Um deles é múltiplo de 11 e os outros dois são múltiplos de 8. Qual é o múltiplo de 11?",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 16, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11736,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Em uma palestra, 35% do público veio de outra cidade e 156 pessoas moram no município. Os visitantes de fora ocupam exatamente 7/22 das cadeiras. Quantas cadeiras há no local?",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 17, p. 5 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11737,
+    "subject": "Ética",
+    "prompt": "Para fins do Código de Ética dos Servidores do TRT da 15ª Região, qual hipótese é expressamente tratada como presente ao examinar a aplicação das restrições?",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 21, p. 5 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11738,
+    "subject": "Ética",
+    "prompt": "No Código de Ética do TRT da 15ª Região cobrado na prova, quem pode aplicar a censura ética?",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 23, p. 6 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11739,
+    "subject": "Informática",
+    "prompt": "No Windows 11, qual caminho permite selecionar o Firefox como navegador padrão pela interface do sistema?",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 29, p. 7 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11740,
+    "subject": "Informática",
+    "prompt": "Em uma planilha do Google configurada para nomes de função em inglês e argumentos separados por ponto e vírgula, A2 contém “DOCXX-071”. Que fórmula troca apenas os dois caracteres “XX” por “41”?",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 30, p. 7 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11741,
+    "subject": "Direito Administrativo",
+    "prompt": "Segundo a Lei nº 13.460/2017, qual tratamento cabe à identificação de quem apresenta manifestação formal sobre um serviço público?",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 35, p. 9 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11742,
+    "subject": "Direito Administrativo",
+    "prompt": "Uma autarquia contrata a entrega de um objeto específico em período determinado. A execução pode ser prorrogada pelo tempo necessário para concluir o objeto, mediante justificativa. Qual figura descreve esse ajuste?",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 36, p. 9 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11743,
+    "subject": "Português",
+    "prompt": "Qual oração traz verbo no mesmo tempo e modo de “O relator examinava os autos ao chegar ao gabinete”?",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 6, p. 3 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11744,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Em um treino com 32 respostas, cada acerto vale 4 pontos e cada erro retira 3 pontos. Ao responder todos os itens, uma candidata fez 58 pontos. Qual é o algarismo das unidades do número de acertos?",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 13, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11745,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Uma réplica foi ampliada na razão de 7 para 4 em todas as suas dimensões. Se a peça original tem 144 cm de altura, qual será a altura da réplica em metros?",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 15, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11746,
+    "subject": "Direito Constitucional",
+    "prompt": "O Conselho Federal da OAB questiona em ação direta uma lei estadual perante a Constituição Federal. Qual consequência processual está correta?",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 22, p. 6 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11747,
+    "subject": "Direito Administrativo",
+    "prompt": "Qual afirmação sobre a instrução de uma contratação direta regida pela Lei nº 14.133/2021 está incorreta?",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 29, p. 8 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11748,
+    "subject": "Informática",
+    "prompt": "Ao classificar campos de um cadastro, qual deles constitui dado pessoal sensível, de acordo com a LGPD?",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 31, p. 8 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11749,
+    "subject": "Direito Administrativo",
+    "prompt": "Quais modalidades a legislação prevê para licitar concessões comuns de serviço público e as modalidades patrocinada e administrativa de parceria público-privada?",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 33, p. 8 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11750,
+    "subject": "Português",
+    "prompt": "Qual frase contém erro na grafia de uma forma de “porquê”?",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 2, p. 3 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11751,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Uma coleção tem dez selos distintos. Um conjunto de exposição contém sete deles, sem que a ordem importe. Quantos conjuntos diferentes podem ser montados?",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 26, p. 6 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11752,
+    "subject": "Raciocínio Lógico",
+    "prompt": "De uma caixa com 12 cartões, cinco marcados e sete sem marca, retiram-se dois ao acaso, sem reposição. Sabendo que o segundo não tem marca, qual é a probabilidade de o primeiro ser marcado?",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 30, p. 6 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11753,
+    "subject": "Direito Administrativo",
+    "prompt": "Um órgão federal negou acesso a documento e o recurso à Controladoria-Geral da União foi desprovido. Qual instância o regulamento prevê para o recurso seguinte?",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 38, p. 8 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11754,
+    "subject": "Informática",
+    "prompt": "Qual situação o Marco Civil da Internet admite excepcionalmente como fundamento para priorizar tráfego de dados?",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 40, p. 9 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11755,
+    "subject": "Ética",
+    "prompt": "Qual medida é coerente com um programa de integridade que pretende reduzir conflitos entre interesses privados e atribuições de agentes públicos?",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 1, tipo 1 · questão 14, p. 7 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11756,
+    "subject": "Ética",
+    "prompt": "Uma servidora usa inteligência artificial para resumir informações antes de decidir um pedido. Qual prática preserva sua responsabilidade funcional?",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 1, tipo 1 · questão 30, p. 11 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11757,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma contribuinte individual recebe benefício por incapacidade temporária após acidente doméstico. A perícia conclui que ela não recuperará a capacidade para a ocupação habitual, mas pode exercer outra atividade. Como deve ser tratada a convocação para reabilitação profissional?",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 1, tipo 1 · questão 76, p. 23 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11758,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um empregado se afasta por doença incapacitante após anos de exposição a um agente nocivo. Qual elemento pode caracterizar a doença como relacionada ao trabalho?",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 1, tipo 1 · questão 78, p. 23 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11759,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um empregado com doença cardíaca prévia sofre agravamento incapacitante por 45 dias durante um acidente ligado ao trabalho. A perícia reconhece que o evento ocupacional contribuiu diretamente para o agravamento. Qual benefício corresponde ao quadro temporário?",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 1, tipo 1 · questão 81, p. 24 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11760,
+    "subject": "Português",
+    "prompt": "Qual opção reescreve, com correção e o mesmo sentido, “Os laudos permitem reabrir as análises antes que o prazo termine”?",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 8, tipo 1 · questão 10, p. 5 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11761,
+    "subject": "Português",
+    "prompt": "Leia “Rita procurou onde apoiar a pasta. A cadeira estava vazia. Pôs a pasta no assento e ligou para o setor”. Qual par registra duas ações sucessivas efetivamente realizadas por Rita no último período?",
+    "source": "FGV · Provas 2026 · TJRJ, Técnico de Atividade Judiciária, tipo 1 · questão 8, p. 4 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11762,
+    "subject": "Direito Administrativo",
+    "prompt": "Uma empresa combinou propostas para frustrar a competição de uma licitação municipal. Para fins da Lei Anticorrupção, em quais esferas a conduta pode ser enquadrada como ato lesivo praticado pela pessoa jurídica?",
+    "source": "FGV · Provas 2026 · TJRJ, Técnico de Atividade Judiciária, tipo 1 · questão 30, p. 7 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11763,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Seis servidores precisam ser distribuídos em dois grupos identificados de três pessoas. Lia e Rui devem ficar em grupos distintos. Quantas distribuições são possíveis?",
+    "source": "FGV · Provas 2026 · ALE-RO, Assistente Legislativo sem especialidade, tipo 1 · questão 15, p. 5 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11764,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Uma urna contém 12 cartas. Cada uma das duas cores tem seis cartas, numeradas de 1 a 6. Sorteiam-se duas sem reposição. Qual a probabilidade de que tenham a mesma cor ou o mesmo número?",
+    "source": "FGV · Provas 2026 · ALE-RO, Assistente Legislativo sem especialidade, tipo 1 · questão 18, p. 5 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11765,
+    "subject": "Informática",
+    "prompt": "No Excel em português, A2 contém 2026, B2 contém “REQ” e C2 contém o número 37. Qual fórmula produz “2026-REQ-00037”?",
+    "source": "FGV · Provas 2026 · ALE-RO, Assistente Legislativo sem especialidade, tipo 1 · questão 23, p. 6 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11766,
+    "subject": "Informática",
+    "prompt": "Um relatório no Google Planilhas precisa mostrar como quatro unidades dividiram a totalidade do orçamento mensal. Qual tipo de gráfico apresenta diretamente as participações como partes de um todo?",
+    "source": "FGV · Provas 2026 · ALE-RO, Assistente Legislativo sem especialidade, tipo 1 · questão 24, p. 6 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11768,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma servidora municipal titular de cargo efetivo e vinculada ao RPPS ficou permanentemente incapaz para o cargo que ocupa. Constatou-se que a readaptação é inviável. Qual prestação previdenciária se aplica?",
+    "source": "Vunesp · Provas 2026 · RioPretoPrev, Agente Previdenciário, prova 001 · questão 49, p. 14 · adaptação comentada, gabarito publicado e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11769,
+    "subject": "Direito Previdenciário",
+    "prompt": "Qual dos vínculos abaixo pode, por si, gerar filiação ao RPPS municipal gerido pelo RioPretoPrev e proteção por pensão por morte a seus dependentes?",
+    "source": "Vunesp · Provas 2026 · RioPretoPrev, Agente Previdenciário, prova 001 · questão 50, p. 14 · adaptação comentada, gabarito publicado e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11773,
+    "subject": "Português",
+    "prompt": "Em “Os setores teriam suprimentos de sobra para o plantão”, qual é a classe gramatical da palavra “sobra”, considerada separadamente da expressão em que aparece?",
+    "source": "FCC · Provas 2024 · TRF3, Técnico Judiciário – Administrativa, caderno 02 tipo 004 · questão 9, p. 3 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11774,
+    "subject": "Direito Constitucional",
+    "prompt": "Três pessoas disputam vaga em um Tribunal Regional do Trabalho pelo quinto constitucional. Lara, advogada, tem 34 anos e 11 de atividade profissional. Bia, advogada, tem 46 anos e 9 de atividade. Hugo, membro do Ministério Público do Trabalho, tem 67 anos e 21 de carreira. Lara e Bia têm notório saber jurídico e reputação ilibada. Quem satisfaz os requisitos de idade, origem e tempo informados para essa vaga?",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 31, p. 8 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11775,
+    "subject": "Direito Administrativo",
+    "prompt": "Em gestão associada de serviço público, entes federativos formalizam as obrigações de prestação já autorizadas em consórcio público ou convênio de cooperação. Qual instrumento a Lei nº 11.107/2005 prevê para constituir essas obrigações, observadas as restrições setoriais?",
+    "source": "FCC · Provas 2025 · TRT15, Técnico Judiciário – Administrativa, caderno 25 tipo 005 · questão 37, p. 9 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11776,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Duas pessoas saem da mesma praça. A primeira anda 160 m ao norte, 70 m a oeste, 110 m ao sul e 270 m a leste. A segunda anda 40 m ao sul, 350 m a leste e 90 m ao norte. Qual é a distância em linha reta entre as duas ao final?",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 14, p. 4 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11777,
+    "subject": "Direito Administrativo",
+    "prompt": "Uma organização da sociedade civil propõe à prefeitura um projeto de inclusão digital. O plano de trabalho parte da organização e exige transferência de recursos públicos. Qual instrumento é apropriado, em tese, nos termos do Marco Regulatório das Organizações da Sociedade Civil?",
+    "source": "FCC · Provas 2026 · TJCE, Técnico Judiciário – Judiciária, caderno I09 tipo 003 · questão 32, p. 8 · adaptação comentada, gabarito preliminar da banca e resolução revisada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11778,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Um gestor verificou que duas unidades que receberam computadores novos ficaram abaixo da meta. Concluiu, a partir desses dois casos, que investimentos em equipamentos jamais melhoram a produtividade. Qual é o defeito central da conclusão?",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 4, p. 3 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11779,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Um sistema começa com 1.350 documentos já digitalizados. Uma rotina acrescenta 45 documentos a cada minuto, a taxa constante. Nas condições dadas, qual expressão descreve o total D após t minutos?",
+    "source": "FGV · Provas 2024 · Dataprev, Técnico de Segurança do Trabalho, tipo 1 · questão 25, p. 6 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11780,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma pessoa recebe duas aposentadorias legalmente acumuladas, uma do RGPS e outra do RPPS federal. Qual afirmação descreve a contribuição incidente sobre esses proventos?",
+    "source": "FGV · Provas 2025 · CPNU 2, bloco 1, tipo 1 · questão 37, p. 13 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11781,
+    "subject": "Português",
+    "prompt": "Em qual frase o verbo no infinitivo exerce função verbal sem ter sido substantivado?",
+    "source": "FGV · Provas 2026 · TJRJ, Técnico de Atividade Judiciária, tipo 1 · questão 12, p. 4 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11782,
+    "subject": "Direito Administrativo",
+    "prompt": "Qual hipótese atende aos critérios do STF para delegação legal do exercício de poder de polícia a entidade de direito privado?",
+    "source": "FGV · Provas 2026 · TJRJ, Técnico de Atividade Judiciária, tipo 1 · questão 33, p. 8 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11783,
+    "subject": "Direito Constitucional",
+    "prompt": "Uma pessoa foi condenada por erro judiciário. Outra permaneceu presa depois de completar a pena fixada. Segundo a Constituição, em quais casos existe dever de indenização pelo Estado?",
+    "source": "FGV · Provas 2026 · TJRJ, Técnico de Atividade Judiciária, tipo 1 · questão 37, p. 9 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11784,
+    "subject": "Informática",
+    "prompt": "Quando a memória RAM fica sob pressão, o sistema operacional pode transferir páginas para um arquivo ou área de troca no SSD. Qual mecanismo de gerenciamento de memória está sendo usado?",
+    "source": "FGV · Provas 2026 · ALE-RO, Assistente Legislativo sem especialidade, tipo 1 · questão 20, p. 6 · adaptação comentada, gabarito definitivo da banca",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11785,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma professora de Niterói mantém dois cargos efetivos municipais de magistério, licitamente acumulados. Durante o exercício de ambos, como incide a contribuição ao RPPS municipal?",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 48, p. 14 · adaptação comentada, gabarito pós-recurso",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11786,
+    "subject": "Direito Previdenciário",
+    "prompt": "Além das contribuições, qual receita pode financiar o RPPS de Niterói conforme a lei que organiza a autarquia previdenciária?",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 50, p. 15 · adaptação comentada, gabarito pós-recurso",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11787,
+    "subject": "Direito Previdenciário",
+    "prompt": "O município quer acompanhar a cobertura do atendimento socioassistencial e avaliar os resultados da própria política de assistência social. De quem é essa atribuição segundo a LOAS?",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 62, p. 17 · adaptação comentada, gabarito pós-recurso",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11788,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma entidade privada sem fins lucrativos celebra convênio para oferecer gratuitamente atividades de saúde. Em relação à imunidade de contribuições à seguridade social, qual conclusão é correta?",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 63, p. 18 · adaptação comentada, gabarito pós-recurso",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11789,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na folha de uma empregada do RGPS constam horas extras, adicional noturno, auxílio-alimentação habitual pago em dinheiro e vale-transporte concedido nos termos da lei. Quais verbas listadas integram o salário de contribuição?",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 66, p. 19 · adaptação comentada, gabarito pós-recurso",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11790,
+    "subject": "Direito Previdenciário",
+    "prompt": "Quatro trabalhadores apresentam sequela consolidada que reduz sua capacidade para a atividade habitual. Em qual situação a categoria de filiação é compatível com a concessão de auxílio-acidente pelo RGPS?",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 68, p. 19 · adaptação comentada, gabarito pós-recurso",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11791,
+    "subject": "Direito Previdenciário",
+    "prompt": "A lei de um ente federativo deve fixar prazo para repasse das contribuições e dos aportes à unidade gestora do RPPS. Qual limite temporal a norma federal estabelece em relação à competência da folha?",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 72, p. 20 · adaptação comentada, gabarito pós-recurso",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11792,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um município pretende extinguir o RPPS e vincular ao RGPS os titulares de cargo efetivo alcançados pela mudança. Qual instrumento deve disciplinar a extinção e a migração?",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Analista Previdenciário, tipo 1 branca · questão 74, p. 20 · adaptação comentada, gabarito pós-recurso",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 11793,
+    "subject": "Direito Previdenciário",
+    "prompt": "Na redação promulgada em 1988, qual dispositivo previa expressamente atendimento pela previdência mediante contribuição?",
+    "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Técnico Previdenciário, tipo 1 branca · questão 76, p. 20 · adaptação comentada, gabarito pós-recurso",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2100361,
+    "subject": "Direito Previdenciário",
+    "prompt": "À luz da Lei nº 8.212/1991, quais afirmativas estão corretas?\n\nI. A seguridade social assegura exclusivamente direitos de previdência e assistência social.\nII. A seletividade, a distributividade, a irredutibilidade do valor dos benefícios e a gestão democrática e descentralizada orientam a seguridade social.\nIII. A assistência social atende necessidades básicas independentemente de contribuição à seguridade.\nIV. A previdência busca assegurar meios de manutenção a seus beneficiários diante de contingências sociais, com participação contributiva.",
+    "source": "Instituto Consulplan · 2024 · Prefeitura de Santa Maria de Jetibá/ES, Advogado · slides Seguridade Social: Conceito e Organização, pp. 43–45 do PDF · adaptação com resolução própria",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200501,
+    "subject": "Português",
+    "prompt": "Na frase “88% da população urbana está conectada”, a troca do complemento nominal por “dos habitantes das cidades” admite a redação “88% dos habitantes das cidades estão conectados”, com concordância adequada.",
+    "source": "CESPE/Cebraspe · FUB · 29/06/2025 · 088_FUB_CB1_01 · item 12, p. 1 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200502,
+    "subject": "Direito Administrativo",
+    "prompt": "Uma repartição pública brasileira situada fora do país pode contratar segundo as peculiaridades locais e desconsiderar os princípios básicos da Lei nº 14.133/2021.",
+    "source": "CESPE/Cebraspe · FUB · 29/06/2025 · 088_FUB_CB1_01 · item 21, p. 2 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200503,
+    "subject": "Direito Administrativo",
+    "prompt": "Ao impor uma obrigação em processo administrativo federal, a Administração deve empregar meios adequados à finalidade e evitar exigências excessivas.",
+    "source": "CESPE/Cebraspe · FUB · 29/06/2025 · 088_FUB_CB1_01 · item 24, p. 2 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200504,
+    "subject": "Informática",
+    "prompt": "A extensão .exe garante que um programa seja executado no Windows independentemente da arquitetura do arquivo e das verificações de segurança.",
+    "source": "CESPE/Cebraspe · FUB · 29/06/2025 · 088_FUB_CB1_01 · item 31, p. 2 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200505,
+    "subject": "Direito Constitucional",
+    "prompt": "A exigência de impetrar mandado de segurança em determinado caso demonstra que os direitos e garantias fundamentais carecem de aplicação imediata.",
+    "source": "CESPE/Cebraspe · FUB · 29/06/2025 · 088_FUB_CB1_01 · item 43, p. 3 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200506,
+    "subject": "Raciocínio Lógico",
+    "prompt": "A afirmação “atingida a meta, haverá repartição dos lucros e não haverá importação” equivale a dizer que, se os lucros não forem repartidos ou houver importação, a meta não terá sido atingida.",
+    "source": "CESPE/Cebraspe · ANSA · 26/04/2026 · 152_ANSA_CB1_01 · item 27, p. 3 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200507,
+    "subject": "Raciocínio Lógico",
+    "prompt": "Considere as premissas: reativar o parque implica normalizar a produção; normalizar a produção implica reduzir o custo. Se o custo não caiu, é válido concluir que o parque não foi reativado.",
+    "source": "CESPE/Cebraspe · ANSA · 26/04/2026 · 152_ANSA_CB1_01 · item 28, p. 3 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200508,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um engenheiro contratado como empregado sofre acidente de trabalho na primeira semana e fica incapacitado, conforme avaliação pertinente. Qual conclusão previdenciária é correta?",
+    "source": "FGV · CNU 2 · 05/10/2025 · Bloco 1, tipo 1 · item 67, p. 21 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200509,
+    "subject": "Direito Previdenciário",
+    "prompt": "Uma produtora rural pessoa física explora imóvel próprio com o cônjuge e mantém dois empregados celetistas durante todo o ano. Como a titular se enquadra no RGPS?",
+    "source": "FGV · CNU 2 · 05/10/2025 · Bloco 1, tipo 1 · item 68, p. 21 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200510,
+    "subject": "Direito Previdenciário",
+    "prompt": "Qual afirmação distingue corretamente os subsistemas de seguridade e os regimes previdenciários previstos na Constituição?",
+    "source": "FGV · CNU 2 · 05/10/2025 · Bloco 1, tipo 1 · item 69, p. 21 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200511,
+    "subject": "Informática",
+    "prompt": "No Word do Microsoft 365, a ferramenta de realce de texto interpreta o documento e gera automaticamente um resumo em uma janela separada.",
+    "source": "CESPE/Cebraspe · ANSA · 26/04/2026 · 152_ANSA_CB1_01 · item 18, p. 2 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200512,
+    "subject": "Direito Administrativo",
+    "prompt": "A Lei de Acesso à Informação determina a negativa integral do acesso sempre que o documento solicitado contiver uma parte sigilosa.",
+    "source": "CESPE/Cebraspe · ANSA · 26/04/2026 · 152_ANSA_CB1_01 · item 23, p. 2 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200513,
+    "subject": "Direito Previdenciário",
+    "prompt": "Julgue as afirmações. I. Entidades beneficentes de assistência social que cumprem os requisitos legais têm imunidade às contribuições para a seguridade. II. O acesso à previdência independe de seu caráter contributivo. III. Quem participa de RPPS não pode filiar-se ao RGPS na condição de facultativo.",
+    "source": "Instituto Consulplan · Niterói Prev, Analista Previdenciário · 22/06/2025 · tipo 1 · item 57, p. 16 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200514,
+    "subject": "Direito Previdenciário",
+    "prompt": "Qual alternativa aponta uma contribuição constitucionalmente vedada como fonte de financiamento da seguridade social?",
+    "source": "Instituto Consulplan · Niterói Prev, Analista Previdenciário · 22/06/2025 · tipo 1 · item 60, p. 17 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  },
+  {
+    "id": 2200515,
+    "subject": "Direito Previdenciário",
+    "prompt": "Um projeto para a assistência social propõe três diretrizes. I. Empregar verbas da seguridade social. II. Concentrar a organização político-administrativa no governo federal. III. Proibir os estados e o Distrito Federal de destinar parcela de sua receita tributária líquida a programas de promoção social. Quais são compatíveis com a Constituição?",
+    "source": "FGV · DATAPREV, Advocacia · 11/10/2026 · tipo 1 · item 44, p. 12 · adaptação identificada",
+    "reason": "Possível restrição de direitos autorais",
+    "action": "Revisar antes de publicar"
+  }
+]

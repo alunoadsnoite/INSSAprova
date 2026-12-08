@@ -29,6 +29,7 @@ import com.inssaprova.app.data.Attempt
 import com.inssaprova.app.data.FULL_EXAM_ITEMS
 import com.inssaprova.app.data.FULL_EXAM_MINUTES
 import com.inssaprova.app.data.QuestionSource
+import com.inssaprova.app.data.RANDOM_QUESTION_TITLE
 import com.inssaprova.app.data.Question
 import com.inssaprova.app.data.StudySession
 import com.inssaprova.app.ui.DAY_MILLIS
@@ -51,8 +52,16 @@ internal data class SessionSource(
 
 @Composable
 internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -> Unit,
+    attempts: List<Attempt> = emptyList(),
     onStart: (List<Question>, Int, Int?, Int, Int, Boolean) -> Unit,
 ) {
+    val random = source.title == RANDOM_QUESTION_TITLE
+    var topic by rememberSaveable(source.title) { mutableStateOf<String?>(null) }
+    var topicMenu by remember { mutableStateOf(false) }
+    var priority by rememberSaveable(source.title) { mutableStateOf("Todas") }
+    val latest = remember(random, attempts) {
+        if (random) attempts.sortedBy { it.createdAt }.associateBy { it.questionId } else emptyMap()
+    }
     val advancedPool = remember(source) { source.pool.filter { it.advancedNotebookTopic == source.title } }
     val advancedNotebook = advancedPool.isNotEmpty()
     val levelPools = remember(source) { (source.pool + source.previousQuestions).distinctBy { it.id }.groupBy { questionDifficulty(it) } }
@@ -80,10 +89,24 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
         }
     }
 
-    val selectedPool = remember(pool, level, count) {
-        if (level == "Misto" && source.exam && !source.fullExam)
-            balancedExamPool(pool, count)
-        else pool
+    val topics = remember(random, pool) {
+        if (random) pool.mapNotNull { it.topic?.takeIf(String::isNotBlank) }.distinct().sorted()
+        else emptyList()
+    }
+    val selectedPool = remember(pool, level, count, random, topic, priority, latest, source.fullExam) {
+        when {
+            random -> {
+                val matching = pool.filter { topic == null || topic == it.topic }
+                val preferred = when (priority) {
+                    "Inéditas" -> matching.filter { it.id !in latest }
+                    "Erros" -> matching.filter { latest[it.id]?.correct == false }
+                    else -> emptyList()
+                }
+                preferred.ifEmpty { matching }
+            }
+            level == "Misto" && source.exam && !source.fullExam -> balancedExamPool(pool, count)
+            else -> pool
+        }
     }
 
     var minutes by rememberSaveable { mutableIntStateOf(30) }
@@ -122,7 +145,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
                 }
             }
     }
-    if (source.exam && !source.fullExam) {
+    if ((source.exam || random) && !source.fullExam) {
         Text("Disciplina", style = MaterialTheme.typography.titleMedium)
 
         Box {
@@ -138,6 +161,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
                     text = { Text("Todas as disciplinas") },
                     onClick = {
                         examDiscipline = null
+                        topic = null
                         disciplineMenu = false
                     }
                 )
@@ -147,6 +171,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
                         text = { Text(discipline.label) },
                         onClick = {
                             examDiscipline = discipline
+                            topic = null
                             disciplineMenu = false
                         }
                     )
@@ -154,34 +179,51 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
             }
         }
 
-        Text("Dificuldade", style = MaterialTheme.typography.titleMedium)
-
-        listOf("Todos", "Fácil", "Médio", "Difícil", "Misto")
-            .chunked(2).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    row.forEach { option ->
-                        FilterChip(
-                            selected = if (option == "Todos")
-                                level == null else level == option,
-                            onClick = {
-                                level = option.takeUnless { it == "Todos" }
-                            },
-                            label = { Text(option) }
-                        )
+        if (random) {
+            Box {
+                OutlinedButton(onClick = { topicMenu = true }) { Text(topic ?: "Todos os assuntos") }
+                DropdownMenu(expanded = topicMenu, onDismissRequest = { topicMenu = false }) {
+                    DropdownMenuItem(text = { Text("Todos os assuntos") }, onClick = { topic = null; topicMenu = false })
+                    topics.forEach { option ->
+                        DropdownMenuItem(text = { Text(option) }, onClick = { topic = option; topicMenu = false })
                     }
                 }
             }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("Todas", "Inéditas", "Erros").forEach { option ->
+                    FilterChip(selected = priority == option, onClick = { priority = option }, label = { Text(option) })
+                }
+            }
+        } else {
+            Text("Dificuldade", style = MaterialTheme.typography.titleMedium)
 
-        if (level == "Misto") {
-            Text(
-                "40% fáceis, 40% médias e 20% difíceis. " +
-                "A quantidade pode ser reduzida se faltarem questões.",
-                style = MaterialTheme.typography.bodySmall
-            )
+            listOf("Todos", "Fácil", "Médio", "Difícil", "Misto")
+                .chunked(2).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        row.forEach { option ->
+                            FilterChip(
+                                selected = if (option == "Todos")
+                                    level == null else level == option,
+                                onClick = {
+                                    level = option.takeUnless { it == "Todos" }
+                                },
+                                label = { Text(option) }
+                            )
+                        }
+                    }
+                }
+
+            if (level == "Misto") {
+                Text(
+                    "40% fáceis, 40% médias e 20% difíceis. " +
+                    "A quantidade pode ser reduzida se faltarem questões.",
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
         }
     }
 
-    Text("${pool.size} questões disponíveis")
+    Text("${selectedPool.size} questões disponíveis")
 
     if (level == "Misto" && selectedPool.size < count) {
         Text(
@@ -612,7 +654,10 @@ internal fun ErrorNotebook(
         }
     }
     val topics = remember(questions, records, discipline) {
-        questions.filter { it.id in records && (discipline == null || disciplineFor(it.subject) == discipline) }.mapNotNull { it.topic }.distinct().sorted()
+        questions.filter { it.id in records && (discipline == null || disciplineFor(it.subject) == discipline) }
+            .mapNotNull { it.topic }
+            .distinct()
+            .sortedWith(studyTopicComparator(discipline))
     }
     Box {
         OutlinedButton(onClick = { topicMenu = true }) { Text(topicFilter.ifEmpty { "Todos os tópicos" }) }
@@ -716,11 +761,39 @@ internal fun SessionContent(
     scroll: ScrollState,
     questionElapsed: Long = 0L,
     onNextRandom: () -> Unit,
+    onReviewCard: (Question) -> Unit,
     onHome: () -> Unit,
 ) {
     val ids = remember(session.questionOrder) { session.questionIds() }
     val answers = remember(session.choices) { session.answers() }
     val flags = remember(session.flaggedPositions) { session.flags() }
+    val context = LocalContext.current
+    val examPreferences = remember(context) {
+        context.getSharedPreferences("exam_confidence", android.content.Context.MODE_PRIVATE)
+    }
+    val examConfidence = remember(session.runId) {
+        androidx.compose.runtime.mutableStateMapOf<Int, Int>().apply {
+            if (examPreferences.getString("run", null) == session.runId) {
+                ids.indices.forEach { index ->
+                    examPreferences.getInt(index.toString(), 0).takeIf { it in 1..3 }?.let { put(index, it) }
+                }
+            }
+        }
+    }
+    fun saveExamConfidence(index: Int, value: Int?) {
+        val editor = examPreferences.edit()
+        if (examPreferences.getString("run", null) != session.runId) {
+            editor.clear().putString("run", session.runId)
+        }
+        if (value == null) {
+            examConfidence.remove(index)
+            editor.remove(index.toString())
+        } else {
+            examConfidence[index] = value
+            editor.putInt(index.toString(), value)
+        }
+        editor.apply()
+    }
     var showMap by rememberSaveable(session.runId) { mutableStateOf(false) }
     var confirmFinish by rememberSaveable(session.runId) { mutableStateOf(false) }
     var reviewPosition by rememberSaveable(session.runId) { mutableIntStateOf(-1) }
@@ -744,6 +817,40 @@ internal fun SessionContent(
             Text("Carregando a sessão…")
             return
         }
+        if (session.title.startsWith(guidedStudyPrefix)) {
+            val score = result.overall
+            val card = ids.zip(answers).firstNotNullOfOrNull { (id, answer) ->
+                bank[id]?.takeIf { answer != null && it.correctIndex != answer }
+            } ?: bank[ids.first()]
+            val colors = MaterialTheme.colorScheme
+            Card(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = colors.primaryContainer,
+                    contentColor = colors.onPrimaryContainer,
+                ),
+            ) {
+                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Lição concluída", style = MaterialTheme.typography.labelLarge)
+                    Text(session.title.removePrefix(guidedStudyPrefix), style = MaterialTheme.typography.headlineSmall)
+                    Text("${score.correct} de ${ids.size} acertos")
+                    LinearProgressIndicator(
+                        progress = { score.correct.toFloat() / ids.size },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+            if (card != null) {
+                Button(onClick = { onReviewCard(card) }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Revisar flashcard")
+                }
+            }
+            OutlinedButton(onClick = { reviewPosition = 0 }, modifier = Modifier.fillMaxWidth()) {
+                Text("Revisar gabarito")
+            }
+            TextButton(onClick = onHome, modifier = Modifier.fillMaxWidth()) { Text("Voltar à trilha") }
+            return
+        }
         Text(if (session.isExam) "Resultado do simulado" else "Sessão concluída", style = MaterialTheme.typography.headlineSmall)
         Text(session.title)
         val score = result.overall
@@ -753,8 +860,20 @@ internal fun SessionContent(
             if (session.basicItems > 0) {
                 Text(session.examElapsedMillis?.let { "Tempo utilizado: ${examElapsedLabel(it)}" }
                     ?: "Tempo utilizado indisponível para este simulado.")
-                ExamScoreSummary("Conhecimentos básicos", requireNotNull(result.basic))
-                ExamScoreSummary("Conhecimentos específicos", requireNotNull(result.specific))
+                val basic = requireNotNull(result.basic)
+                val specific = requireNotNull(result.specific)
+                ExamScoreSummary("Conhecimentos básicos", basic)
+                ExamScoreSummary("Conhecimentos específicos", specific)
+                Text("Mínimos eliminatórios · INSS 2022", style = MaterialTheme.typography.titleSmall)
+                val thresholds = listOf(
+                    Triple("Básicos", basic.net, 10),
+                    Triple("Específicos", specific.net, 21),
+                    Triple("Total", score.net, 36),
+                )
+                thresholds.forEach { (label, net, minimum) ->
+                    val status = if (net >= minimum) "atingido" else "abaixo do mínimo"
+                    Text("$label: $net / $minimum · $status")
+                }
                 if (score.wrong > 0) {
                     Button(onClick = { vm.reviewExamErrors(session) }) {
                         Text("Refazer erros · ${score.wrong}")
@@ -768,6 +887,15 @@ internal fun SessionContent(
                         ExamScoreSummary("${topic.discipline.label} · ${topic.topic}", topic.score)
                     }
                 }
+            }
+            val confidentErrors = ids.indices.filter { index ->
+                val correctIndex = bank[ids[index]]?.correctIndex
+                val marked = answers.getOrNull(index)
+                examConfidence[index] == 3 && marked != null && correctIndex != null && marked != correctIndex
+            }
+            if (confidentErrors.isNotEmpty()) {
+                Text("Erros com alta confiança: ${confidentErrors.size}")
+                TextButton(onClick = { reviewPosition = confidentErrors.first() }) { Text("Ver primeiro erro com confiança alta") }
             }
             TextButton(onClick = { showMap = true }) { Text("Mapa de itens") }
         }
@@ -789,12 +917,14 @@ internal fun SessionContent(
     }
 
     val answeredCount = answers.count { it != null }
-    var explanationExpanded by rememberSaveable(session.runId, position) { mutableStateOf(false) }
+    val isPrevidenciario = disciplineFor(question.subject) == Discipline.PREVIDENCIARIO
+    var explanationExpanded by rememberSaveable(session.runId, position) { mutableStateOf(isPrevidenciario) }
 
     key(position, session.finished) {
+        val guided = session.title.startsWith(guidedStudyPrefix)
         Text(session.title, style = MaterialTheme.typography.titleMedium)
         if (!session.finished && !session.isRandomQuestion) {
-            Text("$answeredCount de ${ids.size} respondidas")
+            Text(if (guided) "Lição · ${position + 1} de ${ids.size}" else "$answeredCount de ${ids.size} respondidas")
             LinearProgressIndicator(
                 progress = { answeredCount.toFloat() / ids.size },
                 modifier = Modifier.fillMaxWidth(),
@@ -830,7 +960,8 @@ internal fun SessionContent(
         Spacer(Modifier.height(12.dp))
         Text(question.prompt)
         Spacer(Modifier.height(8.dp))
-        if (!session.isExam && canAnswer) {
+        if (canAnswer) {
+            val selectedConfidence = if (session.isExam) examConfidence[position] else confidence
             Text(
                 "Qual sua confiança? (opcional)",
                 style = MaterialTheme.typography.labelMedium
@@ -841,10 +972,10 @@ internal fun SessionContent(
             ) {
                 AnswerConfidence.entries.reversed().forEach { level ->
                     androidx.compose.material3.FilterChip(
-                        selected = confidence == level.value,
+                        selected = selectedConfidence == level.value,
                         onClick = {
-                            confidence = if (confidence == level.value)
-                                null else level.value
+                            val value = if (selectedConfidence == level.value) null else level.value
+                            if (session.isExam) saveExamConfidence(position, value) else confidence = value
                         },
                         label = { Text(level.label) },
                         modifier = Modifier.weight(1f)
@@ -904,6 +1035,9 @@ internal fun SessionContent(
                 if (explanationExpanded) Text(question.explanation)
             }
             QuestionEditorialInfo(question)
+            if (answer != null && answer != question.correctIndex) {
+                TextButton(onClick = { onReviewCard(question) }) { Text("Revisar este erro em flashcard") }
+            }
         }
         when {
             session.isRandomQuestion -> if (answer != null) {
@@ -1026,10 +1160,25 @@ private fun QuestionEditorialInfo(question: Question) {
     }
     Text("Origem · $origin", style = MaterialTheme.typography.labelMedium)
     Text(question.source, style = MaterialTheme.typography.bodySmall)
-    editorialReview(question.id)?.let { review ->
+    val review = editorialReview(question.id)
+    val reference = review?.reference ?: question.legalReference?.takeIf { it.isNotBlank() }
+    if (review != null) {
+        Text("Regra decisiva", style = MaterialTheme.typography.titleSmall)
         Text(review.decisivePoint, style = MaterialTheme.typography.bodySmall)
-        Text("Referência · ${review.reference}", style = MaterialTheme.typography.bodySmall)
         Text("Conferida em ${review.checkedOn}", style = MaterialTheme.typography.bodySmall)
+    }
+    if (reference != null) Text("Referência · $reference", style = MaterialTheme.typography.bodySmall)
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    officialLegislationLinks(reference).forEach { (label, url) ->
+        TextButton(onClick = { uriHandler.openUri(url) }) { Text("Consultar $label") }
+    }
+    if (question.sourceType == QuestionSource.CEBRASPE &&
+        disciplineFor(question.subject) == Discipline.PREVIDENCIARIO
+    ) {
+        Text(
+            "Gabarito registrado para o item. Para estudar a regra vigente, confira a redação e a data de vigência da norma.",
+            style = MaterialTheme.typography.bodySmall,
+        )
     }
     val context = LocalContext.current
     val email = stringResource(R.string.developer_email)
@@ -1145,9 +1294,9 @@ private class PerformanceResults(questions: List<Question>, attempts: List<Attem
     val attemptCount = attempts.size
     val overall = PerformanceSummary("Todas as matérias", attempts, questions.size)
     val disciplines = Discipline.entries.associateWith { summary(it.label, byDiscipline[it].orEmpty()) }
-    val topics = byDiscipline.mapValues { (_, pool) ->
+    val topics = byDiscipline.mapValues { (discipline, pool) ->
         pool.groupBy { it.topic ?: generalTopic }
-            .toSortedMap(java.text.Collator.getInstance(Locale.forLanguageTag("pt-BR")))
+            .toSortedMap(studyTopicComparator(discipline))
             .map { (name, scoped) -> summary(name, scoped) }
     }
     val mostMissed = attempts.asSequence().filter { !it.correct }.groupingBy { it.questionId }.eachCount()

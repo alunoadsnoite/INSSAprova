@@ -27,5 +27,27 @@ internal fun editorialReview(id: Int): EditorialReview? = when (id) {
         "Para segurada empregada, a regra geral é o início do benefício no décimo sexto dia do afastamento.")
     5560, 5561 -> EditorialReview("Lei nº 8.213/1991, arts. 25, I, e 27-A",
         "Para aproveitar contribuições anteriores à perda da qualidade, a regra exige seis contribuições após a nova filiação e doze no total.")
+    6187 -> EditorialReview(
+        "Lei nº 8.742/1993, art. 20, § 14",
+        "Na exclusão do cálculo da renda familiar, confira o tipo e o valor do benefício, quem recebe e quem requer o BPC. O § 14 usa a expressão ‘acima de 65 anos’; compare essa redação com o enunciado.",
+        checkedOn = "04/12/2026",
+    )
     else -> null
 }
+
+
+private val officialLegislation = mapOf(
+    "8.212" to ("Lei 8.212/1991" to "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm"),
+    "8.213" to ("Lei 8.213/1991" to "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm"),
+    "8.742" to ("LOAS" to "https://www.planalto.gov.br/ccivil_03/leis/l8742compilado.htm"),
+    "3.048" to ("Decreto 3.048/1999" to "https://www.planalto.gov.br/ccivil_03/decreto/d3048compilado.htm"),
+)
+
+internal fun officialLegislationLinks(reference: String?): List<Pair<String, String>> =
+    if (reference == null) emptyList()
+    else officialLegislation.filterKeys { number ->
+        val digits = number.replace(".", "")
+        val flexibleNumber = digits.take(1) + "[.]?" + digits.drop(1)
+        Regex("(?<![0-9])$flexibleNumber(?![0-9])").containsMatchIn(reference) ||
+            (number == "8.742" && Regex("\\bLOAS\\b", RegexOption.IGNORE_CASE).containsMatchIn(reference))
+    }.values.toList()

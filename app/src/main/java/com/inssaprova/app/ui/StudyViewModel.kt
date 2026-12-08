@@ -74,6 +74,10 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
 
     init { runOperation { repository.initialize() } }
 
+    internal fun checkQuestionBank() = runOperation {
+        repository.checkQuestionBank(force = false)
+    }
+
     internal fun setTheme(theme: ThemeMode) = runOperation {
         settings.edit { it[themeModeKey] = theme.name }
     }
@@ -97,14 +101,22 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
             ordered -> pool
             else -> pool.shuffled()
         }
-        repository.start(title, selected.take(size).map { it.id }, minutes, correct, wrong, replace, fullExam = fullExam)
+        val questions = selected.take(size)
+        val penalty = if (minutes != null && questions.any { it.options != listOf("Certo", "Errado") }) 0 else wrong
+        repository.start(title, questions.map { it.id }, minutes, correct, penalty, replace, fullExam = fullExam)
     }
+
+    private var randomPoolIds: Set<Int>? = null
+
+    fun nextRandomQuestion(pool: List<Question>, previous: StudySession?) =
+        startRandomQuestion(randomPoolIds?.let { ids -> pool.filter { it.id in ids } } ?: pool, previous)
 
     fun startRandomQuestion(pool: List<Question>, previous: StudySession?, replace: Boolean = false) =
         runOperation {
             val previousId = previous?.takeIf { it.isRandomQuestion }?.questionIds()?.singleOrNull()
             val candidates = if (pool.size > 1) pool.filter { it.id != previousId } else pool
             val question = candidates.randomOrNull() ?: return@runOperation
+            randomPoolIds = pool.mapTo(mutableSetOf()) { it.id }
             repository.start(
                 RANDOM_QUESTION_TITLE, listOf(question.id), null, 1, -1, replace,
                 expectedRunId = previous?.runId,
@@ -122,8 +134,14 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
     fun setFlag(s: StudySession, marked: Boolean) =
         runOperation { repository.setFlag(s.runId, s.position, marked) }
 
-    fun complete(s: StudySession) = runOperation { repository.complete(s.runId) }
-    fun expire(s: StudySession) = runOperation { repository.expire(s.runId) }
+    fun complete(s: StudySession) = runOperation {
+        repository.complete(s.runId)
+        repository.applyDeferredQuestionBank()
+    }
+    fun expire(s: StudySession) = runOperation {
+        repository.expire(s.runId)
+        repository.applyDeferredQuestionBank()
+    }
 
     internal suspend fun exportHistory(uri: android.net.Uri) = kotlinx.coroutines.withContext(Dispatchers.IO) {
         val app = getApplication<Application>()
