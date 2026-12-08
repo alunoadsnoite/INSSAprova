@@ -107,8 +107,8 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
             )
         }
 
-    fun choose(s: StudySession, question: Question, index: Int?) =
-        runOperation { repository.choose(s.runId, s.position, question, index) }
+    fun choose(s: StudySession, question: Question, index: Int?, durationMillis: Long? = null) =
+        runOperation { repository.choose(s.runId, s.position, question, index, durationMillis) }
 
     fun move(s: StudySession, to: Int) = runOperation { repository.move(s.runId, s.position, to) }
     fun setFlag(s: StudySession, marked: Boolean) =
@@ -116,6 +116,72 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
 
     fun complete(s: StudySession) = runOperation { repository.complete(s.runId) }
     fun expire(s: StudySession) = runOperation { repository.expire(s.runId) }
+
+    internal suspend fun exportHistory(uri: android.net.Uri) = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val app = getApplication<Application>()
+        val root = org.json.JSONObject(repository.exportHistory())
+        val preferences = org.json.JSONObject()
+            .put("theme", ThemeMode.fromStored(settings.data.first()[themeModeKey]).name)
+            .put("effects", app.getSharedPreferences("study_effects", 0).getString("mode", "balanced"))
+            .put("dailyGoal", app.getSharedPreferences("study_missions", 0).getInt("daily_goal", 10))
+            .put("examDate", app.getSharedPreferences("study_planning", 0).getLong("exam_date", 0L))
+            .put("pomodoroDuration", app.getSharedPreferences("study_pomodoro", 0).getInt("duration", 25))
+        preferences.put("appFont", app.getSharedPreferences("study_fonts", 0).getInt("app", 100))
+        preferences.put("questionFont", app.getSharedPreferences("study_fonts", 0).getInt("question", 100))
+        root.put("preferences", preferences)
+        val raw = root.toString()
+        val resolver = getApplication<Application>().contentResolver
+        requireNotNull(resolver.openOutputStream(uri, "wt")).bufferedWriter(Charsets.UTF_8).use { it.write(raw) }
+    }
+
+    internal suspend fun readHistory(uri: android.net.Uri): Pair<String, Int> = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val resolver = getApplication<Application>().contentResolver
+        val raw = requireNotNull(resolver.openInputStream(uri)).bufferedReader(Charsets.UTF_8).use { reader ->
+            val result = StringBuilder()
+            val buffer = CharArray(8192)
+            while (true) {
+                val count = reader.read(buffer)
+                if (count < 0) break
+                require(result.length + count <= 32_000_000)
+                result.append(buffer, 0, count)
+            }
+            result.toString()
+        }
+        validatedPreferences(raw)
+        raw to repository.validateHistory(raw)
+    }
+
+    private fun validatedPreferences(raw: String): org.json.JSONObject? {
+        val root = org.json.JSONObject(raw)
+        if (!root.has("preferences")) return null
+        val p = root.getJSONObject("preferences")
+        require(ThemeMode.entries.any { it.name == p.getString("theme") })
+        require(p.getString("effects") in listOf("focus", "balanced", "full"))
+        require(p.getInt("dailyGoal") in listOf(5, 10, 20))
+        require(p.getLong("examDate") in 0L..100_000L)
+        require(p.getInt("pomodoroDuration") in 5..60)
+        require(p.optInt("appFont", 100) in 85..150)
+        require(p.optInt("questionFont", 100) in 85..180)
+        return p
+    }
+
+    internal suspend fun restoreHistory(raw: String) = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val p = validatedPreferences(raw)
+        repository.restoreHistory(raw)
+        val app = getApplication<Application>()
+        app.getSharedPreferences("study_session_xp", 0).edit().clear().apply()
+        if (p != null) {
+            val fonts = app.getSharedPreferences("study_fonts", 0).edit()
+            if (p.has("appFont")) fonts.putInt("app", p.getInt("appFont"))
+            if (p.has("questionFont")) fonts.putInt("question", p.getInt("questionFont"))
+            fonts.apply()
+            settings.edit { it[themeModeKey] = p.getString("theme") }
+            app.getSharedPreferences("study_effects", 0).edit().putString("mode", p.getString("effects")).apply()
+            app.getSharedPreferences("study_missions", 0).edit().putInt("daily_goal", p.getInt("dailyGoal")).apply()
+            app.getSharedPreferences("study_planning", 0).edit().putLong("exam_date", p.getLong("examDate")).apply()
+            app.getSharedPreferences("study_pomodoro", 0).edit().putInt("duration", p.getInt("pomodoroDuration")).putLong("remaining", p.getInt("pomodoroDuration") * 60L).putLong("deadline", 0L).apply()
+        }
+    }
 
     private fun runOperation(action: suspend () -> Unit) {
         viewModelScope.launch {

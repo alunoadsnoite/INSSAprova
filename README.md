@@ -1,6 +1,19 @@
-# INSSAprova
+# INSSAprova — aplicativo Android de estudos offline para o concurso do INSS
 
 App de estudos offline para o INSS, desenvolvido com Kotlin, Jetpack Compose e Room. Projeto independente, sem vínculo com o INSS ou com o Governo Federal.
+
+## O que o aplicativo oferece
+
+- Estudo offline com banco de questões armazenado no dispositivo.
+- Questões com alternativas, gabarito e explicação da resposta.
+- Registro local de tentativas usando Room.
+- Interface Android desenvolvida com Kotlin e Jetpack Compose.
+
+## Código-fonte e distribuição
+
+Este repositório reúne o código-fonte e as instruções de compilação do INSSAprova. Consulte a [área de releases](https://github.com/alunoadsnoite/INSSAprova/releases) para verificar versões publicadas e os arquivos disponíveis em cada uma.
+
+Desenvolvido por **Valdenor Tavares (alunoadsnoite)**. Conheça também o [RevisaCiclo](https://github.com/alunoadsnoite/RevisaCiclo), para organizar estudos e revisões, e os [demais projetos Android](https://github.com/alunoadsnoite).
 
 ## Compilar e testar
 
