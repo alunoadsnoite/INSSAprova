@@ -48,6 +48,7 @@ data class Question(
     val legalReference: String? = null,
     @ColumnInfo(defaultValue = "0") val active: Boolean = true,
     val canonicalId: Int? = null,
+    val packId: String? = null,
 )
 
 @Entity(tableName = "attempts", indices = [Index("questionId"), Index(value = ["syncId"], unique = true)])
@@ -60,7 +61,73 @@ data class Attempt(
     val durationMillis: Long? = null,
     val confidence: Int? = null,
     @ColumnInfo(defaultValue = "''")
-    val syncId: String = java.util.UUID.randomUUID().toString()
+    val syncId: String = java.util.UUID.randomUUID().toString(),
+    @ColumnInfo(defaultValue = "NULL")
+    val questionCorrectIndex: Int? = null,
+)
+
+@Entity(tableName = "question_sync_state")
+data class QuestionSyncState(
+    @PrimaryKey val slot: Int = 1,
+    val remoteVersion: String? = null,
+    val manifestVersion: String? = null,
+    val lastCheckAt: Long = 0L,
+    val lastSuccessAt: Long = 0L,
+    val lastStatus: String = "IDLE",
+    val lastError: String? = null,
+    val totalQuestions: Int = 0,
+    val newQuestions: Int = 0,
+    val revisedQuestions: Int = 0,
+    val removedQuestions: Int = 0,
+    val progressDone: Int = 0,
+    val progressTotal: Int = 0,
+    val legacy: Boolean = true,
+    val runningSince: Long? = null,
+    val nextRetryAt: Long? = null,
+)
+
+@Entity(tableName = "question_pack_state")
+data class QuestionPackState(
+    @PrimaryKey val packId: String,
+    val manifestVersion: String,
+    val hash: String,
+    val count: Int,
+    val index: Int,
+    val firstId: Int,
+    val lastId: Int,
+    val appliedAt: Long,
+)
+
+@Entity(tableName = "question_pack_staging")
+data class QuestionPackStaging(
+    @PrimaryKey val packId: String,
+    val manifestVersion: String,
+    val hash: String,
+    val count: Int,
+    val index: Int,
+    val questionsJSON: String,
+    val verified: Boolean,
+    val downloadedAt: Long,
+)
+
+@Entity(tableName = "progress_sync_state")
+data class ProgressSyncState(
+    @PrimaryKey val uid: String,
+    val lastSyncedAt: Long = 0L,
+    val lastSyncAt: Long = 0L,
+    val pendingCount: Int = 0,
+    val lastStatus: String = "IDLE",
+    val lastError: String? = null,
+)
+
+@Entity(tableName = "pending_progress_operation")
+data class PendingProgressOperation(
+    @PrimaryKey val syncId: String,
+    val uid: String,
+    val operationType: String, // "UPLOAD" ou "DOWNLOAD"
+    val attemptData: String,   // JSON serializado da Attempt
+    val createdAt: Long,
+    val retryCount: Int = 0,
 )
 
 @Dao
@@ -90,10 +157,106 @@ interface StudyDao {
     @Query("SELECT * FROM attempts ORDER BY id") suspend fun backupAttempts(): List<Attempt>
     @Query("DELETE FROM attempts") suspend fun clearAttempts()
     @Query("DELETE FROM study_session") suspend fun clearSession()
+
+    @Query("SELECT * FROM question_sync_state WHERE slot = 1")
+    fun syncStateFlow(): Flow<QuestionSyncState?>
+    @Query("SELECT * FROM question_sync_state WHERE slot = 1")
+    suspend fun syncState(): QuestionSyncState?
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun saveSyncState(state: QuestionSyncState)
+    @Query("UPDATE question_sync_state SET runningSince = :now WHERE slot = 1 AND (runningSince IS NULL OR runningSince < :staleBefore)")
+    suspend fun claimSync(now: Long, staleBefore: Long): Int
+    @Query("UPDATE question_sync_state SET runningSince = NULL WHERE slot = 1")
+    suspend fun releaseSync()
+
+    @Query("SELECT * FROM question_pack_state")
+    suspend fun packStates(): List<QuestionPackState>
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun savePackStates(states: List<QuestionPackState>)
+    @Query("DELETE FROM question_pack_state WHERE packId NOT IN (:keep)")
+    suspend fun deletePackStatesExcept(keep: List<String>)
+    @Query("DELETE FROM question_pack_state")
+    suspend fun clearPackStates()
+
+    @Query("SELECT * FROM question_pack_staging")
+    suspend fun stagingPacks(): List<QuestionPackStaging>
+    @Query("SELECT * FROM question_pack_staging WHERE packId = :packId")
+    suspend fun stagingPack(packId: String): QuestionPackStaging?
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun saveStagingPack(pack: QuestionPackStaging)
+    @Query("DELETE FROM question_pack_staging WHERE packId = :packId")
+    suspend fun deleteStagingPack(packId: String)
+    @Query("DELETE FROM question_pack_staging WHERE manifestVersion != :manifestVersion")
+    suspend fun deleteStagingForOtherVersions(manifestVersion: String)
+    @Query("DELETE FROM question_pack_staging")
+    suspend fun clearStagingPacks()
+
+    @Query("SELECT id FROM questions WHERE active = 1")
+    suspend fun activeQuestionIds(): List<Int>
+    @Query("SELECT COUNT(*) FROM questions WHERE active = 1")
+    suspend fun activeQuestionCount(): Int
+    @Query("SELECT id FROM questions WHERE packId = :packId AND active = 1")
+    suspend fun activeQuestionIdsForPack(packId: String): List<Int>
+    @Query("UPDATE questions SET active = 0, canonicalId = NULL WHERE id IN (:ids)")
+    suspend fun archiveQuestions(ids: List<Int>)
+    @Query("UPDATE questions SET active = 0, canonicalId = NULL WHERE packId = :packId AND active = 1")
+    suspend fun archivePack(packId: String)
+
+    // --- Sincronização incremental de progresso (Etapa 2C) ---
+
+    @Query("SELECT * FROM progress_sync_state WHERE uid = :uid")
+    suspend fun progressSyncState(uid: String): ProgressSyncState?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun saveProgressSyncState(state: ProgressSyncState)
+
+    @Query("DELETE FROM progress_sync_state WHERE uid = :uid")
+    suspend fun deleteProgressSyncState(uid: String)
+
+    @Query("DELETE FROM progress_sync_state")
+    suspend fun clearAllProgressSyncStates()
+
+    @Query("SELECT * FROM pending_progress_operation ORDER BY createdAt ASC")
+    suspend fun pendingProgressOperations(): List<PendingProgressOperation>
+
+    @Query("SELECT * FROM pending_progress_operation WHERE uid = :uid ORDER BY createdAt ASC")
+    suspend fun pendingProgressOperationsForUid(uid: String): List<PendingProgressOperation>
+
+    @Query("SELECT COUNT(*) FROM pending_progress_operation WHERE uid = :uid")
+    suspend fun pendingProgressCount(uid: String): Int
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun savePendingProgressOperation(op: PendingProgressOperation)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun savePendingProgressOperations(ops: List<PendingProgressOperation>)
+
+    @Query("DELETE FROM pending_progress_operation WHERE syncId = :syncId")
+    suspend fun deletePendingProgressOperation(syncId: String)
+
+    @Query("DELETE FROM pending_progress_operation WHERE uid = :uid")
+    suspend fun deletePendingProgressOperationsForUid(uid: String)
+
+    @Query("DELETE FROM pending_progress_operation")
+    suspend fun clearAllPendingProgressOperations()
 }
 
 @TypeConverters(QuestionOptionsConverter::class)
-@Database(entities = [Question::class, Attempt::class, StudySession::class, QuestionBank::class], version = 13, exportSchema = true)
+@Database(
+    entities = [
+        Question::class,
+        Attempt::class,
+        StudySession::class,
+        QuestionBank::class,
+        QuestionSyncState::class,
+        QuestionPackState::class,
+        QuestionPackStaging::class,
+        ProgressSyncState::class,
+        PendingProgressOperation::class,
+    ],
+    version = 15,
+    exportSchema = true,
+)
 abstract class StudyDatabase : RoomDatabase() {
     abstract fun dao(): StudyDao
 
@@ -219,6 +382,82 @@ abstract class StudyDatabase : RoomDatabase() {
             }
         }
 
+        internal val addIncrementalQuestionBankSync = object : Migration(13, 14) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE questions ADD COLUMN packId TEXT")
+                db.execSQL("ALTER TABLE attempts ADD COLUMN questionCorrectIndex INTEGER DEFAULT NULL")
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS question_sync_state (
+                        slot INTEGER NOT NULL PRIMARY KEY,
+                        remoteVersion TEXT,
+                        manifestVersion TEXT,
+                        lastCheckAt INTEGER NOT NULL,
+                        lastSuccessAt INTEGER NOT NULL,
+                        lastStatus TEXT NOT NULL,
+                        lastError TEXT,
+                        totalQuestions INTEGER NOT NULL,
+                        newQuestions INTEGER NOT NULL,
+                        revisedQuestions INTEGER NOT NULL,
+                        removedQuestions INTEGER NOT NULL,
+                        progressDone INTEGER NOT NULL,
+                        progressTotal INTEGER NOT NULL,
+                        legacy INTEGER NOT NULL,
+                        runningSince INTEGER,
+                        nextRetryAt INTEGER
+                    )""".trimIndent()
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS question_pack_state (
+                        packId TEXT NOT NULL PRIMARY KEY,
+                        manifestVersion TEXT NOT NULL,
+                        hash TEXT NOT NULL,
+                        count INTEGER NOT NULL,
+                        `index` INTEGER NOT NULL,
+                        firstId INTEGER NOT NULL,
+                        lastId INTEGER NOT NULL,
+                        appliedAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS question_pack_staging (
+                        packId TEXT NOT NULL PRIMARY KEY,
+                        manifestVersion TEXT NOT NULL,
+                        hash TEXT NOT NULL,
+                        count INTEGER NOT NULL,
+                        `index` INTEGER NOT NULL,
+                        questionsJSON TEXT NOT NULL,
+                        verified INTEGER NOT NULL,
+                        downloadedAt INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+            }
+        }
+
+        internal val addIncrementalProgressSync = object : Migration(14, 15) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS progress_sync_state (
+                        uid TEXT NOT NULL PRIMARY KEY,
+                        lastSyncedAt INTEGER NOT NULL,
+                        lastSyncAt INTEGER NOT NULL,
+                        pendingCount INTEGER NOT NULL,
+                        lastStatus TEXT NOT NULL,
+                        lastError TEXT
+                    )""".trimIndent()
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS pending_progress_operation (
+                        syncId TEXT NOT NULL PRIMARY KEY,
+                        uid TEXT NOT NULL,
+                        operationType TEXT NOT NULL,
+                        attemptData TEXT NOT NULL,
+                        createdAt INTEGER NOT NULL,
+                        retryCount INTEGER NOT NULL
+                    )""".trimIndent()
+                )
+            }
+        }
+
         internal val uniqueAttemptSyncId = object : Migration(11, 12) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("UPDATE attempts SET syncId = lower(hex(randomblob(16))) WHERE syncId = ''")
@@ -235,7 +474,7 @@ abstract class StudyDatabase : RoomDatabase() {
 
         fun get(context: Context): StudyDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, StudyDatabase::class.java, "study.db")
-                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration, addQuestionMetadata, addConfidence, unifyPrevidenciarioTopics, archiveQuestionVariants, addExamElapsedTime, addAttemptSyncId, uniqueAttemptSyncId, addRemoteBankVersion)
+                .addMigrations(addSession, addBankMetadata, addExamDetails, addAttemptDuration, addQuestionMetadata, addConfidence, unifyPrevidenciarioTopics, archiveQuestionVariants, addExamElapsedTime, addAttemptSyncId, uniqueAttemptSyncId, addRemoteBankVersion, addIncrementalQuestionBankSync, addIncrementalProgressSync)
                 .build()
                 .also { instance = it }
         }

@@ -74,6 +74,10 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
 
     init { runOperation { repository.initialize() } }
 
+    internal fun checkQuestionBank() = runOperation {
+        repository.checkQuestionBank(force = false)
+    }
+
     internal fun setTheme(theme: ThemeMode) = runOperation {
         settings.edit { it[themeModeKey] = theme.name }
     }
@@ -122,8 +126,14 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
     fun setFlag(s: StudySession, marked: Boolean) =
         runOperation { repository.setFlag(s.runId, s.position, marked) }
 
-    fun complete(s: StudySession) = runOperation { repository.complete(s.runId) }
-    fun expire(s: StudySession) = runOperation { repository.expire(s.runId) }
+    fun complete(s: StudySession) = runOperation {
+        repository.complete(s.runId)
+        repository.applyDeferredQuestionBank()
+    }
+    fun expire(s: StudySession) = runOperation {
+        repository.expire(s.runId)
+        repository.applyDeferredQuestionBank()
+    }
 
     internal suspend fun exportHistory(uri: android.net.Uri) = kotlinx.coroutines.withContext(Dispatchers.IO) {
         val app = getApplication<Application>()

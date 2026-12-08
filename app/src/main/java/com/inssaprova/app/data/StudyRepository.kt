@@ -2,10 +2,12 @@ package com.inssaprova.app.data
 
 import android.content.Context
 import android.util.JsonReader
+import com.google.firebase.auth.FirebaseAuth
 import com.inssaprova.app.BuildConfig
 import androidx.room.withTransaction
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -29,7 +31,8 @@ class StudyRepository(private val context: Context) {
                     .put("correct", attempt.correct)
                     .put("createdAt", attempt.createdAt)
                     .put("durationMillis", attempt.durationMillis ?: JSONObject.NULL)
-                    .put("confidence", attempt.confidence ?: JSONObject.NULL))
+                    .put("confidence", attempt.confidence ?: JSONObject.NULL)
+                    .put("questionCorrectIndex", attempt.questionCorrectIndex ?: JSONObject.NULL))
             }
             JSONObject()
                 .put("format", "INSSAprova-history")
@@ -70,6 +73,8 @@ class StudyRepository(private val context: Context) {
                     else item.getLong("durationMillis").also { require(it >= 0L) },
                 confidence = if (item.isNull("confidence")) null
                     else item.getInt("confidence").also { require(it in 1..3) },
+                questionCorrectIndex = if (item.isNull("questionCorrectIndex")) null
+                    else item.getInt("questionCorrectIndex").also { require(it in 0..9) },
             ).also {
                 require(it.id > 0 && ids.add(it.id))
                 require(syncIds.add(it.syncId))
@@ -116,16 +121,18 @@ class StudyRepository(private val context: Context) {
 
     suspend fun initialize() =
         withContext(Dispatchers.IO) {
+            QuestionSyncStatusStore.publish(
+                QuestionSyncStatusStore.fromState(dao.syncState())
+            )
+            QuestionBankSyncScheduler.ensurePeriodic(context)
 
+            val hadBank = dao.bankVersion() != null
             try {
-                synchronizeQuestionBank()
+                checkQuestionBank(force = false)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
-                if (dao.bankVersion() == null) {
-                    throw e
-                }
-
+                if (!hadBank) throw e
                 android.util.Log.w(
                     "QuestionSync",
                     "Mantendo banco local.",
@@ -134,91 +141,134 @@ class StudyRepository(private val context: Context) {
             }
         }
 
-    suspend fun synchronizeQuestionBank() =
+    /**
+     * Automatic checks respect the six-hour minimum interval. Manual checks
+     * bypass it. Network/quota/server failures are handed to WorkManager for
+     * exponential-backoff retry and never clear the active bank.
+     */
+    internal suspend fun checkQuestionBank(force: Boolean = false, manual: Boolean = false): QuestionSyncResult =
         withContext(Dispatchers.IO) {
-
-            val service = QuestionSyncService()
-            val remote = service.remoteVersion()
-
-            if (dao.remoteBankVersion() == remote.version) {
-                return@withContext remote.total
+            val access = com.inssaprova.app.CommercialAccessService(context).verify(
+                force = false,
+            )
+            val result = if (access != com.inssaprova.app.CommercialAccess.AUTHORIZED) {
+                QuestionSyncResult(QuestionSyncOutcome.SKIPPED)
+            } else {
+                questionBankSyncEngine(context).sync(
+                    force = force || manual,
+                    manual = manual,
+                ).also { outcome ->
+                    if (outcome.outcome == QuestionSyncOutcome.FAILED && outcome.transient) {
+                        QuestionBankSyncScheduler.enqueueRetry(context)
+                    }
+                }
             }
+            result
+        }
 
-            val downloaded = service.download(
-                remote.version,
-                remote.total,
-                remote.packCount
+    suspend fun synchronizeQuestionBank(manual: Boolean = true): Int =
+        withContext(Dispatchers.IO) {
+            checkQuestionBank(force = manual, manual = manual)
+            dao.syncState()?.totalQuestions ?: dao.activeQuestionCount()
+        }
+
+    /**
+     * Applies a pack set that was staged while a study session was still open.
+     * Called after the session finishes or expires; it is a no-op otherwise.
+     */
+    internal suspend fun applyDeferredQuestionBank() = withContext(Dispatchers.IO) {
+        val state = dao.syncState()
+        if (state?.lastStatus == QuestionSyncPhase.DEFERRED.name ||
+            dao.stagingPacks().isNotEmpty()
+        ) {
+            checkQuestionBank(force = true)
+        }
+    }
+
+    /**
+     * Sincronização incremental do progresso do aluno.
+     * Envia apenas tentativas novas/modificadas e baixa apenas documentos com
+     * createdAt >= cursor (último sincronizado).
+     *
+     * Se o Firebase estiver com cota esgotada (RESOURCE_EXHAUSTED), a sincronização
+     * retorna quotaExhausted = true e o chamador pode agendar um retry com backoff.
+     * Nenhuma operação pendente é descartada.
+     */
+    internal suspend fun syncProgress(manual: Boolean = true): SyncResult =
+        withContext(Dispatchers.IO) {
+            val uid = authUidOrThrow()
+            val service = ProgressSyncService(context)
+            val result = service.synchronize()
+            ProgressSyncStatusStore.publish(
+                ProgressSyncStatusStore.fromState(service.getSyncState(uid))
             )
 
-            val aliases = context.assets
-                .open("question-aliases.json")
-                .bufferedReader()
-                .use { readQuestionAliases(it.readText()) }
-
-            val targetIds = aliases.mapTo(hashSetOf()) {
-                it.targetId
-            }
-
-            val downloadedIds = downloaded.mapTo(hashSetOf()) {
-                it.id
-            }
-
-            require(downloadedIds.containsAll(targetIds)) {
-                "Banco incompatível com o histórico."
-            }
-
-            val targets = mutableMapOf<Int, Question>()
-
-            db.withTransaction {
-
-                dao.archiveBank()
-
-                downloaded.chunked(200).forEach { batch ->
-                    seedActiveQuestions(
-                        batch, targetIds, targets
-                    )
+            // Se a cota foi esgotada, tentamos retry com backoff exponencial
+            // (apenas em sincronização automática, não manual).
+            var finalResult = result
+            if (result.quotaExhausted && !manual) {
+                val backoffDelays = listOf(30_000L, 60_000L, 120_000L)
+                for (delay in backoffDelays) {
+                    kotlinx.coroutines.delay(delay)
+                    val retryResult = service.synchronize()
+                    if (!retryResult.quotaExhausted) {
+                        finalResult = retryResult
+                        ProgressSyncStatusStore.publish(
+                            ProgressSyncStatusStore.fromState(service.getSyncState(uid))
+                        )
+                        break
+                    }
+                    finalResult = retryResult
                 }
-
-                val legacyRows = aliases.map {
-                    it.restore(targets.getValue(it.targetId))
-                }
-
-                legacyRows.chunked(200).forEach { batch ->
-                    val existing = dao.findQuestions(
-                        batch.map { it.id }
-                    ).associateBy { it.id }
-
-                    dao.seed(batch.filter { row ->
-                        existing[row.id]
-                            ?.let(row::hasSameContent) != false
-                    })
-                }
-
-                dao.saveBankVersion(
-                    QuestionBank(
-                        version = BuildConfig.VERSION_CODE,
-                        remoteVersion = remote.version
-                    )
-                )
             }
 
-            downloaded.size
+            finalResult
         }
 
-    private suspend fun seedActiveQuestions(
-        batch: List<Question>,
-        targetIds: Set<Int>,
-        targets: MutableMap<Int, Question>,
-    ) {
-        val existing = dao.findQuestions(batch.flatMap { listOf(it.id, it.alternateBankId) })
-            .associateBy { it.id }
-        val compatible = batch.map { question ->
-            question.withCompatibleId(existing).also {
-                if (question.id in targetIds) targets[question.id] = it
-            }
+    /**
+     * Processa uploads pendentes da fila local (tentativas salvas off-line).
+     * Se houver esgotamento de cota, as operações pendentes são preservadas na fila
+     * para retomada posterior.
+     */
+    internal suspend fun processPendingProgressUploads(): Int =
+        withContext(Dispatchers.IO) {
+            val uid = authUidOrThrow()
+            val service = ProgressSyncService(context)
+            val processed = service.processPendingUploads()
+            ProgressSyncStatusStore.publish(
+                ProgressSyncStatusStore.fromState(service.getSyncState(uid))
+            )
+            processed
         }
-        dao.seed(compatible)
-    }
+
+    /**
+     * Retorna o estado de sincronização de progresso para exibição na UI.
+     */
+    internal suspend fun getProgressSyncStatus(uid: String): ProgressSyncStatus =
+        ProgressSyncStatusStore.fromState(
+            ProgressSyncService(context).getSyncState(uid)
+        )
+
+    /**
+     * Retorna a quantidade de registros pendentes para o UID atual.
+     */
+    internal suspend fun getProgressPendingCount(uid: String): Int =
+        ProgressSyncService(context).getPendingCount(uid)
+
+    /**
+     * Limpa dados de sincronização de progresso para o UID (logout/troca de conta).
+     * Operações pendentes do UID são removidas apenas quando o usuário sair
+     * definitivamente, não durante troca temporária de conta.
+     */
+    internal suspend fun clearProgressSyncData(uid: String) =
+        withContext(Dispatchers.IO) {
+            ProgressSyncService(context).clearSyncDataForUid(uid)
+            ProgressSyncStatusStore.publish(ProgressSyncStatus())
+        }
+
+    private fun authUidOrThrow(): String =
+        com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
+            ?: throw IllegalStateException("Usuário não autenticado.")
 
     suspend fun start(title: String, ids: List<Int>, minutes: Int?, correct: Int, wrong: Int, replace: Boolean,
         expectedRunId: String? = null,
@@ -349,5 +399,12 @@ class StudyRepository(private val context: Context) {
         session.deadlineMillis?.let { System.currentTimeMillis() >= it } ?: false
 
     private fun Question.attempt(index: Int, durationMillis: Long? = null, confidence: Int? = null) =
-        Attempt(questionId = id, selectedIndex = index, correct = index == correctIndex, durationMillis = durationMillis?.coerceAtLeast(0L), confidence = confidence?.takeIf { it in 1..3 })
+        Attempt(
+            questionId = id,
+            selectedIndex = index,
+            correct = index == correctIndex,
+            durationMillis = durationMillis?.coerceAtLeast(0L),
+            confidence = confidence?.takeIf { it in 1..3 },
+            questionCorrectIndex = correctIndex,
+        )
 }
