@@ -40,7 +40,10 @@ class AdvancedTopicTest {
         val originalTopics = rows.mapNotNull { row ->
             advancedTopic(row.optString("source"))?.let { row.getString("subject") to it }
         }.toSet()
-        val paternity = rows.filter { it.optString("topic") == "Salário-paternidade e licença-paternidade" }
+        val paternity = rows.filter {
+            it.optString("topic") == "Salário-paternidade e licença-paternidade" &&
+                trainingLevel(it.optString("source")) != null
+        }
         assertEquals(55, paternity.size)
         assertEquals(
             mapOf("Fácil" to 15, "Médio" to 20, "Difícil" to 20),
