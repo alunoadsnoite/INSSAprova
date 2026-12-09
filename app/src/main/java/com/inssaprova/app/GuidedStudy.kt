@@ -13,8 +13,9 @@ internal data class GuidedLesson(
 )
 
 private fun Question.lessonTopic(discipline: Discipline): String =
-    topic?.takeIf { it.isNotBlank() }
+    effectiveTopic(this)?.takeIf { it.isNotBlank() && it !in genericTopics }
         ?: previdenciarioTopic(subject)?.takeIf { discipline == Discipline.PREVIDENCIARIO }
+        ?: effectiveTopic(this)?.takeIf { it.isNotBlank() }
         ?: generalTopic
 
 private val latestStudyAttempts = compareByDescending<Attempt> { it.createdAt }.thenByDescending { it.id }

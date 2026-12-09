@@ -40,6 +40,18 @@ import java.text.Normalizer
 import java.util.Locale
 
 
+internal val errorCauses = listOf(
+    "Desatenção", "Interpretação", "Conteúdo", "Lei desatualizada",
+    "Confundi conceitos", "Respondi por chute",
+)
+
+internal fun canonicalErrorCause(reason: String): String = when (reason.trim()) {
+    "Falta de atenção" -> "Desatenção"
+    "Interpretei incorretamente" -> "Interpretação"
+    "Não conhecia o conteúdo" -> "Conteúdo"
+    else -> reason.trim()
+}
+
 internal data class SessionSource(
     val title: String,
     val pool: List<Question>,
@@ -64,7 +76,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
     }
     val advancedPool = remember(source) { source.pool.filter { it.advancedNotebookTopic == source.title } }
     val advancedNotebook = advancedPool.isNotEmpty()
-    val levelPools = remember(source) { (source.pool + source.previousQuestions).distinctBy { it.id }.groupBy { questionDifficulty(it) } }
+    val levelPools = remember(source) { (source.pool + source.previousQuestions).distinctBy { it.id }.groupBy { effectiveDifficulty(it) } }
     var level by rememberSaveable(source.title) { mutableStateOf<String?>(null) }
     var examDiscipline by rememberSaveable(source.title) {
         mutableStateOf<Discipline?>(null)
@@ -77,7 +89,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
             advancedOnly -> advancedPool
             level == "Misto" -> (source.pool + source.previousQuestions)
                 .distinctBy { it.id }
-                .filter { questionDifficulty(it) != null }
+                .filter { effectiveDifficulty(it) != null }
             level != null -> levelPools[level].orEmpty()
             else -> source.pool + source.previousQuestions
         }
@@ -166,7 +178,7 @@ internal fun SessionSetup(source: SessionSource, active: Boolean, onCancel: () -
                     }
                 )
 
-                Discipline.entries.forEach { discipline ->
+                knownDisciplines.forEach { discipline ->
                     DropdownMenuItem(
                         text = { Text(discipline.label) },
                         onClick = {
@@ -391,8 +403,8 @@ internal fun ErrorNotebook(
             .associateBy { it.questionId }
         val matches = questions.filter {
             it.id in errors && (!favoritesOnly || personal.isFavorite(it.id, legacyIds)) && (state == "Todas" || (state == "Ativas" && records[it.id] != "Superada") || records[it.id] == state) &&
-                (topicFilter.isEmpty() || it.topic == topicFilter) &&
-                (difficultyFilter == "Todas" || (if (it.source.contains(" · Fácil · ")) "Fácil" else if (it.source.contains(" · Médio · ")) "Médio" else if (it.sourceType == QuestionSource.AVANCADO) "Avançada" else "Não classificada") == difficultyFilter) &&
+                (topicFilter.isEmpty() || effectiveTopic(it) == topicFilter) &&
+                (difficultyFilter == "Todas" || (if (it.sourceType == QuestionSource.AVANCADO) "Avançada" else effectiveDifficulty(it) ?: "Não classificada") == difficultyFilter) &&
                 (currentDiscipline == null || disciplineFor(it.subject) == currentDiscipline)
         }
         matches.sortedWith(
@@ -540,12 +552,27 @@ internal fun ErrorNotebook(
     LinearProgressIndicator(progress = { recoveryRate }, modifier = Modifier.fillMaxWidth())
     val ranking = remember(questions, records) {
         questions.filter { it.id in records && records[it.id] != "Superada" }
-            .groupingBy { disciplineFor(it.subject).label + " · " + (it.topic ?: "Sem tópico") }
+            .groupingBy { disciplineFor(it.subject).label + " · " + (effectiveTopic(it) ?: "Sem tópico") }
             .eachCount().entries.sortedByDescending { it.value }.take(5)
     }
     if (ranking.isNotEmpty()) {
         Text("Tópicos prioritários", style = MaterialTheme.typography.titleMedium)
         ranking.forEach { Text("${it.key}: ${it.value} questões ativas") }
+    }
+    val causeCounts = remember(questions, records, personalVersion, legacyIds) {
+        questions.filter { it.id in records }
+            .mapNotNull { personal.readNotebookText("reason", it.id, legacyIds).firstOrNull() }
+            .map { canonicalErrorCause(it) }
+            .filter { it.isNotBlank() }
+            .groupingBy { it }.eachCount()
+    }
+    if (causeCounts.isNotEmpty()) {
+        Text("Causas dos erros", style = MaterialTheme.typography.titleMedium)
+        causeCounts.entries.sortedByDescending { it.value }.forEach {
+            Text("${it.key}: ${it.value}")
+        }
+        Text("Registre a causa em Histórico e anotações de cada questão.",
+            style = MaterialTheme.typography.bodySmall)
     }
     val mission = remember(attempts, questions) {
         errorMissionProgress(
@@ -597,7 +624,7 @@ internal fun ErrorNotebook(
         style = MaterialTheme.typography.titleMedium)
 
     val orderedDisciplines = listOf(Discipline.PREVIDENCIARIO) +
-        Discipline.entries.filter {
+        knownDisciplines.filter {
             it != Discipline.PREVIDENCIARIO
         }
 
@@ -637,7 +664,7 @@ internal fun ErrorNotebook(
     Box {
         OutlinedButton(onClick = { expanded = true }) { Text(discipline?.label ?: "Todas as matérias") }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            (listOf(null) + Discipline.entries).forEach { item ->
+            (listOf(null) + knownDisciplines).forEach { item ->
                 DropdownMenuItem(text = { Text(item?.label ?: "Todas as matérias") }, onClick = {
                     discipline = item; savedTopicFilter = ""
                     expanded = false
@@ -655,7 +682,7 @@ internal fun ErrorNotebook(
     }
     val topics = remember(questions, records, discipline) {
         questions.filter { it.id in records && (discipline == null || disciplineFor(it.subject) == discipline) }
-            .mapNotNull { it.topic }
+            .mapNotNull { effectiveTopic(it) }
             .distinct()
             .sortedWith(studyTopicComparator(discipline))
     }
@@ -670,7 +697,7 @@ internal fun ErrorNotebook(
     Box {
         OutlinedButton(onClick = { difficultyMenu = true }) { Text("Dificuldade: $difficultyFilter") }
         DropdownMenu(expanded = difficultyMenu, onDismissRequest = { difficultyMenu = false }) {
-            listOf("Todas", "Fácil", "Médio", "Avançada", "Não classificada").forEach { item ->
+            listOf("Todas", "Fácil", "Médio", "Difícil", "Avançada", "Não classificada").forEach { item ->
                 DropdownMenuItem(text = { Text(item) }, onClick = { difficultyFilter = item; difficultyMenu = false })
             }
         }
@@ -696,7 +723,7 @@ internal fun ErrorNotebook(
         val rows = attempts.filter { it.questionId == history }
         var note by rememberSaveable(history) { mutableStateOf(personal.readNotebookText("note", history, legacyIds).joinToString("\n\n")) }
         var reason by rememberSaveable(history) { mutableStateOf(personal.readNotebookText("reason", history, legacyIds).firstOrNull().orEmpty()) }
-        val reasons = listOf("Não conhecia o conteúdo", "Interpretei incorretamente", "Falta de atenção", "Confundi conceitos", "Respondi por chute")
+        val reasons = errorCauses
         var reasonMenu by remember { mutableStateOf(false) }
         AlertDialog(onDismissRequest = { historyId = null }, title = { Text("Histórico de tentativas") }, text = {
             Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
@@ -737,7 +764,7 @@ internal fun ErrorNotebook(
             Spacer(Modifier.width(8.dp))
             Column(Modifier.weight(1f)) {
                 Text(records[question.id].orEmpty(), style = MaterialTheme.typography.labelMedium)
-                Text(question.topic ?: disciplineFor(question.subject).label, style = MaterialTheme.typography.labelSmall)
+                Text(effectiveTopic(question) ?: disciplineFor(question.subject).label, style = MaterialTheme.typography.labelSmall)
                 Text(question.prompt, maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                 TextButton(onClick = { historyId = question.id }) { Text("Histórico e anotações") }
                 val favorite = remember(question.id, personalVersion, legacyIds) { personal.isFavorite(question.id, legacyIds) }
@@ -1293,7 +1320,7 @@ private class PerformanceResults(questions: List<Question>, attempts: List<Attem
     private val attemptsById = attempts.groupBy { it.questionId }
     val attemptCount = attempts.size
     val overall = PerformanceSummary("Todas as matérias", attempts, questions.size)
-    val disciplines = Discipline.entries.associateWith { summary(it.label, byDiscipline[it].orEmpty()) }
+    val disciplines = knownDisciplines.associateWith { summary(it.label, byDiscipline[it].orEmpty()) }
     val topics = byDiscipline.mapValues { (discipline, pool) ->
         pool.groupBy { it.topic ?: generalTopic }
             .toSortedMap(studyTopicComparator(discipline))

@@ -102,7 +102,7 @@ internal fun confidenceByDiscipline(
         .groupBy({ it.first }, { it.second })
 
     val ordered = listOf(Discipline.PREVIDENCIARIO) +
-        Discipline.entries.filter {
+        knownDisciplines.filter {
             it != Discipline.PREVIDENCIARIO
         }
 

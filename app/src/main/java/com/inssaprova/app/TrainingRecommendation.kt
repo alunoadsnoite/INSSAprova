@@ -35,9 +35,9 @@ internal fun recommendTraining(
     val cutoff = now - 30 * DAY_MILLIS
 
     return questions
-        .filter { !it.topic.isNullOrBlank() }
+        .filter { !effectiveTopic(it).isNullOrBlank() }
         .groupBy {
-            disciplineFor(it.subject) to requireNotNull(it.topic).trim()
+            disciplineFor(it.subject) to requireNotNull(effectiveTopic(it)).trim()
         }
         .mapNotNull { (group, pool) ->
 
@@ -69,7 +69,7 @@ internal fun recommendTraining(
             }
 
             val orderedUnseen = unseen.sortedBy {
-                val level = it.difficulty ?: trainingLevel(it.source)
+                val level = effectiveDifficulty(it)
                 when {
                     level.equals(targetDifficulty, ignoreCase = true) -> 0
                     level.isNullOrBlank() -> 1

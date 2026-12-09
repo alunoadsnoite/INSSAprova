@@ -140,7 +140,7 @@ internal fun TheorySummaries(
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(Discipline.entries) { discipline ->
+                items(knownDisciplines) { discipline ->
                     Card(
                         onClick = { subject = discipline.name },
                         modifier = Modifier.fillMaxWidth()

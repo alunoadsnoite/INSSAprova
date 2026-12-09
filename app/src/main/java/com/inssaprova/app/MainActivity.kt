@@ -36,6 +36,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -56,6 +58,7 @@ private val teal = Color(0xFF006D77)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        CrashLog.install(this)
         setContent { CommercialAccessGate { StudyApp() } }
     }
 }
@@ -366,7 +369,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
         selected = tab == i || (i == 6 && tab in listOf(3, 4, 7)) || (i == 0 && tab == 8),
         onClick = { correctionCardId = null; studyMaterial = null; tab = i },
         icon = { StudyLineIcon(symbol, if (tab == i || (i == 6 && tab in listOf(3, 4, 7)) || (i == 0 && tab == 8))
-            MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant) },
+            MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant, description = name) },
                                 label = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) })
                         }
                 }
@@ -426,6 +429,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                             }
                             else -> {
+                                AppUpdateBanner()
                                 HomeGreeting()
                                 val lessonAvailableAt = System.currentTimeMillis() / 60_000 * 60_000
                                 val lesson = remember(questions, attempts, schedule, lessonAvailableAt) {
@@ -502,6 +506,18 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         )
                                     }
                                 }
+                                Spacer(Modifier.height(8.dp))
+                                OutlinedButton(
+                                    onClick = {
+                                        setup = SessionSource(
+                                            "Simulado personalizado",
+                                            examQuestions,
+                                            exam = true,
+                                        )
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    enabled = examQuestions.isNotEmpty(),
+                                ) { Text("Simulado personalizado · disciplina, dificuldade e tempo") }
                                 Spacer(Modifier.height(8.dp))
                                 Text("Prática e planejamento", style = MaterialTheme.typography.titleMedium)
                                 Spacer(Modifier.height(8.dp))
@@ -610,7 +626,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 }
                                 Spacer(Modifier.height(12.dp))
                                 Text("Matérias", style = MaterialTheme.typography.titleMedium)
-                                Discipline.entries.forEach { item ->
+                                knownDisciplines.forEach { item ->
                                     val pool = byDiscipline[item].orEmpty()
                                     Card(onClick = { browsingDiscipline = item }, enabled = pool.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                                         Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -789,10 +805,10 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             AppSettings(themeMode, vm::setTheme)
                             HorizontalDivider()
                             Text("Fonte do aplicativo: $appFont%")
-                            Slider(value = appFont.toFloat(), onValueChange = { appFont = (it / 5).toInt() * 5; fontPrefs.edit().putInt("app", appFont).apply() }, valueRange = 85f..150f, steps = 12)
+                            Slider(value = appFont.toFloat(), onValueChange = { appFont = (it / 5).toInt() * 5; fontPrefs.edit().putInt("app", appFont).apply() }, valueRange = 85f..150f, steps = 12, modifier = Modifier.semantics { contentDescription = "Tamanho da fonte do aplicativo, $appFont por cento" })
                             Text("Minha evolução · Nível ${studyLevel(totalExperience)}")
                             Text("Fonte das questões: $questionFont%")
-                            Slider(value = questionFont.toFloat(), onValueChange = { questionFont = (it / 5).toInt() * 5; fontPrefs.edit().putInt("question", questionFont).apply() }, valueRange = 85f..180f, steps = 18)
+                            Slider(value = questionFont.toFloat(), onValueChange = { questionFont = (it / 5).toInt() * 5; fontPrefs.edit().putInt("question", questionFont).apply() }, valueRange = 85f..180f, steps = 18, modifier = Modifier.semantics { contentDescription = "Tamanho da fonte das questões, $questionFont por cento" })
                             CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(systemDensity.density, systemDensity.fontScale * questionFont / 100f)) {
                                 Column {
                                     Text("Questão de exemplo: A Previdência Social possui caráter contributivo.")
@@ -887,6 +903,18 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 style = MaterialTheme.typography.bodySmall
                             )
                             Text("Aplicativo independente, sem vínculo com o INSS ou com o Governo Federal.")
+                            CrashLogSettings()
+                            val unknownSubjects = remember(questions) {
+                                unknownSubjectCounts(questions.map { it.subject })
+                            }
+                            if (unknownSubjects.isNotEmpty()) {
+                                Text(
+                                    "Matérias desconhecidas em quarentena: " +
+                                        unknownSubjects.entries.joinToString { "${it.key} (${it.value})" },
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.error,
+                                )
+                            }
                         }
                     }
                 }
@@ -1161,7 +1189,7 @@ private fun HomeShortcut(
     emoji: String? = null,
     onClick: () -> Unit
 ) {
-    Card(onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 96.dp),
+    Card(onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 96.dp).semantics { contentDescription = label },
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
         Column(Modifier.fillMaxWidth().padding(12.dp),
             horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
@@ -1215,7 +1243,7 @@ private fun RankEmblem(index: Int) {
 }
 
 @Composable
-private fun StudyLineIcon(symbol: String, ink: Color) {
+private fun StudyLineIcon(symbol: String, ink: Color, description: String? = null) {
     val vector = when (symbol) {
         "home" -> Icons.Outlined.Home
         "chart" -> Icons.Outlined.BarChart
@@ -1234,7 +1262,7 @@ private fun StudyLineIcon(symbol: String, ink: Color) {
         "document" -> Icons.Outlined.Description
         else -> Icons.AutoMirrored.Outlined.MenuBook
     }
-    Icon(imageVector = vector, contentDescription = null, tint = ink)
+    Icon(imageVector = vector, contentDescription = description, tint = ink)
 }
 
 @Composable
@@ -1251,7 +1279,7 @@ private fun AdaptiveDiagnosis(
         unifiedPrevidenciarioTopic(savedTopic) ?: savedTopic
     } else savedTopic
     var topicExpanded by remember { mutableStateOf(false) }
-    val discipline = Discipline.entries.firstOrNull { it.name == selectedDiscipline }
+    val discipline = knownDisciplines.firstOrNull { it.name == selectedDiscipline }
     val topics = remember(disciplines, discipline) {
         disciplines.filterKeys { discipline == null || it == discipline }.values.flatten()
             .mapNotNull { it.topic?.trim()?.takeIf(String::isNotEmpty) }
@@ -1264,7 +1292,7 @@ private fun AdaptiveDiagnosis(
             .groupBy { it.questionId }.mapValues { (_, history) -> history.maxWithOrNull(compareBy<com.inssaprova.app.data.Attempt> { it.createdAt }.thenBy { it.id })!! }
     }
     val stats = remember(disciplines, recent, selectedTopic) {
-        Discipline.entries.map { discipline ->
+        knownDisciplines.map { discipline ->
             val pool = disciplines[discipline].orEmpty().filter { selectedTopic == null || it.topic?.trim() == selectedTopic }
             val answered = pool.mapNotNull { recent[it.id] }
             Triple(discipline, answered.size, answered.count { it.correct })
@@ -1280,11 +1308,11 @@ private fun AdaptiveDiagnosis(
                 }
             }
             OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
-                Text(Discipline.entries.firstOrNull { it.name == selectedDiscipline }?.label ?: "Todas as disciplinas")
+                Text(knownDisciplines.firstOrNull { it.name == selectedDiscipline }?.label ?: "Todas as disciplinas")
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 DropdownMenuItem(text = { Text("Todas as disciplinas") }, onClick = { selectedDiscipline = null; savedTopic = null; expanded = false })
-                Discipline.entries.forEach { discipline ->
+                knownDisciplines.forEach { discipline ->
                     DropdownMenuItem(text = { Text(discipline.label) }, onClick = { selectedDiscipline = discipline.name; savedTopic = null; expanded = false })
                 }
             }
@@ -1747,7 +1775,7 @@ private fun StudyTimePanel(
                 }.groupBy({ it.first }, { it.second })
             }
 
-            Discipline.entries.forEach { discipline ->
+            knownDisciplines.forEach { discipline ->
                 val times = byDiscipline[discipline].orEmpty()
                 val seconds = if (times.isEmpty()) 0L
                     else times.sum() / times.size / 1000L

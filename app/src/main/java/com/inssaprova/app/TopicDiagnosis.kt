@@ -45,7 +45,7 @@ internal fun diagnoseTopics(
     return questions
         .groupBy {
             disciplineFor(it.subject) to
-                (it.topic?.trim()?.takeIf { t -> t.isNotEmpty() }
+                (effectiveTopic(it)?.trim()?.takeIf { t -> t.isNotEmpty() }
                     ?: "Assunto não classificado")
         }
         .map { (group, pool) ->

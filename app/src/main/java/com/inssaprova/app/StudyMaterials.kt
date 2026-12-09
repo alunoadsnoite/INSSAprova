@@ -48,10 +48,12 @@ internal fun latestMistakes(attempts: List<Attempt>, bank: Map<Int, Question>): 
 
 private fun Question.asReviewCard() = StudyCard(
     "question:$id",
-    topic.orEmpty(),
+    effectiveTopic(this).orEmpty(),
     prompt + options.joinToString(separator = "\n", prefix = "\n\n"),
-    listOfNotNull(options.getOrNull(correctIndex), editorialReview(id)?.decisivePoint ?: explanation)
-        .joinToString("\n\n"),
+    listOfNotNull(
+        options.getOrNull(correctIndex)?.let { "Resposta: $it" },
+        editorialReview(id)?.decisivePoint ?: explanation,
+    ).joinToString("\n\n"),
 )
 
 private const val CARD_DAY_MILLIS = 86_400_000L
@@ -87,7 +89,7 @@ internal fun StudyMaterials(
                 if (!showMaps && reviewQuestions.isNotEmpty()) {
                     item {
                         Card(onClick = { subject = "mistakes" }, modifier = Modifier.fillMaxWidth()) {
-                            Text("Dos meus erros", Modifier.padding(16.dp))
+                            Text("Dos meus erros · ${reviewQuestions.size} cartões", Modifier.padding(16.dp))
                         }
                     }
                 }
@@ -98,7 +100,7 @@ internal fun StudyMaterials(
                         }
                     }
                 }
-                items(Discipline.entries) { discipline ->
+                items(knownDisciplines) { discipline ->
                     Card(onClick = { subject = discipline.name }, modifier = Modifier.fillMaxWidth()) {
                         Text(discipline.label, Modifier.padding(16.dp))
                     }

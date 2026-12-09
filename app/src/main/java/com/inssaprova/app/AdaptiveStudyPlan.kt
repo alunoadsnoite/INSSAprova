@@ -83,7 +83,7 @@ internal fun createAdaptiveStudyPlan(
             }
         }.thenBy {
             val discipline = disciplineFor(it.subject)
-            val topic = it.topic?.trim()
+            val topic = effectiveTopic(it)?.trim()
             (weaknesses[discipline to topic] ?: 70) - (examTopicBoost[discipline]?.get(topic) ?: 0)
         }.thenBy { latest[it.id]?.createdAt ?: 0L }
             .thenBy { it.id }

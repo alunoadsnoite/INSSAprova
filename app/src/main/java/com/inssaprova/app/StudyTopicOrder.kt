@@ -125,7 +125,7 @@ private val studyTopicsByDiscipline = linkedMapOf(
 )
 
 internal fun studyTopicComparator(discipline: Discipline? = null): Comparator<String> {
-    val topics = discipline?.let { studyTopicsByDiscipline.getValue(it) }
+    val topics = discipline?.let { studyTopicsByDiscipline[it].orEmpty() }
         ?: studyTopicsByDiscipline.values.flatten()
     val ranks = topics.withIndex().associate { (index, topic) -> topic to index }
     val alphabetic = Collator.getInstance(Locale.forLanguageTag("pt-BR"))
