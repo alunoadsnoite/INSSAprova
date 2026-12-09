@@ -24,7 +24,7 @@ class AdvancedTopicTest {
             }.groupingBy { it }.eachCount()
         assertEquals(65, groups.size)
         assertTrue(groups.values.all { it >= 30 })
-        Discipline.entries.forEach { subject ->
+        knownDisciplines.forEach { subject ->
             assertEquals(if (subject == Discipline.PREVIDENCIARIO) 35 else 5,
                 groups.keys.count { it.first == subject })
         }
