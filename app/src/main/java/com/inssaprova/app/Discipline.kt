@@ -35,7 +35,7 @@ private val knownPrevidenciarioSubjects = setOf(
     "Filiação e Inscrição", "Dependentes", "Qualidade de segurado e período de graça",
     "Carência", "Financiamento da Seguridade Social", "Contribuições previdenciárias",
     "Salário de contribuição", "Arrecadação e recolhimento",
-    "Retenção e responsabilidade solidária", "CNIS e acerto de dados",
+    "Retenção e responsabilidade solidária", "CNIS e acerto de dados", "Acidente do Trabalho", "Filiação e Inscrição no RGPS",
     "Benefícios e Serviços do RGPS", "Cálculo e reajustamento de benefícios",
     "Acidente de Trabalho", "Benefícios por incapacidade",
     "Aposentadorias e regras de transição", "Aposentadoria da pessoa com deficiência",

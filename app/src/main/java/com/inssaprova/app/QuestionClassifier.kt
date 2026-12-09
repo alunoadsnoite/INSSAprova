@@ -37,7 +37,7 @@ private val topicRules: Map<Discipline, List<TopicRule>> = mapOf(
         TopicRule("Lei Orgânica da Assistência Social (LOAS)", listOf("loas", "beneficio de prestacao continuada", "bpc", "assistencia social")),
         TopicRule("Carência", listOf("carencia")),
         TopicRule("Qualidade de segurado e período de graça", listOf("qualidade de segurado", "periodo de graca")),
-        TopicRule("Dependentes", listOf("dependente", "dependentes")),
+        TopicRule("Dependentes", listOf("dependentes", "dependente do", "dependente da")),
         TopicRule("Segurados Obrigatórios e Facultativos", listOf("segurado obrigatorio", "segurado facultativo", "contribuinte individual", "empregado domestico", "segurado especial", "trabalhador avulso")),
         TopicRule("Filiação e Inscrição", listOf("filiacao", "inscricao do segurado")),
         TopicRule("Salário de contribuição", listOf("salario de contribuicao", "teto do rgps", "limite maximo do salario")),
