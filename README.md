@@ -1,18 +1,20 @@
 # INSSAprova — aplicativo Android de estudos offline para o concurso do INSS
 
-[![Baixar APK](https://img.shields.io/badge/Baixar_APK-3.0.6-008577?style=for-the-badge&logo=android)](https://github.com/alunoadsnoite/INSSAprova/releases/download/v3.0.6/INSSAprova-3.0.6.apk)
+[![Baixar APK](https://img.shields.io/badge/Baixar_APK-3.3.0--beta.1-008577?style=for-the-badge&logo=android)](https://github.com/alunoadsnoite/INSSAprova/releases/download/v3.3.0-beta.1/INSSAprova-3.3.0-beta.1-release.apk)
 
-**Android 8 ou superior · Versão de testes · 2.6.0-alpha.3**
+**Android 8 ou superior · Versão de testes · 3.3.0-beta.1**
 
-[Detalhes e arquivos da versão](https://github.com/alunoadsnoite/INSSAprova/releases/tag/v2.6.0-alpha.3). Como o repositório é privado, entre na sua conta do GitHub para baixar. Instale sobre a versão anterior, sem desinstalar.
+[Detalhes e arquivos da versão](https://github.com/alunoadsnoite/INSSAprova/releases/tag/v3.3.0-beta.1). Distribuição fora da Play Store: baixe o APK da release e instale sobre a versão anterior, sem desinstalar. O app avisa na tela inicial quando há versão nova.
 
-Novidades: 300 questões autorais, filtro Difícil e plano opcional de 210 dias. Ative em **Configurações → Planejamento da prova → Iniciar plano de 210 dias**. A data será identificada como estimativa editável.
+Novidades da 3.3.0-beta.1: aviso de nova versão do APK, simulado personalizado (disciplina, dificuldade, quantidade, tempo e penalidade), causa do erro no caderno de erros, flashcards gerados dos erros, classificação heurística de tópico/dificuldade das questões importadas e quarentena de matérias desconhecidas.
 
 App de estudos offline para o INSS, desenvolvido com Kotlin, Jetpack Compose e Room. Projeto independente, sem vínculo com o INSS ou com o Governo Federal.
 
 ## O que o aplicativo oferece
 
-- Estudo offline com banco de questões armazenado no dispositivo.
+- Estudo offline com banco de questões sincronizado do Firestore (pacotes com manifesto e hash) e mapas mentais baixados sob demanda.
+- Simulado completo estilo Cebraspe (120 itens, +1/−1), simulado personalizado, questão do dia, revisão espaçada, caderno de erros com causa do erro e flashcards dos erros.
+- Legislação offline, diagnóstico por assunto e plano diário adaptativo.
 - Questões com alternativas, gabarito e explicação da resposta.
 - Registro local de tentativas usando Room.
 - Interface Android desenvolvida com Kotlin e Jetpack Compose.
@@ -35,7 +37,7 @@ Use `./gradlew :app:connectedDebugAndroidTest` com um emulador ou celular conect
 
 ## Banco de questões
 
-O aplicativo importa `app/src/main/assets/questions.json` em lotes para o Room. A mesma versão do app reutiliza a importação registrada. A interface acompanha as questões e tentativas armazenadas no Room. A classificação da fonte e o subtema são derivados durante a importação, com preservação do crédito original.
+O banco vivo fica no Firestore (`questionPacks` + `config/questionBankManifest`) e é sincronizado pacote a pacote com validação de hash; `questions.json` no repositório é referência/auditoria e não vai no APK. Matérias fora do catálogo conhecido entram em quarentena (visíveis em Configurações → Sobre), nunca classificadas silenciosamente como Previdenciário.
 
 Ao atualizar o arquivo, use um ID inédito para cada nova questão. Preserve o ID e a ordem das opções de questões existentes para manter o vínculo com as tentativas já registradas. Cada registro inclui ID, matéria, enunciado, opções, índice de gabarito começando em zero, explicação e fonte quando disponível. Incremente o `versionCode` sempre que distribuir um banco atualizado.
 

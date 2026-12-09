@@ -1,3 +1,21 @@
+# Histórico de versões
+
+## 3.3.0-beta.1
+
+- Aviso de nova versão do APK na tela inicial (GitHub Releases, verificação no máximo 1x/dia, com link de download e opção de adiar).
+- Registro local de crash com opção de compartilhar em Configurações → Sobre (sem envio automático).
+- Matéria desconhecida não vira mais Previdenciário silenciosamente: entra em quarentena, contável em Configurações → Sobre e fora de matérias/simulados.
+- Classificador heurístico de tópico e dificuldade para questões importadas com tópico genérico ou dificuldade "Não classificada", lido por diagnóstico, plano adaptativo, recomendação de treino e filtros.
+- Simulado personalizado na tela inicial (disciplina, dificuldade, quantidade, tempo e penalidade), reusando o motor de sessão.
+- Causa do erro no caderno de erros (desatenção, interpretação, conteúdo, lei desatualizada), persistida e resumida.
+- Flashcards dos erros com contagem e resposta rotulada; passe de acessibilidade (descrições para leitor de tela) nas telas principais.
+
+## 3.2.0-beta.2
+
+- Mapas mentais sob demanda via Firestore, fora do APK (APK de ~100 MB para ~3,8 MB), com cache e validação de hash.
+- Banco de questões sincronizado pacote a pacote pelo manifesto.
+
+
 ## 3.0.6 - 2026-12-01
 
 - Correção da responsividade dos mapas mentais.
@@ -18,8 +36,6 @@
 - Expõe dificuldade Difícil no treino e no caderno de erros.
 - Publica APK com certificado original e download direto no README.
 - Mantém o banco original e os IDs anteriores; a carga do suplemento ocorre na mesma transação de atualização, sem apagar histórico.
-
-# Histórico de versões
 
 ## 3.0.5
 
