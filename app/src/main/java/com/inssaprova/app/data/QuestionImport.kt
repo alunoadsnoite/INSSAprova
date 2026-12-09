@@ -2,7 +2,9 @@ package com.inssaprova.app.data
 
 import android.util.JsonReader
 import android.util.JsonToken
+import android.util.Log
 import com.inssaprova.app.canonicalQuestionTopic
+import com.inssaprova.app.unknownSubjectCounts
 import com.inssaprova.app.questionTopic
 import com.inssaprova.app.TRAINING_PREFIX
 import java.io.StringReader
@@ -108,6 +110,12 @@ internal fun parseQuestionPack(
         require(reader.peek() == JsonToken.END_DOCUMENT) {
             "Conteúdo extra após o pacote."
         }
+    }
+    val unknown = unknownSubjectCounts(questions.map { it.subject })
+    if (unknown.isNotEmpty()) {
+        // Quarentena explícita: mantém no banco (total do manifesto intacto),
+        // mas fora de matérias/simulados até o subject ser corrigido na origem.
+        Log.w("INSSAprova", "Matérias desconhecidas em quarentena: $unknown")
     }
     if (expectedCount != null) {
         require(questions.size == expectedCount) {
