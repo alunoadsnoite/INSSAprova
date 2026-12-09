@@ -114,8 +114,8 @@ internal fun AppUpdateBanner() {
     val current = remember(context) {
         runCatching {
             context.packageManager.getPackageInfo(context.packageName, 0).versionName
-        }.getOrNull() ?: return
-    }
+        }.getOrNull()
+    } ?: return
     var dismissed by remember(release?.version) { mutableStateOf(false) }
     val found = release ?: return
     if (compareVersions(found.version, current) <= 0) return
