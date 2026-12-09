@@ -14,15 +14,15 @@ android {
         applicationId = "com.inssaprova.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 275
-        versionName = "3.2.0-beta.1"
+        versionCode = 276
+        versionName = "3.2.0-beta.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
 
     androidResources {
         ignoreAssetsPattern =
-            "questions.json:questions_autoral_210.json:etica-6-1.webp"
+            "questions.json:questions_autoral_210.json:*.webp"
     }
 
     buildFeatures {
