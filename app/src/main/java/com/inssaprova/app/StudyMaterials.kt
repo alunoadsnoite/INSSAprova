@@ -24,7 +24,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Source
+import java.io.File
+import java.security.MessageDigest
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 
@@ -151,6 +156,95 @@ private fun MindMaps(subject: String, selected: String?, onSelect: (String) -> U
     }
 }
 
+private val mindMapFilePattern = Regex("^[A-Za-z0-9][A-Za-z0-9._-]*\\.webp$")
+
+/** Nome vindo do index.json: só aceita nome simples de arquivo, sem caminho. */
+private fun validMindMapFile(file: String): Boolean =
+    mindMapFilePattern.matches(file) && ".." !in file
+
+private fun sha256Hex(bytes: ByteArray): String =
+    MessageDigest.getInstance("SHA-256").digest(bytes)
+        .joinToString("") { "%02x".format(it) }
+
+private fun decodeMindMap(open: () -> java.io.InputStream): androidx.compose.ui.graphics.ImageBitmap? {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    open().use { BitmapFactory.decodeStream(it, null, bounds) }
+    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+    var sample = 1
+    val limit = 4096
+    while (bounds.outWidth / sample > limit || bounds.outHeight / sample > limit) {
+        sample *= 2
+    }
+    val options = BitmapFactory.Options().apply {
+        inSampleSize = sample
+        inPreferredConfig = android.graphics.Bitmap.Config.ARGB_8888
+    }
+    return open().use { BitmapFactory.decodeStream(it, null, options)?.asImageBitmap() }
+}
+
+/**
+ * Baixa o mapa da coleção mindMaps do Firestore (acesso admin/pago pelas
+ * regras), valida tamanho e hash e grava no cache de forma atômica.
+ */
+private suspend fun downloadMindMap(file: String, cacheFile: File) {
+    val id = file.removeSuffix(".webp")
+    val document = FirebaseFirestore.getInstance()
+        .collection("mindMaps").document(id)
+        .get(Source.SERVER).await()
+    check(document.exists()) { "Mapa $id não encontrado no servidor." }
+    check(document.getString("file") == file) { "Arquivo divergente para o mapa $id." }
+    val data = document.getString("data")
+        ?: error("Mapa $id sem dados no servidor.")
+    val bytes = android.util.Base64.decode(data, android.util.Base64.DEFAULT)
+    val expectedBytes = document.getLong("bytes")
+    check(expectedBytes == null || expectedBytes == bytes.size.toLong()) {
+        "Tamanho divergente para o mapa $id."
+    }
+    val expectedHash = document.getString("hash")
+    check(expectedHash == null || expectedHash.equals(sha256Hex(bytes), ignoreCase = true)) {
+        "Hash divergente para o mapa $id."
+    }
+    val dir = cacheFile.parentFile ?: error("Cache de mapas indisponível.")
+    check(dir.exists() || dir.mkdirs()) { "Não foi possível criar o cache de mapas." }
+    val temp = File(dir, "$file.tmp")
+    temp.outputStream().use { it.write(bytes) }
+    if (!temp.renameTo(cacheFile)) {
+        cacheFile.delete()
+        check(temp.renameTo(cacheFile)) { "Não foi possível gravar o mapa $id no cache." }
+    }
+}
+
+/**
+ * Ordem de leitura: cache local, download do Firestore e, como
+ * compatibilidade, o asset embutido se ele ainda existir no APK.
+ */
+private suspend fun loadMindMapBitmap(
+    context: android.content.Context,
+    map: MindMapPage,
+    onDownloading: () -> Unit,
+): androidx.compose.ui.graphics.ImageBitmap? {
+    require(validMindMapFile(map.file)) { "Nome de mapa inválido: ${map.file}" }
+    val cacheFile = File(File(context.filesDir, "maps"), map.file)
+    if (cacheFile.isFile && cacheFile.length() > 0) {
+        decodeMindMap { cacheFile.inputStream() }?.let { return it }
+        cacheFile.delete() // cache corrompido: baixa de novo
+    }
+    try {
+        onDownloading()
+        downloadMindMap(map.file, cacheFile)
+        decodeMindMap { cacheFile.inputStream() }?.let { return it }
+        cacheFile.delete()
+        error("Mapa baixado não pôde ser decodificado.")
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        // Fallback de compatibilidade: builds antigos traziam o asset no APK.
+        runCatching { decodeMindMap { context.assets.open("maps/${map.file}") } }
+            .getOrNull()?.let { return it }
+        throw e
+    }
+}
+
 @Composable
 private fun MindMapViewer(map: MindMapPage) {
     val context = LocalContext.current
@@ -158,6 +252,10 @@ private fun MindMapViewer(map: MindMapPage) {
         mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null)
     }
     var failed by remember(map.asset) { mutableStateOf(false) }
+    var downloading by remember(map.asset) { mutableStateOf(false) }
+    var failureMessage by remember(map.asset) {
+        mutableStateOf("Não foi possível carregar o mapa.")
+    }
     var retry by remember(map.asset) { mutableIntStateOf(0) }
     var fullscreen by rememberSaveable(map.asset) { mutableStateOf(false) }
     var zoom by remember(map.asset) { mutableFloatStateOf(1f) }
@@ -165,48 +263,27 @@ private fun MindMapViewer(map: MindMapPage) {
 
     LaunchedEffect(map.asset, retry) {
         failed = false
+        downloading = false
         bitmap = null
 
         bitmap = withContext(Dispatchers.IO) {
             try {
-                val path = "maps/${map.file}"
-                val bounds = BitmapFactory.Options().apply {
-                    inJustDecodeBounds = true
-                }
-
-                context.assets.open(path).use {
-                    BitmapFactory.decodeStream(it, null, bounds)
-                }
-
-                var sample = 1
-                val limit = 4096
-
-                while (
-                    bounds.outWidth / sample > limit ||
-                    bounds.outHeight / sample > limit
-                ) {
-                    sample *= 2
-                }
-
-                val options = BitmapFactory.Options().apply {
-                    inSampleSize = sample
-                    inPreferredConfig = android.graphics.Bitmap.Config.ARGB_8888
-                }
-
-                context.assets.open(path).use {
-                    BitmapFactory.decodeStream(it, null, options)?.asImageBitmap()
-                }
+                loadMindMapBitmap(context, map) { downloading = true }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
                 android.util.Log.e("MindMapViewer", "Falha ao carregar mapa", e)
+                failureMessage =
+                    "Não foi possível baixar o mapa. Verifique sua conexão e tente novamente."
                 null
             } catch (e: OutOfMemoryError) {
                 android.util.Log.e("MindMapViewer", "Memoria insuficiente", e)
+                failureMessage = "Não foi possível carregar o mapa."
                 null
             }
         }
 
+        downloading = false
         failed = bitmap == null
     }
 
@@ -321,13 +398,19 @@ private fun MindMapViewer(map: MindMapPage) {
                     failed -> Column(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text("Não foi possível carregar o mapa.")
+                        Text(failureMessage)
                         TextButton(onClick = { retry++ }) {
                             Text("Tentar novamente")
                         }
                     }
 
-                    graphic == null -> CircularProgressIndicator()
+                    graphic == null -> Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        CircularProgressIndicator()
+                        Text(if (downloading) "Baixando mapa…" else "Carregando mapa…")
+                    }
 
                     else -> Image(
                         graphic,
