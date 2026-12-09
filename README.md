@@ -1,6 +1,6 @@
 # INSSAprova — aplicativo Android de estudos offline para o concurso do INSS
 
-[![Baixar APK 3.0.0](https://img.shields.io/badge/Baixar_APK-3.0.0-008577?style=for-the-badge&logo=android)](https://chatgpt.com/library?file_id=libfile_c7ca59b06e548191964fce8e180bd74d&account_id=personal)
+[![Baixar APK 3.2.0-beta.2](https://img.shields.io/badge/Baixar_APK-3.2.0--beta.2-008577?style=for-the-badge&logo=android)](https://github.com/alunoadsnoite/INSSAprova/releases/download/v3.2.0-beta.2/INSSAprova-3.2.0-beta.2-release.apk)
 
 **APK de referência: 3.0.0 — INSSAprova-3.0.0.apk**
 
