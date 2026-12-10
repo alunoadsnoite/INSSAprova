@@ -275,15 +275,15 @@ class StudyRepository(private val context: Context) {
         dao.saveSession(current.copy(flaggedPositions = JSONArray(flags.toList()).toString()))
     }
 
-    suspend fun complete(runId: String) = db.withTransaction {
+    suspend fun complete(runId: String, confidences: Map<Int, Int> = emptyMap()) = db.withTransaction {
         val current = active(runId) ?: return@withTransaction
         if (!current.isExam && current.answers().any { it == null }) return@withTransaction
-        finish(current)
+        finish(current, confidences)
     }
 
-    suspend fun expire(runId: String) = db.withTransaction {
+    suspend fun expire(runId: String, confidences: Map<Int, Int> = emptyMap()) = db.withTransaction {
         val current = dao.loadSession() ?: return@withTransaction
-        if (current.runId == runId && !current.finished && isExpired(current)) finish(current)
+        if (current.runId == runId && !current.finished && isExpired(current)) finish(current, confidences)
     }
 
     private suspend fun active(runId: String): StudySession? {
@@ -296,7 +296,7 @@ class StudyRepository(private val context: Context) {
         return current
     }
 
-    private suspend fun finish(current: StudySession) {
+    private suspend fun finish(current: StudySession, confidences: Map<Int, Int> = emptyMap()) {
         val elapsed = current.deadlineMillis?.takeIf { current.basicItems > 0 }?.let { deadline ->
             val duration = FULL_EXAM_MINUTES * 60_000L
             (System.currentTimeMillis() - (deadline - duration)).coerceIn(0L, duration)
@@ -305,7 +305,7 @@ class StudyRepository(private val context: Context) {
             val ids = current.questionIds()
             val byId = dao.findQuestions(ids).associateBy { it.id }
             dao.addAttempts(current.answers().mapIndexedNotNull { i, index ->
-                index?.let { byId.getValue(ids[i]).attempt(it) }
+                index?.let { byId.getValue(ids[i]).attempt(it, confidence = confidences[i]) }
             })
         }
         dao.saveSession(current.copy(finished = true, examElapsedMillis = elapsed))
