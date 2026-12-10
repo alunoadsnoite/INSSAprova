@@ -2,7 +2,7 @@ name: Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/home-minimalista]
   pull_request:
 permissions:
   contents: read
@@ -31,7 +31,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Sign APK with original key
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/home-minimalista'))
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -50,7 +50,7 @@ jobs:
           "$signer" verify --verbose --print-certs "$RUNNER_TEMP/INSSAprova-signed.apk" | tee "$RUNNER_TEMP/cert.txt"
           grep -iF 'Signer #1 certificate SHA-256 digest: 7a12dd994b7a0b308a21dcb99a545f4f5b51a227bef05a00fb601716b0101b81' "$RUNNER_TEMP/cert.txt"
       - name: Upload signed APK
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/home-minimalista'))
         uses: actions/upload-artifact@v4
         with:
           name: INSSAprova-signed
