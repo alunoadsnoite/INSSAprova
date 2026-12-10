@@ -23,9 +23,7 @@ internal fun DailyGoalCard(answered: Int, goal: Int) {
             )
             Spacer(Modifier.height(8.dp))
             LinearProgressIndicator(
-                progress = {
-                    (answered.toFloat() / goal).coerceIn(0f, 1f)
-                },
+                progress = { safeProgressFraction(answered, goal) },
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(Modifier.height(8.dp))

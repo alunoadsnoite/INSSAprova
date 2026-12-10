@@ -282,7 +282,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                         LaunchedEffect(Unit) { started = true }
                         val animated by animateFloatAsState(if (started) 1f else 0f, animationSpec = if (effectsEnabled) tween(900) else snap(), label = "Preview level")
                         Text(if (effectsMode == "full") "★ Novo nível · Conquista desbloqueada" else "Novo nível · +10 XP (exemplo)")
-                        LinearProgressIndicator(progress = { animated }, modifier = Modifier.fillMaxWidth())
+                        LinearProgressIndicator(progress = { animated.safeProgress() }, modifier = Modifier.fillMaxWidth())
                     }
                 },
                 confirmButton = { TextButton(onClick = { showEffectsPreview = false }) { Text("Fechar") } }
@@ -302,7 +302,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     val scale by animateFloatAsState(targetValue = alpha.value, animationSpec = tween(350), label = "Level celebration")
                                     CelebrationConfetti()
                                     Text("Nova etapa conquistada!", modifier = Modifier.graphicsLayer { scaleX = 0.9f + scale * 0.1f; scaleY = 0.9f + scale * 0.1f }, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
-                                    LinearProgressIndicator(progress = { scale }, modifier = Modifier.fillMaxWidth())
+                                    LinearProgressIndicator(progress = { scale.safeProgress() }, modifier = Modifier.fillMaxWidth())
                                 }
                                 Text(message, style = MaterialTheme.typography.titleMedium)
                             }
@@ -499,7 +499,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         title = activeSession.title.removePrefix(guidedStudyPrefix),
                                         detail = "$answered de $count respondidas",
                                         action = "Continuar estudando",
-                                        progress = if (count > 0) answered.toFloat() / count else null,
+                                        progress = if (count > 0) safeProgressFraction(answered, count) else null,
                                     ) { tab = 1 }
                                 } else if (lesson != null) {
                                     val count = lesson.questions.size
@@ -975,7 +975,7 @@ private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, b
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Meta diária", style = MaterialTheme.typography.titleSmall)
                     Text("${daily.size}/$goal", style = MaterialTheme.typography.headlineSmall)
-                    LinearProgressIndicator(progress = { (daily.size.toFloat() / goal).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                    LinearProgressIndicator(progress = { safeProgressFraction(daily.size, goal) }, modifier = Modifier.fillMaxWidth())
                     Text(if (daily.size >= goal) "Concluída" else "Faltam ${goal - daily.size}", style = MaterialTheme.typography.bodySmall)
                 }
             }
@@ -983,7 +983,7 @@ private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, b
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Meta semanal", style = MaterialTheme.typography.titleSmall)
                     Text("$activeDays/5 dias", style = MaterialTheme.typography.headlineSmall)
-                    LinearProgressIndicator(progress = { (activeDays / 5f).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                    LinearProgressIndicator(progress = { safeProgressFraction(activeDays.toFloat(), 5f) }, modifier = Modifier.fillMaxWidth())
                     Text(if (activeDays >= 5) "Concluída" else "Faltam ${5 - activeDays} dias", style = MaterialTheme.typography.bodySmall)
                 }
             }
@@ -1038,14 +1038,14 @@ private fun ExperiencePanel(attempts: List<com.inssaprova.app.data.Attempt>, ban
     val xp = remember(attempts, bank) { studyExperience(attempts, bank) }
     val level = studyLevel(xp)
     val progress = xp % XP_PER_LEVEL
-    val animatedProgress by animateFloatAsState(targetValue = progress / XP_PER_LEVEL.toFloat(), animationSpec = if (effectsEnabled) tween(450) else snap(), label = "XP progress")
+    val animatedProgress by animateFloatAsState(targetValue = safeProgressFraction(progress, XP_PER_LEVEL), animationSpec = if (effectsEnabled) tween(450) else snap(), label = "XP progress")
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Minha evolução", style = MaterialTheme.typography.titleLarge)
             Text("$xp XP acumulados", style = MaterialTheme.typography.headlineSmall)
             Text("Nível $level · ${studyRank(xp)}", style = MaterialTheme.typography.titleMedium)
             Text("Progresso para o nível ${level + 1}: ${progress * 100 / XP_PER_LEVEL}%")
-            LinearProgressIndicator(progress = { animatedProgress }, modifier = Modifier.fillMaxWidth())
+            LinearProgressIndicator(progress = { animatedProgress.safeProgress() }, modifier = Modifier.fillMaxWidth())
             Text("Faltam ${XP_PER_LEVEL - progress} XP para o próximo nível.")
         }
     }
@@ -1233,7 +1233,7 @@ private fun HomeStudyCard(
             Text(heading, style = MaterialTheme.typography.labelLarge)
             Text(title, style = MaterialTheme.typography.titleLarge)
             Text(detail, style = MaterialTheme.typography.bodyMedium)
-            if (progress != null) LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
+            if (progress != null) LinearProgressIndicator(progress = { progress.safeProgress() }, modifier = Modifier.fillMaxWidth())
             Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) { Text(action) }
         }
     }
@@ -1414,8 +1414,8 @@ private fun AdaptiveDiagnosis(
                 Text(discipline.label, style = MaterialTheme.typography.titleSmall)
                 if (count == 0) Text("Ainda sem dados", style = MaterialTheme.typography.bodySmall)
                 else {
-                    val rate = correct.toFloat()/count
-                    LinearProgressIndicator(progress = { rate }, modifier = Modifier.fillMaxWidth())
+                    val rate = safeProgressFraction(correct, count)
+                    LinearProgressIndicator(progress = { rate.safeProgress() }, modifier = Modifier.fillMaxWidth())
                     Text("${(rate*100).toInt()}% · $correct/$count questões" + if (count < 10) " · Amostra pequena" else "", style = MaterialTheme.typography.bodySmall)
                 }
             }
@@ -1483,7 +1483,7 @@ private fun AdaptiveDiagnosis(
                     }
 
                     LinearProgressIndicator(
-                        progress = { accuracy / 100f },
+                        progress = { safeProgressFraction(accuracy.toFloat(), 100f) },
                         modifier = Modifier.fillMaxWidth(),
                         color = tint
                     )
@@ -1612,10 +1612,10 @@ private fun ProductivityCalendar(attempts: List<com.inssaprova.app.data.Attempt>
 
             days.chunked(7).forEach { week ->
                 val entries = week.flatMap { grouped[it].orEmpty() }
-                val rate = if (entries.isEmpty()) 0f else entries.count { it.correct }.toFloat()/entries.size
+                val rate = safeProgressFraction(entries.count { it.correct }, entries.size)
                 Text("${week.first().takeLast(2)}/${week.first().substring(5,7)} – ${week.last().takeLast(2)}/${week.last().substring(5,7)} · ${entries.size} tentativas")
                 if(entries.isNotEmpty()) {
-                    LinearProgressIndicator(progress = { rate }, modifier = Modifier.fillMaxWidth())
+                    LinearProgressIndicator(progress = { rate.safeProgress() }, modifier = Modifier.fillMaxWidth())
                     Text("${(rate*100).toInt()}% de acertos", style = MaterialTheme.typography.bodySmall)
                 } else Text("Sem atividade", style = MaterialTheme.typography.bodySmall)
             }
@@ -1787,7 +1787,7 @@ private fun CompetitivePanel(
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Modo competitivo", style = MaterialTheme.typography.titleLarge)
             Text("${score.first} pontos · ${score.second}/5 vidas")
-            LinearProgressIndicator(progress = { score.second / 5f }, modifier = Modifier.fillMaxWidth())
+            LinearProgressIndicator(progress = { safeProgressFraction(score.second.toFloat(), 5f) }, modifier = Modifier.fillMaxWidth())
             Text(if (score.second == 0) "Recupere vidas revisando questões erradas. O estudo normal continua disponível." else "Corrija questões erradas para recuperar vidas.")
             Button(onClick = onPractice, enabled = score.second > 0, modifier = Modifier.fillMaxWidth()) { Text("Praticar desafio") }
             OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth()) { Text("Revisar erros") }
@@ -2014,7 +2014,7 @@ private fun ExamDayChecklist() {
             Text("$completed/${items.size} preparativos concluídos")
 
             LinearProgressIndicator(
-                progress = { completed.toFloat() / items.size },
+                progress = { safeProgressFraction(completed, items.size) },
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -2087,7 +2087,7 @@ private fun HomeHeader(
                 .toLocalDate() == today
         }.distinctBy { it.questionId }.size
     }
-    val progress = (answered.toFloat() / goal.coerceAtLeast(1)).coerceIn(0f, 1f)
+    val progress = safeProgressFraction(answered, goal)
     val context = androidx.compose.ui.platform.LocalContext.current
     val examDate = remember(context) {
         context.getSharedPreferences("study_planning", 0).getLong("exam_date", 0L)
@@ -2133,7 +2133,7 @@ private fun HomeHeader(
                     )
                 }
                 LinearProgressIndicator(
-                    progress = { progress },
+                    progress = { progress.safeProgress() },
                     modifier = Modifier.fillMaxWidth(),
                     color = InssGreen,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant,

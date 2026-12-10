@@ -93,7 +93,7 @@ internal fun ConfidenceAnalyticsPanel(
 
                 LinearProgressIndicator(
                     progress = {
-                        (statistics.mastery ?: 0) / 100f
+                        safeProgressFraction((statistics.mastery ?: 0).toFloat(), 100f)
                     },
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -136,7 +136,7 @@ internal fun ConfidenceAnalyticsPanel(
 
                             LinearProgressIndicator(
                                 progress = {
-                                    (stats.mastery ?: 0) / 100f
+                                    safeProgressFraction((stats.mastery ?: 0).toFloat(), 100f)
                                 },
                                 modifier = Modifier.fillMaxWidth()
                             )

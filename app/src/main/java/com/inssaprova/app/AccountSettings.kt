@@ -326,8 +326,10 @@ fun AccountSettings() {
             if (syncStatus.running && syncStatus.progressTotal > 0) {
                 LinearProgressIndicator(
                     progress = {
-                        syncStatus.progressDone.toFloat() /
-                            syncStatus.progressTotal.toFloat()
+                        safeProgressFraction(
+                            syncStatus.progressDone,
+                            syncStatus.progressTotal,
+                        )
                     },
                     modifier = Modifier.fillMaxWidth()
                 )

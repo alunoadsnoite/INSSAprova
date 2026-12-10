@@ -49,10 +49,7 @@ internal fun AdaptiveStudyPlanCard(
             Text("$answered / $goal questões hoje")
 
             LinearProgressIndicator(
-                progress = {
-                    (answered.toFloat() / goal.coerceAtLeast(1))
-                        .coerceIn(0f, 1f)
-                },
+                progress = { safeProgressFraction(answered, goal) },
                 modifier = Modifier.fillMaxWidth()
             )
 

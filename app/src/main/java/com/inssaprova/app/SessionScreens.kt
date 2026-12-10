@@ -547,9 +547,9 @@ internal fun ErrorNotebook(
         }
     }
     val recovered = knownRecords.values.count { it == "Superada" }
-    val recoveryRate = recovered.toFloat() / knownRecords.size.coerceAtLeast(1)
+    val recoveryRate = safeProgressFraction(recovered, knownRecords.size)
     Text("Recuperação: ${(recoveryRate * 100).toInt()}%")
-    LinearProgressIndicator(progress = { recoveryRate }, modifier = Modifier.fillMaxWidth())
+    LinearProgressIndicator(progress = { recoveryRate.safeProgress() }, modifier = Modifier.fillMaxWidth())
     val ranking = remember(questions, records) {
         questions.filter { it.id in records && records[it.id] != "Superada" }
             .groupingBy { disciplineFor(it.subject).label + " · " + (effectiveTopic(it) ?: "Sem tópico") }
@@ -585,9 +585,9 @@ internal fun ErrorNotebook(
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Missões de recuperação", style = MaterialTheme.typography.titleMedium)
             Text("Revisar 10 questões distintas hoje: ${mission.reviewedToday}/10")
-            LinearProgressIndicator(progress = { (mission.reviewedToday / 10f).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+            LinearProgressIndicator(progress = { safeProgressFraction(mission.reviewedToday.toFloat(), 10f) }, modifier = Modifier.fillMaxWidth())
             Text("Superar 5 questões críticas: ${mission.criticalRecovered}/5")
-            LinearProgressIndicator(progress = { (mission.criticalRecovered / 5f).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+            LinearProgressIndicator(progress = { safeProgressFraction(mission.criticalRecovered.toFloat(), 5f) }, modifier = Modifier.fillMaxWidth())
             Text("XP de recuperação conquistado: ${mission.recoveryXp}")
             Text("Cada questão concede o bônus de recuperação uma única vez.", style = MaterialTheme.typography.bodySmall)
         }
@@ -649,9 +649,10 @@ internal fun ErrorNotebook(
 
                 LinearProgressIndicator(
                     progress = {
-                        recoveredCount.toFloat() /
-                            (pendingCount + recoveredCount)
-                                .coerceAtLeast(1)
+                        safeProgressFraction(
+                            recoveredCount,
+                            pendingCount + recoveredCount,
+                        )
                     },
                     modifier = Modifier.fillMaxWidth()
                         .padding(top = 8.dp)
@@ -862,7 +863,7 @@ internal fun SessionContent(
                     Text(session.title.removePrefix(guidedStudyPrefix), style = MaterialTheme.typography.headlineSmall)
                     Text("${score.correct} de ${ids.size} acertos")
                     LinearProgressIndicator(
-                        progress = { score.correct.toFloat() / ids.size },
+                        progress = { safeProgressFraction(score.correct, ids.size) },
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -957,7 +958,7 @@ internal fun SessionContent(
         if (!session.finished && !session.isRandomQuestion) {
             Text(if (guided) "Lição · ${position + 1} de ${ids.size}" else "$answeredCount de ${ids.size} respondidas")
             LinearProgressIndicator(
-                progress = { answeredCount.toFloat() / ids.size },
+                progress = { safeProgressFraction(answeredCount, ids.size) },
                 modifier = Modifier.fillMaxWidth(),
             )
         }
