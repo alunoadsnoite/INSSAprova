@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 3.3.0-beta.4
+
+- Tela de acesso mostra benefícios (21.071 questões comentadas, offline após sincronizar, simulado Cebraspe, revisão espaçada), preço por data (R$ 20 até 14/12/2026, R$ 24,90 a partir de 15/12/2026), passos do Pix e linguagem simples.
+- Na prática, tocar numa alternativa só marca; a resposta vale ao tocar em "Confirmar resposta" (simulado inalterado).
+- "Revisar hoje" vira card principal na tela inicial quando há revisões vencidas.
+- Cartão de boas-vindas "Comece por aqui" no primeiro uso, dispensável.
+
 ## 3.3.0-beta.3
 
 - Confiança marcada no simulado passa a ser gravada nas tentativas (antes era descartada na entrega/expiração), alimentando SM-2, diagnóstico e caderno de erros.
