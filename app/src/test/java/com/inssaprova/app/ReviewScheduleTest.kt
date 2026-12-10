@@ -21,4 +21,17 @@ class ReviewScheduleTest {
         assertEquals(mapOf(1 to 25 * DAY_MILLIS, 2 to 6 * DAY_MILLIS),
             reviewSchedule(listOf(error, third, anotherQuestion, second, first)))
     }
+
+    @Test
+    fun correctWithDoubtReturnsWithinThreeDays() {
+        fun answer(correct: Boolean, day: Long, confidence: Int?) =
+            Attempt(questionId = 1, selectedIndex = 0, correct = correct, confidence = confidence, createdAt = day * DAY_MILLIS)
+        val first = answer(true, 1, 3)
+        val second = answer(true, 2, 3)
+        val doubt = answer(true, 8, 2)
+        // Sem o teto, o SM-2 espaçaria para ~16 dias; com dúvida volta em 3.
+        assertEquals(11 * DAY_MILLIS, reviewSchedule(listOf(doubt, second, first))[1])
+        val guess = answer(true, 8, 1)
+        assertEquals(9 * DAY_MILLIS, reviewSchedule(listOf(guess, second, first))[1])
+    }
 }
