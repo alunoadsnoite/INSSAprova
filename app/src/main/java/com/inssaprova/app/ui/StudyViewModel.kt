@@ -42,11 +42,14 @@ internal fun reviewSchedule(attempts: List<Attempt>): Map<Int, Long> {
         val gap = 5 - grade
         val ease = (previous.ease + 0.1 - gap * (0.08 + gap * 0.02)).coerceAtLeast(1.3)
         val repetitions = if (grade >= 4) previous.repetitions + 1 else 0
-        val days = when (repetitions) {
+        val scheduled = when (repetitions) {
             0, 1 -> 1
             2 -> 6
             else -> (previous.interval * previous.ease).roundToInt().coerceAtMost(365)
         }
+        // Acerto com dúvida é conhecimento instável: volta em no máximo 3 dias,
+        // mesmo que o SM-2 já tivesse espaçado a questão.
+        val days = if (grade == 4) scheduled.coerceAtMost(3) else scheduled
         states[attempt.questionId] = ReviewState(repetitions, days, ease, attempt.createdAt + days * DAY_MILLIS)
     }
     return states.mapValues { it.value.due }
@@ -134,12 +137,12 @@ class StudyViewModel(app: Application) : AndroidViewModel(app) {
     fun setFlag(s: StudySession, marked: Boolean) =
         runOperation { repository.setFlag(s.runId, s.position, marked) }
 
-    fun complete(s: StudySession) = runOperation {
-        repository.complete(s.runId)
+    fun complete(s: StudySession, confidences: Map<Int, Int> = emptyMap()) = runOperation {
+        repository.complete(s.runId, confidences)
         repository.applyDeferredQuestionBank()
     }
-    fun expire(s: StudySession) = runOperation {
-        repository.expire(s.runId)
+    fun expire(s: StudySession, confidences: Map<Int, Int> = emptyMap()) = runOperation {
+        repository.expire(s.runId, confidences)
         repository.applyDeferredQuestionBank()
     }
 
