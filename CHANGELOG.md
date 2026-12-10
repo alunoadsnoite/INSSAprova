@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 3.3.0-beta.3
+
+- Confiança marcada no simulado passa a ser gravada nas tentativas (antes era descartada na entrega/expiração), alimentando SM-2, diagnóstico e caderno de erros.
+- Acerto com dúvida volta em no máximo 3 dias na revisão espaçada, mesmo com intervalo SM-2 maior.
+- Causa do erro pode ser registrada na hora da correção, além do caderno de erros.
+- Flashcards de erros incluem acertos por chute/dúvida (conhecimento instável).
+- Fila "Revisar hoje" prioriza erros com certeza, depois erros, depois acertos instáveis.
+- XP: questão inédita acertada de primeira vale 10, recuperada depois vale 5, ainda não acertada vale 2 (antes 5 por responder, mesmo errando).
+- Desempenho por assunto usa o tópico efetivo classificado, igual ao diagnóstico.
+
 ## 3.3.0-beta.2
 
 - Nova identidade visual nas cores tradicionais do INSS / Previdência Social: azul #0072BC predominante, verde #009739 para acertos e indicadores positivos, amarelo #F9B233 para destaques (texto preto sobre amarelo), branco nos fundos e preto no texto; vermelho mantido para erros.
