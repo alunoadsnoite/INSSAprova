@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 3.3.0-beta.6
+
+- Configurações: cabeçalhos das seções alinhados com a mesma altura mínima, título à esquerda e sinal de expandir/recolher sempre na mesma posição; espaçamento uniforme entre os cartões.
+- Acessibilidade: cada seção é anunciada como botão com estado expandido/recolhido e alvo de toque de pelo menos 56 dp, inclusive com fonte ampliada.
+
 ## 3.3.0-beta.5
 
 - Correção de crash `IllegalArgumentException: current must not be NaN`: todas as frações de barras de progresso (meta, XP, domínio, simulado, sincronização) passam por cálculo seguro que trata denominador zero/NaN/Infinito como 0.
