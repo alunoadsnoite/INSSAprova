@@ -1,55 +1,91 @@
-# INSSAprova — aplicativo Android de estudos offline para o concurso do INSS
+# INSSAprova
 
-[![Baixar APK 3.2.0-beta.2](https://img.shields.io/badge/Baixar_APK-3.2.0--beta.2-008577?style=for-the-badge&logo=android)](https://github.com/alunoadsnoite/INSSAprova/releases/download/v3.2.0-beta.2/INSSAprova-3.2.0-beta.2-release.apk)
+**Aplicativo Android de estudos para o concurso do INSS (Técnico do Seguro Social), no formato Cebraspe.**
 
-**APK de referência: 3.0.0 — INSSAprova-3.0.0.apk**
+[![Baixar APK](https://img.shields.io/badge/Baixar_APK-3.3.0--beta.1-008577?style=for-the-badge&logo=android)](https://github.com/alunoadsnoite/INSSAprova/releases/download/v3.3.0-beta.1/INSSAprova-3.3.0-beta.1-release.apk)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/alunoadsnoite/INSSAprova/releases)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 
-O botão acima abre o APK 3.0.0 enviado pelo desenvolvedor, na sua conta do ChatGPT. É necessário entrar na conta que possui o arquivo. O APK ainda não foi anexado a uma Release do GitHub. Esta indicação identifica o arquivo disponibilizado; não confirma que o código-fonte desta branch corresponde a esse APK.
+> Projeto independente, sem vínculo com o INSS ou com o Governo Federal.
 
-[Releases no GitHub](https://github.com/alunoadsnoite/INSSAprova/releases). A publicação anterior, 2.6.0-alpha.3, está disponível [nesta release](https://github.com/alunoadsnoite/INSSAprova/releases/tag/v2.6.0-alpha.3). Como o repositório é privado, entre na sua conta do GitHub para acessar as releases.
+## Download e instalação
 
-App de estudos offline para o INSS, desenvolvido com Kotlin, Jetpack Compose e Room. Projeto independente, sem vínculo com o INSS ou com o Governo Federal.
+A distribuição é **fora da Play Store**, direto pelas releases deste repositório:
 
-## O que o aplicativo oferece
+1. Baixe o APK da [versão mais recente](https://github.com/alunoadsnoite/INSSAprova/releases/tag/v3.3.0-beta.1).
+2. Abra o arquivo no celular e permita a instalação quando o Android perguntar.
+3. Para atualizar, instale o APK novo **por cima** da versão anterior, sem desinstalar — seu progresso é mantido.
+4. A partir da 3.3.0, o próprio app avisa na tela inicial quando há versão nova.
 
-- Estudo offline com banco de questões armazenado no dispositivo.
-- Questões com alternativas, gabarito e explicação da resposta.
-- Registro local de tentativas usando Room.
-- Interface Android desenvolvida com Kotlin e Jetpack Compose.
+Requer **Android 8.0 ou superior**. O primeiro uso precisa de internet e login para sincronizar o banco de questões; depois disso, o estudo funciona **offline**.
 
-## Código-fonte e distribuição
+## O que o app oferece
 
-Este repositório reúne o código-fonte e as instruções de compilação do INSSAprova. Consulte a [área de releases](https://github.com/alunoadsnoite/INSSAprova/releases) para verificar versões publicadas e os arquivos disponíveis em cada uma.
+- **Banco com mais de 18 mil questões comentadas**, sincronizado pacote a pacote com validação de integridade (manifesto + hash) e atualizado sem precisar reinstalar o app.
+- **Simulado completo estilo Cebraspe**: 120 itens (50 de conhecimentos básicos + 70 específicos), 3h30, pontuação +1/−1, item em branco permitido, mapa de itens e nota líquida por bloco e por assunto.
+- **Simulado personalizado**: escolha disciplina, dificuldade, quantidade, tempo e penalidade.
+- **Questão do dia** e **meta diária** de questões distintas.
+- **Confiança por resposta** (chute, dúvida ou certeza) alimentando o diagnóstico: o app distingue erro conceitual de lacuna de conteúdo.
+- **Revisão espaçada (SM-2)** derivada do seu histórico e **plano diário adaptativo** que prioriza erros com confiança, revisões vencidas e assuntos de maior incidência histórica.
+- **Caderno de erros** com filtros e **causa do erro** (desatenção, interpretação, conteúdo ou lei desatualizada).
+- **Flashcards gerados dos seus erros**, além dos cartões fixos de revisão.
+- **Diagnóstico por assunto** baseado na primeira tentativa, sem inflar o acerto com repetições.
+- **266 mapas mentais** baixados sob demanda e guardados em cache no aparelho — o APK continua leve (menos de 4 MB).
+- **Legislação offline** com destaques em cores, notas e favoritos.
+- Classificação automática de tópico e dificuldade das questões importadas, para o diagnóstico continuar preciso conforme o banco cresce.
 
-Desenvolvido por **Valdenor Tavares (alunoadsnoite)**. Conheça também o [RevisaCiclo](https://github.com/alunoadsnoite/RevisaCiclo), para organizar estudos e revisões, e os [demais projetos Android](https://github.com/alunoadsnoite).
+## Disciplinas
+
+Português · Direito Previdenciário · Direito Constitucional · Direito Administrativo · Ética no Serviço Público · Informática · Raciocínio Lógico
+
+## Novidades da 3.3.0-beta.1
+
+- Aviso de nova versão do APK dentro do app, com botão de download.
+- Simulado personalizado na tela inicial.
+- Causa do erro no caderno de erros e flashcards dos erros melhorados.
+- Classificador de tópico/dificuldade para questões importadas.
+- Matérias desconhecidas em quarentena, nunca classificadas silenciosamente como Previdenciário.
+- Registro local de falhas, compartilhável pelo usuário em Configurações → Sobre.
+- Melhorias de acessibilidade para leitor de tela.
+
+Histórico completo no [CHANGELOG](CHANGELOG.md).
+
+## Privacidade
+
+O progresso de estudo fica no aparelho (Room) e sincroniza com a conta do usuário. Registros de falha ficam só no aparelho e só saem dele se o usuário compartilhar manualmente. Nenhum dado é vendido ou usado para publicidade.
+
+## Tecnologia
+
+Kotlin · Jetpack Compose (Material 3) · Room · WorkManager · Firebase Auth e Firestore para sincronização do banco e do progresso.
 
 ## Compilar e testar
 
-Com JDK 17 e Android SDK 35 instalados, execute:
+Com JDK 17 e Android SDK 35 instalados:
 
 ```sh
 ./gradlew :app:lintDebug :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
 ```
 
-Use `./gradlew :app:connectedDebugAndroidTest` com um emulador ou celular conectado para executar o teste de navegação. O APK de depuração fica em `app/build/outputs/apk/debug/`.
+Use `./gradlew :app:connectedDebugAndroidTest` com um emulador ou celular conectado para o teste de navegação. O APK de depuração fica em `app/build/outputs/apk/debug/`.
 
 ## Banco de questões
 
-O aplicativo importa `app/src/main/assets/questions.json` em lotes para o Room. A mesma versão do app reutiliza a importação registrada. A interface acompanha as questões e tentativas armazenadas no Room. A classificação da fonte e o subtema são derivados durante a importação, com preservação do crédito original.
+O banco vivo fica no Firestore (`questionPacks` + `config/questionBankManifest`) e é sincronizado pacote a pacote com validação de hash; o `questions.json` do repositório é referência/auditoria e não vai no APK.
 
-Ao atualizar o arquivo, use um ID inédito para cada nova questão. Preserve o ID e a ordem das opções de questões existentes para manter o vínculo com as tentativas já registradas. Cada registro inclui ID, matéria, enunciado, opções, índice de gabarito começando em zero, explicação e fonte quando disponível. Incremente o `versionCode` sempre que distribuir um banco atualizado.
+Ao atualizar questões, use um ID inédito para cada nova questão e preserve ID e ordem das opções das existentes, para manter o vínculo com as tentativas já registradas. Cada registro inclui ID, matéria, enunciado, opções, índice de gabarito começando em zero, explicação e fonte quando disponível.
 
 ```sh
 python3 tools/audit_questions.py --report /tmp/inssaprova-auditoria.json
 ```
 
-A validação aponta erros estruturais e lista possíveis questões repetidas. Antes de alterar um item sinalizado, confira os operadores e as negações, a fonte, a data de referência, o gabarito e a compatibilidade da explicação com o enunciado. Questões legais exigem conferência na norma ou fonte oficial aplicável.
+A validação aponta erros estruturais e possíveis questões repetidas. Antes de alterar um item sinalizado, confira operadores e negações, fonte, data de referência, gabarito e a explicação. Questões legais exigem conferência na norma ou fonte oficial aplicável.
 
-## Distribuição
+## Publicar uma nova versão
 
-O GitHub Actions verifica o banco, compila os APKs de depuração e release e executa os testes unitários. Para publicar um APK assinado, crie a tag correspondente à versão e execute o workflow **Android release** com os segredos `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`. A chave de assinatura deve ser mantida entre atualizações da mesma instalação. O `versionCode` sempre aumenta, enquanto `versionName` segue MAJOR.MINOR.PATCH.
+O GitHub Actions verifica o banco, roda lint e testes e compila os APKs. Para publicar um APK assinado, crie a tag correspondente à versão (`v<versionName>`) e execute o workflow **Android release** a partir da branch da versão, com os segredos de assinatura configurados no repositório. O `versionCode` sempre aumenta; `versionName` segue MAJOR.MINOR.PATCH.
 
-## Créditos
+## Autor
+
+Desenvolvido por **Valdenor Tavares ([alunoadsnoite](https://github.com/alunoadsnoite))**. Conheça também o [RevisaCiclo](https://github.com/alunoadsnoite/RevisaCiclo), para organizar estudos e revisões, e os [demais projetos Android](https://github.com/alunoadsnoite).
 
 As fontes das questões aparecem no gabarito quando disponíveis. O contato do desenvolvedor está nas configurações do app.
-
