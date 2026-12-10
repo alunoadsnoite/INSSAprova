@@ -238,7 +238,13 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                 now = System.currentTimeMillis()
                 if (now >= deadline) {
                     expiredRunId = activeSession.runId
-                    vm.expire(activeSession)
+                    val examPrefs = context.getSharedPreferences("exam_confidence", android.content.Context.MODE_PRIVATE)
+                    val confidences = if (examPrefs.getString("run", null) == activeSession.runId) {
+                        activeSession.questionIds().indices.mapNotNull { i ->
+                            examPrefs.getInt(i.toString(), 0).takeIf { it in 1..3 }?.let { i to it }
+                        }.toMap()
+                    } else emptyMap()
+                    vm.expire(activeSession, confidences)
                     break
                 }
                 delay(minOf(500, deadline - now))
@@ -469,8 +475,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     }
                                 }
                                 val reviewNow = System.currentTimeMillis()
-                                val reviewPool = schedule.entries.filter { it.value <= reviewNow }
-                                    .sortedBy { it.value }.mapNotNull { bank[it.key] }
+                                val reviewPool = dueReviewPool(schedule, attempts, bank, reviewNow)
                                 val due = reviewPool.size
                                 val today = java.time.LocalDate.now(studyDayZone)
                                 val dayQuestion = remember(questions, today) { questionOfTheDay(questions, today) }
@@ -769,10 +774,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             },
                             onReview = {
                                 val now = System.currentTimeMillis()
-                                val pool = schedule.entries
-                                    .filter { it.value <= now }
-                                    .sortedBy { it.value }
-                                    .mapNotNull { bank[it.key] }
+                                val pool = dueReviewPool(schedule, attempts, bank, now)
                                 if (pool.isNotEmpty()) {
                                     setup = SessionSource(
                                         "Revisão espaçada",
@@ -956,13 +958,42 @@ private fun StudyMissionPanel(attempts: List<com.inssaprova.app.data.Attempt>, b
     }
 }
 
+
+private fun dueReviewPool(
+    schedule: Map<Int, Long>,
+    attempts: List<com.inssaprova.app.data.Attempt>,
+    bank: Map<Int, com.inssaprova.app.data.Question>,
+    now: Long,
+): List<com.inssaprova.app.data.Question> {
+    val latest = attempts.sortedWith(
+        compareByDescending<com.inssaprova.app.data.Attempt> { it.createdAt }.thenByDescending { it.id }
+    ).distinctBy { it.questionId }.associateBy { it.questionId }
+    fun priority(id: Int): Int {
+        val attempt = latest[id] ?: return 3
+        return when {
+            !attempt.correct && attempt.confidence == 3 -> 0
+            !attempt.correct -> 1
+            attempt.confidence in 1..2 -> 2
+            else -> 3
+        }
+    }
+    return schedule.entries.filter { it.value <= now }
+        .sortedWith(compareBy<Map.Entry<Int, Long>> { priority(it.key) }.thenBy { it.value })
+        .mapNotNull { bank[it.key] }
+}
+
 private fun studyExperience(
     attempts: List<com.inssaprova.app.data.Attempt>,
     bank: Map<Int, com.inssaprova.app.data.Question>
 ): Int =
     attempts.groupBy { it.questionId }.entries.sumOf { (id, rows) ->
-        (5 + if (rows.any { it.correct }) 5 else 0) *
-            questionXpMultiplier(bank[id])
+        val first = rows.minWithOrNull(compareBy({ it.createdAt }, { it.id }))
+        val base = when {
+            first?.correct == true -> 10
+            rows.any { it.correct } -> 5
+            else -> 2
+        }
+        base * questionXpMultiplier(bank[id])
     } + errorMissionProgress(
         attempts, System.currentTimeMillis(), bank
     ).recoveryXp
@@ -992,7 +1023,7 @@ private fun GamificationGuide(xp: Int) {
         Text(if (expanded) "Ocultar guia de gamificação" else "Como funciona a gamificação?")
     }
     if (expanded) {
-        Text("Ganhe experiência estudando. Cada questão inédita respondida vale 5 XP; o primeiro acerto nela acrescenta 5 XP. Previdenciário concede XP em dobro, inclusive na recuperação de erros. Repetições não geram XP ilimitado. Não há perda de XP por erro.")
+        Text("Ganhe experiência estudando. Questão inédita acertada de primeira vale 10 XP; errar de primeira e acertar depois vale 5 XP; questão ainda não acertada vale 2 XP. Recuperar um erro com três acertos seguidos rende bônus de recuperação. Previdenciário concede XP em dobro. Repetições não geram XP ilimitado e não há perda de XP por erro.")
         Text("A cada $XP_PER_LEVEL XP você sobe um nível. As patentes são marcos de experiência.")
         Text("Sua patente: ${studyRank(xp)}", style = MaterialTheme.typography.titleMedium)
         studyRanks.forEach { (threshold, rank) ->

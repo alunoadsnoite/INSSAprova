@@ -1067,6 +1067,30 @@ internal fun SessionContent(
             }
             QuestionEditorialInfo(question)
             if (answer != null && answer != question.correctIndex) {
+                if (!session.isExam) {
+                    val notebookPrefs = remember(context) {
+                        context.getSharedPreferences("error_notebook_personal", android.content.Context.MODE_PRIVATE)
+                    }
+                    var savedCause by rememberSaveable(question.id) {
+                        mutableStateOf(notebookPrefs.getString("reason_${question.id}", "").orEmpty())
+                    }
+                    Text("Qual foi a causa do erro?", style = MaterialTheme.typography.labelMedium)
+                    errorCauses.chunked(3).forEach { row ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            row.forEach { cause ->
+                                FilterChip(
+                                    selected = savedCause == cause,
+                                    onClick = {
+                                        savedCause = if (savedCause == cause) "" else cause
+                                        notebookPrefs.edit().putString("reason_${question.id}", savedCause).apply()
+                                    },
+                                    label = { Text(cause) },
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        }
+                    }
+                }
                 TextButton(onClick = { onReviewCard(question) }) { Text("Revisar este erro em flashcard") }
             }
         }
@@ -1108,7 +1132,7 @@ internal fun SessionContent(
                     }
                 }
                 if (answeredCount == ids.size) {
-                    Button(onClick = { vm.complete(session) }) { Text("Concluir sessão") }
+                    Button(onClick = { vm.complete(session, examConfidence.toMap()) }) { Text("Concluir sessão") }
                 }
             }
         }
@@ -1118,7 +1142,7 @@ internal fun SessionContent(
             onDismissRequest = { confirmFinish = false },
             title = { Text("Entregar simulado?") },
             text = { Text("${answers.count { it == null }} itens estão em branco. Após a entrega você poderá revisar o gabarito.") },
-            confirmButton = { TextButton(onClick = { confirmFinish = false; vm.complete(session) }) { Text("Entregar") } },
+            confirmButton = { TextButton(onClick = { confirmFinish = false; vm.complete(session, examConfidence.toMap()) }) { Text("Entregar") } },
             dismissButton = { TextButton(onClick = { confirmFinish = false }) { Text("Continuar prova") } },
         )
     }
@@ -1326,7 +1350,7 @@ private class PerformanceResults(questions: List<Question>, attempts: List<Attem
     val overall = PerformanceSummary("Todas as matérias", attempts, questions.size)
     val disciplines = knownDisciplines.associateWith { summary(it.label, byDiscipline[it].orEmpty()) }
     val topics = byDiscipline.mapValues { (discipline, pool) ->
-        pool.groupBy { it.topic ?: generalTopic }
+        pool.groupBy { effectiveTopic(it)?.takeIf { t -> t.isNotBlank() } ?: generalTopic }
             .toSortedMap(studyTopicComparator(discipline))
             .map { (name, scoped) -> summary(name, scoped) }
     }

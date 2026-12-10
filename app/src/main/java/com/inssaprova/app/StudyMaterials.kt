@@ -44,7 +44,7 @@ private data class StudyCard(val id: String, val topic: String, val front: Strin
 
 internal fun latestMistakes(attempts: List<Attempt>, bank: Map<Int, Question>): List<Question> =
     attempts.sortedByDescending { it.createdAt }.distinctBy { it.questionId }
-        .filterNot { it.correct }.mapNotNull { bank[it.questionId] }
+        .filter { !it.correct || it.confidence in 1..2 }.mapNotNull { bank[it.questionId] }
 
 private fun Question.asReviewCard() = StudyCard(
     "question:$id",
@@ -89,7 +89,7 @@ internal fun StudyMaterials(
                 if (!showMaps && reviewQuestions.isNotEmpty()) {
                     item {
                         Card(onClick = { subject = "mistakes" }, modifier = Modifier.fillMaxWidth()) {
-                            Text("Dos meus erros · ${reviewQuestions.size} cartões", Modifier.padding(16.dp))
+                            Text("Erros e acertos instáveis · ${reviewQuestions.size} cartões", Modifier.padding(16.dp))
                         }
                     }
                 }
