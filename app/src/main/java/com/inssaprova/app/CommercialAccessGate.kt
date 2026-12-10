@@ -116,13 +116,18 @@ internal fun CommercialAccessGate(
                         }
 
                         CommercialAccess.LOGIN_REQUIRED -> {
-                            Text("Entre com sua conta Google.")
+                            Text(
+                                "Estude para o INSS pelo método reverso",
+                                style = MaterialTheme.typography.headlineSmall
+                            )
+                            AccessBenefits()
+                            Text("Entre com sua conta Google para continuar.")
                             AccountSettings()
                         }
 
                         CommercialAccess.SESSION_INVALID -> {
                             Text(
-                                "Sua sessão não é válida para o acesso comercial.",
+                                "Sua sessão não foi reconhecida.",
                                 style = MaterialTheme.typography.headlineSmall
                             )
                             Text("Entre novamente com uma conta Google verificada.")
@@ -140,8 +145,18 @@ internal fun CommercialAccessGate(
                                 "Libere seu acesso completo",
                                 style = MaterialTheme.typography.headlineSmall
                             )
-                            Text("Pagamento único de R$ 20.")
-                            Text("Acesso ao Android e à versão Web.")
+                            AccessBenefits()
+                            Text(
+                                "Pagamento único de ${accessPriceLabel()} — sem mensalidade.",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Text("Vale para o Android e para a versão Web, na mesma conta Google.")
+                            Text(
+                                "Como funciona: 1) toque no botão do Pix abaixo; " +
+                                    "2) no site, solicite o acesso e copie o código Pix; " +
+                                    "3) pague e informe o pagamento; " +
+                                    "4) volte aqui e toque em “Já paguei — verificar acesso”."
+                            )
 
                             AccessActionButton(
                                 checking = checking,
@@ -159,11 +174,11 @@ internal fun CommercialAccessGate(
 
                         CommercialAccess.LICENSE_REVOKED -> {
                             Text(
-                                "Seu acesso comercial não está ativo.",
+                                "Seu acesso ainda não está ativo.",
                                 style = MaterialTheme.typography.headlineSmall
                             )
                             Text(
-                                "A licença foi revogada, expirou ou não foi encontrada. " +
+                                "Não encontramos um pagamento ativo nesta conta. " +
                                     "Se você já pagou, verifique novamente ou fale com o suporte."
                             )
                             AccessActionButton(
@@ -186,8 +201,8 @@ internal fun CommercialAccessGate(
                                 style = MaterialTheme.typography.headlineSmall
                             )
                             Text(
-                                "O servidor negou a leitura da licença. Isso não indica " +
-                                    "revogação comercial. Tente novamente mais tarde."
+                                "Não conseguimos conferir seu acesso agora. " +
+                                    "Isso não quer dizer que ele foi cancelado. Tente novamente mais tarde."
                             )
                             AccessActionButton(
                                 checking = checking,
@@ -204,7 +219,7 @@ internal fun CommercialAccessGate(
 
                         CommercialAccess.OFFLINE -> {
                             Text(
-                                "Sem conexão com o servidor.",
+                                "Sem conexão com a internet.",
                                 style = MaterialTheme.typography.headlineSmall
                             )
                             Text(
@@ -230,8 +245,8 @@ internal fun CommercialAccessGate(
                                 style = MaterialTheme.typography.headlineSmall
                             )
                             Text(
-                                "O limite de uso do Firestore pode ter sido atingido. " +
-                                    "Seu acesso local será preservado. Tente novamente mais tarde."
+                                "Estamos com instabilidade no momento. " +
+                                    "Seu acesso neste aparelho continua guardado. Tente novamente mais tarde."
                             )
                             AccessActionButton(
                                 checking = checking,
@@ -253,6 +268,22 @@ internal fun CommercialAccessGate(
         }
     }
 }
+
+
+@Composable
+private fun AccessBenefits() {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text("✓ 21.071 questões comentadas")
+        Text("✓ Funciona offline depois da primeira sincronização")
+        Text("✓ Simulado no formato Cebraspe, com nota líquida")
+        Text("✓ Revisão espaçada dos seus erros, no ritmo certo")
+    }
+}
+
+// Preço por data: R$ 20 até 14/12/2026; R$ 24,90 a partir de 15/12/2026.
+// Sem config remota de preço acessível no gate; a regra por data evita exibir valor errado.
+internal fun accessPriceLabel(today: java.time.LocalDate = java.time.LocalDate.now()): String =
+    if (today.isAfter(java.time.LocalDate.of(2026, 12, 14))) "R$ 24,90" else "R$ 20"
 
 @Composable
 private fun AccessActionButton(

@@ -942,6 +942,10 @@ internal fun SessionContent(
     var confidence by rememberSaveable(session.runId, position) {
         mutableStateOf<Int?>(null)
     }
+    // Prática: seleção pendente até confirmar (evita toque acidental virar resposta).
+    var pendingSelection by rememberSaveable(session.runId, position) {
+        mutableStateOf<Int?>(null)
+    }
 
     val answeredCount = answers.count { it != null }
     val isPrevidenciario = disciplineFor(question.subject) == Discipline.PREVIDENCIARIO
@@ -1013,13 +1017,15 @@ internal fun SessionContent(
 
         val answerButton: @Composable (Int, String, Modifier) -> Unit = { index, label, modifier ->
             val click = {
-                vm.choose(
-                    session, question, index,
-                    if (session.isExam) null else questionElapsed,
-                    if (session.isExam) null else confidence
-                )
+                if (session.isExam) {
+                    vm.choose(session, question, index, null, null)
+                } else {
+                    // Só marca; a resposta vale ao tocar em "Confirmar resposta".
+                    pendingSelection = index
+                }
             }
-            if (answer == index) {
+            val marked = answer == index || (answer == null && pendingSelection == index)
+            if (marked) {
                 Button(enabled = canAnswer, onClick = click, modifier = modifier.heightIn(min = 48.dp)) { Text("Marcada: $label") }
             } else {
                 OutlinedButton(enabled = canAnswer, onClick = click, modifier = modifier.heightIn(min = 48.dp)) { Text(label) }
@@ -1036,6 +1042,20 @@ internal fun SessionContent(
                 labels.forEachIndexed { index, label ->
                     answerButton(index, label, Modifier.fillMaxWidth())
                 }
+            }
+        }
+        if (!session.isExam && !session.finished && answer == null) {
+            Button(
+                enabled = pendingSelection != null && canAnswer,
+                onClick = {
+                    pendingSelection?.let { selected ->
+                        vm.choose(session, question, selected, questionElapsed, confidence)
+                    }
+                },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) { Text("Confirmar resposta") }
+            if (pendingSelection != null) {
+                Text("Você pode trocar a marcação antes de confirmar.", style = MaterialTheme.typography.bodySmall)
             }
         }
         if (session.finished || (!session.isExam && answer != null)) {

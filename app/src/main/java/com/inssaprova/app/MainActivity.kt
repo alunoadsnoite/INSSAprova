@@ -444,6 +444,49 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             else -> {
                                 AppUpdateBanner()
                                 HomeHeader(totalExperience, attempts, dailyGoal) { tab = 7 }
+                                val onboardingPrefs = remember(context) {
+                                    context.getSharedPreferences("study_onboarding", android.content.Context.MODE_PRIVATE)
+                                }
+                                var onboardingSeen by remember {
+                                    mutableStateOf(onboardingPrefs.getBoolean("seen_v1", false))
+                                }
+                                if (!onboardingSeen) {
+                                    Card(
+                                        modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 4.dp),
+                                        colors = CardDefaults.cardColors(
+                                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        ),
+                                    ) {
+                                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            Text("Comece por aqui", style = MaterialTheme.typography.titleLarge)
+                                            Text("1. Defina sua meta diária no topo da tela.")
+                                            Text("2. Pratique questões e leia a explicação de cada uma.")
+                                            Text("3. Revise os erros quando o app chamar — é assim que fixa.")
+                                            Button(
+                                                onClick = {
+                                                    onboardingPrefs.edit().putBoolean("seen_v1", true).apply()
+                                                    onboardingSeen = true
+                                                },
+                                                modifier = Modifier.fillMaxWidth(),
+                                            ) { Text("Entendi, vamos estudar") }
+                                        }
+                                    }
+                                }
+                                val reviewNow = System.currentTimeMillis()
+                                val reviewPool = dueReviewPool(schedule, attempts, bank, reviewNow)
+                                val due = reviewPool.size
+                                if (due > 0) {
+                                    HomeStudyCard(
+                                        heading = "Revisão espaçada",
+                                        title = "Revisar hoje",
+                                        detail = if (due == 1) "1 questão vencida esperando você."
+                                            else "$due questões vencidas esperando você.",
+                                        action = "Revisar agora · $due",
+                                    ) {
+                                        setup = SessionSource("Revisão espaçada", reviewPool, ordered = true)
+                                    }
+                                }
                                 val lessonAvailableAt = System.currentTimeMillis() / 60_000 * 60_000
                                 val lesson = remember(questions, attempts, schedule, lessonAvailableAt) {
                                     nextGuidedLesson(questions, attempts, schedule, lessonAvailableAt)
@@ -474,20 +517,12 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         )
                                     }
                                 }
-                                val reviewNow = System.currentTimeMillis()
-                                val reviewPool = dueReviewPool(schedule, attempts, bank, reviewNow)
-                                val due = reviewPool.size
                                 val today = java.time.LocalDate.now(studyDayZone)
                                 val dayQuestion = remember(questions, today) { questionOfTheDay(questions, today) }
                                 val dayAnswered = dayQuestion != null && attempts.any {
                                     it.questionId == dayQuestion.id &&
                                         java.time.Instant.ofEpochMilli(it.createdAt)
                                             .atZone(studyDayZone).toLocalDate() == today
-                                }
-                                if (due > 0) {
-                                    TextButton(onClick = {
-                                        setup = SessionSource("Revisão espaçada", reviewPool, ordered = true)
-                                    }) { Text("Revisar hoje · $due") }
                                 }
                                 if (activeSession?.finished == true) {
                                     TextButton(onClick = { tab = 1 }) { Text("Ver última sessão") }
