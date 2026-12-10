@@ -1043,7 +1043,11 @@ internal fun SessionContent(
                 null -> "Em branco"
                 question.correctIndex -> "Resposta correta"
                 else -> "Resposta incorreta"
-            }, style = MaterialTheme.typography.titleMedium)
+            }, style = MaterialTheme.typography.titleMedium, color = when (answer) {
+                null -> MaterialTheme.colorScheme.onSurfaceVariant
+                question.correctIndex -> MaterialTheme.colorScheme.secondary
+                else -> MaterialTheme.colorScheme.error
+            })
             Text("Gabarito: ${labels[question.correctIndex]}")
             if (!session.isExam && answer != null && confidence != null) {
                 Text(

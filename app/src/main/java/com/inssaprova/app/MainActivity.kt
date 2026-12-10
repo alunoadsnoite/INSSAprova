@@ -8,7 +8,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -44,6 +47,11 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.inssaprova.app.ui.StudyViewModel
+import com.inssaprova.app.ui.InssBlue
+import com.inssaprova.app.ui.InssGreen
+import com.inssaprova.app.ui.InssYellow
+import com.inssaprova.app.ui.InssDarkColorScheme
+import com.inssaprova.app.ui.InssLightColorScheme
 import com.inssaprova.app.legislation.LegislationLibrary
 import com.inssaprova.app.data.RANDOM_QUESTION_TITLE
 import java.text.NumberFormat
@@ -53,7 +61,6 @@ import kotlinx.coroutines.launch
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 
-private val teal = Color(0xFF006D77)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -254,7 +261,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
         tab = 6
     }
 
-    val colors = if (darkTheme) darkColorScheme(primary = Color(0xFF80DDD9)) else lightColorScheme(primary = teal)
+    val colors = if (darkTheme) InssDarkColorScheme else InssLightColorScheme
     CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(systemDensity.density, systemDensity.fontScale * appFont / 100f)) {
     MaterialTheme(colorScheme = colors) {
         if (showEffectsPreview) {
@@ -299,7 +306,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                 }
             },
             topBar = {
-                Surface(color = if (darkTheme) MaterialTheme.colorScheme.surfaceContainer else teal) {
+                Surface(color = if (darkTheme) MaterialTheme.colorScheme.surfaceContainer else InssBlue) {
                     Column(Modifier.fillMaxWidth().statusBarsPadding()) {
                         Text(
                             "INSS Aprova · Estudos independentes",
@@ -378,7 +385,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
             val scroll = key(tab, browsingDiscipline, reviewingErrors, searching, setup?.title, activeSession?.runId, activeSession?.position) {
                 rememberScrollState()
             }
-            Column(Modifier.fillMaxSize().padding(pad).then(if (tab == 4 || ((tab == 0 || tab == 6) && studyMaterial != null)) Modifier else Modifier.verticalScroll(scroll)).padding(16.dp)) {
+            Column(Modifier.fillMaxSize().padding(pad).then(if (tab == 0 && !darkTheme) Modifier.background(Color(0xFFF2F5F8)) else Modifier).then(if (tab == 4 || ((tab == 0 || tab == 6) && studyMaterial != null)) Modifier else Modifier.verticalScroll(scroll)).padding(16.dp)) {
                 status?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 when (tab) {
                     0 -> {
@@ -430,7 +437,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                             }
                             else -> {
                                 AppUpdateBanner()
-                                HomeGreeting()
+                                HomeHeader(totalExperience, attempts, dailyGoal) { tab = 7 }
                                 val lessonAvailableAt = System.currentTimeMillis() / 60_000 * 60_000
                                 val lesson = remember(questions, attempts, schedule, lessonAvailableAt) {
                                     nextGuidedLesson(questions, attempts, schedule, lessonAvailableAt)
@@ -472,11 +479,6 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         java.time.Instant.ofEpochMilli(it.createdAt)
                                             .atZone(studyDayZone).toLocalDate() == today
                                 }
-                                if (dayQuestion != null) {
-                                    TextButton(
-                                        onClick = { setup = SessionSource("Questão do dia", listOf(dayQuestion), fixedSize = 1) },
-                                    ) { Text(if (dayAnswered) "Questão do dia · respondida" else "Questão do dia") }
-                                }
                                 if (due > 0) {
                                     TextButton(onClick = {
                                         setup = SessionSource("Revisão espaçada", reviewPool, ordered = true)
@@ -485,41 +487,36 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 if (activeSession?.finished == true) {
                                     TextButton(onClick = { tab = 1 }) { Text("Ver última sessão") }
                                 }
-                                Text("Materiais de estudo", style = MaterialTheme.typography.titleMedium)
-                                Spacer(Modifier.height(8.dp))
+                                HomeSectionTitle("Atalhos")
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    HomeShortcut("Flashcards", "refresh", Modifier.weight(1f)) { studyMaterial = "cards" }
-                                    HomeShortcut("Mapas mentais", "book", Modifier.weight(1f)) { studyMaterial = "maps" }
-                                }
-                                Spacer(Modifier.height(8.dp))
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    HomeShortcut("Legislação", "scale", Modifier.weight(1f)) { tab = 4 }
                                     HomeShortcut(
-                                        "Simulados", "clipboard",
-                                        Modifier.weight(1f),
-                                        enabled = examQuestions.isNotEmpty(),
-                                    ) {
-                                        setup = SessionSource(
-                                            "Modo Cebraspe · Certo ou Errado",
-                                            examQuestions,
-                                            exam = true,
-                                        )
-                                    }
+                                        if (dayAnswered) "Questão do dia · respondida" else "Questão do dia",
+                                        "calendar", Modifier.weight(1f), enabled = dayQuestion != null, accent = InssYellow,
+                                    ) { dayQuestion?.let { setup = SessionSource("Questão do dia", listOf(it), fixedSize = 1) } }
+                                    HomeShortcut(
+                                        "Simulado", "clipboard", Modifier.weight(1f),
+                                        enabled = examQuestions.isNotEmpty(), accent = InssBlue,
+                                    ) { setup = SessionSource("Modo Cebraspe · Certo ou Errado", examQuestions, exam = true) }
+                                    HomeShortcut(
+                                        "Simulado personalizado", "settings", Modifier.weight(1f),
+                                        enabled = examQuestions.isNotEmpty(), accent = InssGreen,
+                                    ) { setup = SessionSource("Simulado personalizado", examQuestions, exam = true) }
                                 }
                                 Spacer(Modifier.height(8.dp))
-                                OutlinedButton(
-                                    onClick = {
-                                        setup = SessionSource(
-                                            "Simulado personalizado",
-                                            examQuestions,
-                                            exam = true,
-                                        )
-                                    },
-                                    modifier = Modifier.fillMaxWidth(),
-                                    enabled = examQuestions.isNotEmpty(),
-                                ) { Text("Simulado personalizado · disciplina, dificuldade e tempo") }
-                                Spacer(Modifier.height(8.dp))
-                                Text("Prática e planejamento", style = MaterialTheme.typography.titleMedium)
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    HomeShortcut("Caderno de erros", "error", Modifier.weight(1f), accent = InssBlue) { tab = 3 }
+                                    HomeShortcut("Mapas mentais", "network", Modifier.weight(1f), accent = InssGreen) { studyMaterial = "maps" }
+                                    HomeShortcut("Legislação", "scale", Modifier.weight(1f), accent = InssYellow) { tab = 4 }
+                                }
+                                Spacer(Modifier.height(16.dp))
+                                HomeSectionTitle("Materiais de estudo")
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    HomeShortcut("Flashcards", "refresh", Modifier.weight(1f), accent = InssGreen) { studyMaterial = "cards" }
+                                    Spacer(Modifier.weight(1f))
+                                    Spacer(Modifier.weight(1f))
+                                }
+                                Spacer(Modifier.height(16.dp))
+                                HomeSectionTitle("Prática e planejamento")
                                 Spacer(Modifier.height(8.dp))
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -527,8 +524,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         HomeShortcut(label = "Meu plano de estudo", symbol = "calendar", modifier = Modifier.weight(1f), onClick = { tab = 8 })
                                     }
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        HomeShortcut(label = "Caderno de erros", symbol = "error", modifier = Modifier.weight(1f), onClick = { tab = 3 })
-                                        HomeShortcut("Buscar questões", "search", Modifier.weight(1f), enabled = questions.isNotEmpty()) { searching = true }
+                                        HomeShortcut("Buscar questões", "search", Modifier.weight(1f), enabled = questions.isNotEmpty(), accent = InssYellow) { searching = true }
+                                        Spacer(Modifier.weight(1f))
                                     }
                                     OutlinedButton(
                                         onClick = {
@@ -543,10 +540,6 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     ) { Text("Questão aleatória") }
                                 }
                                 EncouragementCard("home")
-                                Spacer(Modifier.height(8.dp))
-                                HomeExperienceCard(totalExperience)
-                                Spacer(Modifier.height(12.dp))
-                                HomeDailyOverview(attempts, dailyGoal) { tab = 7 }
                                 DailyGoalEncouragement(attempts, dailyGoal)
                                 Spacer(Modifier.height(8.dp))
                                 DailyDiscipline(byDiscipline, attempts) {
@@ -1187,25 +1180,51 @@ private fun HomeShortcut(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     emoji: String? = null,
+    accent: Color = InssBlue,
     onClick: () -> Unit
 ) {
-    Card(onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 96.dp).semantics { contentDescription = label },
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-        Column(Modifier.fillMaxWidth().padding(12.dp),
+    Card(
+        onClick = onClick, enabled = enabled,
+        modifier = modifier.heightIn(min = 104.dp).semantics { contentDescription = label },
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+    ) {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 14.dp),
             horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (emoji != null) {
-                Text(emoji, fontSize = 26.sp, modifier = Modifier.clearAndSetSemantics { })
-            } else {
-                StudyLineIcon(
-                    symbol,
-                    if (enabled) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Surface(
+                shape = CircleShape,
+                color = if (enabled) accent.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant,
+                modifier = Modifier.size(48.dp),
+            ) {
+                Box(contentAlignment = androidx.compose.ui.Alignment.Center) {
+                    if (emoji != null) {
+                        Text(emoji, fontSize = 24.sp, modifier = Modifier.clearAndSetSemantics { })
+                    } else {
+                        StudyLineIcon(
+                            symbol,
+                            if (!enabled) MaterialTheme.colorScheme.onSurfaceVariant
+                            else if (accent == InssYellow) Color(0xFF7A5410) else accent,
+                        )
+                    }
+                }
             }
-            Text(label, style = MaterialTheme.typography.labelLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            Text(
+                label, style = MaterialTheme.typography.labelLarge,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
+}
+
+@Composable
+private fun HomeSectionTitle(title: String) {
+    Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+    Spacer(Modifier.height(8.dp))
 }
 
 @Composable
@@ -1392,8 +1411,8 @@ private fun AdaptiveDiagnosis(
                 if (accuracy != null) {
                     val tint = when (item.status) {
                         "Crítico" -> Color(0xFFD32F2F)
-                        "Precisa melhorar" -> Color(0xFFB8860B)
-                        "Excelente" -> Color(0xFF2E7D32)
+                        "Precisa melhorar" -> InssYellow
+                        "Excelente" -> InssGreen
                         else -> MaterialTheme.colorScheme.primary
                     }
 
@@ -1889,29 +1908,6 @@ private fun StudyCenter(
 }
 
 @Composable
-private fun HomeExperienceCard(xp: Int) {
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = teal, contentColor = Color.White)
-        ) {
-            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Nível ${studyLevel(xp)}", style = MaterialTheme.typography.labelLarge)
-                Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(studyRank(xp), modifier = Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
-                    RankEmblem(studyRanks.indexOfLast { xp >= it.first })
-                }
-                Text("$xp XP acumulados", style = MaterialTheme.typography.bodySmall)
-                LinearProgressIndicator(progress = { (xp % XP_PER_LEVEL) / XP_PER_LEVEL.toFloat() }, modifier = Modifier.fillMaxWidth(), color = Color(0xFFFCD36B), trackColor = Color.White.copy(alpha = 0.25f))
-                Text("${xp % XP_PER_LEVEL}/$XP_PER_LEVEL XP · Próximo nível: ${studyLevel(xp) + 1}", style = MaterialTheme.typography.bodySmall)
-                val nextRank = studyRanks.firstOrNull { it.first > xp }
-                Text(nextRank?.let { "Próxima patente: ${it.second} · faltam ${it.first - xp} XP" }
-                    ?: "Patente máxima conquistada", style = MaterialTheme.typography.bodyMedium)
-            }
-        }
-}
-
-
-@Composable
 private fun ExamDayChecklist() {
     val context = androidx.compose.ui.platform.LocalContext.current
     val prefs = remember(context) {
@@ -1998,13 +1994,18 @@ private fun ExamDayChecklist() {
 
 
 @Composable
-private fun HomeGreeting() {
-    var hour by remember {
-        mutableIntStateOf(java.time.LocalTime.now().hour)
-    }
+private fun HomeHeader(
+    xp: Int,
+    attempts: List<com.inssaprova.app.data.Attempt>,
+    goal: Int,
+    onPlanning: () -> Unit,
+) {
+    var hour by remember { mutableIntStateOf(java.time.LocalTime.now().hour) }
+    var today by remember { mutableStateOf(java.time.LocalDate.now()) }
     LaunchedEffect(Unit) {
         while (true) {
             hour = java.time.LocalTime.now().hour
+            today = java.time.LocalDate.now()
             delay(60000)
         }
     }
@@ -2013,31 +2014,6 @@ private fun HomeGreeting() {
         in 12..17 -> "Boa tarde"
         else -> "Boa noite"
     }
-    Text(
-        "$greeting, estudante!",
-        style = MaterialTheme.typography.headlineSmall
-    )
-}
-
-@Composable
-private fun HomeDailyOverview(
-    attempts: List<com.inssaprova.app.data.Attempt>,
-    goal: Int,
-    onPlanning: () -> Unit
-) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val prefs = remember(context) {
-        context.getSharedPreferences("study_planning", 0)
-    }
-    var today by remember {
-        mutableStateOf(java.time.LocalDate.now())
-    }
-    LaunchedEffect(Unit) {
-        while (true) {
-            today = java.time.LocalDate.now()
-            delay(30000)
-        }
-    }
     val answered = remember(attempts, today) {
         attempts.filter {
             java.time.Instant.ofEpochMilli(it.createdAt)
@@ -2045,61 +2021,79 @@ private fun HomeDailyOverview(
                 .toLocalDate() == today
         }.distinctBy { it.questionId }.size
     }
-    val progress = (answered.toFloat() / goal.coerceAtLeast(1))
-        .coerceIn(0f, 1f)
-    val date = prefs.getLong("exam_date", 0L)
-
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Card(Modifier.weight(1f)) {
+    val progress = (answered.toFloat() / goal.coerceAtLeast(1)).coerceIn(0f, 1f)
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val examDate = remember(context) {
+        context.getSharedPreferences("study_planning", 0).getLong("exam_date", 0L)
+    }
+    Box(Modifier.fillMaxWidth()) {
+        Surface(
+            color = InssBlue, contentColor = Color.White,
+            shape = RoundedCornerShape(20.dp),
+            modifier = Modifier.fillMaxWidth().padding(bottom = 44.dp),
+        ) {
             Column(
-                Modifier.padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 64.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text("Meta diária")
-                Text("$answered/$goal",
-                    style = MaterialTheme.typography.headlineSmall)
-                LinearProgressIndicator(
-                    progress = { progress },
-                    modifier = Modifier.fillMaxWidth()
-                )
+                Text("INSS Aprova", style = MaterialTheme.typography.labelLarge, color = InssYellow)
+                Text("$greeting, estudante!", style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    if (answered >= goal) "Meta concluída!"
-                    else "Faltam ${goal - answered} questões",
-                    style = MaterialTheme.typography.bodySmall
+                    "Nível ${studyLevel(xp)} · ${studyRank(xp)} · $xp XP",
+                    style = MaterialTheme.typography.bodyMedium,
                 )
-                if (answered < goal) Text("${(progress * 100).toInt()}% concluída", style = MaterialTheme.typography.bodySmall)
             }
         }
         Card(
             onClick = onPlanning,
-            modifier = Modifier.weight(1f)
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
+                .align(androidx.compose.ui.Alignment.BottomCenter)
+                .semantics { contentDescription = "Meta do dia: $answered de $goal questões. Ver planejamento" },
         ) {
-            Column(
-                Modifier.padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text(if (prefs.getBoolean("exam_estimated", true)) "Prova estimada" else "Sua prova")
-                if (date == 0L) {
-                    Text("Definir prova")
-                } else {
-                    val days = date - today.toEpochDay()
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                ) {
+                    Text("Meta do dia", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        when {
-                            days > 0 -> "$days dias"
-                            days == 0L -> "É hoje!"
-                            else -> "Data passada"
-                        },
-                        style = MaterialTheme.typography.titleLarge
+                        "$answered/$goal",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = if (answered >= goal) InssGreen else InssBlue,
                     )
                 }
-                Text("Ver planejamento",
-                    style = MaterialTheme.typography.bodySmall)
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier.fillMaxWidth(),
+                    color = InssGreen,
+                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                )
+                Text(
+                    if (answered >= goal) "Meta concluída! Toque para ver o planejamento."
+                    else "Faltam ${goal - answered} questões · ${(progress * 100).toInt()}% concluída",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (examDate != 0L) {
+                    val days = examDate - today.toEpochDay()
+                    Text(
+                        when {
+                            days > 0 -> "Prova em $days dias"
+                            days == 0L -> "A prova é hoje!"
+                            else -> "Data da prova já passou"
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }
+    Spacer(Modifier.height(16.dp))
 }
 
 @Composable

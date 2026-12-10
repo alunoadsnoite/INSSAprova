@@ -16,6 +16,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import com.inssaprova.app.ui.InssLightColorScheme
 
 @Composable
 internal fun CommercialAccessGate(
@@ -90,11 +91,7 @@ internal fun CommercialAccessGate(
     if (access == CommercialAccess.AUTHORIZED) {
         content()
     } else {
-        MaterialTheme(
-            colorScheme = lightColorScheme(
-                primary = androidx.compose.ui.graphics.Color(0xFF006D77)
-            )
-        ) {
+        MaterialTheme(colorScheme = InssLightColorScheme) {
             Surface(Modifier.fillMaxSize()) {
                 Column(
                     Modifier.fillMaxSize()
