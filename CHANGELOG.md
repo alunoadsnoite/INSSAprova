@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 3.3.0-beta.2
+
+- Nova identidade visual nas cores tradicionais do INSS / Previdência Social: azul #0072BC predominante, verde #009739 para acertos e indicadores positivos, amarelo #F9B233 para destaques (texto preto sobre amarelo), branco nos fundos e preto no texto; vermelho mantido para erros.
+
 ## 3.3.0-beta.1
 
 - Aviso de nova versão do APK na tela inicial (GitHub Releases, verificação no máximo 1x/dia, com link de download e opção de adiar).
