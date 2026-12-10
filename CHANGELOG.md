@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 3.3.0-beta.5
+
+- Correção de crash `IllegalArgumentException: current must not be NaN`: todas as frações de barras de progresso (meta, XP, domínio, simulado, sincronização) passam por cálculo seguro que trata denominador zero/NaN/Infinito como 0.
+
 ## 3.3.0-beta.4
 
 - Tela de acesso mostra benefícios (21.071 questões comentadas, offline após sincronizar, simulado Cebraspe, revisão espaçada), preço por data (R$ 20 até 14/12/2026, R$ 24,90 a partir de 15/12/2026), passos do Pix e linguagem simples.
