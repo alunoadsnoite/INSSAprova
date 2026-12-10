@@ -2,7 +2,7 @@
 
 **Aplicativo Android de estudos para o concurso do INSS (Técnico do Seguro Social), no formato Cebraspe.**
 
-[![Baixar APK](https://img.shields.io/badge/Baixar_APK-3.3.0--beta.4-0072BC?style=for-the-badge&logo=android)](https://github.com/alunoadsnoite/INSSAprova/releases/download/v3.3.0-beta.4/INSSAprova-3.3.0-beta.4-release.apk)
+[![Baixar APK](https://img.shields.io/badge/Baixar_APK-3.3.0--beta.5-0072BC?style=for-the-badge&logo=android)](https://github.com/alunoadsnoite/INSSAprova/releases/download/v3.3.0-beta.5/INSSAprova-3.3.0-beta.5-release.apk)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/alunoadsnoite/INSSAprova/releases)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 
@@ -12,7 +12,7 @@
 
 A distribuição é **fora da Play Store**, direto pelas releases deste repositório:
 
-1. Baixe o APK da [versão mais recente](https://github.com/alunoadsnoite/INSSAprova/releases/tag/v3.3.0-beta.4).
+1. Baixe o APK da [versão mais recente](https://github.com/alunoadsnoite/INSSAprova/releases/tag/v3.3.0-beta.5).
 2. Abra o arquivo no celular e permita a instalação quando o Android perguntar.
 3. Para atualizar, instale o APK novo **por cima** da versão anterior, sem desinstalar — seu progresso é mantido.
 4. A partir da 3.3.0, o próprio app avisa na tela inicial quando há versão nova.
@@ -37,6 +37,10 @@ Requer **Android 8.0 ou superior**. O primeiro uso precisa de internet e login p
 ## Disciplinas
 
 Português · Direito Previdenciário · Direito Constitucional · Direito Administrativo · Ética no Serviço Público · Informática · Raciocínio Lógico
+
+## Novidades da 3.3.0-beta.5
+
+- Correção de crash em barras de progresso quando a fração era NaN (meta/sessão vazia).
 
 ## Novidades da 3.3.0-beta.4
 
