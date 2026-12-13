@@ -6,7 +6,12 @@ import com.google.firebase.auth.FirebaseAuth
 import com.inssaprova.app.BuildConfig
 import androidx.room.withTransaction
 import java.util.UUID
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -17,6 +22,27 @@ class StudyRepository(private val context: Context) {
     val questions = dao.questions()
     val attempts = dao.attempts()
     val session = dao.session()
+    private val syncScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var webSyncJob: Job? = null
+
+    /**
+     * Agenda a sincronização com o documento de progresso do site
+     * (`users/{uid}/progress/state`), com debounce: respostas seguidas
+     * viram uma rodada só. Offline ou sem login vinculado, não faz nada —
+     * a próxima rodada refaz o merge sem perda.
+     */
+    internal fun scheduleWebProgressSync(debounceMillis: Long = 5_000L) {
+        if (!com.inssaprova.app.StudyAccount.canSynchronize(context)) return
+        WebProgressSyncService(context).noteLocalChange()
+        webSyncJob?.cancel()
+        webSyncJob = syncScope.launch {
+            delay(debounceMillis)
+            runCatching { WebProgressSyncService(context).synchronize() }
+                .onFailure {
+                    android.util.Log.w("WebProgressSync", "Sync com o site adiado.", it)
+                }
+        }
+    }
 
     suspend fun exportHistory(): String = withContext(Dispatchers.IO) {
         db.withTransaction {
@@ -137,6 +163,8 @@ class StudyRepository(private val context: Context) {
                     e
                 )
             }
+            // Progresso do site entra na abertura (sem travar a UI).
+            scheduleWebProgressSync(debounceMillis = 0L)
         }
 
     internal suspend fun checkQuestionBank(force: Boolean = false, manual: Boolean = false): QuestionSyncResult =
@@ -179,6 +207,12 @@ class StudyRepository(private val context: Context) {
             val uid = requireNotNull(FirebaseAuth.getInstance().currentUser?.uid)
             val service = ProgressSyncService(context)
             val result = service.synchronizeWithRetry(manual = manual)
+            // Ponte com o site: mesmo merge no documento progress/state.
+            // Falha aqui (offline/cota) não invalida a rodada acima.
+            runCatching { WebProgressSyncService(context).synchronize() }
+                .onFailure {
+                    android.util.Log.w("WebProgressSync", "Sync com o site adiado.", it)
+                }
             ProgressSyncStatusStore.publish(getProgressSyncStatus(uid))
             result
         }
@@ -240,19 +274,22 @@ class StudyRepository(private val context: Context) {
         )
     }
 
-    suspend fun choose(runId: String, position: Int, question: Question, index: Int?, durationMillis: Long? = null, confidence: Int? = null) = db.withTransaction {
-        val current = active(runId) ?: return@withTransaction
-        val ids = current.questionIds()
-        if (position != current.position || ids.getOrNull(position) != question.id) return@withTransaction
-        val answers = current.answers().toMutableList()
-        if (!current.isExam && (index == null || answers[position] != null)) return@withTransaction
-        if (index != null && index !in question.options.indices) return@withTransaction
-        answers[position] = index
-        dao.saveSession(current.copy(
-            choices = JSONArray(answers).toString(),
-            finished = current.isRandomQuestion,
-        ))
-        if (!current.isExam && index != null) dao.addAttempts(listOf(question.attempt(index, durationMillis, confidence)))
+    suspend fun choose(runId: String, position: Int, question: Question, index: Int?, durationMillis: Long? = null, confidence: Int? = null) {
+        db.withTransaction {
+            val current = active(runId) ?: return@withTransaction
+            val ids = current.questionIds()
+            if (position != current.position || ids.getOrNull(position) != question.id) return@withTransaction
+            val answers = current.answers().toMutableList()
+            if (!current.isExam && (index == null || answers[position] != null)) return@withTransaction
+            if (index != null && index !in question.options.indices) return@withTransaction
+            answers[position] = index
+            dao.saveSession(current.copy(
+                choices = JSONArray(answers).toString(),
+                finished = current.isRandomQuestion,
+            ))
+            if (!current.isExam && index != null) dao.addAttempts(listOf(question.attempt(index, durationMillis, confidence)))
+        }
+        if (index != null) scheduleWebProgressSync()
     }
 
     suspend fun move(runId: String, from: Int, to: Int) = db.withTransaction {
@@ -275,10 +312,13 @@ class StudyRepository(private val context: Context) {
         dao.saveSession(current.copy(flaggedPositions = JSONArray(flags.toList()).toString()))
     }
 
-    suspend fun complete(runId: String, confidences: Map<Int, Int> = emptyMap()) = db.withTransaction {
-        val current = active(runId) ?: return@withTransaction
-        if (!current.isExam && current.answers().any { it == null }) return@withTransaction
-        finish(current, confidences)
+    suspend fun complete(runId: String, confidences: Map<Int, Int> = emptyMap()) {
+        db.withTransaction {
+            val current = active(runId) ?: return@withTransaction
+            if (!current.isExam && current.answers().any { it == null }) return@withTransaction
+            finish(current, confidences)
+        }
+        scheduleWebProgressSync()
     }
 
     suspend fun expire(runId: String, confidences: Map<Int, Int> = emptyMap()) = db.withTransaction {
