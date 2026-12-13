@@ -206,7 +206,7 @@ internal object WebProgressMerge {
                 .toString()
         }
 
-        var current = entries
+        var current: List<Pair<Long, JSONObject>> = entries
         var json = build(current)
         while (json.length > MAX_JSON_LENGTH && current.size > 50) {
             current = current.drop((current.size * 0.1).toInt().coerceAtLeast(1))
