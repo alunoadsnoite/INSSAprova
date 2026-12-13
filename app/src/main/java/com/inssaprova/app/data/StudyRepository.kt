@@ -32,8 +32,12 @@ class StudyRepository(private val context: Context) {
      * a próxima rodada refaz o merge sem perda.
      */
     internal fun scheduleWebProgressSync(debounceMillis: Long = 5_000L) {
-        if (!com.inssaprova.app.StudyAccount.canSynchronize(context)) return
-        WebProgressSyncService(context).noteLocalChange()
+        // Sem Firebase inicializado (ex.: testes) ou sem login vinculado,
+        // a sincronização simplesmente não agenda — nada se perde.
+        if (runCatching { com.inssaprova.app.StudyAccount.canSynchronize(context) }
+                .getOrDefault(false) != true
+        ) return
+        runCatching { WebProgressSyncService(context).noteLocalChange() }
         webSyncJob?.cancel()
         webSyncJob = syncScope.launch {
             delay(debounceMillis)

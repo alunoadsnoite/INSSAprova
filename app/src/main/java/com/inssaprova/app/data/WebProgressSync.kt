@@ -226,8 +226,8 @@ internal data class WebSyncResult(
 internal class WebProgressSyncService(private val context: Context) {
     private val db = StudyDatabase.get(context)
     private val dao = db.dao()
-    private val auth = FirebaseAuth.getInstance()
-    private val firestore = FirebaseFirestore.getInstance()
+    private val auth by lazy { FirebaseAuth.getInstance() }
+    private val firestore by lazy { FirebaseFirestore.getInstance() }
 
     companion object {
         private val mutex = Mutex()
