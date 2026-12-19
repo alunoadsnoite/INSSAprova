@@ -120,7 +120,7 @@ internal fun CommercialAccessGate(
                                 "Estude para o INSS pelo método reverso",
                                 style = MaterialTheme.typography.headlineSmall
                             )
-                            AccessBenefits()
+                            AccessBenefits(AprovinhoPose.ACENANDO)
                             Text("Entre com sua conta Google para continuar.")
                             AccountSettings()
                         }
@@ -145,7 +145,7 @@ internal fun CommercialAccessGate(
                                 "Libere seu acesso completo",
                                 style = MaterialTheme.typography.headlineSmall
                             )
-                            AccessBenefits()
+                            AccessBenefits(AprovinhoPose.TROFEU)
                             Text(
                                 "Pagamento único de ${accessPriceLabel()} — sem mensalidade.",
                                 style = MaterialTheme.typography.titleMedium
@@ -173,6 +173,7 @@ internal fun CommercialAccessGate(
                         }
 
                         CommercialAccess.LICENSE_REVOKED -> {
+                            AprovinhoImage(AprovinhoPose.DESCANSANDO, size = 72.dp)
                             Text(
                                 "Seu acesso ainda não está ativo.",
                                 style = MaterialTheme.typography.headlineSmall
@@ -271,19 +272,24 @@ internal fun CommercialAccessGate(
 
 
 @Composable
-private fun AccessBenefits() {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text("✓ 21.071 questões comentadas")
-        Text("✓ Funciona offline depois da primeira sincronização")
-        Text("✓ Simulado no formato Cebraspe, com nota líquida")
-        Text("✓ Revisão espaçada dos seus erros, no ritmo certo")
+private fun AccessBenefits(pose: AprovinhoPose) {
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+        AprovinhoImage(pose, size = 72.dp)
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("✓ 30.000 questões comentadas, estilo Cebraspe")
+            Text("✓ Funciona offline depois da primeira sincronização")
+            Text("✓ Simulado estilo Cebraspe, com nota líquida")
+            Text("✓ Circuitos de Estudo guiados, questão e frase do dia")
+            Text("✓ Teoria gratuita no site: blog com 26 temas em 7 matérias")
+            Text("✓ Revisão espaçada dos seus erros, no ritmo certo")
+        }
     }
 }
 
-// Preço por data: R$ 20 até 14/12/2026; R$ 24,90 a partir de 15/12/2026.
-// Sem config remota de preço acessível no gate; a regra por data evita exibir valor errado.
-internal fun accessPriceLabel(today: java.time.LocalDate = java.time.LocalDate.now()): String =
-    if (today.isAfter(java.time.LocalDate.of(2026, 12, 14))) "R$ 24,90" else "R$ 20"
+// Preço atual do site (dez/2026): R$ 24,90, pagamento único/vitalício.
+// Sem config remota de preço acessível no gate; ao reajustar no site/Kiwify
+// (escada: jan/2027 R$ 29,90, fev/2027 R$ 34,90, edital R$ 49,90), atualizar aqui.
+internal fun accessPriceLabel(): String = "R$ 24,90"
 
 @Composable
 private fun AccessActionButton(

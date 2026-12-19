@@ -158,6 +158,117 @@ private fun MindMaps(subject: String, selected: String?, onSelect: (String) -> U
     }
 }
 
+/**
+ * Mapas corrigidos na auditoria de 19/12/2026 (erro grave de conteúdo).
+ * Quem já tinha um deles no cache precisa baixar de novo: o cache não
+ * tinha invalidação e serviria a versão errada para sempre.
+ */
+internal val correctedMindMaps20261219: Set<String> = setOf(
+    "administrativo-11-1.webp",
+    "administrativo-12-1.webp",
+    "administrativo-13-1.webp",
+    "administrativo-15-1.webp",
+    "administrativo-16-1.webp",
+    "administrativo-19-1.webp",
+    "administrativo-22-1.webp",
+    "administrativo-24-1.webp",
+    "administrativo-25-1.webp",
+    "administrativo-26-1.webp",
+    "administrativo-27-1.webp",
+    "administrativo-28-1.webp",
+    "administrativo-29-1.webp",
+    "administrativo-33-1.webp",
+    "administrativo-34-1.webp",
+    "administrativo-35-1.webp",
+    "administrativo-36-1.webp",
+    "administrativo-37-1.webp",
+    "administrativo-38-1.webp",
+    "administrativo-39-1.webp",
+    "administrativo-41-1.webp",
+    "constitucional-12-1.webp",
+    "constitucional-16-1.webp",
+    "constitucional-18-1.webp",
+    "constitucional-3-1.webp",
+    "constitucional-4-1.webp",
+    "constitucional-8-1.webp",
+    "etica-10-1.webp",
+    "etica-4-1.webp",
+    "etica-5-1.webp",
+    "etica-9-1.webp",
+    "informatica-12-1.webp",
+    "informatica-13-1.webp",
+    "informatica-14-1.webp",
+    "informatica-16-1.webp",
+    "informatica-18-1.webp",
+    "informatica-25-1.webp",
+    "informatica-27-1.webp",
+    "informatica-31-1.webp",
+    "informatica-35-1.webp",
+    "informatica-36-1.webp",
+    "portugues-11-1.webp",
+    "portugues-12-1.webp",
+    "portugues-13-1.webp",
+    "portugues-14-1.webp",
+    "portugues-15-1.webp",
+    "portugues-16-1.webp",
+    "portugues-17-1.webp",
+    "portugues-18-1.webp",
+    "portugues-19-1.webp",
+    "portugues-21-1.webp",
+    "portugues-23-1.webp",
+    "portugues-25-1.webp",
+    "previdenciario-11-1.webp",
+    "previdenciario-13-1.webp",
+    "previdenciario-14-1.webp",
+    "previdenciario-16-1.webp",
+    "previdenciario-17-1.webp",
+    "previdenciario-18-1.webp",
+    "previdenciario-19-1.webp",
+    "previdenciario-20-1.webp",
+    "previdenciario-21-1.webp",
+    "previdenciario-22-1.webp",
+    "previdenciario-23-1.webp",
+    "previdenciario-25-1.webp",
+    "previdenciario-26-1.webp",
+    "previdenciario-27-1.webp",
+    "previdenciario-29-1.webp",
+    "previdenciario-31-1.webp",
+    "previdenciario-32-1.webp",
+    "previdenciario-33-1.webp",
+    "previdenciario-34-1.webp",
+    "previdenciario-35-1.webp",
+    "previdenciario-37-1.webp",
+    "previdenciario-38-1.webp",
+    "previdenciario-39-1.webp",
+    "previdenciario-41-1.webp",
+    "previdenciario-42-1.webp",
+    "previdenciario-44-1.webp",
+    "previdenciario-45-1.webp",
+    "previdenciario-47-1.webp",
+    "previdenciario-49-1.webp",
+    "previdenciario-5-1.webp",
+    "previdenciario-52-1.webp",
+    "previdenciario-53-1.webp",
+    "previdenciario-55-1.webp",
+    "previdenciario-58-1.webp",
+    "previdenciario-59-1.webp",
+    "previdenciario-60-1.webp",
+    "previdenciario-61-1.webp",
+    "previdenciario-62-1.webp",
+    "previdenciario-67-1.webp",
+    "raciocinio_logico-13-1.webp",
+    "raciocinio_logico-15-1.webp",
+    "raciocinio_logico-17-1.webp",
+    "raciocinio_logico-18-1.webp",
+    "raciocinio_logico-20-1.webp",
+    "raciocinio_logico-23-1.webp",
+)
+internal const val MIND_MAPS_CACHE_VERSION = 2
+
+/** true se o arquivo em cache é de antes da correção e deve ser rebaixado. */
+internal fun mindMapCacheStale(file: String, markerExists: Boolean): Boolean =
+    file in correctedMindMaps20261219 && !markerExists
+
 private val mindMapFilePattern = Regex("^[A-Za-z0-9][A-Za-z0-9._-]*\\.webp$")
 
 /** Nome vindo do index.json: só aceita nome simples de arquivo, sem caminho. */
@@ -226,20 +337,33 @@ private suspend fun loadMindMapBitmap(
     onDownloading: () -> Unit,
 ): androidx.compose.ui.graphics.ImageBitmap? {
     require(validMindMapFile(map.file)) { "Nome de mapa inválido: ${map.file}" }
-    val cacheFile = File(File(context.filesDir, "maps"), map.file)
-    if (cacheFile.isFile && cacheFile.length() > 0) {
-        decodeMindMap { cacheFile.inputStream() }?.let { return it }
-        cacheFile.delete() // cache corrompido: baixa de novo
-    }
+    val mapsDir = File(context.filesDir, "maps")
+    val cacheFile = File(mapsDir, map.file)
+    // Marcador da versão do cache: mapa corrigido sem marcador é rebaixado
+    // uma vez; depois do download o marcador evita rebaixar de novo.
+    val marker = File(File(mapsDir, ".v$MIND_MAPS_CACHE_VERSION"), map.file)
+    val stale = mindMapCacheStale(map.file, marker.isFile)
+    val cached = if (cacheFile.isFile && cacheFile.length() > 0) {
+        decodeMindMap { cacheFile.inputStream() }
+    } else null
+    if (cached != null && !stale) return cached
+    if (cacheFile.isFile && cached == null) cacheFile.delete() // cache corrompido
     try {
         onDownloading()
         downloadMindMap(map.file, cacheFile)
-        decodeMindMap { cacheFile.inputStream() }?.let { return it }
+        decodeMindMap { cacheFile.inputStream() }?.let { bitmap ->
+            marker.parentFile?.mkdirs()
+            runCatching { marker.writeText(MIND_MAPS_CACHE_VERSION.toString()) }
+            return bitmap
+        }
         cacheFile.delete()
         error("Mapa baixado não pôde ser decodificado.")
     } catch (e: kotlinx.coroutines.CancellationException) {
         throw e
     } catch (e: Exception) {
+        // Sem rede, a versão antiga em cache ainda é melhor que nada;
+        // ela será rebaixada na próxima abertura com conexão.
+        if (cached != null) return cached
         // Fallback de compatibilidade: builds antigos traziam o asset no APK.
         runCatching { decodeMindMap { context.assets.open("maps/${map.file}") } }
             .getOrNull()?.let { return it }

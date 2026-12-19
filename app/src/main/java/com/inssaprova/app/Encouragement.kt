@@ -215,10 +215,19 @@ internal fun EncouragementCard(
             containerColor = MaterialTheme.colorScheme.secondaryContainer
         )
     ) {
-        Column(
+        Row(
             Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
         ) {
+          AprovinhoImage(
+            if (place == "goal") AprovinhoPose.TROFEU else AprovinhoPose.PENSANDO,
+            size = 56.dp,
+          )
+          Column(
+            Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+          ) {
             Text(
                 when {
                     place == "goal" -> "Meta diária conquistada!"
@@ -244,6 +253,7 @@ internal fun EncouragementCard(
                     style = MaterialTheme.typography.bodySmall
                 )
             }
+          }
         }
     }
 

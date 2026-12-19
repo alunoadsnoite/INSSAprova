@@ -3,7 +3,21 @@ package com.inssaprova.app
 import com.inssaprova.app.data.Attempt
 import com.inssaprova.app.data.Question
 
-internal const val guidedStudyPrefix = "Trilha de estudo · "
+/** Nome atual, igual ao site: Circuito de Estudo (não "trilha"/"ilhas"). */
+internal const val guidedStudyPrefix = "Circuito de Estudo · "
+
+/** Prefixo gravado em sessões criadas até a 3.3.0-beta.7; só para reconhecer. */
+internal const val legacyGuidedStudyPrefix = "Trilha de estudo · "
+
+internal fun String.isGuidedStudyTitle(): Boolean =
+    startsWith(guidedStudyPrefix) || startsWith(legacyGuidedStudyPrefix)
+
+internal fun String.stripGuidedStudyPrefix(): String =
+    removePrefix(guidedStudyPrefix).removePrefix(legacyGuidedStudyPrefix)
+
+/** Título exibido sempre com o nome atual, mesmo em sessão antiga. */
+internal fun String.guidedStudyDisplayTitle(): String =
+    if (isGuidedStudyTitle()) guidedStudyPrefix + stripGuidedStudyPrefix() else this
 
 internal data class GuidedLesson(
     val discipline: Discipline,

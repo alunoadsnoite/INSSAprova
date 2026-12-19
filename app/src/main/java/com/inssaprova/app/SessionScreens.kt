@@ -845,7 +845,7 @@ internal fun SessionContent(
             Text("Carregando a sessão…")
             return
         }
-        if (session.title.startsWith(guidedStudyPrefix)) {
+        if (session.title.isGuidedStudyTitle()) {
             val score = result.overall
             val card = ids.zip(answers).firstNotNullOfOrNull { (id, answer) ->
                 bank[id]?.takeIf { answer != null && it.correctIndex != answer }
@@ -860,7 +860,7 @@ internal fun SessionContent(
             ) {
                 Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Lição concluída", style = MaterialTheme.typography.labelLarge)
-                    Text(session.title.removePrefix(guidedStudyPrefix), style = MaterialTheme.typography.headlineSmall)
+                    Text(session.title.stripGuidedStudyPrefix(), style = MaterialTheme.typography.headlineSmall)
                     Text("${score.correct} de ${ids.size} acertos")
                     LinearProgressIndicator(
                         progress = { safeProgressFraction(score.correct, ids.size) },
@@ -876,11 +876,11 @@ internal fun SessionContent(
             OutlinedButton(onClick = { reviewPosition = 0 }, modifier = Modifier.fillMaxWidth()) {
                 Text("Revisar gabarito")
             }
-            TextButton(onClick = onHome, modifier = Modifier.fillMaxWidth()) { Text("Voltar à trilha") }
+            TextButton(onClick = onHome, modifier = Modifier.fillMaxWidth()) { Text("Voltar ao Circuito de Estudo") }
             return
         }
         Text(if (session.isExam) "Resultado do simulado" else "Sessão concluída", style = MaterialTheme.typography.headlineSmall)
-        Text(session.title)
+        Text(session.title.guidedStudyDisplayTitle())
         val score = result.overall
         Text("Acertos: ${score.correct} · Erros: ${score.wrong} · Em branco: ${score.blank}")
         if (session.isExam) {
@@ -953,8 +953,8 @@ internal fun SessionContent(
     var explanationExpanded by rememberSaveable(session.runId, position) { mutableStateOf(isPrevidenciario) }
 
     key(position, session.finished) {
-        val guided = session.title.startsWith(guidedStudyPrefix)
-        Text(session.title, style = MaterialTheme.typography.titleMedium)
+        val guided = session.title.isGuidedStudyTitle()
+        Text(session.title.guidedStudyDisplayTitle(), style = MaterialTheme.typography.titleMedium)
         if (!session.finished && !session.isRandomQuestion) {
             Text(if (guided) "Lição · ${position + 1} de ${ids.size}" else "$answeredCount de ${ids.size} respondidas")
             LinearProgressIndicator(

@@ -463,7 +463,10 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                         ),
                                     ) {
                                         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            Text("Comece por aqui", style = MaterialTheme.typography.titleLarge)
+                                            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                                AprovinhoImage(AprovinhoPose.ACENANDO, size = 72.dp)
+                                                Text("Comece por aqui", style = MaterialTheme.typography.titleLarge)
+                                            }
                                             Text("1. Defina sua meta diária no topo da tela.")
                                             Text("2. Pratique questões e leia a explicação de cada uma.")
                                             Text("3. Revise os erros quando o app chamar — é assim que fixa.")
@@ -500,7 +503,7 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                     val answered = activeSession.answers().count { it != null }
                                     HomeStudyCard(
                                         heading = "Sessão em andamento",
-                                        title = activeSession.title.removePrefix(guidedStudyPrefix),
+                                        title = activeSession.title.stripGuidedStudyPrefix(),
                                         detail = "$answered de $count respondidas",
                                         action = "Continuar estudando",
                                         progress = if (count > 0) safeProgressFraction(answered, count) else null,
@@ -508,7 +511,8 @@ fun StudyApp(vm: StudyViewModel = viewModel()) {
                                 } else if (lesson != null) {
                                     val count = lesson.questions.size
                                     HomeStudyCard(
-                                        heading = "Trilha de estudo",
+                                        heading = "Circuito de Estudo",
+                                        mascot = AprovinhoPose.CHAVE_FENDA,
                                         title = lesson.topic,
                                         detail = "${lesson.discipline.label} · ${lesson.reason}",
                                         action = "Começar lição · " + if (count == 1) "1 questão" else "$count questões",
@@ -1251,6 +1255,7 @@ private fun HomeStudyCard(
     detail: String,
     action: String,
     progress: Float? = null,
+    mascot: AprovinhoPose? = null,
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -1259,9 +1264,14 @@ private fun HomeStudyCard(
         colors = CardDefaults.cardColors(containerColor = colors.primaryContainer, contentColor = colors.onPrimaryContainer),
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(heading, style = MaterialTheme.typography.labelLarge)
-            Text(title, style = MaterialTheme.typography.titleLarge)
-            Text(detail, style = MaterialTheme.typography.bodyMedium)
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (mascot != null) AprovinhoImage(mascot, size = 64.dp)
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(heading, style = MaterialTheme.typography.labelLarge)
+                    Text(title, style = MaterialTheme.typography.titleLarge)
+                    Text(detail, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
             if (progress != null) LinearProgressIndicator(progress = { progress.safeProgress() }, modifier = Modifier.fillMaxWidth())
             Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) { Text(action) }
         }
@@ -2148,7 +2158,12 @@ private fun HomeHeader(
                 .align(androidx.compose.ui.Alignment.BottomCenter)
                 .semantics { contentDescription = "Meta do dia: $answered de $goal questões. Ver planejamento" },
         ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                Modifier.padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+            ) {
+              Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -2185,6 +2200,11 @@ private fun HomeHeader(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+              }
+              AprovinhoImage(
+                if (answered >= goal) AprovinhoPose.TROFEU else AprovinhoPose.APONTANDO,
+                size = 64.dp,
+              )
             }
         }
     }
