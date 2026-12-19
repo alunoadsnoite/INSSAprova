@@ -316,7 +316,7 @@ interface StudyDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun saveCustomSimuladoAnswers(answers: List<CustomSimuladoAnswerEntity>)
 
-    // --- Parte F: Trilhas de Estudo ---
+    // --- Parte F: Circuitos de Estudo (tabela legada study_trail) ---
     @Query("SELECT * FROM study_trail WHERE uid = :uid ORDER BY createdAt DESC")
     suspend fun studyTrails(uid: String): List<StudyTrailEntity>
 
@@ -663,7 +663,7 @@ abstract class StudyDatabase : RoomDatabase() {
                 )
 
 
-                // --- Parte F: Trilhas de Estudo ---
+                // --- Parte F: Circuitos de Estudo (tabela legada study_trail) ---
                 db.execSQL(
                     """CREATE TABLE IF NOT EXISTS study_trail (
                         id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,

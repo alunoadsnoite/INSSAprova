@@ -660,7 +660,7 @@ class StudyRepository(private val context: Context) {
         }
 
     // ============================================================
-    // Parte F: Trilhas de Estudo
+    // Parte F: Circuitos de Estudo (tabela legada study_trail)
     // ============================================================
 
     internal suspend fun getStudyTrails(uid: String): List<StudyTrailEntity> =

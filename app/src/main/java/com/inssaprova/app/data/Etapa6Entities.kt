@@ -115,7 +115,7 @@ data class CustomSimuladoAnswerEntity(
     val answeredAt: Long,
 )
 
-// --- Parte F: Trilhas de Estudo ---
+// --- Parte F: Circuitos de Estudo (tabela legada study_trail) ---
 @Entity(tableName = "study_trail")
 data class StudyTrailEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
