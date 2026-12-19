@@ -1,8 +1,8 @@
 # INSSAprova
 
-**Aplicativo Android de estudos para o concurso do INSS (Técnico do Seguro Social), no formato Cebraspe.**
+**Aplicativo Android de estudos para o concurso do INSS (Técnico do Seguro Social), estilo Cebraspe — companheiro do [INSS Aprova Web](https://inssaprovaweb.web.app), com o mesmo banco, a mesma conta e o mascote Aprovinho.**
 
-[![Baixar APK](https://img.shields.io/badge/Baixar_APK-3.3.0--beta.6-0072BC?style=for-the-badge&logo=android)](https://github.com/alunoadsnoite/INSSAprova/releases/download/v3.3.0-beta.6/INSSAprova-3.3.0-beta.6-release.apk)
+[![Baixar APK](https://img.shields.io/badge/Baixar_APK-3.3.0--beta.7-0072BC?style=for-the-badge&logo=android)](https://github.com/alunoadsnoite/INSSAprova/releases/download/v3.3.0-beta.7/INSSAprova-3.3.0-beta.7-release.apk)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/alunoadsnoite/INSSAprova/releases)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 
@@ -12,7 +12,7 @@
 
 A distribuição é **fora da Play Store**, direto pelas releases deste repositório:
 
-1. Baixe o APK da [versão mais recente](https://github.com/alunoadsnoite/INSSAprova/releases/tag/v3.3.0-beta.6).
+1. Baixe o APK da [versão mais recente](https://github.com/alunoadsnoite/INSSAprova/releases/tag/v3.3.0-beta.7).
 2. Abra o arquivo no celular e permita a instalação quando o Android perguntar.
 3. Para atualizar, instale o APK novo **por cima** da versão anterior, sem desinstalar — seu progresso é mantido.
 4. A partir da 3.3.0, o próprio app avisa na tela inicial quando há versão nova.
@@ -21,10 +21,11 @@ Requer **Android 8.0 ou superior**. O primeiro uso precisa de internet e login p
 
 ## O que o app oferece
 
-- **Banco com mais de 18 mil questões comentadas**, sincronizado pacote a pacote com validação de integridade (manifesto + hash) e atualizado sem precisar reinstalar o app.
+- **Banco com 30.000 questões comentadas estilo Cebraspe**, sincronizado pacote a pacote com validação de integridade (manifesto + hash) e atualizado sem precisar reinstalar o app.
 - **Simulado completo estilo Cebraspe**: 120 itens (50 de conhecimentos básicos + 70 específicos), 3h30, pontuação +1/−1, item em branco permitido, mapa de itens e nota líquida por bloco e por assunto.
 - **Simulado personalizado**: escolha disciplina, dificuldade, quantidade, tempo e penalidade.
-- **Questão do dia** e **meta diária** de questões distintas.
+- **Circuitos de Estudo** guiados por assunto (revisão vencida, erro e questão inédita), **questão do dia**, **frase/versículo do dia** e **meta diária** de questões distintas — com o Aprovinho nos pontos de pausa, nunca durante uma questão.
+- **Teoria gratuita no site**: blog com **26 temas em 7 matérias**, sem login. No site também dá para praticar **5 questões grátis por dia** sem pagar; o acesso completo (site + app, mesma conta Google) é **R$ 24,90, pagamento único/vitalício** (dez/2026).
 - **Confiança por resposta** (chute, dúvida ou certeza) alimentando o diagnóstico: o app distingue erro conceitual de lacuna de conteúdo.
 - **Revisão espaçada (SM-2)** derivada do seu histórico e **plano diário adaptativo** que prioriza erros com confiança, revisões vencidas e assuntos de maior incidência histórica.
 - **Caderno de erros** com filtros e **causa do erro** (desatenção, interpretação, conteúdo ou lei desatualizada).
@@ -37,6 +38,16 @@ Requer **Android 8.0 ou superior**. O primeiro uso precisa de internet e login p
 ## Disciplinas
 
 Português · Direito Previdenciário · Direito Constitucional · Direito Administrativo · Ética no Serviço Público · Informática · Raciocínio Lógico
+
+## Novidades da 3.3.0-beta.8
+
+- Alinhamento com o site: "trilha" vira **Circuito de Estudo** (sessões antigas continuam reconhecidas), banco anunciado como **30.000 questões comentadas estilo Cebraspe**, blog de **26 temas/7 matérias** citado na tela de acesso e preço fixo **R$ 24,90**.
+- **Aprovinho** nos pontos de pausa, como no site: acenando nas boas-vindas/acesso, apontando na meta do dia, chave-fenda no Circuito de Estudo, descansando no acesso inativo, troféu na meta conquistada/preço e pensando na frase do dia. Imagens estáticas: sem animação, nunca durante questão/flashcard.
+- **98 mapas mentais corrigidos** (auditoria dos 266): gabaritos invertidos, lei revogada e prazos errados refeitos no layout novo com logomarca; quem já tinha baixado um mapa corrigido recebe a versão nova automaticamente ao abrir.
+
+## Novidades da 3.3.0-beta.7
+
+- Sincronização de progresso com o site (`users/{uid}/progress/state`): tentativas, favoritos, revisar-depois, meta e datas mesclados nos dois sentidos, sem apagar nada.
 
 ## Novidades da 3.3.0-beta.6
 

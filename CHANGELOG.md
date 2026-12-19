@@ -1,5 +1,17 @@
 # Histórico de versões
 
+## 3.3.0-beta.8
+
+- Alinhamento com o INSS Aprova Web: "trilha de estudo" renomeada para **Circuito de Estudo** na interface e nos títulos de sessão novos (prefixo antigo continua reconhecido em sessões salvas); "Voltar à trilha" vira "Voltar ao Circuito de Estudo".
+- Tela de acesso atualizada: **30.000 questões comentadas, estilo Cebraspe** (antes 21.071), simulado "estilo Cebraspe", Circuitos de Estudo e blog gratuito de **26 temas em 7 matérias** citados; preço exibido fixo em **R$ 24,90** (removida a regra por data que ainda previa R$ 20 até 14/12/2026).
+- **Aprovinho** (mascote do site) em pontos de pausa, imagens estáticas otimizadas (360×360), já no desenho novo de **Técnico do Seguro Social** (camisa branca, crachá e pasta "DEFERIDO", o mesmo do site): acenando nas boas-vindas e no login, apontando na meta do dia (troféu quando concluída), chave-fenda no cabeçalho do Circuito de Estudo, descansando no acesso inativo, troféu na tela de preço e na meta conquistada, pensando na frase/versículo do dia. Nunca durante questão/flashcard, sem animação (respeita remover-animações/modo foco por construção).
+- E-mail de suporte padronizado para **valdenorsa@proton.me** (o mesmo dos reportes do site).
+- **98 mapas mentais corrigidos** após auditoria completa dos 266 (erro grave de conteúdo: gabaritos invertidos, lei revogada como vigente, prazos/valores errados), refeitos no layout da série nova com logomarca. O cache de mapas ganhou invalidação seletiva: mapa corrigido já baixado é rebaixado uma vez na primeira abertura; os demais não são rebaixados.
+
+## 3.3.0-beta.7
+
+- Sincronização de progresso com o site via `users/{uid}/progress/state` (merge sem apagar tentativas) e correções para não quebrar sem Firebase inicializado.
+
 ## 3.3.0-beta.6
 
 - Configurações: cabeçalhos das seções alinhados com a mesma altura mínima, título à esquerda e sinal de expandir/recolher sempre na mesma posição; espaçamento uniforme entre os cartões.
