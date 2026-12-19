@@ -27,6 +27,18 @@ class GuidedStudyTest {
         assertEquals(listOf(2), nextGuidedLesson(rows, attempts, emptyMap(), 99)?.questions?.map { it.id })
     }
 
+    @Test fun guidedTitleUsesCircuitoAndRecognizesLegacyTrilha() {
+        assertEquals("Circuito de Estudo · ", guidedStudyPrefix)
+        assertEquals(true, "Circuito de Estudo · Benefícios".isGuidedStudyTitle())
+        assertEquals(true, "Trilha de estudo · Benefícios".isGuidedStudyTitle())
+        assertEquals("Benefícios", "Trilha de estudo · Benefícios".stripGuidedStudyPrefix())
+        assertEquals(
+            "Circuito de Estudo · Benefícios",
+            "Trilha de estudo · Benefícios".guidedStudyDisplayTitle(),
+        )
+        assertEquals("Simulado", "Simulado".guidedStudyDisplayTitle())
+    }
+
     @Test fun flashcardsUseOnlyStudiedActiveCanonicalQuestions() {
         val rows = listOf(question(1), question(2), question(3).copy(active = false), question(4).copy(canonicalId = 1))
         val attempts = listOf(attempt(1, true, 1), attempt(1, false, 5), attempt(3, true, 3), attempt(4, true, 4))
