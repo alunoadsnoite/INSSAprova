@@ -2,7 +2,7 @@
 
 **Aplicativo Android de estudos para o concurso do INSS (Técnico do Seguro Social), estilo Cebraspe — companheiro do [INSS Aprova Web](https://inssaprovaweb.web.app), com o mesmo banco, a mesma conta e o mascote Aprovinho.**
 
-[![Baixar APK](https://img.shields.io/badge/Baixar_APK-3.3.0--beta.7-0072BC?style=for-the-badge&logo=android)](https://github.com/alunoadsnoite/INSSAprova/releases/download/v3.3.0-beta.7/INSSAprova-3.3.0-beta.7-release.apk)
+[![Baixar APK](https://img.shields.io/badge/Baixar_APK-3.3.0--beta.8-0072BC?style=for-the-badge&logo=android)](https://github.com/alunoadsnoite/INSSAprova/releases/download/v3.3.0-beta.8/INSSAprova-3.3.0-beta.8-release.apk)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/alunoadsnoite/INSSAprova/releases)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 
@@ -12,7 +12,7 @@
 
 A distribuição é **fora da Play Store**, direto pelas releases deste repositório:
 
-1. Baixe o APK da [versão mais recente](https://github.com/alunoadsnoite/INSSAprova/releases/tag/v3.3.0-beta.7).
+1. Baixe o APK da [versão mais recente](https://github.com/alunoadsnoite/INSSAprova/releases/tag/v3.3.0-beta.8).
 2. Abra o arquivo no celular e permita a instalação quando o Android perguntar.
 3. Para atualizar, instale o APK novo **por cima** da versão anterior, sem desinstalar — seu progresso é mantido.
 4. A partir da 3.3.0, o próprio app avisa na tela inicial quando há versão nova.
