@@ -10,3 +10,9 @@ local.properties
 .venv-legislation/
 
 /app/google-services.json
+
+# Saídas geradas por scripts (regeneráveis)
+audit-output/
+unified-bank-output/
+tools/__pycache__/
+/*.apk.sha256

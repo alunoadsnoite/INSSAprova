@@ -16,7 +16,15 @@ import com.google.firebase.auth.GoogleAuthProvider
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.CancellationException
 import com.inssaprova.app.data.ProgressSyncService
+import com.inssaprova.app.data.ProgressSyncStatus
+import com.inssaprova.app.data.ProgressSyncStatusStore
+import com.inssaprova.app.data.QuestionSyncOutcome
+import com.inssaprova.app.data.QuestionSyncPhase
+import com.inssaprova.app.data.QuestionSyncStatusStore
 import com.inssaprova.app.data.StudyRepository
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @Composable
 fun AccountSettings() {
@@ -28,6 +36,10 @@ fun AccountSettings() {
     var user by remember { mutableStateOf(auth.currentUser) }
     var loading by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
+    val syncStatus by QuestionSyncStatusStore.status.collectAsState()
+    val bankBusy = loading || syncStatus.running
+    val progressStatus by ProgressSyncStatusStore.status.collectAsState()
+    val progressBusy = progressStatus.lastStatus == "PENDING" || progressStatus.lastStatus == "SYNCING"
 
     DisposableEffect(auth) {
         val listener = FirebaseAuth.AuthStateListener {
@@ -35,6 +47,24 @@ fun AccountSettings() {
         }
         auth.addAuthStateListener(listener)
         onDispose { auth.removeAuthStateListener(listener) }
+    }
+
+    // Carrega o estado inicial de sincronização de progresso quando o usuário muda.
+    var userId by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(user) {
+        val currentUid = user?.uid
+        userId = currentUid
+        if (currentUid != null) {
+            scope.launch {
+                try {
+                    val status = StudyRepository(context.applicationContext)
+                        .getProgressSyncStatus(currentUid)
+                    ProgressSyncStatusStore.publish(status)
+                } catch (_: Exception) {
+                    // Ignora erros na carga inicial; o status permanece IDLE.
+                }
+            }
+        }
     }
 
     Column(
@@ -212,23 +242,66 @@ fun AccountSettings() {
 
             Text("Atualize as questões pelo banco centralizado.")
 
+            Text(
+                "Questões disponíveis: " +
+                    if (syncStatus.totalQuestions > 0) syncStatus.totalQuestions.toString()
+                    else "—"
+            )
+            Text(
+                "Versão do banco: " +
+                    (syncStatus.bankVersion?.take(12)?.plus("…") ?: "não informada")
+            )
+            Text("Última verificação: ${syncTime(syncStatus.lastCheckAt)}")
+            Text("Última sincronização: ${syncTime(syncStatus.lastSuccessAt)}")
+            Text("Estado da sincronização: ${syncPhaseLabel(syncStatus.phase)}")
+            if (syncStatus.newQuestions > 0 ||
+                syncStatus.revisedQuestions > 0 ||
+                syncStatus.removedQuestions > 0
+            ) {
+                Text(
+                    "Novas: ${syncStatus.newQuestions} · " +
+                        "Revisadas: ${syncStatus.revisedQuestions} · " +
+                        "Removidas: ${syncStatus.removedQuestions}"
+                )
+            }
+            syncStatus.message?.let {
+                Text(
+                    it,
+                    color = if (syncStatus.phase == QuestionSyncPhase.FAILED)
+                        MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
             Button(
-                enabled = !loading &&
+                enabled = !bankBusy &&
                     !StudyAccount.accountMismatch(context),
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
                     loading = true
-                    message = "Baixando banco de questões..."
+                    message = "Verificando o banco de questões..."
 
                     scope.launch {
                         try {
-                            val total = StudyRepository(
+                            val result = StudyRepository(
                                 context.applicationContext
-                            ).synchronizeQuestionBank()
+                            ).checkQuestionBank(force = true, manual = true)
 
-                            message = "Banco atualizado com sucesso. " +
-                                "$total questões sincronizadas."
-
+                            message = when (result.outcome) {
+                                QuestionSyncOutcome.SUCCESS ->
+                                    "Banco atualizado com sucesso."
+                                QuestionSyncOutcome.UP_TO_DATE ->
+                                    "O banco já está atualizado."
+                                QuestionSyncOutcome.DEFERRED ->
+                                    "Atualização preparada. Será aplicada após finalizar a sessão em andamento."
+                                QuestionSyncOutcome.BUSY ->
+                                    "Sincronização já em andamento."
+                                QuestionSyncOutcome.SKIPPED ->
+                                    "Verificação recente; banco local mantido."
+                                QuestionSyncOutcome.FAILED ->
+                                    QuestionSyncStatusStore.status.value.message
+                                        ?: "Falha ao atualizar o banco. Seus dados locais foram preservados."
+                            }
                         } catch (e: CancellationException) {
                             throw e
                         } catch (e: Exception) {
@@ -245,14 +318,86 @@ fun AccountSettings() {
                 }
             ) {
                 Text(
-                    if (loading) "Aguarde..."
+                    if (bankBusy) "Aguarde..."
                     else "Sincronizar banco de questões"
                 )
             }
 
-            if (loading) {
+            if (syncStatus.running && syncStatus.progressTotal > 0) {
+                LinearProgressIndicator(
+                    progress = {
+                        syncStatus.progressDone.toFloat() /
+                            syncStatus.progressTotal.toFloat()
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Text(
+                    "Baixando pacotes: ${syncStatus.progressDone}/" +
+                        syncStatus.progressTotal
+                )
+            } else if (loading) {
                 LinearProgressIndicator(
                     modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            HorizontalDivider()
+
+            Text(
+                "Sincronização de progresso",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            Text(
+                "Última sincronização: ${syncTime(progressStatus.lastSyncAt)}"
+            )
+            Text(
+                "Último registro sincronizado: ${syncTime(progressStatus.lastSyncedAt)}"
+            )
+            Text("Registros pendentes: ${progressStatus.pendingCount}")
+            Text("Estado da sincronização: ${progressStatusPhaseLabel(progressStatus.lastStatus)}")
+            progressStatus.lastError?.let {
+                Text(
+                    it,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+
+            Button(
+                enabled = !progressBusy && !loading,
+                modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    loading = true
+                    message = "Sincronizando progresso..."
+
+                    scope.launch {
+                        try {
+                            val result = StudyRepository(
+                                context.applicationContext
+                            ).syncProgress(manual = true)
+
+                            message = "Sincronização de progresso concluída. " +
+                                "Enviadas: ${result.uploaded}. " +
+                                "Recebidas: ${result.downloaded}. " +
+                                "Pendentes: ${result.pending}."
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            android.util.Log.e(
+                                "ProgressSync",
+                                "Falha na sincronização de progresso", e
+                            )
+                            message = "Não foi possível sincronizar o progresso. " +
+                                "Seus dados locais foram preservados."
+                        } finally {
+                            loading = false
+                        }
+                    }
+                }
+            ) {
+                Text(
+                    if (progressBusy || loading) "Sincronizando..."
+                    else "Sincronizar progresso agora"
                 )
             }
 
@@ -279,4 +424,28 @@ fun AccountSettings() {
             Text(message)
         }
     }
+}
+
+private fun syncTime(millis: Long): String =
+    if (millis <= 0L) "—"
+    else SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(Date(millis))
+
+private fun syncPhaseLabel(phase: QuestionSyncPhase): String = when (phase) {
+    QuestionSyncPhase.IDLE -> "Aguardando verificação"
+    QuestionSyncPhase.CHECKING -> "Verificando versão"
+    QuestionSyncPhase.DOWNLOADING -> "Baixando pacotes"
+    QuestionSyncPhase.APPLYING -> "Aplicando atualização"
+    QuestionSyncPhase.SUCCESS -> "Atualizado"
+    QuestionSyncPhase.UP_TO_DATE -> "Já atualizado"
+    QuestionSyncPhase.DEFERRED -> "Aguardando fim da sessão"
+    QuestionSyncPhase.FAILED -> "Falha"
+    QuestionSyncPhase.BUSY -> "Em andamento"
+}
+
+private fun progressStatusPhaseLabel(status: String): String = when (status) {
+    "IDLE" -> "Aguardando sincronização"
+    "PENDING" -> "Com registros pendentes"
+    "SUCCESS" -> "Sincronizado"
+    "FAILED" -> "Falha"
+    else -> status
 }

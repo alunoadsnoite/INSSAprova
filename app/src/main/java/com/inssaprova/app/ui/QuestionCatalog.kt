@@ -9,8 +9,7 @@ import com.inssaprova.app.disciplineFor
 import com.inssaprova.app.generalTopic
 import com.inssaprova.app.previdenciarioTopic
 import com.inssaprova.app.trainingLevel
-import java.text.Collator
-import java.util.Locale
+import com.inssaprova.app.studyTopicComparator
 
 internal class QuestionCatalog(allQuestions: List<Question>) {
     val byId = allQuestions.associateBy { it.id }
@@ -30,14 +29,13 @@ internal class QuestionCatalog(allQuestions: List<Question>) {
     }
 
     val byDiscipline = questions.groupBy { disciplineFor(it.subject) }
-    private val topicOrder = Collator.getInstance(Locale.forLanguageTag("pt-BR"))
-    val advancedTopics = byDiscipline.mapValues { (_, pool) ->
+    val advancedTopics = byDiscipline.mapValues { (discipline, pool) ->
         pool.mapNotNull { question ->
             val topic = question.advancedNotebookTopic ?: question.topic?.takeIf { trainingLevel(question.source) != null }
             topic?.let { it to question }
         }
             .groupBy({ it.first }, { it.second })
-            .toSortedMap(topicOrder)
+            .toSortedMap(studyTopicComparator(discipline))
     }
     val previousPrevidenciarioTopics = byDiscipline[Discipline.PREVIDENCIARIO].orEmpty()
         .filter { it.advancedNotebookTopic == null && trainingLevel(it.source) == null }

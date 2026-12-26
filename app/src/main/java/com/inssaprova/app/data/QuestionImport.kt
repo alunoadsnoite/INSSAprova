@@ -1,9 +1,11 @@
 package com.inssaprova.app.data
 
 import android.util.JsonReader
+import android.util.JsonToken
 import com.inssaprova.app.canonicalQuestionTopic
 import com.inssaprova.app.questionTopic
 import com.inssaprova.app.TRAINING_PREFIX
+import java.io.StringReader
 
 internal fun JsonReader.readQuestion(): Question {
     var id: Int? = null
@@ -69,3 +71,63 @@ private fun JsonReader.readOptionalString(): String? {
     }
     return nextString().trim().takeIf { it.isNotEmpty() }
 }
+
+/**
+ * Parses and structurally validates a pack before it can reach the active bank.
+ * The expected count is intentionally checked by the caller together with the
+ * SHA-256 hash from the manifest.
+ */
+internal fun parseQuestionPack(
+    json: String,
+    packId: String? = null,
+    expectedCount: Int? = null,
+): List<Question> {
+    val questions = mutableListOf<Question>()
+    val ids = hashSetOf<Int>()
+    JsonReader(StringReader(json)).use { reader ->
+        reader.beginArray()
+        while (reader.hasNext()) {
+            val question = reader.readQuestion()
+            require(question.id > 0) { "Questão com ID inválido." }
+            require(ids.add(question.id)) { "Questão duplicada no pacote: ${question.id}" }
+            require(question.subject.isNotBlank() && question.prompt.isNotBlank()) {
+                "Questão sem enunciado ou matéria: ${question.id}"
+            }
+            require(question.options.size in 2..10) {
+                "Questão com quantidade de alternativas inválida: ${question.id}"
+            }
+            require(question.options.toSet().size == question.options.size) {
+                "Questão com alternativas repetidas: ${question.id}"
+            }
+            require(question.source.isNotBlank()) {
+                "Questão sem fonte: ${question.id}"
+            }
+            questions += if (packId == null) question else question.copy(packId = packId)
+        }
+        reader.endArray()
+        require(reader.peek() == JsonToken.END_DOCUMENT) {
+            "Conteúdo extra após o pacote."
+        }
+    }
+    if (expectedCount != null) {
+        require(questions.size == expectedCount) {
+            "Pacote incompleto: esperado $expectedCount, recebido ${questions.size}."
+        }
+    }
+    return questions
+}
+
+internal fun Question.hasSameContentAs(other: Question): Boolean =
+    id == other.id &&
+        subject == other.subject &&
+        prompt == other.prompt &&
+        options == other.options &&
+        correctIndex == other.correctIndex &&
+        explanation == other.explanation &&
+        source == other.source &&
+        sourceType == other.sourceType &&
+        topic == other.topic &&
+        discipline == other.discipline &&
+        subtopic == other.subtopic &&
+        difficulty == other.difficulty &&
+        legalReference == other.legalReference
