@@ -8,6 +8,8 @@
 
 > Projeto independente, sem vínculo com o INSS ou com o Governo Federal.
 
+Também existe a versão web, com o mesmo banco de questões comentadas: **[inssaprovaweb.web.app](https://inssaprovaweb.web.app)** — dá para praticar 5 questões grátis por dia, sem cadastro.
+
 ## Download e instalação
 
 A distribuição é **fora da Play Store**, direto pelas releases deste repositório:
@@ -21,7 +23,7 @@ Requer **Android 8.0 ou superior**. O primeiro uso precisa de internet e login p
 
 ## O que o app oferece
 
-- **Banco com mais de 18 mil questões comentadas**, sincronizado pacote a pacote com validação de integridade (manifesto + hash) e atualizado sem precisar reinstalar o app.
+- **Banco de questões comentadas em crescimento contínuo** (o site já passa de 35 mil; o app sincroniza o banco vigente), sincronizado pacote a pacote com validação de integridade (manifesto + hash) e atualizado sem precisar reinstalar o app.
 - **Simulado completo estilo Cebraspe**: 120 itens (50 de conhecimentos básicos + 70 específicos), 3h30, pontuação +1/−1, item em branco permitido, mapa de itens e nota líquida por bloco e por assunto.
 - **Simulado personalizado**: escolha disciplina, dificuldade, quantidade, tempo e penalidade.
 - **Questão do dia** e **meta diária** de questões distintas.
@@ -109,3 +111,7 @@ O GitHub Actions verifica o banco, roda lint e testes e compila os APKs. Para pu
 Desenvolvido por **Valdenor Tavares ([alunoadsnoite](https://github.com/alunoadsnoite))**. Conheça também o [RevisaCiclo](https://github.com/alunoadsnoite/RevisaCiclo), para organizar estudos e revisões, e os [demais projetos Android](https://github.com/alunoadsnoite).
 
 As fontes das questões aparecem no gabarito quando disponíveis. O contato do desenvolvedor está nas configurações do app.
+
+## Licença
+
+Código sob a [GNU General Public License v3.0](LICENSE).
